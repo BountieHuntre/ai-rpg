@@ -33,6 +33,7 @@ func _ready() -> void:
 		return
 	var started := Time.get_ticks_msec()
 	Nature.keep_transforms = true
+	BuildingKit.keep_pieces = true
 	GameState.player_state = { "continent": World.continent_of(zone_name), "zone": zone_name }
 	var world: World = load("res://scenes/levels/world.tscn").instantiate()
 	add_child(world)
@@ -108,6 +109,7 @@ func _preview_of(zone: Zone) -> Node3D:
 	root.add_child(body)
 	body.owner = root
 	_copy(zone, root, body)
+	_add_buildings(zone, root)
 	# The ground's heights on a grid over the zone's square.
 	var count := int(ceil(zone.size / HEIGHT_STEP)) + 1
 	var corner := zone.center - Vector2.ONE * zone.size / 2.0
@@ -183,7 +185,12 @@ func _copy(node: Node, root: Node3D, body: StaticBody3D) -> void:
 			continue
 		if child is MeshInstance3D and (child as MeshInstance3D).mesh:
 			var from := child as MeshInstance3D
+			# A kit's merged mesh: drawn a building at a time instead.
+			if child.name == &"Mesh" and node.has_meta("kit_pieces"):
+				continue
 			var copy := MeshInstance3D.new()
+			if from.has_meta("building_id"):
+				copy.set_meta("building_id", from.get_meta("building_id"))
 			copy.mesh = from.mesh
 			copy.material_override = from.material_override
 			for i in from.get_surface_override_material_count():
@@ -206,6 +213,38 @@ func _copy(node: Node, root: Node3D, body: StaticBody3D) -> void:
 			shape.owner = root
 			shape.transform = (child as CollisionShape3D).global_transform
 		_copy(child, root, body)
+
+
+## Each building its own mesh (named by its id, with its id in its
+## metadata), so the editor can move it as it's dragged; and the root's
+## "buildings" list: id, kind, movable, the move it was built with, and its
+## middle and outline unmoved.
+func _add_buildings(zone: Zone, root: Node3D) -> void:
+	var listed: Array = []
+	for piece: Dictionary in zone.building_pieces:
+		listed.append({ "id": piece.id, "kind": piece.kind, "movable": piece.movable, "move": piece.move,
+			"pivot": piece.pivot, "hull": piece.hull })
+		if not piece.has("surfaces"):
+			continue
+		var mesh := ArrayMesh.new()
+		for color: Color in piece.surfaces:
+			var arrays := []
+			arrays.resize(Mesh.ARRAY_MAX)
+			arrays[Mesh.ARRAY_VERTEX] = piece.surfaces[color][0]
+			arrays[Mesh.ARRAY_NORMAL] = piece.surfaces[color][1]
+			if (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).is_empty():
+				continue
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			mesh.surface_set_material(mesh.get_surface_count() - 1, Props.material(color))
+		if mesh.get_surface_count() == 0:
+			continue
+		var view := MeshInstance3D.new()
+		view.name = str(piece.id).validate_node_name()
+		view.mesh = mesh
+		view.set_meta("building_id", piece.id)
+		root.add_child(view)
+		view.owner = root
+	root.set_meta("buildings", listed)
 
 
 func _place(copy: GeometryInstance3D, from: GeometryInstance3D, root: Node3D) -> void:

@@ -85,6 +85,8 @@ static func _solid(parent: Node3D, at: Vector3, yaw: float, mesh: Mesh, color: C
 	var node: Node3D = StaticBody3D.new() if shape else Node3D.new()
 	node.position = at
 	node.rotation.y = yaw
+	# Movable in the zone editor (Zone.move_props).
+	node.set_meta("prop", mesh.get_class().trim_suffix("Mesh").to_lower())
 	var view := MeshInstance3D.new()
 	view.mesh = mesh
 	view.material_override = material(color)

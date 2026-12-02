@@ -36,7 +36,7 @@ enum Menu { REFRESH, SHOW_PREVIEW, SHOW_NAMES, SHOW_ALL, ADD_POINT = 10, DELETE,
 const KIND_NAMES := {
 	"places": "Places", "woods": "Woods", "hills": "Hills", "flats": "Flats", "roads": "Roads",
 	"stream": "Stream", "enclosures": "Walled Places", "spawns": "Spawns", "chests": "Chests",
-	"quest_objects": "Quest Objects", "spell_focuses": "Spell Focuses",
+	"quest_objects": "Quest Objects", "spell_focuses": "Spell Focuses", "buildings": "Buildings and Props",
 }
 ## What the Zone menu's Add makes: label, layout list, resource class.
 const ADDABLE := [
@@ -71,6 +71,9 @@ var _baking_keys: Array = []
 var _bake_started := 0
 ## When the preview loaded was saved.
 var _preview_time := 0
+## The preview's movable buildings and props: { id, kind, pivot, hull, move
+## (the one it was built with), nodes: [[node, its transform as loaded]] }.
+var building_list: Array = []
 ## Creatures shown, by "group_number": [entry, node].
 var _creatures := {}
 var _creature_root: Node3D
@@ -117,7 +120,7 @@ func _enter_tree() -> void:
 	popup.add_child(add)
 	popup.add_submenu_node_item("Add at View Centre", add)
 	popup.add_item("Add Point After Selected (road, stream)", Menu.ADD_POINT)
-	popup.add_item("Delete Selected", Menu.DELETE)
+	popup.add_item("Delete Selected (a building: put it back)", Menu.DELETE)
 	popup.id_pressed.connect(_on_menu)
 	add_control_to_container(CONTAINER_SPATIAL_EDITOR_MENU, menu)
 	scene_changed.connect(_on_scene_changed)
@@ -210,6 +213,7 @@ func _load_preview() -> void:
 			var material := mesh.material_override as ShaderMaterial
 			if material and material.shader and material.shader.resource_path.ends_with("character.gdshader"):
 				material.set_shader_parameter("gear_patterns", HumanoidModel._gear_patterns())
+	_list_buildings()
 	_creatures.clear()
 	_creature_root = Node3D.new()
 	_creature_root.name = "Creatures"
@@ -292,6 +296,7 @@ func _save() -> void:
 	ResourceSaver.save(layout, layout.resource_path)
 	if zone_root:
 		zone_root.update_gizmos()
+	update_buildings()
 	update_creatures()
 	update_labels()
 	# The baker rebuilds it from the saved file (ContentWatch).
@@ -319,6 +324,7 @@ func _on_property_edited(_property: String) -> void:
 func layout_changed() -> void:
 	if zone_root:
 		zone_root.update_gizmos()
+	update_buildings()
 	update_creatures()
 	update_labels()
 
@@ -406,6 +412,56 @@ func update_labels() -> void:
 			labels.add_child(label)
 
 
+## The preview's buildings and props that can be moved, with their nodes.
+func _list_buildings() -> void:
+	building_list = []
+	var nodes := {}
+	for node: Node in preview.find_children("*", "MeshInstance3D", true, false):
+		if node.has_meta("building_id"):
+			var id: String = node.get_meta("building_id")
+			if not nodes.has(id):
+				nodes[id] = []
+			nodes[id].append([node, (node as Node3D).transform])
+	for building: Dictionary in preview.get_meta("buildings", []):
+		if building.movable and nodes.has(building.id):
+			var entry := building.duplicate()
+			entry.nodes = nodes[building.id]
+			building_list.append(entry)
+	update_buildings()
+
+
+## A building's move in the layout, made (unsaved till let go) when `make`.
+func building_move(id: String, make := false) -> ZoneBuilding:
+	if layout == null:
+		return null
+	for moved: ZoneBuilding in layout.buildings:
+		if moved.id == id:
+			return moved
+	if not make:
+		return null
+	for building: Dictionary in building_list:
+		if building.id == id:
+			var moved := ZoneBuilding.new()
+			moved.id = id
+			moved.pivot = building.pivot
+			layout.buildings.append(moved)
+			return moved
+	return null
+
+
+## Moves the preview's buildings to where their moves put them now (the
+## preview was built with the moves of its time).
+func update_buildings() -> void:
+	var ground := Callable(self, "ground_y")
+	for building: Dictionary in building_list:
+		var moved := building_move(building.id)
+		var now := moved.move(ground) if moved else Transform3D.IDENTITY
+		var shift := now * (building.move as Transform3D).affine_inverse()
+		for pair: Array in building.nodes:
+			if is_instance_valid(pair[0]):
+				(pair[0] as Node3D).transform = shift * (pair[1] as Transform3D)
+
+
 ## Each spawn's creatures where the game puts them (Zone.spawn_creatures:
 ## one generator seeded with the zone's seed, drawn from group by group, a
 ## point in the circle tried until it's out of the water; groups moved into
@@ -480,6 +536,10 @@ func select(list: String, index: int) -> void:
 	if selected != [list, index]:
 		selected = [list, index]
 		var entry = entries[index]
+		if list == "buildings":
+			entry = building_move(entry.id)
+			# Its turning handle shows.
+			zone_root.update_gizmos.call_deferred()
 		if entry is Resource:
 			EditorInterface.inspect_object(entry, "", true)
 
@@ -636,6 +696,15 @@ func _delete_selected() -> void:
 		push_warning("Zone Editor: drag an entry's handle to pick it first")
 		return
 	var list: String = selected[0]
+	if list == "buildings":
+		# Put back where the code puts it.
+		if selected[1] < building_list.size():
+			var moved := building_move(building_list[selected[1]].id)
+			if moved:
+				var without := layout.buildings.duplicate()
+				without.erase(moved)
+				_set_list("buildings", without, "Put zone building back")
+		return
 	var entries: Array = layout.get(list)
 	if selected[1] >= entries.size():
 		return

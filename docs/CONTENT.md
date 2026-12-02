@@ -98,6 +98,7 @@ Open a zone's scene (`scenes/levels/<zone>/<zone>.tscn`). The Zone Editor plugin
 | orange | chests |
 | cyan | quest objects |
 | violet | spell focuses |
+| pink | buildings and props (their outlines) |
 
 **Moving things:**
 - Click the ground to select the zone, then drag the handles:
@@ -127,7 +128,15 @@ Open a zone's scene (`scenes/levels/<zone>/<zone>.tscn`). The Zone Editor plugin
 - The baker keeps running while the editor is open, so after a saved change the zone is rebuilt and its preview swapped in within a few seconds. It's started again on opening a zone outside the ones it built, or whose scene or script changed since.
 - Clutter, lights and effects aren't in it.
 
-Buildings, fields and props are laid out in the zone's script. Hand-shaped ground and caves are Blender edits (`data/zone_edits/`, `editzone`).
+**Buildings and props** are laid out in the zone's script, and moved from there in the editor. Each one the code builds (a `BuildingKit` building such as a house, chapel, wall, well, stall or crate; a baked solid such as a tipi, bower or great tree; a `Props` box, roof or cylinder such as a tent, a crate or a post) is outlined in pink with a handle in its middle:
+- Drag the middle handle to move it. It rises and falls with the ground between its two places.
+- Pick it (click its middle) and a second handle appears beside it: drag that to turn it, in 5° steps.
+- What moves with it: its collision, a building's room furniture, lamps, fires, room dust and the bare ground under it. What doesn't: NPCs (move them yourself), walled places for bots (drag their corners), and things the code places beside it on its own (a forge's spell focus, torches set by the zone).
+- Each move is a `ZoneBuilding` in the layout's `buildings` list: the building's id, its middle where the code puts it, how far it's moved, how far turned, and `lift` (yards up or down, set in the Inspector). Delete Selected on a building deletes its move, putting it back.
+- Ids come from where the code builds it ("Priory/Buildings:13", "BrigandCamp/prop:0"), so they hold while the zone's code builds in the same order. Adding a building or prop to the code before others in the same group gives the later ones new ids, and their moves then land on the wrong one, as reordering spawns renames creatures.
+- A building edited in Blender is drawn from its saved mesh and isn't moved; move it in Blender.
+
+Fields are laid out in the zone's script. Hand-shaped ground and caves are Blender edits (`data/zone_edits/`, `editzone`).
 
 ## Icons: `data/icons.tres`
 

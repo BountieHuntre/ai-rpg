@@ -12,17 +12,25 @@ extends RefCounted
 ## zone can export each one. A piece's id is the kit's key (its parent's path
 ## in the zone and its name) and its place in the kit's order. What's drawn
 ## outside any building (furniture, fences) is loose: never edited.
+## A building moved in the zone editor (Zone.building_move) is moved here, as
+## it's finished, with its collision, lights, fires, dust, footprint and its
+## rooms' furniture (loose, but drawn for it: loose(room.owner)).
 
 var frame := Transform3D.IDENTITY
 var _parent: Node3D
 var _name: String
 ## The buildings: { kind, surfaces: { color: Surface }, shapes: [CollisionShape3D] }.
 var _pieces: Array[Dictionary] = []
-## What's drawn outside any building, as a piece.
-var _loose := { "kind": "", "surfaces": {}, "shapes": [] }
-## Pieces being drawn (begin() inside a building stays in it; loose() puts
-## what follows outside any), innermost last; -1 is loose.
-var _stack: Array[int] = []
+## What's drawn outside any building, as pieces by the building it goes with
+## (a room's furniture; -1 for none), moving with it.
+var _loose := {}
+## Pieces being drawn, innermost last: [the piece (-1 loose), the building
+## it goes with (-1 none)]. begin() inside a building stays in it; loose()
+## puts what follows outside any.
+var _stack: Array = []
+## Set while the zone editor's preview is baked (tools/zones/zone_preview.gd):
+## each building's pieces are kept for it (Zone.building_pieces).
+static var keep_pieces := false
 ## The colours in the order first drawn (the merged mesh's surfaces).
 var _colors := {}
 
@@ -53,21 +61,23 @@ static var _dust_material: FogMaterial
 
 ## A room's dusty air: a box `size` round `center`, in `frame`.
 func dust(center: Vector3, size: Vector3) -> void:
-	_dust.append([frame * Transform3D(Basis(), center), size])
+	_dust.append([frame * Transform3D(Basis(), center), size, _owner()])
 
 
-## Ground the buildings stand on (world squares), where no grass grows.
-var footprints: Array[Rect2] = []
+## Ground the buildings stand on, where no grass grows: [corners (x, z), the
+## building it goes with], made squares when finished.
+var _footprints: Array = []
 
 
 ## Marks a building's footprint (`size` x by z round `base`, turned by
 ## `yaw`) as built on: the zone grows no grass or bushes there.
 func footprint(base: Vector3, size: Vector3, yaw: float) -> void:
 	var half := Vector2(size.x, size.z) / 2.0 + Vector2(0.6, 0.6)
-	var square := Rect2(Vector2(base.x, base.z), Vector2.ZERO)
+	var corners: Array[Vector3] = []
 	for corner in [Vector2(-half.x, -half.y), Vector2(half.x, -half.y), Vector2(half.x, half.y), Vector2(-half.x, half.y)]:
-		square = square.expand(Vector2(base.x, base.z) + (corner as Vector2).rotated(-yaw))
-	footprints.append(square)
+		var at := Vector2(base.x, base.z) + (corner as Vector2).rotated(-yaw)
+		corners.append(Vector3(at.x, base.y, at.y))
+	_footprints.append([corners, _owner()])
 
 
 func _init(parent: Node3D, node_name: String) -> void:
@@ -81,15 +91,26 @@ func _init(parent: Node3D, node_name: String) -> void:
 func begin(kind: String) -> void:
 	if _stack.is_empty():
 		_pieces.append({ "kind": kind, "surfaces": {}, "shapes": [] })
-		_stack.append(_pieces.size() - 1)
+		_stack.append([_pieces.size() - 1, _pieces.size() - 1])
 	else:
 		_stack.append(_stack.back())
 
 
 ## What follows, to its end(), is loose: kept from code whatever the edits
-## (a room's furniture).
-func loose() -> void:
-	_stack.append(-1)
+## (a room's furniture), going with the building `owner` (a room's "owner",
+## moving with it), else with the one being drawn.
+func loose(owner := -2) -> void:
+	_stack.append([-1, _owner() if owner == -2 else owner])
+
+
+## The building being drawn (for its rooms' "owner"), or -1.
+func building() -> int:
+	return _stack.back()[0] if not _stack.is_empty() else -1
+
+
+## The building what's drawn goes with, or -1.
+func _owner() -> int:
+	return _stack.back()[1] if not _stack.is_empty() else -1
 
 
 ## Ends the last begin() or loose().
@@ -100,9 +121,12 @@ func end() -> void:
 
 ## The piece being drawn.
 func _piece() -> Dictionary:
-	if _stack.is_empty() or _stack.back() < 0:
-		return _loose
-	return _pieces[_stack.back()]
+	if not _stack.is_empty() and _stack.back()[0] >= 0:
+		return _pieces[_stack.back()[0]]
+	var owner := _owner()
+	if not _loose.has(owner):
+		_loose[owner] = { "kind": "", "surfaces": {}, "shapes": [] }
+	return _loose[owner]
 
 
 ## A collision shape, counted to the piece being drawn.
@@ -212,13 +236,13 @@ func wedge(base: Vector3, width: float, height: float, depth: float, color: Colo
 ## A warm light (a lantern, candles, a room's glow), in `frame`, flickering
 ## as a flame's does.
 func light(at: Vector3, color: Color, light_range: float, energy: float) -> void:
-	_lights.append([frame * at, color, light_range, energy])
+	_lights.append([frame * at, color, light_range, energy, _owner()])
 
 
 ## A fire burning at `at` (its base, in `frame`) `size` yards across, with its
 ## light (Fire: flames, embers, smoke over big ones, a flickering light).
 func fire(at: Vector3, size: float, color: Color, light_range: float, energy: float) -> void:
-	_fires.append([frame * at, size, color, light_range, energy])
+	_fires.append([frame * at, size, color, light_range, energy, _owner()])
 
 
 ## A cylinder (or cone, or frustum) standing on `base`.
@@ -284,16 +308,35 @@ func finish() -> Node3D:
 	if zone:
 		edits = (zone as Zone)._edits
 		key = (zone as Zone).kit_key(_parent, _name)
-	var kept: Array[Dictionary] = [_loose]
+	# Each building's move (none for one edited in Blender, drawn as saved).
+	var moves := {}
+	for i in _pieces.size():
+		var id := "%s:%d" % [key, i]
+		_pieces[i].id = id
+		var edited: bool = edits != null and not (edits.buildings.get(id, {}) as Dictionary).is_empty()
+		_pieces[i].edited = edited
+		if keep_pieces:
+			_pieces[i].pivot = _middle(_pieces[i])
+			_pieces[i].hull = _hull(_pieces[i])
+		var move := (zone as Zone).building_move(id) if zone and not edited else Transform3D.IDENTITY
+		if move != Transform3D.IDENTITY:
+			moves[i] = move
+			_move_piece(_pieces[i], move)
+			if _loose.has(i):
+				_move_piece(_loose[i], move)
+	var kept: Array[Dictionary] = []
+	for owner: int in _loose:
+		kept.append(_loose[owner])
 	for i in _pieces.size():
 		var piece := _pieces[i]
-		var id := "%s:%d" % [key, i]
-		piece.id = id
+		var id: String = piece.id
 		if zone:
 			var surfaces := {}
 			for color: Color in piece.surfaces:
 				surfaces[color] = (piece.surfaces[color] as Surface).points
 			(zone as Zone).buildings.append({ "id": id, "kind": piece.kind, "surfaces": surfaces })
+			if keep_pieces:
+				(zone as Zone).building_pieces.append(_preview_piece(piece, _loose.get(i, {}), moves.get(i, Transform3D.IDENTITY)))
 		var edit: Dictionary = edits.buildings.get(id, {}) if edits != null else {}
 		if edit.is_empty():
 			kept.append(piece)
@@ -305,6 +348,13 @@ func finish() -> Node3D:
 			shape.free()
 		if not edit.get("deleted", false):
 			draw_saved(root, _body, "Edited " + id, edit.surfaces)
+	if zone and keep_pieces and _loose.has(-1):
+		var lone := _preview_piece(_loose[-1], {}, Transform3D.IDENTITY)
+		lone.id = key + ":loose"
+		lone.movable = false
+		(zone as Zone).building_pieces.append(lone)
+	if keep_pieces:
+		root.set_meta("kit_pieces", true)
 	var mesh := ArrayMesh.new()
 	for color: Color in _colors:
 		var points := PackedVector3Array()
@@ -332,7 +382,12 @@ func finish() -> Node3D:
 		root.add_child(_body)
 	# The zone this is in keeps the ground under the buildings clear.
 	if zone:
-		for square in footprints:
+		for made: Array in _footprints:
+			var move: Transform3D = moves.get(made[1], Transform3D.IDENTITY)
+			var square := Rect2()
+			for k in 4:
+				var corner: Vector3 = move * (made[0][k] as Vector3)
+				square = Rect2(Vector2(corner.x, corner.z), Vector2.ZERO) if k == 0 else square.expand(Vector2(corner.x, corner.z))
 			(zone as Zone).clear_ground(square)
 	if _dust_material == null:
 		_dust_material = FogMaterial.new()
@@ -341,7 +396,7 @@ func finish() -> Node3D:
 		_dust_material.edge_fade = 0.05
 	for made: Array in _dust:
 		var air := FogVolume.new()
-		air.transform = made[0]
+		air.transform = moves.get(made[2], Transform3D.IDENTITY) * (made[0] as Transform3D)
 		air.size = made[1]
 		air.shape = RenderingServer.FOG_VOLUME_SHAPE_BOX
 		air.material = _dust_material
@@ -350,11 +405,59 @@ func finish() -> Node3D:
 	# The default falloff: pools of light under the lanterns, dimmer by the
 	# walls; none in the room's dust (the sun's shafts are the show).
 	for made: Array in _lights:
-		Fire.make(root, (made[0] as Vector3) - Vector3(0, 0.18, 0), 0.0, made[2], made[3], made[1])
+		var at: Vector3 = moves.get(made[4], Transform3D.IDENTITY) * (made[0] as Vector3)
+		Fire.make(root, at - Vector3(0, 0.18, 0), 0.0, made[2], made[3], made[1])
 	for made: Array in _fires:
-		Fire.make(root, made[0], made[1], made[3], made[4], made[2])
+		Fire.make(root, moves.get(made[5], Transform3D.IDENTITY) * (made[0] as Vector3), made[1], made[3], made[4], made[2])
 	_parent.add_child(root)
 	return root
+
+
+## The middle of a piece's points (x, z), which it turns about when moved.
+static func _middle(piece: Dictionary) -> Vector2:
+	var box := Rect2()
+	var first := true
+	for color: Color in piece.surfaces:
+		for point in (piece.surfaces[color] as Surface).points:
+			var flat := Vector2(point.x, point.z)
+			box = Rect2(flat, Vector2.ZERO) if first else box.expand(flat)
+			first = false
+	return box.get_center()
+
+
+## A piece's outline seen from above (x, z).
+static func _hull(piece: Dictionary) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for color: Color in piece.surfaces:
+		for point in (piece.surfaces[color] as Surface).points:
+			points.append(Vector2(point.x, point.z))
+	return Geometry2D.convex_hull(points) if points.size() >= 3 else points
+
+
+## Moves a piece's triangles and collision.
+static func _move_piece(piece: Dictionary, move: Transform3D) -> void:
+	for color: Color in piece.surfaces:
+		var surface: Surface = piece.surfaces[color]
+		for k in surface.points.size():
+			surface.points[k] = move * surface.points[k]
+			surface.normals[k] = move.basis * surface.normals[k]
+	for shape: CollisionShape3D in piece.shapes:
+		shape.transform = move * shape.transform
+
+
+## A building as the zone editor's preview keeps it (Zone.building_pieces):
+## its triangles with its rooms' furniture, as built.
+static func _preview_piece(piece: Dictionary, furniture: Dictionary, move: Transform3D) -> Dictionary:
+	var surfaces := {}
+	for part: Dictionary in [piece, furniture]:
+		for color: Color in part.get("surfaces", {}):
+			var surface: Surface = part.surfaces[color]
+			if not surfaces.has(color):
+				surfaces[color] = [PackedVector3Array(), PackedVector3Array()]
+			surfaces[color][0].append_array(surface.points)
+			surfaces[color][1].append_array(surface.normals)
+	return { "id": piece.get("id", ""), "kind": piece.kind, "movable": not piece.get("edited", false) and not piece.get("id", "").is_empty(),
+		"move": move, "pivot": piece.get("pivot", Vector2.ZERO), "hull": piece.get("hull", PackedVector2Array()), "surfaces": surfaces }
 
 
 ## A building as saved by the hand edits (`surfaces`: [{ color, texture,

@@ -168,6 +168,24 @@ func kit_key(parent: Node, kit_name: String) -> String:
 	var count: int = _kit_keys.get(path, 0) + 1
 	_kit_keys[path] = count
 	return path if count == 1 else "%s#%d" % [path, count]
+
+
+## A building's move from where the code puts it (ZoneLayout.buildings, the
+## editor's drags), following the ground; none for one not moved.
+func building_move(id: String) -> Transform3D:
+	if layout != null:
+		for moved: ZoneBuilding in layout.buildings:
+			if moved.id == id:
+				return moved.move(height_at)
+	return Transform3D.IDENTITY
+
+
+## Each building as the zone editor's preview needs it, kept only while
+## BuildingKit.keep_pieces is set (tools/zones/zone_preview.gd): { id, kind,
+## movable, move (the one it was built with), pivot (its middle unmoved, x
+## z), hull (its outline unmoved, x z), surfaces: { color: [points,
+## normals] } for kits' pieces, or node: the baked solid's view }.
+var building_pieces: Array[Dictionary] = []
 ## The rock texture of this land's ground (build_ground's rock_tex).
 var _rock_key := "rock"
 ## Yards of ground kept over a cave's ceiling (raised where the hill is thin),
@@ -2278,11 +2296,61 @@ func is_cleared(point: Vector2) -> bool:
 	return false
 
 
+## Moves the zone's props (Props.box, roof and cylinder: tents, crates,
+## posts) as the zone editor left them (ZoneLayout.buildings), each by its id:
+## its parent's path in the zone and its place among the props there
+## ("BrigandCamp/prop:3"), stable while the zone builds in the same order.
+## Run once its builders are done (spawn_creatures).
+func move_props() -> void:
+	var counts := {}
+	for node: Node in find_children("*", "Node3D", true, false):
+		if not node.has_meta("prop"):
+			continue
+		var prop := node as Node3D
+		var path := String(get_path_to(prop.get_parent()))
+		var count: int = counts.get(path, 0)
+		counts[path] = count + 1
+		var id := "%s/prop:%d" % [path, count]
+		var move := building_move(id)
+		# In world yards, whatever its parent's place.
+		var place := prop.global_transform if prop.is_inside_tree() else prop.transform
+		if BuildingKit.keep_pieces:
+			var corners := PackedVector2Array()
+			for view: MeshInstance3D in prop.find_children("*", "MeshInstance3D", false, false):
+				view.set_meta("building_id", id)
+				var box := view.get_aabb()
+				for i in 8:
+					var corner := place * view.transform * box.get_endpoint(i)
+					corners.append(Vector2(corner.x, corner.z))
+			building_pieces.append({ "id": id, "kind": prop.get_meta("prop"), "movable": true, "move": move,
+				"pivot": Vector2(place.origin.x, place.origin.z), "hull": Geometry2D.convex_hull(corners) })
+		if move != Transform3D.IDENTITY:
+			if prop.is_inside_tree():
+				prop.global_transform = move * place
+			else:
+				prop.transform = move * place
+
+
 ## One baked solid (Nature.tree: a great tree, a bower, a hut...) at `place`
 ## (scale and all), with collision from its own faces when `solid`.
 func place_baked(parent: Node3D, kind: String, place: Transform3D, solid := true, variant := 0) -> MeshInstance3D:
 	var mesh := Nature.tree(kind, variant)
+	# Moved in the editor, by its id (its parent's path, its kind and count).
+	var id := kit_key(parent, kind) + ":0"
+	var move := building_move(id)
+	if BuildingKit.keep_pieces and mesh:
+		var corners := PackedVector2Array()
+		var box := mesh.get_aabb()
+		for i in 8:
+			var corner := place * box.get_endpoint(i)
+			corners.append(Vector2(corner.x, corner.z))
+		var hull := Geometry2D.convex_hull(corners)
+		building_pieces.append({ "id": id, "kind": kind, "movable": true, "move": move,
+			"pivot": Vector2(place.origin.x, place.origin.z), "hull": hull })
+	place = move * place
 	var view := MeshInstance3D.new()
+	if BuildingKit.keep_pieces:
+		view.set_meta("building_id", id)
 	view.mesh = mesh
 	view.transform = place
 	parent.add_child(view)
@@ -2429,6 +2497,7 @@ var spawn_water := 0.0
 func spawn_creatures(rng_seed: int, prefix: String, passive_entries: Array, water_level: float) -> void:
 	spawn_seed = rng_seed
 	spawn_water = water_level
+	move_props()
 	build_caves()
 	_build_edit_additions()
 	gather_field = GatherNodes.populate(self, rng_seed + 77, water_level)

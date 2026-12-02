@@ -4,14 +4,19 @@ extends EditorNode3DGizmoPlugin
 ## gives each entry handles: a circle's middle moves it and a point on its
 ## rim sizes it, a road's or the stream's points move one by one, and a
 ## walled place has its two corners and its gate's outside and inside.
+## Buildings and props (the preview's list of them) are drawn by their
+## outline, with a handle in the middle to move one and, once it's picked,
+## one beside it to turn it; dragging one makes or changes its ZoneBuilding (the layout's
+## `buildings`), and its preview moves with it.
 
 ## The layout's lists drawn, in drawing order.
-const LISTS := ["places", "woods", "hills", "flats", "roads", "stream", "enclosures", "spawns", "chests", "quest_objects", "spell_focuses"]
+const LISTS := ["places", "woods", "hills", "flats", "roads", "stream", "buildings", "enclosures", "spawns", "chests", "quest_objects", "spell_focuses"]
 const COLORS := {
 	"places": Color(0.95, 0.95, 0.95), "woods": Color(0.3, 0.8, 0.3), "hills": Color(0.7, 0.5, 0.3),
 	"flats": Color(1.0, 0.85, 0.2), "roads": Color(0.85, 0.7, 0.5), "stream": Color(0.4, 0.7, 1.0),
 	"enclosures": Color(0.4, 0.5, 1.0), "spawns": Color(1.0, 0.3, 0.25), "chests": Color(1.0, 0.6, 0.1),
 	"quest_objects": Color(0.2, 0.95, 0.95), "spell_focuses": Color(0.8, 0.4, 1.0),
+	"buildings": Color(1.0, 0.55, 0.85),
 }
 ## Yards the lines are drawn over the ground.
 static var LINE_LIFT := 0.5
@@ -26,6 +31,8 @@ static var SHARED_SPOT := 2.0
 static var FAN_RADIUS := 4.0
 ## Yards a fanned handle's line is drawn from its spot.
 static var FAN_LINE_LIFT := 0.5
+## Yards past a building's outline its turning handle sits.
+static var TURN_HANDLE_OUT := 1.5
 
 var plugin: EditorPlugin
 ## The point of a road or the stream last dragged.
@@ -58,14 +65,16 @@ func _has_gizmo(node: Node3D) -> bool:
 func entries(list: String) -> Array:
 	if plugin.layout == null or plugin.hidden.has(list):
 		return []
+	if list == "buildings":
+		return plugin.building_list
 	if list == "stream":
 		return [plugin.layout] if plugin.layout.stream.size() > 0 else []
 	return plugin.layout.get(list)
 
 
-func label_of(list: String, entry: Object) -> String:
+func label_of(list: String, entry: Variant) -> String:
 	match list:
-		"stream":
+		"stream", "buildings":
 			return ""
 		"spawns":
 			return "%s x%d" % [entry.creature if entry.creature != "" else str(entry.entry), entry.count]
@@ -77,11 +86,11 @@ func label_of(list: String, entry: Object) -> String:
 
 
 ## Where an entry's name goes.
-func anchor(list: String, entry: Object) -> Vector2:
+func anchor(list: String, entry: Variant) -> Vector2:
 	match list:
 		"roads":
 			return entry.points[entry.points.size() / 2] if entry.points.size() > 0 else Vector2(NAN, NAN)
-		"stream":
+		"stream", "buildings":
 			return Vector2(NAN, NAN)
 		"enclosures":
 			return (entry.least + entry.most) / 2.0
@@ -114,7 +123,23 @@ func _path(lines: PackedVector3Array, points: PackedVector2Array) -> void:
 
 ## A handle's id: the list, the entry and which of its handles.
 static func handle_id(list: int, index: int, part: int) -> int:
-	return list * 1000000 + index * 1000 + part
+	return list * 10000000 + index * 10 + part
+
+
+## A building's middle and turn now ([x z, radians]).
+static func building_place(building: Dictionary, moved: ZoneBuilding) -> Array:
+	var pivot: Vector2 = building.pivot
+	if moved == null:
+		return [pivot, 0.0]
+	return [pivot + moved.offset, deg_to_rad(moved.turn)]
+
+
+## A point of a building as the code puts it, where its move puts it.
+static func turned(point: Vector2, pivot: Vector2, place: Array) -> Vector2:
+	# As Basis(Vector3.UP, turn) turns x and z.
+	var d := point - pivot
+	var t: float = place[1]
+	return place[0] + Vector2(d.x * cos(t) + d.y * sin(t), -d.x * sin(t) + d.y * cos(t))
 
 
 func _redraw(gizmo: EditorNode3DGizmo) -> void:
@@ -128,7 +153,7 @@ func _redraw(gizmo: EditorNode3DGizmo) -> void:
 		var lines := PackedVector3Array()
 		var list_entries := entries(list)
 		for i in list_entries.size():
-			var entry: Object = list_entries[i]
+			var entry = list_entries[i]
 			var spots: Array = []
 			match list:
 				"roads", "stream":
@@ -136,6 +161,25 @@ func _redraw(gizmo: EditorNode3DGizmo) -> void:
 					_path(lines, points)
 					for p in points.size():
 						spots.append([points[p], p])
+				"buildings":
+					var building: Dictionary = entry
+					var place := building_place(building, plugin.building_move(building.id))
+					var hull: PackedVector2Array = building.hull
+					var outline := PackedVector2Array()
+					var reach := 0.0
+					for point in hull:
+						outline.append(turned(point, building.pivot, place))
+						reach = maxf(reach, point.distance_to(building.pivot))
+					if outline.size() > 1:
+						outline.append(outline[0])
+						_path(lines, outline)
+					spots = [[place[0], 0]]
+					# The turning handle on the one picked only (props are many).
+					if plugin.selected == ["buildings", i]:
+						var handle: Vector2 = place[0] + Vector2(cos(place[1]), -sin(place[1])) * (reach + TURN_HANDLE_OUT)
+						lines.append(_point(place[0]))
+						lines.append(_point(handle))
+						spots.append([handle, 1])
 				"enclosures":
 					var corners := [entry.least, Vector2(entry.most.x, entry.least.y), entry.most, Vector2(entry.least.x, entry.most.y)]
 					_path(lines, PackedVector2Array(corners + [entry.least]))
@@ -213,12 +257,14 @@ func _fan_out(spots: Array) -> void:
 
 ## The entry, the property a handle changes and its list, from its id.
 func _target(id: int) -> Array:
-	var list: String = LISTS[id / 1000000]
-	var index := (id / 1000) % 1000
-	var part := id % 1000
+	var list: String = LISTS[id / 10000000]
+	var index := (id / 10) % 1000000
+	var part := id % 10
 	var list_entries := entries(list)
 	if index >= list_entries.size():
 		return []
+	if list == "buildings":
+		return [list_entries[index], "turn" if part == 1 else "offset", list, index, part]
 	var entry: Object = list_entries[index]
 	var prop := ""
 	match list:
@@ -239,6 +285,8 @@ func _get_handle_name(gizmo: EditorNode3DGizmo, id: int, _secondary: bool) -> St
 	var target := _target(id)
 	if target.is_empty():
 		return ""
+	if target[2] == "buildings":
+		return "%s %s: %s" % [target[0].kind, target[0].id, "turn" if target[4] == 1 else "move"]
 	var text := label_of(target[2], target[0])
 	return "%s %s: %s" % [target[2].trim_suffix("s"), text, target[1]]
 
@@ -250,6 +298,9 @@ func _get_handle_value(gizmo: EditorNode3DGizmo, id: int, _secondary: bool) -> V
 	_drag_id = id
 	_drag_offset = offsets.get(id, Vector2.ZERO)
 	plugin.select(target[2], target[3])
+	if target[2] == "buildings":
+		var moved: ZoneBuilding = plugin.building_move(target[0].id)
+		return [moved != null, moved.offset if moved else Vector2.ZERO, moved.turn if moved else 0.0]
 	if target[2] in ["roads", "stream"]:
 		last_point = target[4]
 	return target[0].get(target[1])
@@ -266,6 +317,18 @@ func _set_handle(gizmo: EditorNode3DGizmo, id: int, _secondary: bool, camera: Ca
 		return
 	# The handle may sit off its spot (fanned out): the spot follows it.
 	var at := (Vector2(hit.x, hit.z) - _drag_offset).snappedf(0.5)
+	if target[2] == "buildings":
+		var building: Dictionary = target[0]
+		var moved: ZoneBuilding = plugin.building_move(building.id, true)
+		if target[4] == 0:
+			moved.offset = at - building.pivot
+		else:
+			var aim: Vector2 = Vector2(hit.x, hit.z) - (building.pivot + moved.offset)
+			if aim.length() > 0.5:
+				moved.turn = snappedf(rad_to_deg(atan2(-aim.y, aim.x)), 5.0)
+		gizmo.get_node_3d().update_gizmos()
+		plugin.update_buildings()
+		return
 	var entry: Object = target[0]
 	var prop: String = target[1]
 	match prop:
@@ -293,6 +356,9 @@ func _commit_handle(gizmo: EditorNode3DGizmo, id: int, _secondary: bool, restore
 	var target := _target(id)
 	if target.is_empty():
 		return
+	if target[2] == "buildings":
+		_commit_building(target[0], restore, cancel)
+		return
 	var entry: Object = target[0]
 	var prop: String = target[1]
 	if cancel:
@@ -315,6 +381,39 @@ func _commit_handle(gizmo: EditorNode3DGizmo, id: int, _secondary: bool, restore
 	if corners:
 		undo.add_do_property(entry, other, entry.get(other))
 		undo.add_undo_property(entry, other, other_before)
+	undo.add_do_method(plugin, "layout_changed")
+	undo.add_undo_method(plugin, "layout_changed")
+	undo.commit_action(false)
+	plugin.layout_changed()
+
+
+## A building let go: its move kept with undo, or put back. A move made by
+## this drag goes on undo; one there already gets its old place back.
+func _commit_building(building: Dictionary, restore: Array, cancel: bool) -> void:
+	var moved: ZoneBuilding = plugin.building_move(building.id)
+	if moved == null:
+		return
+	var had: bool = restore[0]
+	var layout: ZoneLayout = plugin.layout
+	if cancel:
+		if had:
+			moved.offset = restore[1]
+			moved.turn = restore[2]
+		else:
+			layout.buildings.erase(moved)
+		plugin.layout_changed()
+		return
+	var undo: EditorUndoRedoManager = plugin.get_undo_redo()
+	undo.create_action("Move zone building", UndoRedo.MERGE_DISABLE, layout)
+	if not had:
+		var without := layout.buildings.duplicate()
+		without.erase(moved)
+		undo.add_do_property(layout, "buildings", layout.buildings.duplicate())
+		undo.add_undo_property(layout, "buildings", without)
+	undo.add_do_property(moved, "offset", moved.offset)
+	undo.add_undo_property(moved, "offset", restore[1])
+	undo.add_do_property(moved, "turn", moved.turn)
+	undo.add_undo_property(moved, "turn", restore[2])
 	undo.add_do_method(plugin, "layout_changed")
 	undo.add_undo_method(plugin, "layout_changed")
 	undo.commit_action(false)

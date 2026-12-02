@@ -3,10 +3,11 @@ class_name ZoneLayout
 extends Resource
 ## A zone's layout (data/zones/<zone>.tres, read by ZoneLayouts): its named
 ## places, flats, hills, stream, roads, woods, creature spawns, chests, quest
-## objects, walled places and spell focuses, in world yards. The zone's script
-## builds from it (Zone.load_layout puts each list in the script's tables:
-## PLACES, FLATS...), and lays out its buildings and props in code. Saved
-## while the game runs (editor and debug runs), the zone is rebuilt in place.
+## objects, walled places, spell focuses and moved buildings, in world yards.
+## The zone's script builds from it (Zone.load_layout puts each list in the
+## script's tables: PLACES, FLATS...), and lays out its buildings and props in
+## code, moved by `buildings` (Zone.building_move). Saved while the game runs
+## (editor and debug runs), the zone is rebuilt in place.
 
 ## The zone's name, for reading (its script names it).
 @export var zone_name := ""
@@ -31,6 +32,8 @@ extends Resource
 @export var enclosures: Array[ZoneEnclosure] = []
 ## Spell focus points.
 @export var spell_focuses: Array[ZoneFocus] = []
+## Buildings moved from where the code puts them (the editor's drags).
+@export var buildings: Array[ZoneBuilding] = []
 
 
 ## The lists in the shapes the zone scripts' tables had, by table name.
@@ -48,6 +51,7 @@ func tables() -> Dictionary:
 		"ENCLOSURES": enclosures.map(func(e: ZoneEnclosure) -> Array:
 			return [e.least.x, e.least.y, e.most.x, e.most.y, e.outside, e.inside]),
 		"SPELL_FOCUSES": spell_focuses.map(func(f: ZoneFocus) -> Array: return [f.entry, f.at]),
+		"BUILDINGS": buildings.map(func(b: ZoneBuilding) -> Array: return [b.id, b.pivot, b.offset, b.turn, b.lift]),
 	}
 
 

@@ -108,9 +108,10 @@ static func house(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, lo
 		_room_lights(kit, length, span, height, 0.9, thick, openings)
 		kit.dust(Vector3(0, (height + rise * 0.5) / 2.0, 0), Vector3(length - thick * 2.0, height + rise * 0.5, span - thick * 2.0))
 	kit.frame = Transform3D.IDENTITY
+	var owner := kit.building()
 	kit.end()
 	return { "frame": made[0], "yaw": yaw + (PI / 2.0 if made[3] else 0.0), "x": length / 2.0 - thick, "z": span / 2.0 - thick,
-		"height": height, "door": door, "hearth": hearth, "hearth_side": hearth_side }
+		"height": height, "door": door, "hearth": hearth, "hearth_side": hearth_side, "owner": owner }
 
 
 static var WALL_THICK := 0.45
@@ -569,7 +570,7 @@ static func chapel(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, l
 	var rise := span * 0.7
 	roof(kit, height, length, span, rise, look.roof, wall, false, trim, hollow)
 	var room := { "frame": made[0], "yaw": yaw + (PI / 2.0 if made[3] else 0.0), "x": length / 2.0 - thick, "z": span / 2.0 - thick,
-		"height": height, "door": placed, "hearth": false }
+		"height": height, "door": placed, "hearth": false, "owner": kit.building() }
 	if hollow:
 		_trusses(kit, length, span, height, rise, thick, trim)
 		var openings: Array = lancets.map(func(lancet: Array) -> Vector3: return lancet[0])
@@ -633,7 +634,7 @@ static func _door_axis(room: Dictionary) -> Array:
 ## with its barrels and the keeper's place behind it, tables and stools).
 ## Returns named spots in the world ("keeper" for an inn).
 static func furnish(kit: BuildingKit, room: Dictionary, kind: String, look: Dictionary) -> Dictionary:
-	kit.loose()
+	kit.loose(room.get("owner", -2))
 	var wood: Color = _look(look, "furniture", FLOOR)
 	var trim: Color = _look(look, "trim", Color(0.3, 0.2, 0.13))
 	var cloth: Color = _look(look, "cloth", Color(0.55, 0.22, 0.17))
@@ -691,7 +692,7 @@ static func furnish(kit: BuildingKit, room: Dictionary, kind: String, look: Dict
 ## The chapel's pews, aisle, altar and candles: the aisle runs from the door
 ## to the far wall, pews in rows either side, the altar at the end.
 static func _furnish_chapel(kit: BuildingKit, room: Dictionary, look: Dictionary) -> void:
-	kit.loose()
+	kit.loose(room.get("owner", -2))
 	var frame: Transform3D = room.frame
 	var door_at: Vector3 = room.door[0]
 	var out: Vector3 = room.door[1]
@@ -1116,5 +1117,6 @@ static func round_hut(kit: BuildingKit, base: Vector3, radius: float, height: fl
 		kit.block(lamp, Vector3(0.18, 0.3, 0.18), FLAME)
 		kit.light(lamp, WARM, radius * 2.5, 0.7)
 	kit.dust(base + Vector3.UP * (height / 2.0 + 0.5), Vector3(radius * 1.4, height + 1.0, radius * 1.4))
+	var owner := kit.building()
 	kit.end()
-	return { "center": base, "radius": radius, "door": door }
+	return { "center": base, "radius": radius, "door": door, "owner": owner }
