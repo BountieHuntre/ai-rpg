@@ -244,7 +244,7 @@ entry = 38
 creature = "Masked Brigand"
 center = Vector2(105, 135)
 radius = 15.0
-count = 9
+count = 4
 
 [sub_resource type="Resource" id="Resource_33b7n"]
 resource_name = "Ridgetusk Boar, southwest hills"
@@ -284,7 +284,7 @@ entry = 94
 creature = "Brigand Footpad"
 center = Vector2(110, 140)
 radius = 12.0
-count = 5
+count = 4
 
 [sub_resource type="Resource" id="Resource_lxbmq"]
 script = ExtResource("4_is8gi")
@@ -303,8 +303,8 @@ radius = 40.0
 
 [sub_resource type="Resource" id="Resource_ma3lt"]
 script = ExtResource("4_is8gi")
-center = Vector2(150, 90)
-radius = 35.0
+center = Vector2(145, 83)
+radius = 22.0
 
 [resource]
 script = ExtResource("7_sdvkr")
