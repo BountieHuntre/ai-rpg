@@ -148,6 +148,26 @@ var _caves_off := false
 ## cuts), laid over what the code builds; and, while exporting, off.
 var _edits: ZoneEdits
 var _edits_off := false
+## Each building its BuildingKits made, as the code made it (for the edits'
+## export): { id, kind, surfaces: { color: PackedVector3Array } }.
+var buildings: Array[Dictionary] = []
+## How many kits of each key there are so far (kit_key).
+var _kit_keys := {}
+
+
+## A BuildingKit's key, for its buildings' ids: its parent's path in the zone
+## and its name ("Priory/Buildings"), with a count after a second kit of the
+## same ("Priory/Buildings#2"); stable as long as the zone builds in the same
+## order, as spawn names are.
+func kit_key(parent: Node, kit_name: String) -> String:
+	var path := kit_name
+	var node := parent
+	while node != null and node != self:
+		path = String(node.name) + "/" + path
+		node = node.get_parent()
+	var count: int = _kit_keys.get(path, 0) + 1
+	_kit_keys[path] = count
+	return path if count == 1 else "%s#%d" % [path, count]
 ## The rock texture of this land's ground (build_ground's rock_tex).
 var _rock_key := "rock"
 ## Yards of ground kept over a cave's ceiling (raised where the hill is thin),
@@ -789,11 +809,19 @@ func _tidy_mouth(cave: Dictionary, kept: PackedVector3Array, rim: Array) -> void
 ## as the ground (its colour and layers there) when its material is named
 ## "ground", with collision from its faces.
 func _build_edit_additions() -> void:
-	if _edits == null or _edits.additions.is_empty():
+	if _edits == null or (_edits.additions.is_empty() and _edits.added_buildings.is_empty()):
 		return
 	var root := Node3D.new()
 	root.name = "EditAdditions"
 	add_child(root)
+	# Copies of buildings (Shift+D in Blender), each drawn with its colours'
+	# materials and collision from its faces.
+	if not _edits.added_buildings.is_empty():
+		var built := StaticBody3D.new()
+		for k in _edits.added_buildings.size():
+			var added: Dictionary = _edits.added_buildings[k]
+			BuildingKit.draw_saved(root, built, "Added %s #%d" % [added.id, k], added.surfaces)
+		root.add_child(built)
 	var rock := ShaderMaterial.new()
 	rock.shader = load("res://shaders/textured_prop.gdshader")
 	rock.set_shader_parameter("albedo_tex", load("res://assets/textures/%s.png" % _rock_key))
@@ -1948,12 +1976,14 @@ func build_forge(parent: Node3D, point: Vector3, facing: float, stone: Color, wo
 	var kit := BuildingKit.new(parent, "Forge")
 	var basis := Basis(Vector3.UP, facing)
 	var at := func(x: float, z: float, up := 0.0) -> Vector3: return point + basis * Vector3(x, up, z)
+	kit.begin("forge")
 	kit.block(at.call(0, 0), Vector3(2.4, 1.4, 2.0), stone, facing, true)
 	kit.block(at.call(0, 0, 1.4), Vector3(1.8, 0.12, 1.5), Color(0.55, 0.2, 0.08), facing)
 	kit.cylinder(at.call(0, 0, 2.4), 1.1, 1.4, stone, 4, 0.3)
 	kit.block(at.call(0, 0, 3.6), Vector3(0.6, 1.8, 0.6), stone, facing)
 	kit.block(at.call(0, 2.2), Vector3(0.6, 0.6, 0.45), wood, facing, true)
 	kit.block(at.call(0, 2.2, 0.6), Vector3(1.1, 0.3, 0.5), Color(0.25, 0.25, 0.28), facing)
+	kit.end()
 	kit.finish()
 	clear_ground(Rect2(Vector2(point.x, point.z) - Vector2(2.5, 2.5), Vector2(5, 5)))
 	add_forge(point)

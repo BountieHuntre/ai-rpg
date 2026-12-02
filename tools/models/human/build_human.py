@@ -33,6 +33,30 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 FPS = 30
 
+
+def _load_shapes(file):
+	"""A table of shape numbers kept beside this script as JSON (the Blender
+	panel's sliders edit them, tools/models/model_panel.py). An entry's
+	"note" says what it is."""
+	import json
+	with open(os.path.join(HERE, file), encoding="utf-8") as f:
+		return json.load(f)
+
+
+def _clear_scene():
+	"""A fresh scene to build in. In the background a factory reset; in an
+	open Blender (the panel's Rebuild) every object and data block is removed
+	instead, so the panel stays loaded and new names get no ".001"."""
+	if bpy.app.background:
+		bpy.ops.wm.read_factory_settings(use_empty=True)
+		return
+	if bpy.context.object and bpy.context.object.mode != "OBJECT":
+		bpy.ops.object.mode_set(mode="OBJECT")
+	for data in (bpy.data.objects, bpy.data.meshes, bpy.data.armatures, bpy.data.actions, bpy.data.materials,
+				 bpy.data.collections, bpy.data.cameras, bpy.data.lights, bpy.data.images):
+		for block in list(data):
+			data.remove(block)
+
 SLOT_NAMES = [
 	"skin", "hair", "eyes", "chest", "legs", "feet", "hands", "waist",
 	"shoulders", "wrists", "head", "trim", "blade", "handle", "shield", "shield_trim",
@@ -44,62 +68,15 @@ SLOT_COUNT = 32
 
 # Races share the Human's parts and animations, reshaped: legs and torso
 # heights, width, and the head, hands and props scaled about their joints.
-# Each is written to assets/models/<race>/<race>.glb.
-RACES = {
-	"human": {"legs": 1.0, "torso": 1.0, "width": 1.0, "head": 1.0, "hands": 1.0, "props": 1.0},
-	"dwarf": {"legs": 0.62, "torso": 0.88, "width": 1.28, "head": 1.12, "hands": 1.12, "props": 0.9},
-	"gnome": {"legs": 0.5, "torso": 0.58, "width": 0.8, "head": 1.35, "hands": 1.1, "props": 0.62},
-	# The rest of the playable races: reshaped, `limbs` scaling the arms' and
-	# legs' thickness, with `features` of their own on the head and body
-	# (race_features): tusks, ears, horns, snout...
-	# `variants` are the race's feature as chosen at character creation
-	# (Feature0-2 and FeatureF0-2 for women, HumanoidModel.RACE_OPTIONS), and
-	# `marks` its markings (Marks0-2, MarksF0-2: war paint, runes, scars).
-	"orc": {"legs": 0.96, "torso": 1.02, "width": 1.2, "head": 1.0, "hands": 1.22, "props": 1.05, "limbs": 1.15,
-			"features": ["jaw", "brow", "ears_short"],
-			"variants": [["tusks"], ["tusks_large"], ["tusks_broken"]],
-			"marks": [["stripes"], ["eyes", "chin"], ["stripes", "chest"]]},
-	"wood_elf": {"legs": 1.14, "torso": 1.08, "width": 0.97, "head": 0.97, "hands": 1.0, "props": 1.05, "limbs": 0.93,
-			"features": ["brow_tufts"],
-			"variants": [["ears_long"], ["ears_swept"], ["ears_tall"]],
-			"marks": [["dots"], ["cheeks"], ["dots", "cheeks", "brow_rune"]]},
-	"undead": {"legs": 0.98, "torso": 0.96, "width": 0.9, "head": 0.97, "hands": 1.0, "props": 1.0, "limbs": 0.72,
-			"features": ["brow", "ribs"],
-			"variants": [["bare_jaw"], ["whole_jaw"], ["fanged_jaw"]],
-			"marks": [["scar"], ["stitches"], ["scar", "chest_stitches"]]},
-	"troll": {"legs": 1.16, "torso": 1.06, "width": 1.02, "head": 1.05, "hands": 1.2, "props": 1.08, "limbs": 0.95,
-			"features": ["jaw", "long_nose", "ears_wide"],
-			"variants": [["big_tusks"], ["tusks_straight"], ["tusks_short"]],
-			"marks": [["stripes"], ["eyes", "chin"], ["stripes", "chest"]]},
-	"hornkin": {"legs": 1.12, "torso": 1.12, "width": 1.42, "head": 1.2, "hands": 1.35, "props": 1.15, "limbs": 1.2,
-			"features": ["snout", "ears_side", "tail"],
-			"variants": [["horns"], ["horns_swept"], ["horns_short"]],
-			"marks": [["eyes"], ["stripes", "chin"], ["eyes", "chest"]]},
-	# Humanoid creatures: the same body and animations with a head and tail
-	# of their own (species_parts), and only the parts creatures use.
-	"burrowling": {"legs": 0.5, "torso": 0.6, "width": 0.85, "head": 1.15, "hands": 1.15, "props": 0.7, "species": "burrowling"},
-	"mirefin": {"legs": 0.45, "torso": 0.62, "width": 1.0, "head": 1.45, "hands": 1.1, "props": 0.75, "species": "mirefin"},
-	"ditchjaw": {"legs": 1.04, "torso": 1.0, "width": 1.06, "head": 1.05, "hands": 1.1, "props": 1.05, "species": "ditchjaw"},
-	"tuskfolk": {"legs": 0.78, "torso": 0.92, "width": 1.32, "head": 1.12, "hands": 1.2, "props": 0.95, "limbs": 1.2,
-				 "species": "tuskfolk"},
-	"imp": {"legs": 0.52, "torso": 0.5, "width": 0.68, "head": 1.45, "hands": 1.15, "props": 0.6, "limbs": 0.62,
-			"species": "imp"},
-	# A woman's body with wings of feathers down her arms, a bird's scaly
-	# shins and talons, and a fan of tail feathers (harpy_parts).
-	"harpy": {"legs": 1.02, "torso": 0.96, "width": 0.88, "head": 1.0, "hands": 1.05, "props": 0.9, "limbs": 0.72,
-			  "species": "harpy", "female": True},
-	# A walking stump: a thick bark body, branch arms with twig fingers,
-	# roots for feet, a stump of a head with glowing eyes and a crown of
-	# leaves, moss on the shoulders (barkling_parts).
-	# A man's body from the waist up on a horse's: his legs are its forelegs,
-	# with hooves, and a barrel runs back from his hips to hind legs of their
-	# own (CENTAUR_BONES), which follow the forelegs a step behind
-	# (centaur_animations), and a tail.
-	"centaur": {"legs": 1.3, "torso": 1.0, "width": 1.08, "head": 1.0, "hands": 1.1, "props": 1.05, "limbs": 1.15,
-				"species": "centaur"},
-	"barkling": {"legs": 0.62, "torso": 0.92, "width": 1.35, "head": 1.1, "hands": 1.25, "props": 0.9, "limbs": 1.12,
-				 "species": "barkling"},
-}
+# Each is written to assets/models/<race>/<race>.glb. The numbers are in
+# races.json: legs and torso heights, width, the head, hands and props
+# scaled about their joints; for the playable races beyond the first three,
+# `limbs` scaling the arms' and legs' thickness, with `features` of their
+# own on the head and body (race_features: tusks, ears, horns, snout...),
+# `variants` the race's feature as chosen at character creation (Feature0-2
+# and FeatureF0-2 for women) and `marks` its markings (Marks0-2, MarksF0-2:
+# war paint, runes, scars); humanoid creatures name their `species`.
+RACES = _load_shapes("races.json")
 RACE = RACES["human"]
 HIP_Z = 0.96
 
@@ -2709,6 +2686,163 @@ def key_animations(arm, anims):
 		b.rotation_quaternion = Quaternion()
 		b.location = Vector()
 
+# ---------------------------------------------------------------- hand-made
+
+# Models shaped by hand in Blender (tools/models/hand_made.json "models"):
+# their meshes are kept in art/models/<name>.blend and loaded onto the
+# armature in place of the ones built here; the rig and animations are still
+# made here, so they follow changes to this script. Gear (weapons, shields,
+# helms, shoulders, the cloak) shaped by hand is a file a part in
+# art/models/gear/<Part>.blend, in the Human's proportions, and goes on every
+# race reshaped by `place`.
+# The Blender panel (tools/models/model_panel.py) makes and saves them.
+ART = os.path.join(ROOT, "art", "models")
+GEAR_DIR = os.path.join(ART, "gear")
+HAND_MADE_FILE = os.path.join(HERE, "..", "hand_made.json")
+GEAR_PREFIXES = ("Main_", "Off_", "Shield_", "Ranged_", "Helm_", "Shoulders_", "Cloak")
+
+
+def is_gear(name):
+	"""Whether a part is gear, shared by every race (the rest is the body)."""
+	return name.startswith(GEAR_PREFIXES)
+
+
+def hand_made():
+	"""The models whose meshes are shaped by hand."""
+	import json
+	if not os.path.exists(HAND_MADE_FILE):
+		return []
+	with open(HAND_MADE_FILE, encoding="utf-8") as f:
+		return list(json.load(f).get("models", []))
+
+
+def set_hand_made(name, on):
+	"""Adds a model to hand_made.json, or takes it out."""
+	import json
+	models = hand_made()
+	if on and name not in models:
+		models.append(name)
+	elif not on and name in models:
+		models.remove(name)
+	with open(HAND_MADE_FILE, "w", encoding="utf-8", newline="\n") as f:
+		f.write(json.dumps({"models": sorted(models)}, indent="\t") + "\n")
+
+
+def hand_file(name):
+	return os.path.join(ART, name + ".blend")
+
+
+def hand_gear_names():
+	"""The gear parts shaped by hand (art/models/gear/<Part>.blend)."""
+	if not os.path.isdir(GEAR_DIR):
+		return []
+	return sorted(f[:-6] for f in os.listdir(GEAR_DIR) if f.endswith(".blend") and is_gear(f[:-6]))
+
+
+def gear_file(part):
+	return os.path.join(GEAR_DIR, part + ".blend")
+
+
+def _bind(obj, arm, material):
+	"""A loaded mesh on the armature, as Builder.build puts its parts: in the
+	scene, parented, with an Armature modifier and the build's material."""
+	bpy.context.scene.collection.objects.link(obj)
+	obj.modifiers.clear()
+	obj.parent = arm
+	obj.matrix_parent_inverse = Matrix.Identity(4)
+	obj.data.materials.clear()
+	obj.data.materials.append(material)
+	mod = obj.modifiers.new("Armature", "ARMATURE")
+	mod.object = arm
+
+
+def load_meshes(path, names=None):
+	"""Appends a hand-made .blend's mesh objects (those named, or all)."""
+	with bpy.data.libraries.load(path, link=False) as (src, dst):
+		dst.objects = [n for n in src.objects if names is None or n in names]
+	return [o for o in dst.objects if o is not None and o.type == "MESH"]
+
+
+def _unplace_human(v, group):
+	"""Where a point of the Human's model was before `place` put it: gear
+	shaped by hand is in the Human's proportions, and goes back through
+	`place` for each race."""
+	if isinstance(group, tuple):
+		group = group[0][0]
+	v = Vector(v)
+	if group == "Head":
+		return HEAD_AT + (v - HEAD_AT) / HEAD_SCALE
+	if group in WRIST:
+		return WRIST[group] + (v - WRIST[group]) / HAND_SCALE
+	if group in GROUP_SCALE:
+		pivot, scale = GROUP_SCALE[group]
+		return pivot + Vector(a / b for a, b in zip(v - pivot, scale))
+	return v
+
+
+def load_hand_gear(arm, material, names):
+	"""The hand-made gear parts named, reshaped for this race vertex by
+	vertex (each by its strongest bone, as `place` places built parts)."""
+	human = RACES["human"]
+	for obj in [o for part in sorted(names) for o in load_meshes(gear_file(part), [part])]:
+		groups = {g.index: g.name for g in obj.vertex_groups}
+		for vert in obj.data.vertices:
+			if not vert.groups:
+				continue
+			bone = groups[max(vert.groups, key=lambda g: g.weight).group]
+			global RACE
+			race = RACE
+			RACE = human
+			raw = _unplace_human(vert.co, bone)
+			RACE = race
+			vert.co = place(raw, bone)
+		_bind(obj, arm, material)
+
+
+def save_meshes(path, objects):
+	"""Writes mesh objects to a hand-made .blend: copies under the same names,
+	with their transforms applied and no armature, parent or animation."""
+	os.makedirs(os.path.dirname(path), exist_ok=True)
+	keep = {}
+	copies = set()
+	for obj in objects:
+		keep[obj] = obj.name
+		obj.name = obj.name + "__building"
+	for obj, name in keep.items():
+		copy = obj.copy()
+		copy.data = obj.data.copy()
+		copy.modifiers.clear()
+		world = obj.matrix_world.copy()
+		copy.parent = None
+		copy.data.transform(world)
+		copy.matrix_world = Matrix.Identity(4)
+		copy.animation_data_clear()
+		copy.name = name
+		copy.data.name = name
+		copies.add(copy)
+	bpy.data.libraries.write(path, copies | {c.data for c in copies}, fake_user=True, compress=True)
+	for copy in copies:
+		mesh = copy.data
+		bpy.data.objects.remove(copy, do_unlink=True)
+		bpy.data.meshes.remove(mesh)
+	for obj, name in keep.items():
+		obj.name = name
+
+
+def export(name, out_dir=None):
+	"""Saves the open scene's .blend beside the build script and exports its
+	.glb for the game (assets/models/<name>/<name>.glb)."""
+	out = os.path.join(ROOT, "assets", "models", name, name + ".glb")
+	os.makedirs(os.path.dirname(out), exist_ok=True)
+	bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir or HERE, name + ".blend"))
+	bpy.ops.export_scene.gltf(
+		filepath=out, export_format="GLB", export_animations=True, export_animation_mode="ACTIONS",
+		export_skins=True, export_morph=False, export_yup=True, export_apply=False,
+		export_optimize_animation_size=False,
+	)
+	print("wrote", out)
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -2716,11 +2850,18 @@ def main():
 	global RACE
 	import sys
 	only = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-	for race, shape in RACES.items():
+	for race in RACES:
 		if only and race not in only:
 			continue
-		RACE = shape
-		build(race)
+		build_one(race)
+
+
+def build_one(race, shape=None):
+	"""Builds one race (its numbers from races.json, or `shape` in their
+	place: the panel's sliders) and exports it."""
+	global RACE
+	RACE = shape if shape is not None else RACES[race]
+	build(race)
 
 
 # Parts whose shapes are joined into one solid (`_join_solid`).
@@ -2862,7 +3003,7 @@ def _join_skinned(obj):
 def build(race):
 	out = os.path.join(ROOT, "assets", "models", race, race + ".glb")
 	blend = os.path.join(HERE, race + ".blend")
-	bpy.ops.wm.read_factory_settings(use_empty=True)
+	_clear_scene()
 	scene = bpy.context.scene
 	scene.render.fps = FPS
 	global BONES
@@ -2872,19 +3013,36 @@ def build(race):
 	arm = build_armature()
 	BONES = base_bones
 	material = bpy.data.materials.new("Character")
+	hand = race in hand_made() and os.path.exists(hand_file(race))
 	if RACE.get("species"):
-		parts = [body("BodyMale", RACE.get("female", False))] + species_parts(RACE["species"]) + held_props()
+		gear = held_props()
+		parts = gear if hand else [body("BodyMale", RACE.get("female", False))] + species_parts(RACE["species"]) + gear
 	else:
-		bodies = [body("BodyMale", False), body("BodyFemale", True)]
-		parts = bodies + [part for b in bodies for part in b.parts if part.faces] + shoulders() + race_parts() + hairs() + props()
+		shoulder_parts, prop_parts = shoulders(), props()
+		gear = shoulder_parts + prop_parts
+		if hand:
+			parts = gear
+		else:
+			bodies = [body("BodyMale", False), body("BodyFemale", True)]
+			parts = bodies + [part for b in bodies for part in b.parts if part.faces] + shoulder_parts + race_parts() + hairs() + prop_parts
+	# Gear shaped by hand replaces the built part of its name.
+	hand_gear = set(hand_gear_names()) & {b.name for b in gear}
 	tris = {}
 	for builder in parts:
+		if builder.name in hand_gear:
+			continue
 		obj = builder.build(arm, material)
 		if builder.name.startswith(ONE_PIECE) or (race in ("harpy", "barkling", "centaur") and builder.name == "Species_head"):
 			_join_solid(obj)
 		elif race in ONE_PIECE_RACES and builder.name.startswith(ONE_PIECE_BODY):
 			_join_by_region(obj)
 		tris[builder.name] = sum(len(f) - 2 for f in builder.faces)
+	if hand:
+		for obj in load_meshes(hand_file(race)):
+			if not is_gear(obj.name):
+				_bind(obj, arm, material)
+	if hand_gear:
+		load_hand_gear(arm, material, hand_gear)
 	anims = all_animations()
 	if RACE.get("species") == "centaur":
 		anims = centaur_animations(anims)
@@ -2892,15 +3050,8 @@ def build(race):
 	two_hand_ik(arm, TWO_HAND_ANIMS)
 	hilt_ik(arm)
 	cast_ik(arm)
-	os.makedirs(os.path.dirname(out), exist_ok=True)
-	bpy.ops.wm.save_as_mainfile(filepath=blend)
-	bpy.ops.export_scene.gltf(
-		filepath=out, export_format="GLB", export_animations=True, export_animation_mode="ACTIONS",
-		export_skins=True, export_morph=False, export_yup=True, export_apply=False,
-		export_optimize_animation_size=False,
-	)
+	export(race)
 	print("triangles:", tris)
-	print("wrote", out)
 
 
 if __name__ == "__main__":

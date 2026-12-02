@@ -28,6 +28,7 @@ const COMMANDS := {
 	"speed": ["<multiplier>", "Scale your run speed (1 is normal)."],
 	"tele": ["<x> <z> | spawn | <zone>", "Teleport to a map point, your race's start, or a zone's graveyard (ashford, harrowfield, gravesend, duskmoor, emberhollow, redsand, sunfold, tallgrass); a zone on the other continent reloads the game there."],
 	"pos": ["", "Show your position."],
+	"editmodel": ["<model>", "Open a character or creature model in Blender with the AI RPG panel (sliders, Rebuild and Export)."],
 	"rebuildzone": ["", "Build the zone you're in again in place, from its scripts and layout on disk."],
 	"editzone": ["", "Open the zone you're in in Blender to edit (ZoneEdits); Reload Game after saving there."],
 	"repair": ["", "Repair all your gear for free."],
@@ -682,6 +683,45 @@ func _cmd_editzone(_args: PackedStringArray) -> String:
 	var script := ProjectSettings.globalize_path("res://tools/zones/zone_edit.py")
 	OS.create_process(ZoneEdits.BLENDER, ["--python", script, "--", out])
 	return "Opening %s in Blender. Save Edits there, then Reload Game." % zone.zone_name
+
+
+## The character and creature models there are: each assets/models/<name>/
+## folder holding <name>.glb.
+static func model_names() -> Array[String]:
+	var names: Array[String] = []
+	for folder in DirAccess.get_directories_at("res://assets/models"):
+		if FileAccess.file_exists("res://assets/models/%s/%s.glb" % [folder, folder]):
+			names.append(folder)
+	names.sort()
+	return names
+
+
+## Where a model's build keeps its .blend: tools/models/human/ for the races
+## (races.json), else tools/models/beasts/.
+static func model_blend(model: String) -> String:
+	var races = JSON.parse_string(FileAccess.get_file_as_string("res://tools/models/human/races.json"))
+	var folder := "human" if races is Dictionary and races.has(model) else "beasts"
+	return ProjectSettings.globalize_path("res://tools/models/%s/%s.blend" % [folder, model])
+
+
+## Opens a model in Blender with tools/models/model_panel.py: its .blend
+## when one has been built, else an empty file the panel builds it in.
+func _cmd_editmodel(args: PackedStringArray) -> String:
+	if args.is_empty():
+		return "!Name a model: " + ", ".join(model_names())
+	var model := args[0].to_lower()
+	if not model in model_names():
+		return "!No model %s. Models: %s" % [model, ", ".join(model_names())]
+	if not FileAccess.file_exists(ZoneEdits.BLENDER):
+		return "!Blender isn't at %s." % ZoneEdits.BLENDER
+	var panel := ProjectSettings.globalize_path("res://tools/models/model_panel.py")
+	var blend := model_blend(model)
+	var arguments: PackedStringArray = []
+	if FileAccess.file_exists(blend):
+		arguments.append(blend)
+	arguments.append_array(["--python", panel, "--", model])
+	OS.create_process(ZoneEdits.BLENDER, arguments)
+	return "Opening %s in Blender: the AI RPG tab in the sidebar (N). Rebuild and Export there, then Reload Game." % model
 
 
 func _cmd_rebuildzone(_args: PackedStringArray) -> String:

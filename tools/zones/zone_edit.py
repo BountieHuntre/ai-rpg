@@ -22,11 +22,19 @@ The scene holds, in the game's world yards (Blender's Z is the game's up):
   - Mouth rocks: the rocks round each cave's mouth, an object each with its
     origin at its middle. Move, rotate, scale or delete them; a copy
     (Shift+D) is kept as an added rock.
+  - Buildings: each building the zone's code makes, an object each with its
+    origin at its middle and a material per colour (its painted texture and
+    colour in the name). Reshape, move, recolour (any of its materials) or
+    delete them; a copy (Shift+D) is kept as an added building. A changed
+    one is saved as its whole mesh and drawn in the game in place of the
+    code's, with collision from its faces; its room's lights, furniture and
+    dust stay as the code makes them.
 
 Edits save themselves a couple of seconds after each change (and on
 Ctrl+S); "Save Edits" in the sidebar (N, the AI RPG tab) saves at once. It
-writes the edit layers to data/zone_edits/<zone>/ (heights, caves, additions, cuts); Reload
-Game in the game to see them. Only the differences from the code's zone are
+writes the edit layers to data/zone_edits/<zone>/ (heights, caves, additions, cuts,
+rocks, buildings); a running editor or debug game rebuilds the zone with
+them at once (ContentWatch), else Reload Game. Only the differences from the code's zone are
 saved, so the zone's code can change and the edits still lie over it.
 """
 
@@ -213,7 +221,232 @@ def load(folder: str) -> None:
         o.matrix_world = Matrix.Translation(origin) if origin is not None else rock_matrix(rock["center"], edit)
         coll.objects.link(o)
         shown += 1
-    print(f"Loaded {meta['zone']}: ground {columns}x{rows}, {len(meta['caves'])} caves, {shown} mouth rocks.")
+    built = load_buildings(folder, edits)
+    print(f"Loaded {meta['zone']}: ground {columns}x{rows}, {len(meta['caves'])} caves, {shown} mouth rocks, {built} buildings.")
+
+
+# ---------------------------------------------------------------- buildings
+# Each building the zone's BuildingKits make is an object in the Buildings
+# collection, its origin at its middle, carrying its id (`building_id`, the
+# kit's key and its place in the kit's order) and kind. Its faces keep their
+# colours as materials named by texture and colour, each holding the game's
+# exact colour (`game_color`) and painted texture (`texture`), so the game
+# draws them with Props.material again. The game's triangles are clockwise
+# from the front and Blender's anticlockwise, so they're turned over both ways.
+
+def building_material(color, texture: str) -> bpy.types.Material:
+    """The material for a game colour (exact floats) and its texture."""
+    hexed = "".join(f"{max(0, min(255, round(c * 255))):02x}" for c in color[:3])
+    name = f"{texture or 'plain'} {hexed}"
+    key = tuple(round(c, 6) for c in color)
+    for mat in bpy.data.materials:
+        if mat.get("game_color") is not None and tuple(round(c, 6) for c in mat["game_color"]) == key \
+                and mat.get("texture", "") == texture:
+            return mat
+    mat = bpy.data.materials.new(name)
+    mat["game_color"] = list(color)
+    mat["texture"] = texture
+    mat.diffuse_color = (color[0], color[1], color[2], 1.0)
+    return mat
+
+
+def building_object(name: str, surfaces: list, key: str) -> bpy.types.Object:
+    """A building's object from its surfaces ([{color, texture, `key`: flat
+    game-order triangles in world yards}]), its points welded, its origin at
+    its middle."""
+    lo = [float("inf")] * 3
+    hi = [float("-inf")] * 3
+    for s in surfaces:
+        t = s[key]
+        for i in range(0, len(t), 3):
+            for a in range(3):
+                lo[a] = min(lo[a], t[i + a])
+                hi[a] = max(hi[a], t[i + a])
+    mid = [(lo[a] + hi[a]) / 2.0 if lo[a] <= hi[a] else 0.0 for a in range(3)]
+    index_of, verts, tris, mats = {}, [], [], []
+    materials = []
+    for s in surfaces:
+        slot = len(materials)
+        materials.append(building_material(s["color"], s.get("texture", "")))
+        t = s[key]
+        for k in range(0, len(t) - 8, 9):
+            tri = []
+            for j in range(3):
+                p = tuple(round(t[k + j * 3 + a] - mid[a], 5) for a in range(3))
+                if p not in index_of:
+                    index_of[p] = len(verts)
+                    verts.append(to_blender(*p))
+                tri.append(index_of[p])
+            if len(set(tri)) == 3:
+                # Turned over: Blender's front faces wind the other way.
+                tris.append((tri[0], tri[2], tri[1]))
+                mats.append(slot)
+    m = bpy.data.meshes.new(name)
+    m.from_pydata(verts, [], tris)
+    for mat in materials:
+        m.materials.append(mat)
+    m.polygons.foreach_set("material_index", mats)
+    m.update()
+    o = bpy.data.objects.new(name, m)
+    o.matrix_world = Matrix.Translation(to_blender(*mid))
+    return o
+
+
+def load_buildings(folder: str, edits: str) -> int:
+    buildings = read_json(os.path.join(folder, "buildings.json")) or []
+    saved = read_json(os.path.join(edits, "buildings.json")) or {}
+    edited = saved.get("edited", {})
+    coll = bpy.data.collections.new("Buildings")
+    bpy.context.scene.collection.children.link(coll)
+    shown = 0
+    for b in buildings:
+        edit = edited.get(b["id"], {})
+        if edit.get("deleted"):
+            continue
+        if "surfaces" in edit:
+            o = building_object(f"{b['kind']} {b['id']}", edit["surfaces"], "faces")
+        else:
+            o = building_object(f"{b['kind']} {b['id']}", b["surfaces"], "triangles")
+        o["building_id"] = b["id"]
+        o["kind"] = b["kind"]
+        coll.objects.link(o)
+        o["building_name"] = o.name
+        shown += 1
+    for added in saved.get("added", []):
+        o = building_object(f"{added.get('kind', 'building')} {added['id']} copy", added["surfaces"], "faces")
+        o["building_id"] = added["id"]
+        o["kind"] = added.get("kind", "")
+        o["building_copy"] = True
+        coll.objects.link(o)
+        shown += 1
+    return shown
+
+
+def building_surfaces(obj) -> list:
+    """An object's faces as it stands, by material: [{color, texture, faces:
+    flat world-yard triangles in the game's axes and winding}]."""
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    evaluated = obj.evaluated_get(depsgraph)
+    m = evaluated.to_mesh()
+    bm = bmesh.new()
+    bm.from_mesh(m)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    mirrored = obj.matrix_world.to_3x3().determinant() < 0.0
+    world = obj.matrix_world
+    by_slot = {}
+    for f in bm.faces:
+        corners = [to_game(world @ v.co) for v in f.verts]
+        # Back to the game's winding (a mirror has turned them already).
+        if not mirrored:
+            corners = [corners[0], corners[2], corners[1]]
+        flat = by_slot.setdefault(f.material_index, [])
+        for c in corners:
+            flat.extend(c)
+    bm.free()
+    evaluated.to_mesh_clear()
+    surfaces = {}
+    for slot, flat in by_slot.items():
+        mat = obj.material_slots[slot].material if slot < len(obj.material_slots) else None
+        if mat is not None and mat.get("game_color") is not None:
+            color = [float(c) for c in mat["game_color"]]
+            texture = str(mat.get("texture", ""))
+            # Its colour changed in Blender: that colour, on the same texture.
+            shown = mat.diffuse_color
+            if any(abs(shown[i] - color[i]) > 0.002 for i in range(3)):
+                color = [shown[0], shown[1], shown[2], color[3]]
+        elif mat is not None:
+            color = list(mat.diffuse_color)
+            texture = ""
+        else:
+            color, texture = [0.6, 0.6, 0.6, 1.0], ""
+        key = (tuple(round(c, 6) for c in color), texture)
+        if key in surfaces:
+            surfaces[key]["faces"].extend(flat)
+        else:
+            surfaces[key] = {"color": color, "texture": texture, "faces": flat}
+    return list(surfaces.values())
+
+
+def same_surfaces(a: list, a_key: str, b: list, b_key: str) -> bool:
+    """Whether two buildings' surfaces have the same colours, as many
+    triangles of each and the same points (same_points)."""
+    def by_color(surfaces, key):
+        return {(tuple(round(c, 4) for c in s["color"]), s.get("texture", "")): s[key] for s in surfaces}
+    def triangles(flat):
+        # Only real ones: the code's flat scraps (a cone's tip) are dropped
+        # on loading.
+        count = 0
+        for k in range(0, len(flat) - 8, 9):
+            corners = {tuple(round(x, 4) for x in flat[k + j * 3:k + j * 3 + 3]) for j in range(3)}
+            count += len(corners) == 3
+        return count
+    ca, cb = by_color(a, a_key), by_color(b, b_key)
+    if set(ca) != set(cb):
+        return False
+    for k, ta in ca.items():
+        tb = cb[k]
+        if triangles(ta) != triangles(tb) or not same_points(ta, tb):
+            return False
+    return True
+
+
+def building_edits() -> dict:
+    """Each building changed in any way (moved, reshaped, recoloured) saved as
+    its whole mesh per colour; deleted when its object is gone; extra copies
+    (Shift+D, the same id) as added buildings. An edit already saved that
+    still matches is kept as it was."""
+    buildings = read_json(os.path.join(STATE["folder"], "buildings.json")) or []
+    made = {b["id"]: b for b in buildings}
+    before = read_json(os.path.join(STATE["meta"]["edits"], "buildings.json")) or {}
+    edited_before = before.get("edited", {})
+    added_before = before.get("added", [])
+    cache = STATE.setdefault("building_cache", {})
+    dirty = STATE.setdefault("building_dirty", set())
+    by_id = {}
+    for obj in bpy.data.objects:
+        if obj.type == "MESH" and "building_id" in obj.keys():
+            by_id.setdefault(obj["building_id"], []).append(obj)
+    edited = {}
+    added = []
+    for bid, objects in by_id.items():
+        # The original: the one still named as loaded (a copy of it gets
+        # ".001"), else the first not marked a copy.
+        objects.sort(key=lambda o: o.name)
+        original = next((o for o in objects if not o.get("building_copy") and o.name == o.get("building_name")), None)
+        if bid not in made:
+            original = None
+        elif original is None:
+            original = next((o for o in objects if not o.get("building_copy")), None)
+        for obj in objects:
+            data_name = obj.data.name if obj.data else ""
+            if obj.name in cache and obj.name not in dirty and data_name not in dirty:
+                now = cache[obj.name]
+            else:
+                now = building_surfaces(obj)
+                cache[obj.name] = now
+            if obj is original:
+                if same_surfaces(now, "faces", made[bid]["surfaces"], "triangles"):
+                    continue
+                old = edited_before.get(bid)
+                if old and "surfaces" in old and same_surfaces(now, "faces", old["surfaces"], "faces"):
+                    edited[bid] = old
+                else:
+                    edited[bid] = {"surfaces": [dict(s, faces=[round(x, 5) for x in s["faces"]]) for s in now]}
+            else:
+                old = next((a for a in added_before if a.get("id") == bid and a not in added
+                            and same_surfaces(now, "faces", a.get("surfaces", []), "faces")), None)
+                added.append(old or {"id": bid, "kind": obj.get("kind", ""),
+                                     "surfaces": [dict(s, faces=[round(x, 5) for x in s["faces"]]) for s in now]})
+    dirty.clear()
+    for bid in made:
+        if bid not in by_id or not any(o for o in by_id[bid] if not o.get("building_copy")):
+            edited[bid] = {"deleted": True}
+    # Edits of buildings the code no longer makes (or not in this export)
+    # are kept as they were.
+    for bid, edit in edited_before.items():
+        if bid not in made:
+            edited[bid] = edit
+    return {"edited": edited, "added": added}
 
 
 # The game's axes in Blender's: (x, y, z) -> (x, -z, y).
@@ -260,8 +493,16 @@ def same_points(a: list, b: list, near: float = 0.01) -> bool:
     pa = {tuple(a[i:i + 3]) for i in range(0, len(a), 3)}
     pb = {tuple(b[i:i + 3]) for i in range(0, len(b), 3)}
     for one, other in ((pa, pb), (pb, pa)):
+        # The other's points in cells `near` across, so each point is looked
+        # for only among the 27 cells round it.
+        cells = {}
+        for q in other:
+            cells.setdefault((int(q[0] // near), int(q[1] // near), int(q[2] // near)), []).append(q)
         for p in one:
-            if not any(abs(p[0] - q[0]) < near and abs(p[1] - q[1]) < near and abs(p[2] - q[2]) < near for q in other):
+            cx, cy, cz = int(p[0] // near), int(p[1] // near), int(p[2] // near)
+            if not any(abs(p[0] - q[0]) < near and abs(p[1] - q[1]) < near and abs(p[2] - q[2]) < near
+                       for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)
+                       for q in cells.get((cx + dx, cy + dy, cz + dz), ())):
                 return False
     return True
 
@@ -314,7 +555,7 @@ def mesh_pieces(collection_name: str) -> list:
     if coll is None:
         return []
     # A rock dragged in here stays a rock (rock_edits counts it).
-    return objects_as_pieces([o for o in coll.all_objects if "rock_id" not in o.keys()])
+    return objects_as_pieces([o for o in coll.all_objects if "rock_id" not in o.keys() and "building_id" not in o.keys()])
 
 
 def objects_as_pieces(objects: list) -> list:
@@ -345,7 +586,7 @@ def sync_edit_mode() -> None:
     """Brings the meshes being edited (Edit Mode) up to date, so what's
     saved is what's on screen, without leaving the mode."""
     for obj in bpy.context.view_layer.objects:
-        if obj.type == "MESH" and obj.mode == "EDIT":
+        if obj is not None and obj.type == "MESH" and obj.mode == "EDIT":
             obj.update_from_editmode()
 
 
@@ -415,6 +656,9 @@ def save() -> str:
     rocks, copies = rock_edits()
     with open(os.path.join(edits, "rocks.json"), "w", encoding="utf-8") as f:
         json.dump(rocks, f)
+    buildings = building_edits()
+    with open(os.path.join(edits, "buildings.json"), "w", encoding="utf-8") as f:
+        json.dump(buildings, f)
     additions = mesh_pieces("Additions") + objects_as_pieces(copies)
     with open(os.path.join(edits, "additions.json"), "w", encoding="utf-8") as f:
         json.dump({"pieces": additions}, f)
@@ -423,7 +667,7 @@ def save() -> str:
     changed = sum(1 for d in delta if abs(d) > 0.0005)
     gone = sum(1 for r in rocks.values() if r.get("deleted"))
     message = f"Saved {meta['zone']}: {changed} ground points raised or lowered, {len(caves)} caves reshaped, " \
-              f"{len(rocks) - gone} rocks moved, {gone} rocks deleted, {len(additions)} additions, {len(mesh_pieces('Cuts'))} cuts."
+              f"{len(rocks) - gone} rocks moved, {gone} rocks deleted, {len(additions)} additions, {len(mesh_pieces('Cuts'))} cuts, "               f"{sum(1 for b in buildings['edited'].values() if not b.get('deleted'))} buildings changed, "               f"{sum(1 for b in buildings['edited'].values() if b.get('deleted'))} deleted, {len(buildings['added'])} added."
     if notes:
         message += " (" + "; ".join(notes) + ")"
     print(message)
@@ -464,7 +708,8 @@ class AIRPG_PT_zone(bpy.types.Panel):
         self.layout.operator("airpg.save_edits")
         col = self.layout.column()
         for line in ("Ground: move vertices, no adding.", "Locked group: border, kept.",
-                     "Caves: move vertices.", "Mouth rocks: move, turn, scale,", "  delete; Shift+D adds one.", "Additions: new rock (or 'ground').", "Cuts: shapes cut away."):
+                     "Caves: move vertices.", "Mouth rocks: move, turn, scale,", "  delete; Shift+D adds one.",
+                     "Buildings: reshape, move, recolour,", "  delete; Shift+D adds one.", "Additions: new rock (or 'ground').", "Cuts: shapes cut away."):
             col.label(text=line)
 
 
@@ -478,6 +723,14 @@ def on_change(scene, depsgraph) -> None:
     if not STATE.get("saving"):
         STATE["dirty"] = True
         STATE["changed_at"] = time.monotonic()
+        # Buildings changed since the last save are looked at again (the
+        # rest keep what they were found to be).
+        dirty = STATE.setdefault("building_dirty", set())
+        for update in depsgraph.updates:
+            if isinstance(update.id, (bpy.types.Object, bpy.types.Mesh, bpy.types.Material)):
+                if isinstance(update.id, bpy.types.Material):
+                    STATE["building_cache"] = {}
+                dirty.add(update.id.original.name)
 
 
 def autosave():

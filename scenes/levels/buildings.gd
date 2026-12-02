@@ -59,6 +59,7 @@ static func _door_place(size: Vector3, side: Vector2, offset: float, swapped: bo
 ## length and half span, height and door.
 static func house(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, look: Dictionary,
 		door_side := Vector2(0, 1), door_offset := 0.0, storeys := 1, chimney := true, hollow := false) -> Dictionary:
+	kit.begin("house")
 	kit.footprint(base, size, yaw)
 	var made := _frame(base, size, yaw)
 	kit.frame = made[0]
@@ -107,6 +108,7 @@ static func house(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, lo
 		_room_lights(kit, length, span, height, 0.9, thick, openings)
 		kit.dust(Vector3(0, (height + rise * 0.5) / 2.0, 0), Vector3(length - thick * 2.0, height + rise * 0.5, span - thick * 2.0))
 	kit.frame = Transform3D.IDENTITY
+	kit.end()
 	return { "frame": made[0], "yaw": yaw + (PI / 2.0 if made[3] else 0.0), "x": length / 2.0 - thick, "z": span / 2.0 - thick,
 		"height": height, "door": door, "hearth": hearth, "hearth_side": hearth_side }
 
@@ -297,6 +299,7 @@ static func _trusses(kit: BuildingKit, length: float, span: float, height: float
 ## spanning `span` along z, rising `rise`; gable ends filled with `gable`.
 ## `solid` gives it collision (over a room, so the camera stops at it).
 static func roof(kit: BuildingKit, height: float, length: float, span: float, rise: float, color: Color, gable: Color, thatch := false, trim := Color(0.3, 0.2, 0.13), solid := false) -> void:
+	kit.begin("roof")
 	var overhang := 0.75 if thatch else 0.5
 	var thick := 0.5 if thatch else 0.22
 	var ridge := Vector3(0, height + rise, 0)
@@ -320,6 +323,7 @@ static func roof(kit: BuildingKit, height: float, length: float, span: float, ri
 		kit.beam(Vector3(-length / 2.0 - overhang, height + rise + thick * 0.55, 0), Vector3(length / 2.0 + overhang, height + rise + thick * 0.55, 0), thick * 1.3, color.darkened(0.12))
 	else:
 		kit.beam(Vector3(-length / 2.0 - overhang, height + rise + thick, 0), Vector3(length / 2.0 + overhang, height + rise + thick, 0), 0.3, color.darkened(0.25))
+	kit.end()
 
 
 ## Dark timber over the walls: corner posts, sill, top plate, studs and
@@ -500,6 +504,7 @@ static func _door(kit: BuildingKit, at: Vector3, out: Vector3, trim: Color, ston
 ## aisle up to the altar at the far wall, candles, trusses and light.
 static func chapel(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, look: Dictionary, door_side: Vector2,
 		tower_at: Vector2, tower_size: float, tower_height: float, hollow := false) -> Dictionary:
+	kit.begin("chapel")
 	kit.footprint(base, size, yaw)
 	var made := _frame(base, size, yaw)
 	kit.frame = made[0]
@@ -576,6 +581,7 @@ static func chapel(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, l
 		_furnish_chapel(kit, room, look)
 	if tower_size > 0.0:
 		bell_tower(kit, base + Basis(Vector3.UP, yaw) * Vector3(tower_at.x, 0, tower_at.y), tower_size, tower_height, look)
+	kit.end()
 	return room
 
 
@@ -627,6 +633,7 @@ static func _door_axis(room: Dictionary) -> Array:
 ## with its barrels and the keeper's place behind it, tables and stools).
 ## Returns named spots in the world ("keeper" for an inn).
 static func furnish(kit: BuildingKit, room: Dictionary, kind: String, look: Dictionary) -> Dictionary:
+	kit.loose()
 	var wood: Color = _look(look, "furniture", FLOOR)
 	var trim: Color = _look(look, "trim", Color(0.3, 0.2, 0.13))
 	var cloth: Color = _look(look, "cloth", Color(0.55, 0.22, 0.17))
@@ -677,12 +684,14 @@ static func furnish(kit: BuildingKit, room: Dictionary, kind: String, look: Dict
 				table(kit, _at(room, x, z), yaw, 1.1, 1.1, wood)
 				for side: float in [-1.0, 1.0]:
 					stool(kit, _at(room, x + side * 0.9, z), wood)
+	kit.end()
 	return spots
 
 
 ## The chapel's pews, aisle, altar and candles: the aisle runs from the door
 ## to the far wall, pews in rows either side, the altar at the end.
 static func _furnish_chapel(kit: BuildingKit, room: Dictionary, look: Dictionary) -> void:
+	kit.loose()
 	var frame: Transform3D = room.frame
 	var door_at: Vector3 = room.door[0]
 	var out: Vector3 = room.door[1]
@@ -705,6 +714,7 @@ static func _furnish_chapel(kit: BuildingKit, room: Dictionary, look: Dictionary
 		row += 1.5
 	rug(kit, frame * (start + deep * (depth / 2.0 - 0.6) + Vector3.UP * 0.1), face_yaw, 1.5, depth - 1.6, cloth)
 	altar(kit, frame * (start + deep * (depth - 1.85) + Vector3.UP * 0.1), face_yaw, stone, Color(0.85, 0.82, 0.72))
+	kit.end()
 
 
 # Furniture: each at `at` (the middle of its foot) turned by `yaw`.
@@ -820,6 +830,7 @@ static func banner(kit: BuildingKit, at: Vector3, yaw: float, color: Color) -> v
 ## A square stone bell tower `size` across and `height` tall: string
 ## courses, belfry openings near the top, a parapet and a spire.
 static func bell_tower(kit: BuildingKit, base: Vector3, size: float, height: float, look: Dictionary) -> void:
+	kit.begin("bell_tower")
 	kit.frame = Transform3D(Basis(), base)
 	var wall: Color = look.wall
 	var stone: Color = _look(look, "stone", Color(0.45, 0.43, 0.41))
@@ -845,11 +856,13 @@ static func bell_tower(kit: BuildingKit, base: Vector3, size: float, height: flo
 	kit.beam(Vector3(0, height + size * 1.6 - 0.1, 0), Vector3(0, height + size * 1.6 + 1.0, 0), 0.12, stone)
 	kit.beam(Vector3(-0.3, height + size * 1.6 + 0.65, 0), Vector3(0.3, height + size * 1.6 + 0.65, 0), 0.1, stone)
 	kit.frame = Transform3D.IDENTITY
+	kit.end()
 
 
 ## Merlons round the top of a block `width` by `depth`, with a coping
 ## course under them.
 static func battlements(kit: BuildingKit, top: Vector3, width: float, depth: float, color: Color) -> void:
+	kit.begin("battlements")
 	kit.box(top + Vector3(0, -0.15, 0), Vector3(width + 0.1, 0.3, depth + 0.1), color)
 	var step := 1.2
 	for side: float in [-1.0, 1.0]:
@@ -861,21 +874,25 @@ static func battlements(kit: BuildingKit, top: Vector3, width: float, depth: flo
 		for i in count + 1:
 			if i % 2 == 0:
 				kit.block(top + Vector3(side * (width / 2.0 - 0.18), 0, -depth / 2.0 + depth * i / count), Vector3(0.36, 0.75, 0.6), color)
+	kit.end()
 
 
 ## A curtain wall: a block on a battered plinth, with a coping course and
 ## merlons along its top.
 static func wall(kit: BuildingKit, base: Vector3, size: Vector3, color: Color, plinth: Color) -> void:
+	kit.begin("wall")
 	kit.frame = Transform3D(Basis(), base)
 	kit.block(Vector3.ZERO, size, color, 0.0, true)
 	kit.block(Vector3(0, -0.2, 0), Vector3(size.x + 0.5, 0.9, size.z + 0.5), plinth)
 	battlements(kit, Vector3(0, size.y, 0), size.x, size.z, plinth)
 	kit.frame = Transform3D.IDENTITY
+	kit.end()
 
 
 ## A square tower on a wall: battlements, arrow slits, and a low pyramid
 ## roof (or none).
 static func tower(kit: BuildingKit, base: Vector3, size: Vector3, color: Color, trim: Color, roof_color: Variant = null) -> void:
+	kit.begin("tower")
 	kit.frame = Transform3D(Basis(), base)
 	kit.block(Vector3.ZERO, size, color, 0.0, true)
 	kit.block(Vector3(0, -0.2, 0), Vector3(size.x + 0.7, 1.1, size.z + 0.7), trim)
@@ -891,11 +908,13 @@ static func tower(kit: BuildingKit, base: Vector3, size: Vector3, color: Color, 
 		kit.cylinder(Vector3.ZERO, size.x * 0.6, size.x * 0.75, roof_color, 4, 0.0)
 		kit.frame = outer
 	kit.frame = Transform3D.IDENTITY
+	kit.end()
 
 
 ## A well: a round stone kerb with dark water, two posts, a windlass with a
 ## bucket, and a little gable roof.
 static func well(kit: BuildingKit, base: Vector3, stone: Color, wood: Color, roof_color: Color, thatch := false) -> void:
+	kit.begin("well")
 	kit.frame = Transform3D(Basis(), base)
 	kit.cylinder(Vector3.ZERO, 1.2, 1.0, stone, 12, -1.0, true)
 	kit.cylinder(Vector3(0, 0.05, 0), 0.95, 0.97, Color(0.08, 0.12, 0.14), 12)
@@ -907,10 +926,12 @@ static func well(kit: BuildingKit, base: Vector3, stone: Color, wood: Color, roo
 	kit.beam(Vector3(0.1, 1.5, 0), Vector3(0.1, 1.75, 0), 0.03, DARK)
 	roof(kit, 2.6, 2.4, 1.8, 0.75, roof_color, wood, thatch, wood)
 	kit.frame = Transform3D.IDENTITY
+	kit.end()
 
 
 ## An open shed on four posts with braces under a gable roof (the smithy).
 static func shed(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, wood: Color, roof_color: Color) -> void:
+	kit.begin("shed")
 	var made := _frame(base, size, yaw)
 	kit.frame = made[0]
 	var length: float = made[1]
@@ -926,11 +947,13 @@ static func shed(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, woo
 		kit.box(Vector3(0, height - 0.1, z * (span / 2.0 - 0.25)), Vector3(length, 0.3, 0.3), wood)
 	roof(kit, height, length, span, span * 0.35, roof_color, wood, false, wood)
 	kit.frame = Transform3D.IDENTITY
+	kit.end()
 
 
 ## A barn of planks: big double doors on a gable end (`door_end` +1 or -1
 ## along its length), a loft hatch above, braced doors, a plinth.
 static func barn(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, wood: Color, trim: Color, roof_color: Color, door_end := 1.0) -> void:
+	kit.begin("barn")
 	kit.footprint(base, size, yaw)
 	var made := _frame(base, size, yaw)
 	kit.frame = made[0]
@@ -954,11 +977,13 @@ static func barn(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, woo
 	kit.box(Vector3(face, height + 0.6, 0), Vector3(0.1, 1.1, 1.2), DARK)
 	roof(kit, height, length, span, span * 0.5, roof_color, wood, false, trim)
 	kit.frame = Transform3D.IDENTITY
+	kit.end()
 
 
 ## A wooden watchtower on four braced posts: a plank platform with a rail,
 ## a ladder and a pointed roof.
 static func watchtower(kit: BuildingKit, base: Vector3, height: float, width: float, wood: Color, trim: Color, roof_color: Color) -> void:
+	kit.begin("watchtower")
 	kit.frame = Transform3D(Basis(), base)
 	var half := width / 2.0 - 0.3
 	var corners := [Vector3(-half, 0, -half), Vector3(half, 0, -half), Vector3(half, 0, half), Vector3(-half, 0, half)]
@@ -982,10 +1007,12 @@ static func watchtower(kit: BuildingKit, base: Vector3, height: float, width: fl
 	kit.cylinder(Vector3.ZERO, width * 0.82, 1.7, roof_color, 4, 0.0)
 	kit.frame = outer
 	kit.frame = Transform3D.IDENTITY
+	kit.end()
 
 
 ## A market stall: a counter, two posts and a sloping cloth awning.
 static func stall(kit: BuildingKit, base: Vector3, yaw: float, wood: Color, trim: Color, cloth: Color, length := 4.0) -> void:
+	kit.begin("stall")
 	kit.frame = Transform3D(Basis(Vector3.UP, yaw), base)
 	kit.block(Vector3(0, 0, 0), Vector3(1.4, 1.0, length), wood, 0.0, true)
 	kit.block(Vector3(-0.1, 1.0, 0), Vector3(1.6, 0.1, length + 0.2), trim)
@@ -998,10 +1025,12 @@ static func stall(kit: BuildingKit, base: Vector3, yaw: float, wood: Color, trim
 	for z in range(int(length)):
 		kit.box(Vector3(-0.95, 2.45, -length / 2.0 + 0.5 + z), Vector3(0.06, 0.35, 0.5), cloth.darkened(0.2 if z % 2 == 0 else 0.0))
 	kit.frame = Transform3D.IDENTITY
+	kit.end()
 
 
 ## Crates, a few: each with a darker band round it.
 static func crate(kit: BuildingKit, base: Vector3, size: float, wood: Color, trim: Color, yaw := 0.0) -> void:
+	kit.begin("crate")
 	kit.frame = Transform3D(Basis(Vector3.UP, yaw), base)
 	kit.block(Vector3.ZERO, Vector3.ONE * size, wood, 0.0, true)
 	for y: float in [0.08, size - 0.08]:
@@ -1010,16 +1039,19 @@ static func crate(kit: BuildingKit, base: Vector3, size: float, wood: Color, tri
 		for z: float in [-1.0, 1.0]:
 			kit.block(Vector3(x * size / 2.0, 0, z * size / 2.0), Vector3(0.1, size, 0.1), trim)
 	kit.frame = Transform3D.IDENTITY
+	kit.end()
 
 
 ## A barrel: a staved cylinder with dark hoops.
 static func barrel(kit: BuildingKit, base: Vector3, radius: float, height: float, wood: Color) -> void:
+	kit.begin("barrel")
 	kit.frame = Transform3D(Basis(), base)
 	kit.cylinder(Vector3.ZERO, radius * 0.88, height * 0.5, wood, 10, radius, true)
 	kit.cylinder(Vector3(0, height * 0.5, 0), radius, height * 0.5, wood, 10, radius * 0.88)
 	for y: float in [height * 0.15, height * 0.5, height * 0.85]:
 		kit.cylinder(Vector3(0, y - 0.04, 0), radius * (0.96 if absf(y - height * 0.5) < 0.01 else 0.92) + 0.02, 0.08, DARK, 10)
 	kit.frame = Transform3D.IDENTITY
+	kit.end()
 
 
 ## An orc's round hut you walk into: a ring of log walls `height` tall round
@@ -1029,6 +1061,7 @@ static func barrel(kit: BuildingKit, base: Vector3, radius: float, height: float
 ## "wall" (logs), "roof" (hides), "trim" (the spike, bone), "cloth" (the
 ## rug). Returns the room: its middle, radius and door.
 static func round_hut(kit: BuildingKit, base: Vector3, radius: float, height: float, look: Dictionary, door: Vector2) -> Dictionary:
+	kit.begin("round_hut")
 	kit.footprint(base, Vector3(radius * 2.0, height, radius * 2.0), 0.0)
 	var wall: Color = look.wall
 	var roof_color: Color = look.roof
@@ -1083,4 +1116,5 @@ static func round_hut(kit: BuildingKit, base: Vector3, radius: float, height: fl
 		kit.block(lamp, Vector3(0.18, 0.3, 0.18), FLAME)
 		kit.light(lamp, WARM, radius * 2.5, 0.7)
 	kit.dust(base + Vector3.UP * (height / 2.0 + 0.5), Vector3(radius * 1.4, height + 1.0, radius * 1.4))
+	kit.end()
 	return { "center": base, "radius": radius, "door": door }

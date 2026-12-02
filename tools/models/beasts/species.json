@@ -1,0 +1,40 @@
+{
+	"wolf": {
+		"legs": 1.0,
+		"length": 1.0,
+		"width": 1.0,
+		"head": 1.0
+	},
+	"boar": {
+		"legs": 0.7,
+		"length": 0.95,
+		"width": 1.3,
+		"head": 1.15
+	},
+	"bear": {
+		"legs": 0.95,
+		"length": 1.15,
+		"width": 1.45,
+		"head": 1.2
+	},
+	"tiger": {
+		"legs": 0.95,
+		"length": 1.18,
+		"width": 1.08,
+		"head": 1.05
+	},
+	"thunder_lizard": {
+		"note": "Low-slung and long, its tail three bones (LIZARD_BONES).",
+		"legs": 0.55,
+		"length": 1.3,
+		"width": 1.15,
+		"head": 1.1
+	},
+	"sheep": {
+		"note": "The sheep a creature becomes under the Magus's Beastshape: a round fleece on thin dark legs, a dark face and drooping ears.",
+		"legs": 0.72,
+		"length": 0.85,
+		"width": 1.15,
+		"head": 0.9
+	}
+}

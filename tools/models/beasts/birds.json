@@ -1,0 +1,59 @@
+{
+	"tallbird": {
+		"note": "A tall flightless strider: long legs, long neck, stubby wings, a crest.",
+		"hip": 0.62,
+		"length": 0.5,
+		"girth": 0.2,
+		"upright": 0.08,
+		"neck": [0.08, 0.36],
+		"head": 0.08,
+		"beak": 0.15,
+		"hook": 0.0,
+		"wing": 0.28,
+		"tail": 0.14,
+		"leg": 0.03
+	},
+	"swoop": {
+		"note": "A big hunting bird walking the plains: hooked beak, long wings, a ruff.",
+		"hip": 0.3,
+		"length": 0.52,
+		"girth": 0.17,
+		"upright": 0.1,
+		"neck": [0.1, 0.12],
+		"head": 0.09,
+		"beak": 0.09,
+		"hook": 0.05,
+		"wing": 0.6,
+		"tail": 0.26,
+		"leg": 0.03
+	},
+	"owl": {
+		"note": "An owl, standing upright: a round body, a big flat-faced head with ear tufts and great eyes, a short hooked beak.",
+		"hip": 0.22,
+		"length": 0.2,
+		"girth": 0.19,
+		"upright": 0.42,
+		"neck": [0.02, 0.06],
+		"head": 0.14,
+		"beak": 0.04,
+		"hook": 0.03,
+		"wing": 0.4,
+		"tail": 0.12,
+		"leg": 0.03
+	},
+	"raptor": {
+		"note": "A raptor on the same rig (`arms`): a level body, a long stiff tail, a toothed snout for the beak, small clawed arms on the wing bones, a quill crest, stripes down its back and a sickle claw on each foot (raptor_body).",
+		"hip": 0.52,
+		"length": 0.72,
+		"girth": 0.19,
+		"upright": 0.04,
+		"neck": [0.2, 0.12],
+		"head": 0.11,
+		"beak": 0.17,
+		"hook": 0.0,
+		"wing": 0.2,
+		"tail": 0.85,
+		"leg": 0.045,
+		"arms": true
+	}
+}

@@ -19,6 +19,7 @@ func _ready() -> void:
 		return
 	_watched = { CreatureLooks.DIR: _creature_saved, CharacterLooks.DIR: _looks_saved, ZoneLayouts.DIR: _zone_saved, "res://data/": _data_saved }
 	_scan(true)
+	_scan_edits(true)
 
 
 func _process(delta: float) -> void:
@@ -27,6 +28,60 @@ func _process(delta: float) -> void:
 		return
 	_wait = CHECK_EVERY
 	_scan(false)
+	_scan_edits(false)
+
+
+## Zone edits' files (ZoneEdits.EDITS_DIR/<zone>/: heights, caves, rocks,
+## additions, cuts, buildings), by path: when last changed, and what they
+## held (Blender writes every file on each save, changed or not).
+var _edit_times := {}
+var _edit_hashes := {}
+## Zones whose edits changed, by key, rebuilt once a check finds their
+## files no longer changing (Blender writes them one after another).
+var _edits_pending := {}
+
+
+func _scan_edits(first: bool) -> void:
+	var root := ZoneEdits.EDITS_DIR
+	if not DirAccess.dir_exists_absolute(root):
+		return
+	var changed := {}
+	for key in DirAccess.get_directories_at(root):
+		var dir := root.path_join(key)
+		for file in DirAccess.get_files_at(dir):
+			if not (file.ends_with(".json") or file.ends_with(".bin")):
+				continue
+			var path := dir.path_join(file)
+			var time := FileAccess.get_modified_time(path)
+			if _edit_times.get(path, -1) == time:
+				continue
+			_edit_times[path] = time
+			var digest := FileAccess.get_md5(path)
+			if not first and _edit_hashes.get(path, "") != digest:
+				changed[key] = true
+			_edit_hashes[path] = digest
+	for key: String in _edits_pending.keys():
+		if not changed.has(key):
+			_edits_pending.erase(key)
+			_zone_edits_saved(key)
+	for key: String in changed:
+		_edits_pending[key] = true
+
+
+## A zone's hand edits saved (from Blender): the zone is built again in place
+## with them (ZoneEdits.load_for reads its files afresh each time).
+func _zone_edits_saved(key: String) -> void:
+	var world := World.current
+	if not world:
+		return
+	for zone in world.zones:
+		if ZoneEdits.key_for(zone.zone_name) == key:
+			Chat.system("Rebuilding %s with its edits..." % zone.zone_name)
+			var started := Time.get_ticks_msec()
+			var fresh := world.rebuild_zone(zone)
+			if fresh:
+				Chat.system("Rebuilt %s with its edits (%.1f s)." % [fresh.zone_name, (Time.get_ticks_msec() - started) / 1000.0])
+			return
 
 
 func _scan(first: bool) -> void:

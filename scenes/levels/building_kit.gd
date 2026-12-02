@@ -6,12 +6,25 @@ extends RefCounted
 ## color with a painted texture (Props.use_texture) is drawn with it.
 ## Shapes are placed in `frame`, which the Buildings helpers set to each
 ## building's base and facing; finish() adds it all to the parent.
+## Each building is a piece of its own (begin() ... end(), which the Buildings
+## helpers call), kept apart by colour, so the hand edits (ZoneEdits.buildings,
+## made in Blender) can draw one from its saved mesh, or leave it out, and the
+## zone can export each one. A piece's id is the kit's key (its parent's path
+## in the zone and its name) and its place in the kit's order. What's drawn
+## outside any building (furniture, fences) is loose: never edited.
 
 var frame := Transform3D.IDENTITY
 var _parent: Node3D
 var _name: String
-## color -> Surface
-var _surfaces := {}
+## The buildings: { kind, surfaces: { color: Surface }, shapes: [CollisionShape3D] }.
+var _pieces: Array[Dictionary] = []
+## What's drawn outside any building, as a piece.
+var _loose := { "kind": "", "surfaces": {}, "shapes": [] }
+## Pieces being drawn (begin() inside a building stays in it; loose() puts
+## what follows outside any), innermost last; -1 is loose.
+var _stack: Array[int] = []
+## The colours in the order first drawn (the merged mesh's surfaces).
+var _colors := {}
 
 
 ## One color's triangles.
@@ -62,6 +75,42 @@ func _init(parent: Node3D, node_name: String) -> void:
 	_name = node_name
 
 
+## Starts a building of `kind` (house, chapel, tower...): what's drawn until
+## its end() is its own piece. Inside another building (a tower's
+## battlements) or loose() (a room's furniture), it stays in that one.
+func begin(kind: String) -> void:
+	if _stack.is_empty():
+		_pieces.append({ "kind": kind, "surfaces": {}, "shapes": [] })
+		_stack.append(_pieces.size() - 1)
+	else:
+		_stack.append(_stack.back())
+
+
+## What follows, to its end(), is loose: kept from code whatever the edits
+## (a room's furniture).
+func loose() -> void:
+	_stack.append(-1)
+
+
+## Ends the last begin() or loose().
+func end() -> void:
+	if not _stack.is_empty():
+		_stack.pop_back()
+
+
+## The piece being drawn.
+func _piece() -> Dictionary:
+	if _stack.is_empty() or _stack.back() < 0:
+		return _loose
+	return _pieces[_stack.back()]
+
+
+## A collision shape, counted to the piece being drawn.
+func _add_shape(collision: CollisionShape3D) -> void:
+	_body.add_child(collision)
+	(_piece().shapes as Array).append(collision)
+
+
 ## A box by its center, in `frame`, turned by `turn`; `solid` gives it a
 ## collision box too.
 func box(center: Vector3, size: Vector3, color: Color, turn := Basis(), solid := false) -> void:
@@ -91,7 +140,7 @@ func box(center: Vector3, size: Vector3, color: Color, turn := Basis(), solid :=
 		var collision := CollisionShape3D.new()
 		collision.shape = shape
 		collision.transform = Transform3D(basis.orthonormalized(), at)
-		_body.add_child(collision)
+		_add_shape(collision)
 
 
 ## Collision only: a box by its center, in `frame` (furniture drawn from
@@ -102,7 +151,7 @@ func collider(center: Vector3, size: Vector3, turn := Basis()) -> void:
 	var collision := CollisionShape3D.new()
 	collision.shape = shape
 	collision.transform = Transform3D((frame.basis * turn).orthonormalized(), frame * center)
-	_body.add_child(collision)
+	_add_shape(collision)
 
 
 ## A box standing on `base` (the middle of its bottom), as Props.box.
@@ -157,7 +206,7 @@ func wedge(base: Vector3, width: float, height: float, depth: float, color: Colo
 		shape.points = points
 		var collision := CollisionShape3D.new()
 		collision.shape = shape
-		_body.add_child(collision)
+		_add_shape(collision)
 
 
 ## A warm light (a lantern, candles, a room's glow), in `frame`, flickering
@@ -196,7 +245,7 @@ func cylinder(base: Vector3, radius: float, height: float, color: Color, sides :
 		var collision := CollisionShape3D.new()
 		collision.shape = shape
 		collision.position = frame * (base + Vector3.UP * height / 2.0)
-		_body.add_child(collision)
+		_add_shape(collision)
 
 
 func _quad(color: Color, corners: Array, normal: Vector3) -> void:
@@ -206,28 +255,71 @@ func _quad(color: Color, corners: Array, normal: Vector3) -> void:
 
 ## A triangle facing `normal` (wound so its front faces that way).
 func _tri(color: Color, a: Vector3, b: Vector3, c: Vector3, normal: Vector3) -> void:
-	if not _surfaces.has(color):
-		_surfaces[color] = Surface.new()
+	var surfaces: Dictionary = _piece().surfaces
+	if not surfaces.has(color):
+		surfaces[color] = Surface.new()
+		_colors[color] = true
 	# Godot's front faces are clockwise seen from the front: (c - a) x (b - a)
 	# points out of them.
 	if (c - a).cross(b - a).dot(normal) < 0.0:
 		var swap := b
 		b = c
 		c = swap
-	(_surfaces[color] as Surface).add(a, b, c, normal)
+	(surfaces[color] as Surface).add(a, b, c, normal)
 
 
-## Adds the merged meshes and the collision to the parent.
+## Adds the merged meshes and the collision to the parent. Buildings the hand
+## edits changed are drawn from their saved meshes (draw_saved) and deleted
+## ones left out; their rooms' lights, fires, dust and footprints stay.
 func finish() -> Node3D:
 	var root := Node3D.new()
 	root.name = _name
+	var zone: Node = _parent
+	while zone and not zone is Zone:
+		zone = zone.get_parent()
+	# Each building's id, its edit (if any), and the zone told of it for
+	# exporting (the code's mesh, whatever the edits).
+	var edits: ZoneEdits = null
+	var key := _name
+	if zone:
+		edits = (zone as Zone)._edits
+		key = (zone as Zone).kit_key(_parent, _name)
+	var kept: Array[Dictionary] = [_loose]
+	for i in _pieces.size():
+		var piece := _pieces[i]
+		var id := "%s:%d" % [key, i]
+		piece.id = id
+		if zone:
+			var surfaces := {}
+			for color: Color in piece.surfaces:
+				surfaces[color] = (piece.surfaces[color] as Surface).points
+			(zone as Zone).buildings.append({ "id": id, "kind": piece.kind, "surfaces": surfaces })
+		var edit: Dictionary = edits.buildings.get(id, {}) if edits != null else {}
+		if edit.is_empty():
+			kept.append(piece)
+			continue
+		# Edited or deleted: the code's collision goes, and an edited one is
+		# drawn from its saved mesh with collision from its faces.
+		for shape: CollisionShape3D in piece.shapes:
+			_body.remove_child(shape)
+			shape.free()
+		if not edit.get("deleted", false):
+			draw_saved(root, _body, "Edited " + id, edit.surfaces)
 	var mesh := ArrayMesh.new()
-	for color: Color in _surfaces:
+	for color: Color in _colors:
+		var points := PackedVector3Array()
+		var normals := PackedVector3Array()
+		for piece in kept:
+			var surface: Surface = piece.surfaces.get(color)
+			if surface != null:
+				points.append_array(surface.points)
+				normals.append_array(surface.normals)
+		if points.is_empty():
+			continue
 		var arrays := []
 		arrays.resize(Mesh.ARRAY_MAX)
-		var surface: Surface = _surfaces[color]
-		arrays[Mesh.ARRAY_VERTEX] = surface.points
-		arrays[Mesh.ARRAY_NORMAL] = surface.normals
+		arrays[Mesh.ARRAY_VERTEX] = points
+		arrays[Mesh.ARRAY_NORMAL] = normals
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		mesh.surface_set_material(mesh.get_surface_count() - 1, Props.material(color))
 	var view := MeshInstance3D.new()
@@ -239,9 +331,6 @@ func finish() -> Node3D:
 	if _body.get_child_count() > 0:
 		root.add_child(_body)
 	# The zone this is in keeps the ground under the buildings clear.
-	var zone: Node = _parent
-	while zone and not zone is Zone:
-		zone = zone.get_parent()
 	if zone:
 		for square in footprints:
 			(zone as Zone).clear_ground(square)
@@ -266,3 +355,58 @@ func finish() -> Node3D:
 		Fire.make(root, made[0], made[1], made[3], made[4], made[2])
 	_parent.add_child(root)
 	return root
+
+
+## A building as saved by the hand edits (`surfaces`: [{ color, texture,
+## faces }], world yards), drawn under `parent` as `node_name`, each colour
+## with its material, and its faces' collision added to `body` (before the
+## body joins the world, or it's rebuilt).
+static func draw_saved(parent: Node3D, body: StaticBody3D, node_name: String, surfaces: Array) -> void:
+	var mesh := ArrayMesh.new()
+	var all := PackedVector3Array()
+	for saved: Dictionary in surfaces:
+		var faces: PackedVector3Array = saved.faces
+		if faces.size() < 3:
+			continue
+		var tool := SurfaceTool.new()
+		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		tool.set_smooth_group(-1)
+		for point in faces:
+			tool.add_vertex(point)
+		tool.generate_normals()
+		tool.set_material(saved_material(saved.color, str(saved.get("texture", ""))))
+		tool.commit(mesh)
+		all.append_array(faces)
+	if all.is_empty():
+		return
+	var view := MeshInstance3D.new()
+	view.name = node_name
+	view.mesh = mesh
+	parent.add_child(view)
+	var shape := ConcavePolygonShape3D.new()
+	shape.set_faces(all)
+	shape.backface_collision = true
+	var collision := CollisionShape3D.new()
+	collision.shape = shape
+	body.add_child(collision)
+
+
+## The material of a saved colour: Props.material's, matched to a painted
+## texture's colour within a hair (saved floats may lose a last bit), or
+## given its saved texture where the colour's new.
+static func saved_material(color: Color, texture: String) -> Material:
+	if not Props._textured.has(color):
+		for known: Color in Props._textured:
+			if absf(known.r - color.r) + absf(known.g - color.g) + absf(known.b - color.b) + absf(known.a - color.a) < 0.0005:
+				return Props.material(known)
+		if texture != "":
+			for known: Color in Props._textured:
+				if Props._textured[known][0] == texture:
+					Props.use_texture(color, texture, Props._textured[known][1])
+					break
+	return Props.material(color)
+
+
+## The painted texture a colour is drawn with ("" for none).
+static func texture_of(color: Color) -> String:
+	return str(Props._textured[color][0]) if Props._textured.has(color) else ""

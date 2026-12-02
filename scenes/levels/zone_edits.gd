@@ -15,7 +15,11 @@ extends RefCounted
 ##   - cuts.json: closed shapes the ground is cut away inside;
 ##   - rocks.json: the rocks round each cave's mouth moved, turned, scaled
 ##     or taken away, by their id (Zone._frame_mouth: the cave's key and the
-##     rock's place in the order they're made).
+##     rock's place in the order they're made);
+##   - buildings.json: buildings (BuildingKit pieces) changed or deleted, by
+##     their id (the kit's key and the building's place in its order), each
+##     changed one its whole mesh per colour in world yards; and copies of
+##     buildings added (Shift+D in Blender).
 ## Zone borders stay as built (the Blender side keeps their height edits at
 ## nothing), so neighbouring zones still meet exactly.
 
@@ -41,6 +45,11 @@ var cave_offsets := {}
 ## or from older saves offset: Vector3 and basis: Basis (turned and scaled
 ## about its middle) }.
 var rocks := {}
+## By building id: { deleted } or { surfaces: [{ color, texture, faces
+## (world yards) }] } (BuildingKit.finish draws them).
+var buildings := {}
+## Copies of buildings: { id (the one copied), kind, surfaces }.
+var added_buildings: Array = []
 ## Added pieces and cut shapes: { name, material, faces: PackedVector3Array }.
 var additions: Array = []
 var cuts: Array = []
@@ -96,6 +105,18 @@ static func load_for(zone_name: String) -> ZoneEdits:
 				for i in range(0, flat.size() - 2, 3):
 					faces.append(Vector3(flat[i], flat[i + 1], flat[i + 2]))
 				edits.rocks[id]["faces"] = faces
+	var building_edits = _read_json(dir.path_join("buildings.json"))
+	if building_edits is Dictionary:
+		var edited: Dictionary = building_edits.get("edited", {})
+		for id: String in edited:
+			var edit: Dictionary = edited[id]
+			if edit.get("deleted", false):
+				edits.buildings[id] = { "deleted": true }
+			elif edit.has("surfaces"):
+				edits.buildings[id] = { "surfaces": _read_surfaces(edit.surfaces) }
+		for added: Dictionary in building_edits.get("added", []):
+			edits.added_buildings.append({ "id": str(added.get("id", "")), "kind": str(added.get("kind", "")),
+				"surfaces": _read_surfaces(added.get("surfaces", [])) })
 	edits.additions = _read_pieces(dir.path_join("additions.json"))
 	edits.cuts = _read_pieces(dir.path_join("cuts.json"))
 	for cut: Dictionary in edits.cuts:
@@ -111,6 +132,20 @@ static func _read_json(path: String) -> Variant:
 	if not FileAccess.file_exists(path):
 		return null
 	return JSON.parse_string(FileAccess.get_file_as_string(path))
+
+
+## A saved building's surfaces: [{ color: Color, texture, faces }].
+static func _read_surfaces(saved: Array) -> Array:
+	var surfaces: Array = []
+	for surface: Dictionary in saved:
+		var c: Array = surface.get("color", [0.5, 0.5, 0.5, 1.0])
+		var flat: Array = surface.get("faces", [])
+		var faces := PackedVector3Array()
+		for i in range(0, flat.size() - 8, 9):
+			for j in 3:
+				faces.append(Vector3(flat[i + j * 3], flat[i + j * 3 + 1], flat[i + j * 3 + 2]))
+		surfaces.append({ "color": Color(c[0], c[1], c[2], c[3] if c.size() > 3 else 1.0), "texture": str(surface.get("texture", "")), "faces": faces })
+	return surfaces
 
 
 static func _read_pieces(path: String) -> Array:
@@ -254,6 +289,24 @@ static func export(zone: Zone) -> String:
 	var rock_file := FileAccess.open(out.path_join("rocks.json"), FileAccess.WRITE)
 	rock_file.store_string(JSON.stringify(rocks))
 	rock_file.close()
+	# The buildings as the code makes them: each one's colours (exact, with
+	# their painted texture) and triangles in world yards.
+	var buildings: Array = []
+	for building: Dictionary in zone.buildings:
+		var surfaces: Array = []
+		for color: Color in building.surfaces:
+			var points: PackedVector3Array = building.surfaces[color]
+			var flat: Array = []
+			flat.resize(points.size() * 3)
+			for i in points.size():
+				flat[i * 3] = snappedf(points[i].x, 0.00001)
+				flat[i * 3 + 1] = snappedf(points[i].y, 0.00001)
+				flat[i * 3 + 2] = snappedf(points[i].z, 0.00001)
+			surfaces.append({ "color": [color.r, color.g, color.b, color.a], "texture": BuildingKit.texture_of(color), "triangles": flat })
+		buildings.append({ "id": building.id, "kind": building.kind, "surfaces": surfaces })
+	var building_file := FileAccess.open(out.path_join("buildings.json"), FileAccess.WRITE)
+	building_file.store_string(JSON.stringify(buildings))
+	building_file.close()
 	var meta := {
 		"zone": zone.zone_name, "key": key, "origin": [origin.x, origin.y], "step": step,
 		"columns": columns, "rows": columns, "edits": ProjectSettings.globalize_path(EDITS_DIR.path_join(key)),

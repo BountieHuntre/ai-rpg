@@ -141,6 +141,8 @@ var _confirm: ColorRect
 const SPAWN_RANKS := ["Normal", "Elite", "Boss"]
 var _spawn_level := 0
 var _spawn_rank := 0
+## The Developer tab's "Edit Model in Blender" choice.
+var _edit_model := 0
 const ERROR_COLOR := Color(1, 0.6, 0.4)
 const TAB_SELECTED := Color(1, 0.85, 0.3)
 static var TAB_WIDTH := 58.0
@@ -559,6 +561,7 @@ func _build_developer(content: VBoxContainer) -> void:
 		grid.add_child(button)
 	content.add_child(grid)
 	content.add_child(_spawn_row(console))
+	content.add_child(_model_row(console))
 	_profession_rows(content, console)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", roundi(3 * _ui_scale))
@@ -627,6 +630,30 @@ func _spawn_row(console: DevConsole) -> HBoxContainer:
 	row.add_child(rank)
 	row.add_child(_button("Spawn", func() -> void:
 		_show_result(console.run("spawn %d %s" % [int(level.value), SPAWN_RANKS[_spawn_rank].to_lower()]))))
+	return row
+
+
+## "Edit Model in Blender": a character or creature model, and a button that
+## runs the console's "editmodel" (Blender with the AI RPG panel).
+func _model_row(console: DevConsole) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", roundi(3 * _ui_scale))
+	var label := _label("Edit Model in Blender", TEXT)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(label)
+	var pick := OptionButton.new()
+	pick.custom_minimum_size.x = 70 * _ui_scale
+	pick.add_theme_font_size_override("font_size", roundi(FONT_SIZE * _ui_scale))
+	pick.get_popup().add_theme_font_size_override("font_size", roundi(FONT_SIZE * _ui_scale))
+	var models := DevConsole.model_names()
+	for model: String in models:
+		pick.add_item(model.replace("_", " ").capitalize())
+	pick.select(clampi(_edit_model, 0, models.size() - 1))
+	pick.item_selected.connect(func(index: int) -> void: _edit_model = index)
+	row.add_child(pick)
+	row.add_child(_button("Open", func() -> void:
+		if not models.is_empty():
+			_show_result(console.run("editmodel " + models[clampi(_edit_model, 0, models.size() - 1)]))))
 	return row
 
 

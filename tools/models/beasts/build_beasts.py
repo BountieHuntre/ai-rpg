@@ -33,19 +33,17 @@ import build_human as bh  # noqa: E402
 ROOT = bh.ROOT
 FPS = 30
 
+
+def _load_shapes(file):
+	"""A table of shape numbers beside this script, as JSON (the Blender
+	panel's sliders edit them). An entry's "note" says what it is."""
+	import json
+	with open(os.path.join(HERE, file), encoding="utf-8") as f:
+		return json.load(f)
+
 # Shape of each species, from the wolf's: legs (heights below the body),
 # length (along the body), width, and the head's size.
-SPECIES = {
-	"wolf": {"legs": 1.0, "length": 1.0, "width": 1.0, "head": 1.0},
-	"boar": {"legs": 0.7, "length": 0.95, "width": 1.3, "head": 1.15},
-	"bear": {"legs": 0.95, "length": 1.15, "width": 1.45, "head": 1.2},
-	"tiger": {"legs": 0.95, "length": 1.18, "width": 1.08, "head": 1.05},
-	# Low-slung and long, its tail three bones (LIZARD_BONES).
-	"thunder_lizard": {"legs": 0.55, "length": 1.3, "width": 1.15, "head": 1.1},
-	# The sheep a creature becomes under the Magus's Beastshape: a round
-	# fleece on thin dark legs, a dark face and drooping ears.
-	"sheep": {"legs": 0.72, "length": 0.85, "width": 1.15, "head": 0.9},
-}
+SPECIES = _load_shapes("species.json")
 SHAPE = SPECIES["wolf"]
 BODY_Z = 0.62
 
@@ -160,23 +158,7 @@ CRAB_BONES = [
 # fanned tail, and wings folded back along the body (spread about Z, raised
 # about X). Each species is the same rig with its own proportions: hip height,
 # body length and girth, how upright it stands, neck, head, beak and wing.
-BIRDS = {
-	# A tall flightless strider: long legs, long neck, stubby wings, a crest.
-	"tallbird": {"hip": 0.62, "length": 0.5, "girth": 0.2, "upright": 0.08, "neck": (0.08, 0.36), "head": 0.08,
-				 "beak": 0.15, "hook": 0.0, "wing": 0.28, "tail": 0.14, "leg": 0.03},
-	# A big hunting bird walking the plains: hooked beak, long wings, a ruff.
-	"swoop": {"hip": 0.3, "length": 0.52, "girth": 0.17, "upright": 0.1, "neck": (0.1, 0.12), "head": 0.09,
-			  "beak": 0.09, "hook": 0.05, "wing": 0.6, "tail": 0.26, "leg": 0.03},
-	# An owl, standing upright: a round body, a big flat-faced head with ear
-	# tufts and great eyes, a short hooked beak.
-	"owl": {"hip": 0.22, "length": 0.2, "girth": 0.19, "upright": 0.42, "neck": (0.02, 0.06), "head": 0.14,
-			"beak": 0.04, "hook": 0.03, "wing": 0.4, "tail": 0.12, "leg": 0.03},
-	# A raptor on the same rig (`arms`): a level body, a long stiff tail, a
-	# toothed snout for the beak, small clawed arms on the wing bones, a quill
-	# crest, stripes down its back and a sickle claw on each foot (raptor_body).
-	"raptor": {"hip": 0.52, "length": 0.72, "girth": 0.19, "upright": 0.04, "neck": (0.2, 0.12), "head": 0.11,
-			   "beak": 0.17, "hook": 0.0, "wing": 0.2, "tail": 0.85, "leg": 0.045, "arms": True},
-}
+BIRDS = _load_shapes("birds.json")
 
 
 # The bat: a small furry body hovering at BAT_HOVER, big ears, and membrane
@@ -980,50 +962,70 @@ def bird_animations(species):
 
 def build(species, bones, parts_fn, anims):
 	out = os.path.join(ROOT, "assets", "models", species, species + ".glb")
-	bpy.ops.wm.read_factory_settings(use_empty=True)
+	bh._clear_scene()
 	bpy.context.scene.render.fps = FPS
 	bh.BONES = bones
 	arm = bh.build_armature()
 	material = bpy.data.materials.new("Character")
-	part = parts_fn()
-	part.build(arm, material)
+	# A beast shaped by hand (tools/models/hand_made.json): its meshes from
+	# art/models/<species>.blend on the armature built here.
+	if species in bh.hand_made() and os.path.exists(bh.hand_file(species)):
+		for obj in bh.load_meshes(bh.hand_file(species)):
+			bh._bind(obj, arm, material)
+	else:
+		part = parts_fn()
+		part.build(arm, material)
+		print(species, "triangles:", sum(len(f) - 2 for f in part.faces))
 	bh.key_animations(arm, anims)
-	os.makedirs(os.path.dirname(out), exist_ok=True)
-	bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, species + ".blend"))
-	bpy.ops.export_scene.gltf(
-		filepath=out, export_format="GLB", export_animations=True, export_animation_mode="ACTIONS",
-		export_skins=True, export_morph=False, export_yup=True, export_apply=False,
-		export_optimize_animation_size=False,
-	)
-	print(species, "triangles:", sum(len(f) - 2 for f in part.faces))
-	print("wrote", out)
+	bh.export(species, HERE)
+
+
+# The beasts with no shape numbers of their own (built on the wolf's).
+OTHER_BEASTS = ["spider", "scorpion", "crab", "bat"]
+
+
+def all_species():
+	"""Every beast, in the order they're built."""
+	return list(SPECIES) + OTHER_BEASTS + list(BIRDS)
+
+
+def build_one(species, shape=None):
+	"""Builds one beast and exports it: its numbers from species.json or
+	birds.json, or `shape` in their place (the panel's sliders)."""
+	global SHAPE
+	# Beasts aren't reshaped by the humanoid races: the species shape instead.
+	human_place = bh.place
+	bh.place = lambda v, group: beast_point(v)
+	try:
+		if species in SPECIES:
+			SHAPE = shape if shape is not None else SPECIES[species]
+			if species == "thunder_lizard":
+				build(species, LIZARD_BONES, lambda: quad_body(species), lizard_animations())
+			else:
+				build(species, QUAD_BONES, lambda: quad_body(species), quad_animations())
+			return
+		SHAPE = {"legs": 1.0, "length": 1.0, "width": 1.0, "head": 1.0}
+		others = {"spider": (SPIDER_BONES, spider_body, spider_animations),
+				  "scorpion": (SCORPION_BONES, scorpion_body, lambda: arthropod_animations("scorpion")),
+				  "crab": (CRAB_BONES, crab_body, lambda: arthropod_animations("crab")),
+				  "bat": (BAT_BONES, bat_body, bat_animations)}
+		if species in others:
+			bones, body, anims = others[species]
+			build(species, bones, body, anims())
+		elif species in BIRDS:
+			if shape is not None:
+				BIRDS[species] = shape
+			build(species, bird_bones(BIRDS[species]), lambda: bird_body(species), bird_animations(species))
+	finally:
+		bh.place = human_place
 
 
 def main():
 	"""Builds every beast, or those named after `--` (`-- tiger crab`)."""
-	global SHAPE
 	only = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-	# Beasts aren't reshaped by the humanoid races: the species shape instead.
-	bh.place = lambda v, group: beast_point(v)
-	for species, shape in SPECIES.items():
-		if only and species not in only:
-			continue
-		SHAPE = shape
-		if species == "thunder_lizard":
-			build(species, LIZARD_BONES, lambda: quad_body(species), lizard_animations())
-		else:
-			build(species, QUAD_BONES, lambda: quad_body(species), quad_animations())
-	SHAPE = {"legs": 1.0, "length": 1.0, "width": 1.0, "head": 1.0}
-	for species, bones, body, anims in (("spider", SPIDER_BONES, spider_body, spider_animations),
-										("scorpion", SCORPION_BONES, scorpion_body, lambda: arthropod_animations("scorpion")),
-										("crab", CRAB_BONES, crab_body, lambda: arthropod_animations("crab"))):
+	for species in all_species():
 		if not only or species in only:
-			build(species, bones, body, anims())
-	if not only or "bat" in only:
-		build("bat", BAT_BONES, bat_body, bat_animations())
-	for species in BIRDS:
-		if not only or species in only:
-			build(species, bird_bones(BIRDS[species]), lambda: bird_body(species), bird_animations(species))
+			build_one(species)
 
 
 if __name__ == "__main__":

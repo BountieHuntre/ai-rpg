@@ -49,11 +49,11 @@ There is one `CreatureLook` per creature, named by its classic entry and its nam
   - `name_colors`: words in item names that set a colour;
   - gems by quality, and the smallclothes, trim, wood, steel, strap and parchment colours;
   - `trades`: what each trade's NPCs wear (`TradeOutfit`):
-    - the chest from a palette or from colours of its own, darkened if set;
-    - its patterns, one picked;
-    - whether the legs and their pattern match the chest.
+	- the chest from a palette or from colours of its own, darkened if set;
+	- its patterns, one picked;
+	- whether the legs and their pattern match the chest.
 
-    A trade with no entry wears the everyday outfit.
+	A trade with no entry wears the everyday outfit.
 
 The model parts (hair styles, beards, helms, shoulder pieces) are named in `scenes/characters/humanoid_model.gd`, as they belong to the model files.
 

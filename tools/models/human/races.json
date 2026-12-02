@@ -1,0 +1,208 @@
+{
+	"human": {
+		"legs": 1.0,
+		"torso": 1.0,
+		"width": 1.0,
+		"head": 1.0,
+		"hands": 1.0,
+		"props": 1.0
+	},
+	"dwarf": {
+		"legs": 0.62,
+		"torso": 0.88,
+		"width": 1.28,
+		"head": 1.12,
+		"hands": 1.12,
+		"props": 0.9
+	},
+	"gnome": {
+		"legs": 0.5,
+		"torso": 0.58,
+		"width": 0.8,
+		"head": 1.35,
+		"hands": 1.1,
+		"props": 0.62
+	},
+	"orc": {
+		"note": "Tusks, a heavy jaw and brow, short ears; war paint.",
+		"legs": 0.96,
+		"torso": 1.02,
+		"width": 1.2,
+		"head": 1.0,
+		"hands": 1.22,
+		"props": 1.05,
+		"limbs": 1.15,
+		"features": ["jaw", "brow", "ears_short"],
+		"variants": [
+			["tusks"],
+			["tusks_large"],
+			["tusks_broken"]
+		],
+		"marks": [
+			["stripes"],
+			["eyes", "chin"],
+			["stripes", "chest"]
+		]
+	},
+	"wood_elf": {
+		"legs": 1.14,
+		"torso": 1.08,
+		"width": 0.97,
+		"head": 0.97,
+		"hands": 1.0,
+		"props": 1.05,
+		"limbs": 0.93,
+		"features": ["brow_tufts"],
+		"variants": [
+			["ears_long"],
+			["ears_swept"],
+			["ears_tall"]
+		],
+		"marks": [
+			["dots"],
+			["cheeks"],
+			["dots", "cheeks", "brow_rune"]
+		]
+	},
+	"undead": {
+		"legs": 0.98,
+		"torso": 0.96,
+		"width": 0.9,
+		"head": 0.97,
+		"hands": 1.0,
+		"props": 1.0,
+		"limbs": 0.72,
+		"features": ["brow", "ribs"],
+		"variants": [
+			["bare_jaw"],
+			["whole_jaw"],
+			["fanged_jaw"]
+		],
+		"marks": [
+			["scar"],
+			["stitches"],
+			["scar", "chest_stitches"]
+		]
+	},
+	"troll": {
+		"legs": 1.16,
+		"torso": 1.06,
+		"width": 1.02,
+		"head": 1.05,
+		"hands": 1.2,
+		"props": 1.08,
+		"limbs": 0.95,
+		"features": ["jaw", "long_nose", "ears_wide"],
+		"variants": [
+			["big_tusks"],
+			["tusks_straight"],
+			["tusks_short"]
+		],
+		"marks": [
+			["stripes"],
+			["eyes", "chin"],
+			["stripes", "chest"]
+		]
+	},
+	"hornkin": {
+		"legs": 1.12,
+		"torso": 1.12,
+		"width": 1.42,
+		"head": 1.2,
+		"hands": 1.35,
+		"props": 1.15,
+		"limbs": 1.2,
+		"features": ["snout", "ears_side", "tail"],
+		"variants": [
+			["horns"],
+			["horns_swept"],
+			["horns_short"]
+		],
+		"marks": [
+			["eyes"],
+			["stripes", "chin"],
+			["eyes", "chest"]
+		]
+	},
+	"burrowling": {
+		"note": "Humanoid creatures: the same body and animations with a head and tail of their own (species_parts), and only the parts creatures use.",
+		"legs": 0.5,
+		"torso": 0.6,
+		"width": 0.85,
+		"head": 1.15,
+		"hands": 1.15,
+		"props": 0.7,
+		"species": "burrowling"
+	},
+	"mirefin": {
+		"legs": 0.45,
+		"torso": 0.62,
+		"width": 1.0,
+		"head": 1.45,
+		"hands": 1.1,
+		"props": 0.75,
+		"species": "mirefin"
+	},
+	"ditchjaw": {
+		"legs": 1.04,
+		"torso": 1.0,
+		"width": 1.06,
+		"head": 1.05,
+		"hands": 1.1,
+		"props": 1.05,
+		"species": "ditchjaw"
+	},
+	"tuskfolk": {
+		"legs": 0.78,
+		"torso": 0.92,
+		"width": 1.32,
+		"head": 1.12,
+		"hands": 1.2,
+		"props": 0.95,
+		"limbs": 1.2,
+		"species": "tuskfolk"
+	},
+	"imp": {
+		"legs": 0.52,
+		"torso": 0.5,
+		"width": 0.68,
+		"head": 1.45,
+		"hands": 1.15,
+		"props": 0.6,
+		"limbs": 0.62,
+		"species": "imp"
+	},
+	"harpy": {
+		"note": "A woman's body with wings of feathers down her arms, a bird's scaly shins and talons, and a fan of tail feathers (harpy_parts).",
+		"legs": 1.02,
+		"torso": 0.96,
+		"width": 0.88,
+		"head": 1.0,
+		"hands": 1.05,
+		"props": 0.9,
+		"limbs": 0.72,
+		"species": "harpy",
+		"female": true
+	},
+	"centaur": {
+		"note": "A walking stump: a thick bark body, branch arms with twig fingers, roots for feet, a stump of a head with glowing eyes and a crown of leaves, moss on the shoulders (barkling_parts). A man's body from the waist up on a horse's: his legs are its forelegs, with hooves, and a barrel runs back from his hips to hind legs of their own (CENTAUR_BONES), which follow the forelegs a step behind (centaur_animations), and a tail.",
+		"legs": 1.3,
+		"torso": 1.0,
+		"width": 1.08,
+		"head": 1.0,
+		"hands": 1.1,
+		"props": 1.05,
+		"limbs": 1.15,
+		"species": "centaur"
+	},
+	"barkling": {
+		"legs": 0.62,
+		"torso": 0.92,
+		"width": 1.35,
+		"head": 1.1,
+		"hands": 1.25,
+		"props": 0.9,
+		"limbs": 1.12,
+		"species": "barkling"
+	}
+}
