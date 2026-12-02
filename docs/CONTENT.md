@@ -81,6 +81,48 @@ Saving the file rebuilds the zone in place (`World.rebuild_zone`):
 
 `rebuildzone` (the Developer tab's Rebuild Zone button) does the same after a script change to a zone's builders.
 
+### Placing in the editor
+
+Open a zone's scene (`scenes/levels/<zone>/<zone>.tscn`). The Zone Editor plugin (`addons/zone_editor/`) shows the zone behind its NPCs as the game builds it: ground, water, caves, buildings, trees and rocks. Its layout is drawn on the ground, each kind in its colour with its name:
+
+| Colour | Kind |
+|---|---|
+| white | places |
+| green | woods |
+| brown | hills |
+| yellow | flats (code key in brackets) |
+| tan | roads |
+| light blue | the stream |
+| blue | walled places |
+| red | spawns (creature and count) |
+| orange | chests |
+| cyan | quest objects |
+| violet | spell focuses |
+
+**Moving things:**
+- Click the ground to select the zone, then drag the handles:
+  - a circle's middle moves it, and the point on its rim sizes it;
+  - roads and the stream move a point at a time;
+  - a walled place has its two corners, and its gate's outside and inside.
+- Dragging an entry's handle also shows it in the Inspector, for its other fields (a spawn's creature and count, a flat's height).
+- **Each change saves the layout file at once**, Inspector edits included:
+  - Ctrl+Z undoes it;
+  - a running game rebuilds the zone live;
+  - the preview is baked again a few seconds later, so buildings follow their flats.
+
+**The Zone menu** (in the 3D view's toolbar):
+- **Add at View Centre:** a new place, flat, hill, wood, spawn, chest, spell focus, road or walled place at the ground in the middle of the view. Spawns, chests and focuses copy the one last picked (else the first).
+- **Add Point After Selected:** adds a point to a road or the stream after the point last dragged.
+- **Delete Selected:** deletes the entry last picked. Flats with a code key can't be deleted, only moved. Deleting a spawn renames the ones after it.
+- **Refresh Preview**, **Show Preview** and **Show Names**.
+
+**NPCs** are the scene's own nodes. Move them with Godot's gizmo. The preview has collision, so Snap Object to Floor (Page Down) stands them on the ground or a floor.
+
+**The preview:**
+- It's baked by a headless run of the game (`tools/zones/zone_preview.tscn`, about 20-50 s) into `build/zone_preview/<zone>.scn`, which isn't saved in the scene and isn't in git. The run also bakes the zones joined to that one.
+- It's baked again on opening a zone whose layout, scene or script is newer than its preview.
+- Creatures, clutter, lights and effects aren't in it.
+
 Buildings, fields and props are laid out in the zone's script. Hand-shaped ground and caves are Blender edits (`data/zone_edits/`, `editzone`).
 
 ## Icons: `data/icons.tres`

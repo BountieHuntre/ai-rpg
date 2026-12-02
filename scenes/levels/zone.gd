@@ -1325,10 +1325,13 @@ func _clear_nature_in_caves(skip: Node) -> void:
 		if multimesh == null or multimesh.transform_format != MultiMesh.TRANSFORM_3D:
 			continue
 		var origin := view.global_transform
+		var kept: Array = multimesh.get_meta("transforms", [])
 		for i in multimesh.instance_count:
-			var t := multimesh.get_instance_transform(i)
+			var t: Transform3D = kept[i] if i < kept.size() else multimesh.get_instance_transform(i)
 			if inside.call(origin * t.origin):
 				multimesh.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ZERO), t.origin))
+				if i < kept.size():
+					kept[i] = Transform3D(Basis().scaled(Vector3.ZERO), t.origin)
 	for node: Node in find_children("*", "CollisionShape3D", true, false):
 		var shape := node as CollisionShape3D
 		if skip.is_ancestor_of(shape) or not shape.get_parent() is StaticBody3D:

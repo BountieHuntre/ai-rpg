@@ -1245,6 +1245,12 @@ static func card_mesh(width: float, height: float, planes := 3) -> ArrayMesh:
 
 ## Many copies of a mesh as MultiMeshes in square chunks `chunk` yards
 ## across, drawn to `range_end` yards (0 for always). Returns the chunks.
+## Set by the zone preview bake (tools/zones/zone_preview.gd): scattered
+## copies keep their transforms in the MultiMesh's "transforms" metadata, as
+## a headless run can't read them back from the MultiMesh.
+static var keep_transforms := false
+
+
 static func scatter(parent: Node3D, mesh: Mesh, transforms: Array[Transform3D], chunk := 48.0, range_end := 0.0, shadows := true, material_override: Material = null) -> Array[MultiMeshInstance3D]:
 	var groups := {}
 	for each in transforms:
@@ -1261,6 +1267,8 @@ static func scatter(parent: Node3D, mesh: Mesh, transforms: Array[Transform3D], 
 		multimesh.instance_count = list.size()
 		for i in list.size():
 			multimesh.set_instance_transform(i, list[i])
+		if keep_transforms:
+			multimesh.set_meta("transforms", list.duplicate())
 		var view := MultiMeshInstance3D.new()
 		view.multimesh = multimesh
 		if material_override:

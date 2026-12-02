@@ -107,6 +107,8 @@ static func scatter(parent: Node3D, mesh: Mesh, color: Color, transforms: Array[
 	multimesh.instance_count = transforms.size()
 	for i in transforms.size():
 		multimesh.set_instance_transform(i, transforms[i])
+	if Nature.keep_transforms:
+		multimesh.set_meta("transforms", Array(transforms))
 	var view := MultiMeshInstance3D.new()
 	view.multimesh = multimesh
 	view.material_override = material(color)
