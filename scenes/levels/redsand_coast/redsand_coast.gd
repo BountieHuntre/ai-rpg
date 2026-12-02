@@ -274,17 +274,23 @@ func _build_town() -> void:
 		Buildings.round_hut(kit, _near(t, hut, y), 4.0, 3.2, hut_look, -hut.normalized())
 	# The smithy to the west: a hide roof on posts over a forge and an anvil.
 	Buildings.shed(kit, _near(t, Vector2(-14, -2.5), y), Vector3(8, 3.6, 7), PI / 2, LOG, HIDE)
+	kit.begin("forge", "forge")
 	kit.block(_near(t, Vector2(-16.5, -4), y), Vector3(2.4, 1.8, 2.2), DARK_ROCK, 0.0, true)
 	add_forge(_near(t, Vector2(-16.5, -4), y))
 	kit.block(_near(t, Vector2(-16.5, -4), y + 1.8), Vector3(1.8, 0.12, 1.6), Color(0.55, 0.2, 0.08))
+	kit.end()
+	kit.begin("anvil", "anvil")
 	kit.block(_near(t, Vector2(-12, 0), y), Vector3(0.6, 0.6, 0.45), LOG, 0.0, true)
 	kit.block(_near(t, Vector2(-12, 0), y + 0.6), Vector3(1.1, 0.3, 0.55), IRON)
+	kit.end()
 	# Watchtowers at the pass road and the west road.
 	for tower in [Vector2(34, 2), Vector2(-36, 2)]:
 		Buildings.watchtower(kit, _near(t, tower, y), 7.0, 4.0, LOG, DARK_HIDE, HIDE)
 	# A war drum in the yard.
+	kit.begin("drum", "war_drum")
 	kit.cylinder(_near(t, Vector2(4, -4), y), 1.3, 1.6, DARK_HIDE, 12, -1.0, true)
 	kit.cylinder(_near(t, Vector2(4, -4), y + 1.6), 1.35, 0.15, HIDE, 12)
+	kit.end()
 	kit.finish()
 	# The graveyard by the north wall: cairns and grave markers.
 	for grave in [Vector2(-14, -26), Vector2(-10, -26), Vector2(-6, -26), Vector2(-14, -23), Vector2(-10, -23)]:
@@ -363,9 +369,13 @@ func _build_keep() -> void:
 	for side in [-1, 1]:
 		Buildings.wall(kit, _near(k, Vector2(side * 8, 13), y), Vector3(10, 3.5, 1.2), STONE, DARK_STONE)
 	Buildings.tower(kit, _near(k, Vector2(5, -5), y), Vector3(8, 12, 8), STONE, DARK_STONE)
+	kit.begin("door", "tower_door")
 	kit.block(_near(k, Vector2(5, -0.95), y), Vector3(2, 3, 0.2), LOG)
+	kit.end()
+	kit.begin("flag", "flag")
 	kit.block(_near(k, Vector2(5, -5), y + 12.6), Vector3(0.2, 4, 0.2), LOG)
 	kit.block(_near(k, Vector2(5.8, -5), y + 15.1), Vector3(1.4, 1.0, 0.1), Color(0.2, 0.3, 0.6))
+	kit.end()
 	for crate in [Vector2(-6, 4), Vector2(-5, 5.2), Vector2(-8, -6)]:
 		Buildings.crate(kit, _near(k, crate, y), 1.1, LOG, DARK_HIDE)
 	kit.finish()

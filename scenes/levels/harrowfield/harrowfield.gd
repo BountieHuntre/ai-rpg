@@ -281,8 +281,10 @@ func _build_village() -> void:
 	# and stools, and a fire at its north end.
 	var inn := Buildings.house(kit, _near(v, Vector2(18, -10), y), Vector3(10, 7, 14), 0.0, INN_LOOK, Vector2(-1, 0), 2.0, 2, true, true)
 	Buildings.furnish(kit, inn, "inn", INN_LOOK)
+	kit.begin("sign", "inn_sign")
 	kit.beam(_near(v, Vector2(12.6, -12), y + 3.3), _near(v, Vector2(11.6, -12), y + 3.3), 0.12, DARK_WOOD)
 	kit.block(_near(v, Vector2(11.7, -12), y + 2.3), Vector3(0.1, 0.9, 1.3), WOOD)
+	kit.end()
 	# The chapel north of the green, its door to the green, open inside with
 	# pews up to the altar, where the Templar and Cleric trainers stand; its
 	# tower at the north end, the churchyard to the west.
@@ -328,7 +330,9 @@ func _build_farm() -> void:
 	Buildings.furnish(kit, house, "cottage", COTTAGE_LOOK)
 	Buildings.barn(kit, _near(at, Vector2(8, -2), y), Vector3(7, 5, 10), 0.0, WOOD, DARK_WOOD, DARK_WOOD, -1.0)
 	for bale in [Vector2(3, 5), Vector2(4.5, 5.5), Vector2(3.6, 6.6)]:
+		kit.begin("bale", "bale")
 		kit.cylinder(_near(at, bale, y), 0.7, 0.9, THATCH, 10)
+		kit.end()
 	kit.finish()
 	var patch: Vector2 = FLATS[PATCH][0]
 	var patch_y: float = FLATS[PATCH][2]
@@ -504,6 +508,7 @@ func _build_tower() -> void:
 	var y: float = FLATS[TOWER][2]
 	var kit := BuildingKit.new(tower, "Buildings")
 	var base := _near(at, Vector2.ZERO, y)
+	kit.begin("tower", "tower")
 	kit.cylinder(base, 4.0, 16.0, STONE, 14, -1.0, true)
 	kit.cylinder(base + Vector3(0, -0.2, 0), 4.5, 1.2, DARK_STONE, 14, 4.2)
 	for course in [5.5, 11.0]:
@@ -521,6 +526,7 @@ func _build_tower() -> void:
 	kit.wedge(Vector3.ZERO, 1.8, 0.8, 0.4, DARK_WOOD)
 	kit.wedge(Vector3(0, -0.05, 0.12), 2.4, 1.1, 0.3, DARK_STONE)
 	kit.frame = Transform3D.IDENTITY
+	kit.end()
 	kit.finish()
 	for window in [[Vector2(0, 3.95), 7.0], [Vector2(3.95, 0), 10.0], [Vector2(-3.95, 0), 12.0], [Vector2(0, -3.95), 9.0]]:
 		var spot: Vector2 = window[0]

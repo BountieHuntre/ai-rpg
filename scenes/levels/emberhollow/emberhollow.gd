@@ -213,14 +213,20 @@ func _build_proving_ground() -> void:
 	# The smithy against the east wall: a hide roof on posts over a forge and
 	# an anvil.
 	Buildings.shed(kit, Vector3(2527.5, y, -1690.5), Vector3(9, 3.6, 9), PI / 2, LOG, HIDE)
+	kit.begin("forge", "forge")
 	kit.block(Vector3(2530, y, -1691), Vector3(2.4, 1.8, 2.2), DARK_ROCK, 0.0, true)
 	add_forge(Vector3(2530, y, -1691))
 	kit.block(Vector3(2530, y + 1.8, -1691), Vector3(1.8, 0.12, 1.6), Color(0.55, 0.2, 0.08))
+	kit.end()
+	kit.begin("anvil", "anvil")
 	kit.block(Vector3(2526, y, -1688), Vector3(0.6, 0.6, 0.45), LOG, 0.0, true)
 	kit.block(Vector3(2526, y + 0.6, -1688), Vector3(1.1, 0.3, 0.55), Color(0.25, 0.25, 0.28))
+	kit.end()
 	# The war drum in the middle of the yard.
+	kit.begin("drum", "war_drum")
 	kit.cylinder(Vector3(2512, y, -1689), 1.3, 1.6, DARK_HIDE, 12, -1.0, true)
 	kit.cylinder(Vector3(2512, y + 1.6, -1689), 1.35, 0.15, HIDE, 12)
+	kit.end()
 	# Racks and crates by the trainers.
 	for crate in [Vector2(2489, -1696), Vector2(2489.6, -1694.8), Vector2(2531, -1680)]:
 		Buildings.crate(kit, Vector3(crate.x, y, crate.y), 1.0, LOG, DARK_HIDE)

@@ -184,18 +184,26 @@ func _build_hall() -> void:
 	Buildings.furnish(kit, room, "hall", stone)
 	# Squat pillars flanking the doors, and stone ends rising over the eaves.
 	for side in [-1, 1]:
+		kit.begin("pillar", "door_pillar")
 		kit.block(_near(t, Vector2(side * 2.6, -19.6), y), Vector3(1.4, 6.0, 1.2), DARK_STONE, 0.0, true)
 		kit.block(_near(t, Vector2(side * 2.6, -19.6), y + 6.0), Vector3(1.8, 0.5, 1.6), DARK_STONE)
+		kit.end()
+		kit.begin("pillar", "end_pillar")
 		kit.block(_near(t, Vector2(side * 15.6, -26), y), Vector3(1.6, 9.5, 1.6), DARK_STONE, 0.0, true)
+		kit.end()
 	# The smithy: a slate roof on posts over a forge with its hood and an anvil.
 	Buildings.shed(kit, _near(t, Vector2(21, -12), y), Vector3(8, 3.8, 7), 0.0, TIMBER, SLATE)
+	kit.begin("forge", "forge")
 	kit.block(_near(t, Vector2(22, -14), y), Vector3(3, 1.6, 2.5), DARK_STONE, 0.0, true)
 	add_forge(_near(t, Vector2(22, -14), y))
 	kit.block(_near(t, Vector2(22, -14), y + 1.6), Vector3(2.2, 0.15, 1.8), Color(0.55, 0.2, 0.08))
 	kit.cylinder(_near(t, Vector2(22, -14), y + 2.6), 1.3, 1.6, DARK_STONE, 4, 0.35)
 	kit.block(_near(t, Vector2(22, -14), y + 4.2), Vector3(0.7, 2.4, 0.7), DARK_STONE)
+	kit.end()
+	kit.begin("anvil", "anvil")
 	kit.block(_near(t, Vector2(18, -10), y), Vector3(0.6, 0.6, 0.45), TIMBER, 0.0, true)
 	kit.block(_near(t, Vector2(18, -10), y + 0.6), Vector3(1.2, 0.3, 0.55), Color(0.25, 0.25, 0.28))
+	kit.end()
 	# Two houses, their doors to the yard.
 	for house: Array in [[Vector2(-24, -4), Vector2(1, 0)], [Vector2(26, 8), Vector2(-1, 0)]]:
 		var home := Buildings.house(kit, _near(t, house[0], y), Vector3(8, 4, 7), 0.0, stone, house[1], 0.0, 1, true, true)

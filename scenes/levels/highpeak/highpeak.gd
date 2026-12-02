@@ -280,7 +280,9 @@ func _build_village() -> void:
 	var inn := _house(kit, _near(t, Vector2(0, -26), y), Vector3(22, 5, 12), Vector2(0, 1))
 	Buildings.furnish(kit, inn, "inn", STONE_LOOK)
 	# The brew kettle by the inn's door.
+	kit.begin("kettle", "brew_kettle")
 	kit.cylinder(_near(t, Vector2(14, -18), y), 1.6, 2.2, BRASS, 10, -1.0, true)
+	kit.end()
 	# The trainers' houses: Templar and Cleric west, Man-at-Arms and
 	# Spellsword east, Ranger and pet trainer south-west.
 	for house: Array in [[Vector2(-28, -6), Vector3(9, 4.5, 12), Vector2(1, 0)],
@@ -290,13 +292,17 @@ func _build_village() -> void:
 		Buildings.rug(kit, _near(t, house[0], y + 0.1), 0.0, 3.0, 4.0, Color(0.2, 0.3, 0.55))
 	# The smithy: a slate roof on posts over a forge with its hood and an anvil.
 	Buildings.shed(kit, _near(t, Vector2(25, 18), y), Vector3(8, 3.6, 7), 0.0, TIMBER, SLATE)
+	kit.begin("forge", "forge")
 	kit.block(_near(t, Vector2(26, 16), y), Vector3(3, 1.6, 2.5), DARK_STONE, 0.0, true)
 	add_forge(_near(t, Vector2(26, 16), y))
 	kit.block(_near(t, Vector2(26, 16), y + 1.6), Vector3(2.2, 0.15, 1.8), Color(0.55, 0.2, 0.08))
 	kit.cylinder(_near(t, Vector2(26, 16), y + 2.6), 1.3, 1.6, DARK_STONE, 4, 0.35)
 	kit.block(_near(t, Vector2(26, 16), y + 4.2), Vector3(0.7, 2.2, 0.7), DARK_STONE)
+	kit.end()
+	kit.begin("anvil", "anvil")
 	kit.block(_near(t, Vector2(22, 20), y), Vector3(0.6, 0.6, 0.45), TIMBER, 0.0, true)
 	kit.block(_near(t, Vector2(22, 20), y + 0.6), Vector3(1.2, 0.3, 0.55), IRON)
+	kit.end()
 	# The well in the yard.
 	Buildings.well(kit, _near(t, Vector2(0, 0), y), DARK_STONE, TIMBER, SLATE)
 	kit.finish()
@@ -352,11 +358,13 @@ func _build_ranch() -> void:
 	var home := _house(kit, _near(r, Vector2(-8, -8), y), Vector3(10, 4.2, 8), Vector2(0, 1))
 	Buildings.furnish(kit, home, "cottage", STONE_LOOK)
 	Buildings.barn(kit, _near(r, Vector2(10, -6), y), Vector3(10, 5, 8), 0.0, TIMBER, DARK_STONE, SLATE, -1.0)
+	kit.begin("fence", "fence")
 	for i in 8:
 		var at := r + Vector2(-12 + i * 3.4, 12)
 		kit.block(Vector3(at.x, y, at.y), Vector3(0.25, 1.2, 0.25), TIMBER, 0.0, true)
 	kit.box(_near(r, Vector2(0, 12), y + 0.9), Vector3(24, 0.15, 0.15), TIMBER)
 	kit.box(_near(r, Vector2(0, 12), y + 0.5), Vector3(24, 0.15, 0.15), TIMBER)
+	kit.end()
 	kit.finish()
 
 

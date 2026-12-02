@@ -173,6 +173,12 @@ func kit_key(parent: Node, kit_name: String) -> String:
 ## A building's move from where the code puts it (ZoneLayout.buildings, the
 ## editor's drags), following the ground; none for one not moved.
 func building_move(id: String) -> Transform3D:
+	# What the editor added stands where its entry says ("Placed/P3/...").
+	if id.begins_with(PLACED_NODE + "/P") and layout != null:
+		var index := id.trim_prefix(PLACED_NODE + "/P").get_slice("/", 0).to_int()
+		if index < layout.placed.size():
+			return layout.placed[index].place(height_at)
+		return Transform3D.IDENTITY
 	if layout != null:
 		for moved: ZoneBuilding in layout.buildings:
 			if moved.id == id:
@@ -1998,6 +2004,9 @@ func build_forge(parent: Node3D, point: Vector3, facing: float, stone: Color, wo
 	var basis := Basis(Vector3.UP, facing)
 	var at := func(x: float, z: float, up := 0.0) -> Vector3: return point + basis * Vector3(x, up, z)
 	kit.begin("forge")
+	# Its ground kept bare, and its spell focus, moving with it if it's moved.
+	kit.footprint(point, Vector3(4.4, 1, 4.4), 0.0)
+	add_forge(point)
 	kit.block(at.call(0, 0), Vector3(2.4, 1.4, 2.0), stone, facing, true)
 	kit.block(at.call(0, 0, 1.4), Vector3(1.8, 0.12, 1.5), Color(0.55, 0.2, 0.08), facing)
 	kit.cylinder(at.call(0, 0, 2.4), 1.1, 1.4, stone, 4, 0.3)
@@ -2006,8 +2015,6 @@ func build_forge(parent: Node3D, point: Vector3, facing: float, stone: Color, wo
 	kit.block(at.call(0, 2.2, 0.6), Vector3(1.1, 0.3, 0.5), Color(0.25, 0.25, 0.28), facing)
 	kit.end()
 	kit.finish()
-	clear_ground(Rect2(Vector2(point.x, point.z) - Vector2(2.5, 2.5), Vector2(5, 5)))
-	add_forge(point)
 
 
 ## The ground's height function inside the zone, and the neighbouring zone's
@@ -2296,6 +2303,27 @@ func is_cleared(point: Vector2) -> bool:
 	return false
 
 
+## The node the editor's added buildings are built under, each its own
+## ("Placed/P3"), so their ids say which entry they are.
+const PLACED_NODE := "Placed"
+
+
+## Builds the buildings and props added in the editor (ZoneLayout.placed),
+## each round its middle; their kits and props are put in place by their
+## ids (building_move), as moved buildings are.
+func build_placed() -> void:
+	if layout == null or layout.placed.is_empty():
+		return
+	var root := Node3D.new()
+	root.name = PLACED_NODE
+	add_child(root)
+	for i in layout.placed.size():
+		var holder := Node3D.new()
+		holder.name = "P%d" % i
+		root.add_child(holder)
+		layout.placed[i].build(holder, self)
+
+
 ## Moves the zone's props (Props.box, roof and cylinder: tents, crates,
 ## posts) as the zone editor left them (ZoneLayout.buildings), each by its id:
 ## its parent's path in the zone and its place among the props there
@@ -2325,10 +2353,27 @@ func move_props() -> void:
 			building_pieces.append({ "id": id, "kind": prop.get_meta("prop"), "movable": true, "move": move,
 				"pivot": Vector2(place.origin.x, place.origin.z), "hull": Geometry2D.convex_hull(corners) })
 		if move != Transform3D.IDENTITY:
+			_move_fires_on(prop, place, move)
 			if prop.is_inside_tree():
 				prop.global_transform = move * place
 			else:
 				prop.transform = move * place
+
+
+## Fires burning on a prop about to move (a brazier's) go with it: those
+## beside it under its parent, over its outline.
+func _move_fires_on(prop: Node3D, place: Transform3D, move: Transform3D) -> void:
+	var box := Rect2(Vector2(place.origin.x, place.origin.z), Vector2.ZERO)
+	for view: MeshInstance3D in prop.find_children("*", "MeshInstance3D", false, false):
+		var aabb := view.get_aabb()
+		for i in 8:
+			var corner := place * view.transform * aabb.get_endpoint(i)
+			box = box.expand(Vector2(corner.x, corner.z))
+	box = box.grow(0.3)
+	for sibling in prop.get_parent().get_children():
+		var fire := sibling as Fire
+		if fire and fire.is_inside_tree() and box.has_point(Vector2(fire.global_position.x, fire.global_position.z)):
+			fire.global_transform = move * fire.global_transform
 
 
 ## One baked solid (Nature.tree: a great tree, a bower, a hut...) at `place`
@@ -2497,6 +2542,7 @@ var spawn_water := 0.0
 func spawn_creatures(rng_seed: int, prefix: String, passive_entries: Array, water_level: float) -> void:
 	spawn_seed = rng_seed
 	spawn_water = water_level
+	build_placed()
 	move_props()
 	build_caves()
 	_build_edit_additions()

@@ -7,17 +7,26 @@ extends EditorNode3DGizmoPlugin
 ## Buildings and props (the preview's list of them) are drawn by their
 ## outline, with a handle in the middle to move one and, once it's picked,
 ## one beside it to turn it; dragging one makes or changes its ZoneBuilding (the layout's
-## `buildings`), and its preview moves with it.
+## `buildings`), and its preview moves with it. Buildings added in the
+## editor (the layout's `placed`) are outlined too, with a handle to move
+## them and, once picked, ones to turn and size them. The scene's NPCs get a
+## handle each. Shift-clicking handles gathers a group (plugin.group, drawn
+## yellow): dragging any of them moves them all, and a building's turning
+## handle turns them all about it (layout_group.gd).
+
+const Group := preload("res://addons/zone_editor/layout_group.gd")
 
 ## The layout's lists drawn, in drawing order.
-const LISTS := ["places", "woods", "hills", "flats", "roads", "stream", "buildings", "enclosures", "spawns", "chests", "quest_objects", "spell_focuses"]
+const LISTS := ["places", "woods", "hills", "flats", "roads", "stream", "buildings", "placed", "enclosures", "spawns", "chests", "quest_objects", "spell_focuses", "npcs"]
 const COLORS := {
 	"places": Color(0.95, 0.95, 0.95), "woods": Color(0.3, 0.8, 0.3), "hills": Color(0.7, 0.5, 0.3),
 	"flats": Color(1.0, 0.85, 0.2), "roads": Color(0.85, 0.7, 0.5), "stream": Color(0.4, 0.7, 1.0),
 	"enclosures": Color(0.4, 0.5, 1.0), "spawns": Color(1.0, 0.3, 0.25), "chests": Color(1.0, 0.6, 0.1),
 	"quest_objects": Color(0.2, 0.95, 0.95), "spell_focuses": Color(0.8, 0.4, 1.0),
-	"buildings": Color(1.0, 0.55, 0.85),
+	"buildings": Color(1.0, 0.55, 0.85), "placed": Color(0.55, 1.0, 0.7), "npcs": Color(0.75, 0.9, 1.0),
 }
+## Handles of the group's members.
+const GROUP_COLOR := Color(1.0, 1.0, 0.1)
 ## Yards the lines are drawn over the ground.
 static var LINE_LIFT := 0.5
 ## Segments of a circle.
@@ -42,6 +51,10 @@ var offsets := {}
 ## The handle being dragged and its offset, kept while it's dragged.
 var _drag_id := -1
 var _drag_offset := Vector2.ZERO
+## A Shift-click: it only joins or leaves the group, nothing moves.
+var _shift_click := false
+## The group (or one NPC) being dragged.
+var _group: RefCounted = null
 
 
 func _init(owner_plugin: EditorPlugin) -> void:
@@ -51,6 +64,7 @@ func _init(owner_plugin: EditorPlugin) -> void:
 	for list: String in COLORS:
 		create_handle_material("handles_" + list)
 	create_material("fan", Color(1, 1, 1, 0.6), false, true)
+	create_handle_material("handles_group")
 
 
 func _get_gizmo_name() -> String:
@@ -67,6 +81,8 @@ func entries(list: String) -> Array:
 		return []
 	if list == "buildings":
 		return plugin.building_list
+	if list == "npcs":
+		return plugin.npcs()
 	if list == "stream":
 		return [plugin.layout] if plugin.layout.stream.size() > 0 else []
 	return plugin.layout.get(list)
@@ -80,6 +96,10 @@ func label_of(list: String, entry: Variant) -> String:
 			return "%s x%d" % [entry.creature if entry.creature != "" else str(entry.entry), entry.count]
 		"quest_objects":
 			return str(entry.node_name)
+		"placed":
+			return entry.name if entry.name != "" else entry.kind
+		"npcs":
+			return str(entry.name)
 		"flats":
 			return str(entry.name) + (" [%s]" % entry.key if str(entry.key) != "" else "")
 	return str(entry.name)
@@ -94,8 +114,10 @@ func anchor(list: String, entry: Variant) -> Vector2:
 			return Vector2(NAN, NAN)
 		"enclosures":
 			return (entry.least + entry.most) / 2.0
-		"quest_objects", "spell_focuses":
+		"quest_objects", "spell_focuses", "placed":
 			return entry.at
+		"npcs":
+			return Vector2(entry.global_position.x, entry.global_position.z)
 	return entry.center
 
 
@@ -180,11 +202,42 @@ func _redraw(gizmo: EditorNode3DGizmo) -> void:
 						lines.append(_point(place[0]))
 						lines.append(_point(handle))
 						spots.append([handle, 1])
+				"placed":
+					var added: ZonePlaced = entry
+					var place := [added.at, deg_to_rad(added.turn)]
+					var outline := PackedVector2Array()
+					var corners := added.corners()
+					var reach: float = corners[2].length()
+					if added.kind in ZonePlaced.ROUND_KINDS:
+						_circle(lines, added.at, corners[2].x)
+						reach = corners[2].x
+					else:
+						for corner in corners:
+							outline.append(turned(corner, Vector2.ZERO, place))
+						outline.append(outline[0])
+						_path(lines, outline)
+					spots = [[added.at, 0]]
+					if plugin.selected == ["placed", i]:
+						var handle: Vector2 = added.at + Vector2(cos(place[1]), -sin(place[1])) * (reach + TURN_HANDLE_OUT)
+						lines.append(_point(added.at))
+						lines.append(_point(handle))
+						spots.append([handle, 1])
+						var corner: Vector2 = Vector2(corners[2].x, 0) if added.kind in ZonePlaced.ROUND_KINDS else corners[2]
+						spots.append([turned(corner, Vector2.ZERO, place), 2])
 				"enclosures":
 					var corners := [entry.least, Vector2(entry.most.x, entry.least.y), entry.most, Vector2(entry.least.x, entry.most.y)]
 					_path(lines, PackedVector2Array(corners + [entry.least]))
 					_path(lines, PackedVector2Array([entry.outside, entry.inside]))
 					spots = [[entry.least, 0], [entry.most, 1], [entry.outside, 2], [entry.inside, 3]]
+				"npcs":
+					var node: Node3D = entry
+					var at := Vector2(node.global_position.x, node.global_position.z)
+					_circle(lines, at, 0.8)
+					# Its facing (-z ahead).
+					var ahead: Vector3 = -node.global_basis.z
+					lines.append(_point(at))
+					lines.append(_point(at + Vector2(ahead.x, ahead.z).normalized() * 1.6))
+					spots = [[at, 0]]
 				"quest_objects", "spell_focuses":
 					_circle(lines, entry.at, POINT_RADIUS)
 					spots = [[entry.at, 0]]
@@ -209,9 +262,13 @@ func _redraw(gizmo: EditorNode3DGizmo) -> void:
 	var fan_lines := PackedVector3Array()
 	var handles: Array = []
 	var ids: Array = []
-	for l in LISTS.size():
+	for l in LISTS.size() + 1:
 		handles.append(PackedVector3Array())
 		ids.append(PackedInt32Array())
+	# The group's middle handles are drawn together, in its colour.
+	var grouped := {}
+	for key: Array in plugin.group:
+		grouped[handle_id(LISTS.find(key[0]), key[1], 0)] = true
 	for spot: Array in spots_all:
 		var at: Vector2 = spot[2]
 		var offset: Vector2 = offsets.get(spot[1], Vector2.ZERO)
@@ -220,15 +277,16 @@ func _redraw(gizmo: EditorNode3DGizmo) -> void:
 			# A thin line from the real spot to the handle.
 			fan_lines.append(_point(at) + Vector3.UP * FAN_LINE_LIFT)
 			fan_lines.append(_point(at + offset) + lift)
-		handles[spot[0]].append(_point(at + offset) + lift)
-		ids[spot[0]].append(spot[1])
+		var bucket: int = LISTS.size() if grouped.has(spot[1]) else spot[0]
+		handles[bucket].append(_point(at + offset) + lift)
+		ids[bucket].append(spot[1])
 	if not fan_lines.is_empty():
 		gizmo.add_lines(fan_lines, get_material("fan", gizmo))
-	for l in LISTS.size():
+	for l in LISTS.size() + 1:
 		if handles[l].is_empty():
 			continue
-		var material := get_material("handles_" + LISTS[l], gizmo)
-		material.albedo_color = COLORS[LISTS[l]]
+		var material := get_material("handles_group" if l == LISTS.size() else "handles_" + LISTS[l], gizmo)
+		material.albedo_color = GROUP_COLOR if l == LISTS.size() else COLORS[LISTS[l]]
 		gizmo.add_handles(handles[l], material, ids[l])
 
 
@@ -265,6 +323,8 @@ func _target(id: int) -> Array:
 		return []
 	if list == "buildings":
 		return [list_entries[index], "turn" if part == 1 else "offset", list, index, part]
+	if list == "npcs":
+		return [list_entries[index], "global_position", list, index, part]
 	var entry: Object = list_entries[index]
 	var prop := ""
 	match list:
@@ -276,6 +336,10 @@ func _target(id: int) -> Array:
 			prop = ["least", "most", "outside", "inside"][part]
 		"quest_objects", "spell_focuses":
 			prop = "at"
+		"placed":
+			prop = ["at", "turn", "size"][part]
+			if part == 2 and not (entry.kind in ZonePlaced.KIT_KINDS or entry.kind in ZonePlaced.PROP_KINDS):
+				prop = "scale"
 		_:
 			prop = "center" if part == 0 else "radius"
 	return [entry, prop, list, index, part]
@@ -287,6 +351,8 @@ func _get_handle_name(gizmo: EditorNode3DGizmo, id: int, _secondary: bool) -> St
 		return ""
 	if target[2] == "buildings":
 		return "%s %s: %s" % [target[0].kind, target[0].id, "turn" if target[4] == 1 else "move"]
+	if target[2] == "npcs":
+		return "NPC %s" % target[0].name
 	var text := label_of(target[2], target[0])
 	return "%s %s: %s" % [target[2].trim_suffix("s"), text, target[1]]
 
@@ -297,6 +363,34 @@ func _get_handle_value(gizmo: EditorNode3DGizmo, id: int, _secondary: bool) -> V
 		return null
 	_drag_id = id
 	_drag_offset = offsets.get(id, Vector2.ZERO)
+	# Shift: the entry joins or leaves the group.
+	_shift_click = Input.is_key_pressed(KEY_SHIFT)
+	if _shift_click:
+		plugin.toggle_group(target[2], target[3])
+		return null
+	var key := [target[2], target[3]]
+	var in_group: bool = plugin.group.has(key) and plugin.group.size() > 1
+	if not in_group and not plugin.group.is_empty():
+		plugin.clear_group()
+	# The whole group moved by any member's handle (a circle's rim still
+	# sizes just it), or turned by a building's turning handle; an NPC alone
+	# is a group of one.
+	var part: int = target[4]
+	var turning: bool = part == 1 and target[2] in ["buildings", "placed"]
+	var moving: bool = part == 0 or target[2] in ["roads", "stream", "enclosures"]
+	if (in_group and (moving or turning)) or target[2] == "npcs":
+		_group = Group.new()
+		for member: Array in (plugin.group if in_group else [key]):
+			var member_entries := entries(member[0])
+			if member[1] < member_entries.size():
+				_group.add(plugin, member[0], member_entries[member[1]])
+		_group.start_at = _spot(target)
+		var moved: ZoneBuilding = plugin.building_move(target[0].id) if target[2] == "buildings" else null
+		_group.start_turn = moved.turn if moved else (target[0].turn if target[2] == "placed" else 0.0)
+		_group.center = _spot([target[0], "", target[2], target[3], 0])
+		_group.set_meta("turning", turning)
+		plugin.select(target[2], target[3])
+		return null
 	plugin.select(target[2], target[3])
 	if target[2] == "buildings":
 		var moved: ZoneBuilding = plugin.building_move(target[0].id)
@@ -310,6 +404,8 @@ func _set_handle(gizmo: EditorNode3DGizmo, id: int, _secondary: bool, camera: Ca
 	var target := _target(id)
 	if target.is_empty():
 		return
+	if _shift_click:
+		return
 	# No saving till it's let go (set here, not on a click that never moves).
 	plugin.dragging = true
 	var hit = plugin.ray_to_ground(camera, screen)
@@ -317,6 +413,20 @@ func _set_handle(gizmo: EditorNode3DGizmo, id: int, _secondary: bool, camera: Ca
 		return
 	# The handle may sit off its spot (fanned out): the spot follows it.
 	var at := (Vector2(hit.x, hit.z) - _drag_offset).snappedf(0.5)
+	if _group != null:
+		if _group.get_meta("turning"):
+			var aim: Vector2 = Vector2(hit.x, hit.z) - _group.center
+			if aim.length() > 0.5:
+				var turn := snappedf(rad_to_deg(atan2(-aim.y, aim.x)), 5.0)
+				_group.apply(Vector2.ZERO, deg_to_rad(turn - _group.start_turn), Callable(plugin, "ground_y"))
+		else:
+			_group.apply(at - _group.start_at, 0.0, Callable(plugin, "ground_y"))
+		gizmo.get_node_3d().update_gizmos()
+		plugin.update_buildings()
+		plugin.update_placed()
+		plugin.update_creatures()
+		plugin.update_labels()
+		return
 	if target[2] == "buildings":
 		var building: Dictionary = target[0]
 		var moved: ZoneBuilding = plugin.building_move(building.id, true)
@@ -331,6 +441,12 @@ func _set_handle(gizmo: EditorNode3DGizmo, id: int, _secondary: bool, camera: Ca
 		return
 	var entry: Object = target[0]
 	var prop: String = target[1]
+	if target[2] == "placed":
+		_set_placed(entry, prop, at, Vector2(hit.x, hit.z) - _drag_offset)
+		gizmo.get_node_3d().update_gizmos()
+		plugin.update_placed()
+		plugin.update_labels()
+		return
 	match prop:
 		"points", "stream":
 			var points: PackedVector2Array = entry.get(prop)
@@ -353,6 +469,18 @@ func _commit_handle(gizmo: EditorNode3DGizmo, id: int, _secondary: bool, restore
 	plugin.dragging = false
 	_drag_id = -1
 	_drag_offset = Vector2.ZERO
+	if _shift_click:
+		_shift_click = false
+		return
+	if _group != null:
+		var group := _group
+		_group = null
+		if cancel:
+			group.restore(plugin.layout)
+		else:
+			group.commit(plugin, "Move zone group" if group.members.size() > 1 else "Move NPC")
+		plugin.layout_changed()
+		return
 	var target := _target(id)
 	if target.is_empty():
 		return
@@ -418,3 +546,46 @@ func _commit_building(building: Dictionary, restore: Array, cancel: bool) -> voi
 	undo.add_undo_method(plugin, "layout_changed")
 	undo.commit_action(false)
 	plugin.layout_changed()
+
+
+## An added building's handle dragged to `at` (snapped) or `aim` (as is).
+func _set_placed(added: ZonePlaced, prop: String, at: Vector2, aim: Vector2) -> void:
+	var t := deg_to_rad(added.turn)
+	var d := aim - added.at
+	# The point in its own unturned yards.
+	var local := Vector2(d.x * cos(t) - d.y * sin(t), d.x * sin(t) + d.y * cos(t))
+	match prop:
+		"at":
+			added.at = at
+		"turn":
+			if d.length() > 0.5:
+				added.turn = snappedf(rad_to_deg(atan2(-d.y, d.x)), 5.0)
+		"size":
+			if added.kind in ZonePlaced.ROUND_KINDS:
+				var across := maxf(0.5, snappedf(local.length() * 2.0, 0.5))
+				added.size = Vector3(across, added.size.y, across)
+			else:
+				added.size = Vector3(maxf(0.5, snappedf(absf(local.x) * 2.0, 0.5)), added.size.y, maxf(0.5, snappedf(absf(local.y) * 2.0, 0.5)))
+		"scale":
+			var base: float = Vector2(added.size.x, added.size.z).length() / 2.0
+			added.scale = clampf(snappedf(local.length() / maxf(base, 0.1), 0.05), 0.1, 20.0)
+
+
+## Where a handle sits when its drag begins (x, z).
+func _spot(target: Array) -> Vector2:
+	var entry = target[0]
+	match target[2]:
+		"roads":
+			return entry.points[target[4]]
+		"stream":
+			return entry.stream[target[4]]
+		"enclosures":
+			return entry.get(["least", "most", "outside", "inside"][target[4]])
+		"buildings":
+			var moved: ZoneBuilding = plugin.building_move(entry.id)
+			return entry.pivot + (moved.offset if moved else Vector2.ZERO)
+		"npcs":
+			return Vector2(entry.global_position.x, entry.global_position.z)
+		"placed", "quest_objects", "spell_focuses":
+			return entry.at
+	return entry.center

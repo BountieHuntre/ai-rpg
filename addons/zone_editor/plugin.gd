@@ -31,12 +31,12 @@ static var LABEL_NEAR := 6.0
 ## Pixels between stacked names.
 static var LABEL_STACK := 34.0
 
-enum Menu { REFRESH, SHOW_PREVIEW, SHOW_NAMES, SHOW_ALL, ADD_POINT = 10, DELETE, ADD = 100, SHOW = 200 }
+enum Menu { REFRESH, SHOW_PREVIEW, SHOW_NAMES, SHOW_ALL, ADD_POINT = 10, DELETE, SELECT_INSIDE, CLEAR_GROUP, ADD = 100, SHOW = 200, ADD_PLACED = 300 }
 ## The Show Kinds menu's names for the layout's lists.
 const KIND_NAMES := {
 	"places": "Places", "woods": "Woods", "hills": "Hills", "flats": "Flats", "roads": "Roads",
 	"stream": "Stream", "enclosures": "Walled Places", "spawns": "Spawns", "chests": "Chests",
-	"quest_objects": "Quest Objects", "spell_focuses": "Spell Focuses", "buildings": "Buildings and Props",
+	"quest_objects": "Quest Objects", "spell_focuses": "Spell Focuses", "buildings": "Buildings and Props", "placed": "Added Buildings", "npcs": "NPCs",
 }
 ## What the Zone menu's Add makes: label, layout list, resource class.
 const ADDABLE := [
@@ -61,6 +61,11 @@ var _count := 0
 var _heights := PackedFloat32Array()
 ## The entry last picked by its handle: [list, index].
 var selected: Array = []
+## The group Shift-clicking gathers, moved and turned together: [list, index]
+## each (layout_gizmo.gd, layout_group.gd).
+var group: Array = []
+## The scene's NPCs, as last listed (their handles' order).
+var _npcs: Array = []
 ## A handle is being dragged: no saving until it's let go.
 var dragging := false
 var _saved := ""
@@ -74,6 +79,9 @@ var _preview_time := 0
 ## The preview's movable buildings and props: { id, kind, pivot, hull, move
 ## (the one it was built with), nodes: [[node, its transform as loaded]] }.
 var building_list: Array = []
+## The preview's added buildings: [{ entry (the ZonePlaced it was built
+## from), move, nodes }].
+var _placed_nodes: Array = []
 ## Creatures shown, by "group_number": [entry, node].
 var _creatures := {}
 var _creature_root: Node3D
@@ -119,8 +127,18 @@ func _enter_tree() -> void:
 	add.id_pressed.connect(_on_menu)
 	popup.add_child(add)
 	popup.add_submenu_node_item("Add at View Centre", add)
+	var add_building := PopupMenu.new()
+	add_building.name = "AddBuilding"
+	for i in ZonePlaced.SIZES.size():
+		add_building.add_item(String(ZonePlaced.SIZES.keys()[i]).capitalize(), Menu.ADD_PLACED + i)
+	add_building.id_pressed.connect(_on_menu)
+	popup.add_child(add_building)
+	popup.add_submenu_node_item("Add Building at View Centre", add_building)
 	popup.add_item("Add Point After Selected (road, stream)", Menu.ADD_POINT)
 	popup.add_item("Delete Selected (a building: put it back)", Menu.DELETE)
+	popup.add_separator()
+	popup.add_item("Select Everything Inside (picked circle or walled place)", Menu.SELECT_INSIDE)
+	popup.add_item("Clear Group (Shift-click handles to group them)", Menu.CLEAR_GROUP)
 	popup.id_pressed.connect(_on_menu)
 	add_control_to_container(CONTAINER_SPATIAL_EDITOR_MENU, menu)
 	scene_changed.connect(_on_scene_changed)
@@ -214,6 +232,7 @@ func _load_preview() -> void:
 			if material and material.shader and material.shader.resource_path.ends_with("character.gdshader"):
 				material.set_shader_parameter("gear_patterns", HumanoidModel._gear_patterns())
 	_list_buildings()
+	update_placed()
 	_creatures.clear()
 	_creature_root = Node3D.new()
 	_creature_root.name = "Creatures"
@@ -297,6 +316,7 @@ func _save() -> void:
 	if zone_root:
 		zone_root.update_gizmos()
 	update_buildings()
+	update_placed()
 	update_creatures()
 	update_labels()
 	# The baker rebuilds it from the saved file (ContentWatch).
@@ -325,6 +345,7 @@ func layout_changed() -> void:
 	if zone_root:
 		zone_root.update_gizmos()
 	update_buildings()
+	update_placed()
 	update_creatures()
 	update_labels()
 
@@ -422,7 +443,23 @@ func _list_buildings() -> void:
 			if not nodes.has(id):
 				nodes[id] = []
 			nodes[id].append([node, (node as Node3D).transform])
+	# Added ones by their entry ("Placed/P3/..."), all moved as one.
+	_placed_nodes = []
+	var by_index := {}
 	for building: Dictionary in preview.get_meta("buildings", []):
+		var id: String = building.id
+		if not id.begins_with(Zone.PLACED_NODE + "/P"):
+			continue
+		var index := id.trim_prefix(Zone.PLACED_NODE + "/P").get_slice("/", 0).to_int()
+		if index >= layout.placed.size() or not nodes.has(id):
+			continue
+		if not by_index.has(index):
+			by_index[index] = { "entry": layout.placed[index], "move": building.move, "nodes": [] }
+			_placed_nodes.append(by_index[index])
+		by_index[index].nodes.append_array(nodes[id])
+	for building: Dictionary in preview.get_meta("buildings", []):
+		if String(building.id).begins_with(Zone.PLACED_NODE + "/"):
+			continue
 		if building.movable and nodes.has(building.id):
 			var entry := building.duplicate()
 			entry.nodes = nodes[building.id]
@@ -459,6 +496,20 @@ func update_buildings() -> void:
 		var shift := now * (building.move as Transform3D).affine_inverse()
 		for pair: Array in building.nodes:
 			if is_instance_valid(pair[0]):
+				(pair[0] as Node3D).transform = shift * (pair[1] as Transform3D)
+
+
+## Moves the preview's added buildings to where their entries put them now,
+## and hides those deleted since it was built.
+func update_placed() -> void:
+	var ground := Callable(self, "ground_y")
+	for placed: Dictionary in _placed_nodes:
+		var entry: ZonePlaced = placed.entry
+		var gone := layout == null or not layout.placed.has(entry)
+		var shift := Transform3D.IDENTITY if gone else entry.place(ground) * (placed.move as Transform3D).affine_inverse()
+		for pair: Array in placed.nodes:
+			if is_instance_valid(pair[0]):
+				(pair[0] as Node3D).visible = not gone
 				(pair[0] as Node3D).transform = shift * (pair[1] as Transform3D)
 
 
@@ -536,10 +587,11 @@ func select(list: String, index: int) -> void:
 	if selected != [list, index]:
 		selected = [list, index]
 		var entry = entries[index]
+		if list in ["buildings", "placed"]:
+			# Its turning (and sizing) handles show.
+			zone_root.update_gizmos.call_deferred()
 		if list == "buildings":
 			entry = building_move(entry.id)
-			# Its turning handle shows.
-			zone_root.update_gizmos.call_deferred()
 		if entry is Resource:
 			EditorInterface.inspect_object(entry, "", true)
 
@@ -575,7 +627,12 @@ func _on_menu(id: int) -> void:
 		Menu.ADD_POINT:
 			_add_point()
 		Menu.DELETE:
+			clear_group()
 			_delete_selected()
+		Menu.SELECT_INSIDE:
+			select_inside()
+		Menu.CLEAR_GROUP:
+			clear_group()
 		_:
 			if id >= Menu.SHOW and id < Menu.SHOW + Gizmo.LISTS.size():
 				var list: String = Gizmo.LISTS[id - Menu.SHOW]
@@ -584,6 +641,8 @@ func _on_menu(id: int) -> void:
 				else:
 					hidden[list] = true
 				_kinds_changed()
+			elif id >= Menu.ADD_PLACED and id < Menu.ADD_PLACED + ZonePlaced.SIZES.size():
+				_add("placed", ZonePlaced.SIZES.keys()[id - Menu.ADD_PLACED])
 			elif id >= Menu.ADD and id < Menu.ADD + ADDABLE.size():
 				_add(ADDABLE[id - Menu.ADD][1])
 
@@ -609,7 +668,85 @@ func _set_list(list: String, value: Variant, action: String) -> void:
 
 
 ## A new entry at the middle of the 3D view, sized to be seen.
-func _add(list: String) -> void:
+## The scene's NPCs (its own Npc nodes), listed again each redraw.
+func npcs() -> Array:
+	if zone_root == null:
+		return []
+	if not dragging:
+		_npcs = zone_root.find_children("*", "Node3D", true, true).filter(
+			func(node: Node) -> bool: return node is Npc and node.owner == zone_root)
+	return _npcs
+
+
+## Shift-click: an entry joins the group, or leaves it.
+func toggle_group(list: String, index: int) -> void:
+	var key := [list, index]
+	if group.has(key):
+		group.erase(key)
+	else:
+		# The entry picked before joins too, so Shift-clicking a second one
+		# groups the two.
+		if group.is_empty() and selected.size() == 2 and selected != key:
+			group.append(selected.duplicate())
+		group.append(key)
+	print("Zone Editor: %d in the group" % group.size())
+	if zone_root:
+		zone_root.update_gizmos.call_deferred()
+
+
+func clear_group() -> void:
+	if group.is_empty():
+		return
+	group = []
+	if zone_root:
+		zone_root.update_gizmos.call_deferred()
+
+
+## The group becomes everything inside the circle or walled place last
+## picked (and it): entries whose middle is in it, roads wholly in it, NPCs.
+func select_inside() -> void:
+	if selected.size() != 2 or layout == null:
+		push_warning("Zone Editor: pick a circle (a place, flat, wood, hill or spawn) or a walled place first")
+		return
+	var outer = gizmo_plugin.entries(selected[0])[selected[1]] if selected[1] < gizmo_plugin.entries(selected[0]).size() else null
+	var inside: Callable
+	if outer is ZoneEnclosure:
+		var box := Rect2(outer.least, outer.most - outer.least)
+		inside = func(point: Vector2) -> bool: return box.has_point(point)
+	elif outer is Object and "radius" in outer:
+		var middle: Vector2 = outer.center
+		var radius: float = outer.radius
+		inside = func(point: Vector2) -> bool: return point.distance_to(middle) <= radius
+	else:
+		push_warning("Zone Editor: pick a circle (a place, flat, wood, hill or spawn) or a walled place first")
+		return
+	group = [selected.duplicate()]
+	for list: String in Gizmo.LISTS:
+		if list == "stream":
+			continue
+		var list_entries: Array = gizmo_plugin.entries(list)
+		for i in list_entries.size():
+			if [list, i] == selected:
+				continue
+			var entry = list_entries[i]
+			var points: Array = []
+			match list:
+				"roads":
+					points = Array(entry.points)
+				"enclosures":
+					points = [entry.least, entry.most]
+				"buildings":
+					var moved := building_move(entry.id)
+					points = [entry.pivot + (moved.offset if moved else Vector2.ZERO)]
+				_:
+					points = [gizmo_plugin.anchor(list, entry)]
+			if not points.is_empty() and points.all(func(point: Vector2) -> bool: return inside.call(point)):
+				group.append([list, i])
+	print("Zone Editor: %d in the group" % group.size())
+	zone_root.update_gizmos()
+
+
+func _add(list: String, placed_kind := "") -> void:
 	var at = _view_centre()
 	if at == null:
 		push_warning("Zone Editor: point the 3D view at the ground first")
@@ -653,6 +790,15 @@ func _add(list: String) -> void:
 			entry = ZoneRoad.new()
 			entry.name = "New road"
 			entry.points = PackedVector2Array([point - Vector2(20, 0), point + Vector2(20, 0)])
+		"placed":
+			var added := ZonePlaced.new()
+			added.kind = placed_kind
+			added.size = ZonePlaced.SIZES[placed_kind]
+			added.at = point
+			# The style of the one picked, else the first.
+			if like != null:
+				added.style = like.style
+			entry = added
 		"enclosures":
 			entry = ZoneEnclosure.new()
 			entry.name = "New walled place"
@@ -660,6 +806,7 @@ func _add(list: String) -> void:
 			entry.most = point + Vector2(10, 10)
 			entry.outside = point + Vector2(0, 12)
 			entry.inside = point + Vector2(0, 8)
+	clear_group()
 	var value: Array = near.duplicate()
 	value.append(entry)
 	_set_list(list, value, "Add zone " + list.trim_suffix("s"))

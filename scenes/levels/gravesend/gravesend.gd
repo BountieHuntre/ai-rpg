@@ -193,7 +193,9 @@ func _build_chapel() -> void:
 		var a: Vector2 = wall[0]
 		var b: Vector2 = wall[1]
 		var middle := (a + b) / 2.0
+		kit.begin("wall", "yard_wall")
 		kit.block(Vector3(middle.x, y - 0.2, middle.y), Vector3(a.distance_to(b), wall[2] + 0.2, 0.9), STONE, -(b - a).angle(), true)
+		kit.end()
 	var look := { "wall": STONE, "roof": ROOF, "trim": WOOD, "stone": DARK_STONE }
 	Buildings.chapel(kit, Vector3(CHAPEL.x, y, CHAPEL.y), CHAPEL_SIZE, 0.0, look, Vector2(1, 0), Vector2(-13.5, 0), 4.0, 14.0, true)
 	kit.finish()
@@ -255,6 +257,7 @@ func _build_hamlet() -> void:
 		var at: Vector2 = cottage[0]
 		var y := height_at(at.x, at.y)
 		var yaw: float = cottage[1]
+		kit.begin("ruin", "ruin")
 		for wall in [[Vector2(0, -3), Vector2(7, 0.7), 2.6], [Vector2(-3.5, 0), Vector2(0.7, 6), 1.8], [Vector2(3.5, 1), Vector2(0.7, 4), 2.2],
 				[Vector2(-2.2, 3), Vector2(2.6, 0.7), 1.2]]:
 			var offset: Vector2 = (wall[0] as Vector2).rotated(-yaw)
@@ -263,6 +266,7 @@ func _build_hamlet() -> void:
 		for i in 3:
 			var stone: Vector2 = at + Vector2(-2.0 + i * 1.6, 4.4).rotated(-yaw)
 			kit.block(Vector3(stone.x, y - 0.1, stone.y), Vector3(0.7, 0.4, 0.5), DARK_STONE, yaw + i)
+		kit.end()
 	kit.finish()
 
 

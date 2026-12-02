@@ -231,12 +231,14 @@ func _build_town() -> void:
 		var room := _house(kit, _near(t, house[0], y), house[1], house[2])
 		Buildings.furnish(kit, room, house[3], HOUSE_LOOK)
 	# The gallows on the green.
+	kit.begin("gallows", "gallows")
 	for post in [Vector2(-3, 6), Vector2(3, 6)]:
 		kit.block(_near(t, post, y), Vector3(0.4, 4.6, 0.4), TIMBER, 0.0, true)
 	kit.block(_near(t, Vector2(0, 6), y + 4.4), Vector3(6.6, 0.4, 0.4), TIMBER)
 	kit.block(_near(t, Vector2(0, 6), y + 1.2), Vector3(4, 0.2, 2.4), WOOD, 0.0, true)
 	for post in [Vector2(-1.8, 5), Vector2(1.8, 5), Vector2(-1.8, 7), Vector2(1.8, 7)]:
 		kit.block(_near(t, post, y), Vector3(0.2, 1.2, 0.2), TIMBER)
+	kit.end()
 	kit.finish()
 	# The graveyard west of the green.
 	var rng := RandomNumberGenerator.new()

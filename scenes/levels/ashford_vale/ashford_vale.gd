@@ -201,10 +201,14 @@ func _build_priory() -> void:
 	for side in [-1, 1]:
 		Buildings.tower(kit, at.call(side * 4.5, 22), Vector3(3, 7, 3), DARK_STONE, STONE)
 	# The arch over the gate, battlemented, and its gates standing open.
+	kit.begin("arch", "gate_arch")
 	kit.block(at.call(0, 22) + Vector3(0, 5.5, 0), Vector3(6, 1.5, 1.5), DARK_STONE)
+	kit.end()
 	Buildings.battlements(kit, at.call(0, 22) + Vector3(0, 7.0, 0), 6.0, 1.5, STONE)
 	for side in [-1.0, 1.0]:
+		kit.begin("gate", "gate")
 		kit.block(at.call(side * 2.6, 21.0), Vector3(0.15, 4.6, 2.2), DARK_WOOD, side * 0.2)
+		kit.end()
 	# The chapel across the north of the courtyard, its door to the south,
 	# open inside: pews either side of the aisle up to the altar, where the
 	# Prior stands and the trainers keep to the sides. Its bell tower stands
@@ -222,13 +226,17 @@ func _build_priory() -> void:
 	# Open smithy to the west: a roof on braced posts, a forge with its hood
 	# and an anvil.
 	Buildings.shed(kit, at.call(-16, -2), Vector3(8.5, 4, 8.5), PI / 2, DARK_WOOD, DARK_STONE)
+	kit.begin("forge", "forge")
 	kit.block(at.call(-18.5, -4), Vector3(3, 1.6, 2.5), DARK_STONE, 0.0, true)
 	add_forge(at.call(-18.5, -4))
 	kit.block(at.call(-18.5, -4) + Vector3(0, 1.6, 0), Vector3(2.2, 0.15, 1.8), Color(0.55, 0.2, 0.08))
 	kit.cylinder(at.call(-18.5, -4) + Vector3(0, 2.6, 0), 1.3, 1.6, DARK_STONE, 4, 0.35)
 	kit.block(at.call(-18.5, -4) + Vector3(0, 4.2, 0), Vector3(0.7, 2.4, 0.7), DARK_STONE)
+	kit.end()
+	kit.begin("anvil", "anvil")
 	kit.block(at.call(-13, 4), Vector3(0.6, 0.6, 0.45), DARK_WOOD, 0.0, true)
 	kit.block(at.call(-13, 4) + Vector3(0, 0.6, 0), Vector3(1.2, 0.3, 0.55), Color(0.25, 0.25, 0.28))
+	kit.end()
 	# Well in the courtyard.
 	Buildings.well(kit, at.call(6, 10), DARK_STONE, DARK_WOOD, ROOF)
 	kit.finish()

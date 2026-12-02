@@ -88,9 +88,12 @@ func _init(parent: Node3D, node_name: String) -> void:
 ## Starts a building of `kind` (house, chapel, tower...): what's drawn until
 ## its end() is its own piece. Inside another building (a tower's
 ## battlements) or loose() (a room's furniture), it stays in that one.
-func begin(kind: String) -> void:
+## `name` gives a piece drawn by a zone's own code (a forge, an anvil, a
+## gate) an id by name ("Priory/Buildings:anvil") rather than by its place in
+## the order, so naming one never changes the others' ids.
+func begin(kind: String, name := "") -> void:
 	if _stack.is_empty():
-		_pieces.append({ "kind": kind, "surfaces": {}, "shapes": [] })
+		_pieces.append({ "kind": kind, "surfaces": {}, "shapes": [], "name": name })
 		_stack.append([_pieces.size() - 1, _pieces.size() - 1])
 	else:
 		_stack.append(_stack.back())
@@ -310,8 +313,18 @@ func finish() -> Node3D:
 		key = (zone as Zone).kit_key(_parent, _name)
 	# Each building's move (none for one edited in Blender, drawn as saved).
 	var moves := {}
+	var numbered := 0
+	var names := {}
 	for i in _pieces.size():
-		var id := "%s:%d" % [key, i]
+		var id := ""
+		var name: String = _pieces[i].get("name", "")
+		if name == "":
+			id = "%s:%d" % [key, numbered]
+			numbered += 1
+		else:
+			var count: int = names.get(name, 0) + 1
+			names[name] = count
+			id = "%s:%s" % [key, name if count == 1 else "%s#%d" % [name, count]]
 		_pieces[i].id = id
 		var edited: bool = edits != null and not (edits.buildings.get(id, {}) as Dictionary).is_empty()
 		_pieces[i].edited = edited
@@ -321,6 +334,8 @@ func finish() -> Node3D:
 		var move := (zone as Zone).building_move(id) if zone and not edited else Transform3D.IDENTITY
 		if move != Transform3D.IDENTITY:
 			moves[i] = move
+			if zone:
+				_move_forges(zone as Zone, _pieces[i], move)
 			_move_piece(_pieces[i], move)
 			if _loose.has(i):
 				_move_piece(_loose[i], move)
@@ -432,6 +447,23 @@ static func _hull(piece: Dictionary) -> PackedVector2Array:
 		for point in (piece.surfaces[color] as Surface).points:
 			points.append(Vector2(point.x, point.z))
 	return Geometry2D.convex_hull(points) if points.size() >= 3 else points
+
+
+## The zone's forges (Smelting's spell focus) standing in a piece about to
+## move go with it.
+static func _move_forges(zone: Zone, piece: Dictionary, move: Transform3D) -> void:
+	var box := Rect2()
+	var first := true
+	for color: Color in piece.surfaces:
+		for point in (piece.surfaces[color] as Surface).points:
+			var flat := Vector2(point.x, point.z)
+			box = Rect2(flat, Vector2.ZERO) if first else box.expand(flat)
+			first = false
+	box = box.grow(0.5)
+	for i in zone.forges.size():
+		if box.has_point(zone.forges[i]):
+			var moved := move * Vector3(zone.forges[i].x, 0, zone.forges[i].y)
+			zone.forges[i] = Vector2(moved.x, moved.z)
 
 
 ## Moves a piece's triangles and collision.

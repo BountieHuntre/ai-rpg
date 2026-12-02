@@ -34,6 +34,8 @@ extends Resource
 @export var spell_focuses: Array[ZoneFocus] = []
 ## Buildings moved from where the code puts them (the editor's drags).
 @export var buildings: Array[ZoneBuilding] = []
+## Buildings and props added in the editor (Zone.build_placed).
+@export var placed: Array[ZonePlaced] = []
 
 
 ## The lists in the shapes the zone scripts' tables had, by table name.
@@ -52,6 +54,8 @@ func tables() -> Dictionary:
 			return [e.least.x, e.least.y, e.most.x, e.most.y, e.outside, e.inside]),
 		"SPELL_FOCUSES": spell_focuses.map(func(f: ZoneFocus) -> Array: return [f.entry, f.at]),
 		"BUILDINGS": buildings.map(func(b: ZoneBuilding) -> Array: return [b.id, b.pivot, b.offset, b.turn, b.lift]),
+		"PLACED": placed.map(func(p: ZonePlaced) -> Array:
+			return [p.name, p.kind, p.style, p.at, p.turn, p.size, p.scale, p.hollow, p.furnish, p.storeys, p.lift]),
 	}
 
 

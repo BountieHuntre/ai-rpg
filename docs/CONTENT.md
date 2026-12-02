@@ -99,6 +99,7 @@ Open a zone's scene (`scenes/levels/<zone>/<zone>.tscn`). The Zone Editor plugin
 | cyan | quest objects |
 | violet | spell focuses |
 | pink | buildings and props (their outlines) |
+| mint | buildings and props added in the editor |
 
 **Moving things:**
 - Click the ground to select the zone, then drag the handles:
@@ -121,7 +122,15 @@ Open a zone's scene (`scenes/levels/<zone>/<zone>.tscn`). The Zone Editor plugin
 - **Delete Selected:** deletes the entry last picked. Flats with a code key can't be deleted, only moved. Deleting a spawn renames the ones after it.
 - **Refresh Preview**, **Show Preview** and **Show Names**.
 
-**NPCs** are the scene's own nodes. Move them with Godot's gizmo. The preview has collision, so Snap Object to Floor (Page Down) stands them on the ground or a floor.
+**Moving things together:**
+- NPCs have handles too (light blue, with their names and a line the way they face), so they can be moved with the layout.
+- **Shift-click** handles to gather a group: the one picked before joins too, and Shift-clicking a member takes it out. The group's handles turn yellow.
+- Dragging any member's handle moves the whole group: entries, buildings, props, added buildings and NPCs, each NPC kept on the ground. A circle's rim still sizes just that one.
+- Dragging a building's (or an added building's) turning handle turns the whole group about it, NPCs and quest objects facing round with it.
+- **Select Everything Inside** (Zone menu) groups everything inside the circle or walled place last picked, with it: a camp, a village or the priory in one go. **Clear Group**, or clicking a handle outside the group, ends it.
+- One Ctrl+Z puts the whole group back. When NPCs moved, the change is the scene's: save the scene (Ctrl+S) to keep them; the layout saves itself as ever.
+
+**NPCs** are the scene's own nodes. Move them with their handles or Godot's gizmo. The preview has collision, so Snap Object to Floor (Page Down) stands them on the ground or a floor.
 
 **The preview:**
 - It's baked by a headless run of the game (`tools/zones/zone_preview.tscn`, about 20-50 s) into `build/zone_preview/<zone>.scn`, which isn't saved in the scene and isn't in git. The run also bakes the zones joined to that one.
@@ -133,8 +142,21 @@ Open a zone's scene (`scenes/levels/<zone>/<zone>.tscn`). The Zone Editor plugin
 - Pick it (click its middle) and a second handle appears beside it: drag that to turn it, in 5° steps.
 - What moves with it: its collision, a building's room furniture, lamps, fires, room dust and the bare ground under it. What doesn't: NPCs (move them yourself), walled places for bots (drag their corners), and things the code places beside it on its own (a forge's spell focus, torches set by the zone).
 - Each move is a `ZoneBuilding` in the layout's `buildings` list: the building's id, its middle where the code puts it, how far it's moved, how far turned, and `lift` (yards up or down, set in the Inspector). Delete Selected on a building deletes its move, putting it back.
-- Ids come from where the code builds it ("Priory/Buildings:13", "BrigandCamp/prop:0"), so they hold while the zone's code builds in the same order. Adding a building or prop to the code before others in the same group gives the later ones new ids, and their moves then land on the wrong one, as reordering spawns renames creatures.
+- Smaller things a zone's code draws itself are groups of their own too: forges (their Smelting spot goes with them), anvils, gate arches and gates, the gallows, war drums, pillars, the brew kettle, fences, bales, ruined walls. A fire burning on a prop (a brazier's) moves with it.
+- Ids come from where the code builds it ("Priory/Buildings:13", "BrigandCamp/prop:0"; groups by name, "Priory/Buildings:anvil"), so they hold while the zone's code builds in the same order. Adding a building or prop to the code before others in the same group gives the later ones new ids, and their moves then land on the wrong one, as reordering spawns renames creatures.
 - A building edited in Blender is drawn from its saved mesh and isn't moved; move it in Blender.
+
+**Adding buildings and props:** the Zone menu's **Add Building at View Centre** adds one where the middle of the view meets the ground:
+- Houses, chapels, sheds, barns, stalls, wells, watchtowers, towers, walls and round huts, built by the zone's own builders (`Buildings`).
+- Crates, barrels, tents, boxes and cylinders.
+- The baked solids: tipis, log huts, longhouses, totems, bowers, the great tree, moonwell rings and the silver gate.
+
+Each is outlined in mint with a handle in its middle to move it. Pick it and two more appear: one beside it to turn it, and one on its corner to size it (a baked solid's sets how big it's drawn). Its other fields are in the Inspector:
+- **style**: its colours and textures, the ones the zones use (Plaster and thatch, Stone and tiles, Logs and hides...). A new one takes the style of the one picked.
+- **hollow**: a house or chapel you can walk into, and **furnish** for a house's room (cottage, hall, inn); **storeys** (2 is jettied).
+- **size**'s height, **lift**, and a **name** shown over it.
+
+It stands with its lowest corner on the ground, so on a slope it sinks into the hill rather than floating; put it on a flat to sit level. Moving or turning it shows at once; a new size or style shows when the preview is rebuilt, a few seconds later. Delete Selected deletes it. Added buildings are the layout's `placed` list (`ZonePlaced`), built by `Zone.build_placed`, and don't need code.
 
 Fields are laid out in the zone's script. Hand-shaped ground and caves are Blender edits (`data/zone_edits/`, `editzone`).
 
