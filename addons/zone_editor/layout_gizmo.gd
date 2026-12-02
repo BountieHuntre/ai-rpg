@@ -19,17 +19,31 @@ static var LINE_LIFT := 0.5
 static var CIRCLE_SEGMENTS := 48
 ## The radius drawn round a point entry (quest object, spell focus).
 static var POINT_RADIUS := 2.0
+## Handles nearer each other than this (yards) are fanned out round their
+## shared spot, so each can be grabbed.
+static var SHARED_SPOT := 2.0
+## Yards from their shared spot that fanned-out handles sit, at least.
+static var FAN_RADIUS := 4.0
+## Yards a fanned handle's line is drawn from its spot.
+static var FAN_LINE_LIFT := 0.5
 
 var plugin: EditorPlugin
 ## The point of a road or the stream last dragged.
 var last_point := -1
+## Where each fanned handle is drawn from its real spot, by handle id.
+var offsets := {}
+## The handle being dragged and its offset, kept while it's dragged.
+var _drag_id := -1
+var _drag_offset := Vector2.ZERO
 
 
 func _init(owner_plugin: EditorPlugin) -> void:
 	plugin = owner_plugin
 	for list: String in COLORS:
 		create_material(list, COLORS[list], false, true)
-	create_handle_material("handles")
+	for list: String in COLORS:
+		create_handle_material("handles_" + list)
+	create_material("fan", Color(1, 1, 1, 0.6), false, true)
 
 
 func _get_gizmo_name() -> String:
@@ -42,7 +56,7 @@ func _has_gizmo(node: Node3D) -> bool:
 
 ## A list's entries (the stream is one entry, the layout itself).
 func entries(list: String) -> Array:
-	if plugin.layout == null:
+	if plugin.layout == null or plugin.hidden.has(list):
 		return []
 	if list == "stream":
 		return [plugin.layout] if plugin.layout.stream.size() > 0 else []
@@ -107,8 +121,8 @@ func _redraw(gizmo: EditorNode3DGizmo) -> void:
 	gizmo.clear()
 	if gizmo.get_node_3d() != plugin.zone_root or plugin.layout == null:
 		return
-	var handles := PackedVector3Array()
-	var ids := PackedInt32Array()
+	# Every handle's real spot: [list number, id, spot].
+	var spots_all: Array = []
 	for l in LISTS.size():
 		var list: String = LISTS[l]
 		var lines := PackedVector3Array()
@@ -144,12 +158,57 @@ func _redraw(gizmo: EditorNode3DGizmo) -> void:
 					lines.append(_point(c + Vector2(0, 1.5)))
 					spots = [[c, 0], [c + Vector2(entry.radius, 0), 1]]
 			for spot: Array in spots:
-				handles.append(_point(spot[0]) + Vector3.UP * 0.5)
-				ids.append(handle_id(l, i, spot[1]))
+				spots_all.append([l, handle_id(l, i, spot[1]), spot[0]])
 		if not lines.is_empty():
 			gizmo.add_lines(lines, get_material(list, gizmo))
-	if not handles.is_empty():
-		gizmo.add_handles(handles, get_material("handles", gizmo), ids)
+	_fan_out(spots_all)
+	var fan_lines := PackedVector3Array()
+	var handles: Array = []
+	var ids: Array = []
+	for l in LISTS.size():
+		handles.append(PackedVector3Array())
+		ids.append(PackedInt32Array())
+	for spot: Array in spots_all:
+		var at: Vector2 = spot[2]
+		var offset: Vector2 = offsets.get(spot[1], Vector2.ZERO)
+		var lift := Vector3.UP * 0.5
+		if offset != Vector2.ZERO:
+			# A thin line from the real spot to the handle.
+			fan_lines.append(_point(at) + Vector3.UP * FAN_LINE_LIFT)
+			fan_lines.append(_point(at + offset) + lift)
+		handles[spot[0]].append(_point(at + offset) + lift)
+		ids[spot[0]].append(spot[1])
+	if not fan_lines.is_empty():
+		gizmo.add_lines(fan_lines, get_material("fan", gizmo))
+	for l in LISTS.size():
+		if handles[l].is_empty():
+			continue
+		var material := get_material("handles_" + LISTS[l], gizmo)
+		material.albedo_color = COLORS[LISTS[l]]
+		gizmo.add_handles(handles[l], material, ids[l])
+
+
+## Handles sharing a spot are spread round it, each kind's colour, so none
+## hides another. The one being dragged keeps its offset.
+func _fan_out(spots: Array) -> void:
+	offsets.clear()
+	var used := {}
+	for i in spots.size():
+		if used.has(i):
+			continue
+		var group := [i]
+		for j in range(i + 1, spots.size()):
+			if not used.has(j) and spots[i][2].distance_to(spots[j][2]) < SHARED_SPOT:
+				group.append(j)
+				used[j] = true
+		if group.size() < 2:
+			continue
+		var radius := FAN_RADIUS * maxf(1.0, group.size() / 6.0)
+		for k in group.size():
+			var a := TAU * k / group.size() - PI / 2.0
+			offsets[spots[group[k]][1]] = Vector2(cos(a), sin(a)) * radius
+	if _drag_id >= 0 and plugin.dragging:
+		offsets[_drag_id] = _drag_offset
 
 
 ## The entry, the property a handle changes and its list, from its id.
@@ -188,7 +247,8 @@ func _get_handle_value(gizmo: EditorNode3DGizmo, id: int, _secondary: bool) -> V
 	var target := _target(id)
 	if target.is_empty():
 		return null
-	plugin.dragging = true
+	_drag_id = id
+	_drag_offset = offsets.get(id, Vector2.ZERO)
 	plugin.select(target[2], target[3])
 	if target[2] in ["roads", "stream"]:
 		last_point = target[4]
@@ -199,10 +259,13 @@ func _set_handle(gizmo: EditorNode3DGizmo, id: int, _secondary: bool, camera: Ca
 	var target := _target(id)
 	if target.is_empty():
 		return
+	# No saving till it's let go (set here, not on a click that never moves).
+	plugin.dragging = true
 	var hit = plugin.ray_to_ground(camera, screen)
 	if hit == null:
 		return
-	var at := Vector2(hit.x, hit.z).snappedf(0.5)
+	# The handle may sit off its spot (fanned out): the spot follows it.
+	var at := (Vector2(hit.x, hit.z) - _drag_offset).snappedf(0.5)
 	var entry: Object = target[0]
 	var prop: String = target[1]
 	match prop:
@@ -217,10 +280,16 @@ func _set_handle(gizmo: EditorNode3DGizmo, id: int, _secondary: bool, camera: Ca
 		_:
 			entry.set(prop, at)
 	gizmo.get_node_3d().update_gizmos()
+	# Its name, and a spawn's creatures, follow it as it's dragged.
+	plugin.update_labels()
+	if target[2] == "spawns":
+		plugin.update_creatures()
 
 
 func _commit_handle(gizmo: EditorNode3DGizmo, id: int, _secondary: bool, restore: Variant, cancel: bool) -> void:
 	plugin.dragging = false
+	_drag_id = -1
+	_drag_offset = Vector2.ZERO
 	var target := _target(id)
 	if target.is_empty():
 		return

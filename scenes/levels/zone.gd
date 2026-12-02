@@ -2420,7 +2420,15 @@ func spawn_objects(rng_seed: int, water_level: float) -> void:
 
 ## Creatures, placed the same way each time so saved corpses match by name:
 ## `prefix` keeps names apart between zones.
+## The seed and water level spawn_creatures was given, so the editor's zone
+## preview (tools/zones/zone_preview.gd) can place creatures as it does.
+var spawn_seed := 0
+var spawn_water := 0.0
+
+
 func spawn_creatures(rng_seed: int, prefix: String, passive_entries: Array, water_level: float) -> void:
+	spawn_seed = rng_seed
+	spawn_water = water_level
 	build_caves()
 	_build_edit_additions()
 	gather_field = GatherNodes.populate(self, rng_seed + 77, water_level)

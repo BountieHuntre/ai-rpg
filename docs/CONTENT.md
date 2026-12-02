@@ -104,11 +104,15 @@ Open a zone's scene (`scenes/levels/<zone>/<zone>.tscn`). The Zone Editor plugin
   - a circle's middle moves it, and the point on its rim sizes it;
   - roads and the stream move a point at a time;
   - a walled place has its two corners, and its gate's outside and inside.
+- Handles are their kind's colour. Handles sharing a spot (a camp's place, flat and spawns all centred on it) are spread round it on short lines, and dragging one moves its own entry's spot; names near each other are stacked.
+- **Show Kinds** in the Zone menu turns kinds off (their lines, handles and names), to get at the others; it's remembered for the project, and adding one of a hidden kind shows it again.
 - Dragging an entry's handle also shows it in the Inspector, for its other fields (a spawn's creature and count, a flat's height).
+- Values changed in the Inspector (a spawn's count, a circle's radius, a name) redraw its circle, name and creatures as you change them.
 - **Each change saves the layout file at once**, Inspector edits included:
   - Ctrl+Z undoes it;
   - a running game rebuilds the zone live;
   - the preview is baked again a few seconds later, so buildings follow their flats.
+- Each spawn's creatures stand where the game puts them, and are added, taken away or moved as its count or circle changes (a creature new to the zone shows as a red capsule until the next preview).
 
 **The Zone menu** (in the 3D view's toolbar):
 - **Add at View Centre:** a new place, flat, hill, wood, spawn, chest, spell focus, road or walled place at the ground in the middle of the view. Spawns, chests and focuses copy the one last picked (else the first).
@@ -120,8 +124,8 @@ Open a zone's scene (`scenes/levels/<zone>/<zone>.tscn`). The Zone Editor plugin
 
 **The preview:**
 - It's baked by a headless run of the game (`tools/zones/zone_preview.tscn`, about 20-50 s) into `build/zone_preview/<zone>.scn`, which isn't saved in the scene and isn't in git. The run also bakes the zones joined to that one.
-- It's baked again on opening a zone whose layout, scene or script is newer than its preview.
-- Creatures, clutter, lights and effects aren't in it.
+- The baker keeps running while the editor is open, so after a saved change the zone is rebuilt and its preview swapped in within a few seconds. It's started again on opening a zone outside the ones it built, or whose scene or script changed since.
+- Clutter, lights and effects aren't in it.
 
 Buildings, fields and props are laid out in the zone's script. Hand-shaped ground and caves are Blender edits (`data/zone_edits/`, `editzone`).
 

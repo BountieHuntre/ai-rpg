@@ -13,18 +13,31 @@ extends EditorPlugin
 ## preview is baked again a moment later so buildings follow their flats.
 ## Clicking the preview selects the zone, and its collision lets the
 ## editor's Snap Object to Floor (Page Down) put NPCs on the ground.
+## Creatures stand where their spawns put them in the game, moved and
+## counted again as the spawns change. The baker keeps running while a zone
+## is open (--serve), rebuilding a zone whose layout is saved in a few
+## seconds, and the preview is swapped in when its file changes.
 
 const PREVIEW_DIR := "res://build/zone_preview/"
 const BAKE_SCENE := "res://tools/zones/zone_preview.tscn"
 const LEVELS_DIR := "res://scenes/levels/"
-## Seconds after the last change before the preview is baked again.
-static var BAKE_WAIT := 3.0
-## Seconds between checks for layout edits made in the Inspector.
-static var CHECK_EVERY := 0.5
+## Seconds between checks for layout edits made in the Inspector, and for
+## a new preview.
+static var CHECK_EVERY := 0.2
 ## Yards the names float over the ground.
 static var LABEL_LIFT := 4.0
+## Names whose spots are nearer than this (yards) are stacked, not overlaid.
+static var LABEL_NEAR := 6.0
+## Pixels between stacked names.
+static var LABEL_STACK := 34.0
 
-enum Menu { REFRESH, SHOW_PREVIEW, SHOW_NAMES, ADD_POINT = 10, DELETE, ADD = 100 }
+enum Menu { REFRESH, SHOW_PREVIEW, SHOW_NAMES, SHOW_ALL, ADD_POINT = 10, DELETE, ADD = 100, SHOW = 200 }
+## The Show Kinds menu's names for the layout's lists.
+const KIND_NAMES := {
+	"places": "Places", "woods": "Woods", "hills": "Hills", "flats": "Flats", "roads": "Roads",
+	"stream": "Stream", "enclosures": "Walled Places", "spawns": "Spawns", "chests": "Chests",
+	"quest_objects": "Quest Objects", "spell_focuses": "Spell Focuses",
+}
 ## What the Zone menu's Add makes: label, layout list, resource class.
 const ADDABLE := [
 	["Place", "places"], ["Flat", "flats"], ["Hill", "hills"], ["Wood", "woods"], ["Spawn", "spawns"],
@@ -52,10 +65,20 @@ var selected: Array = []
 var dragging := false
 var _saved := ""
 var _check_left := 0.0
+## The baker (zone_preview.tscn --serve) and the zones it has built.
 var _bake_pid := -1
-var _bake_at := -1.0
+var _baking_keys: Array = []
+var _bake_started := 0
+## When the preview loaded was saved.
+var _preview_time := 0
+## Creatures shown, by "group_number": [entry, node].
+var _creatures := {}
+var _creature_root: Node3D
 var _show_preview := true
 var _show_names := true
+## Kinds of layout entry turned off in the Show Kinds menu (kept for the project).
+var hidden := {}
+var _show_menu: PopupMenu
 
 
 func _enter_tree() -> void:
@@ -71,6 +94,20 @@ func _enter_tree() -> void:
 	popup.set_item_checked(popup.get_item_index(Menu.SHOW_PREVIEW), true)
 	popup.add_check_item("Show Names", Menu.SHOW_NAMES)
 	popup.set_item_checked(popup.get_item_index(Menu.SHOW_NAMES), true)
+	_show_menu = PopupMenu.new()
+	_show_menu.name = "Show"
+	_show_menu.hide_on_checkable_item_selection = false
+	for list in EditorInterface.get_editor_settings().get_project_metadata("zone_editor", "hidden", []):
+		hidden[list] = true
+	for i in Gizmo.LISTS.size():
+		var list: String = Gizmo.LISTS[i]
+		_show_menu.add_check_item(KIND_NAMES[list], Menu.SHOW + i)
+		_show_menu.set_item_checked(i, not hidden.has(list))
+	_show_menu.add_separator()
+	_show_menu.add_item("Show All", Menu.SHOW_ALL)
+	_show_menu.id_pressed.connect(_on_menu)
+	popup.add_child(_show_menu)
+	popup.add_submenu_node_item("Show Kinds", _show_menu)
 	popup.add_separator()
 	var add := PopupMenu.new()
 	add.name = "Add"
@@ -84,10 +121,13 @@ func _enter_tree() -> void:
 	popup.id_pressed.connect(_on_menu)
 	add_control_to_container(CONTAINER_SPATIAL_EDITOR_MENU, menu)
 	scene_changed.connect(_on_scene_changed)
+	EditorInterface.get_inspector().property_edited.connect(_on_property_edited)
 	_on_scene_changed(EditorInterface.get_edited_scene_root())
 
 
 func _exit_tree() -> void:
+	EditorInterface.get_inspector().property_edited.disconnect(_on_property_edited)
+	_stop_baker()
 	_forget_zone()
 	remove_node_3d_gizmo_plugin(gizmo_plugin)
 	remove_control_from_container(CONTAINER_SPATIAL_EDITOR_MENU, menu)
@@ -99,6 +139,8 @@ func _forget_zone() -> void:
 		preview.queue_free()
 	preview = null
 	labels = null
+	_creature_root = null
+	_creatures.clear()
 	zone_root = null
 	layout = null
 	selected = []
@@ -122,7 +164,9 @@ func _on_scene_changed(root: Node) -> void:
 	_saved = _snapshot()
 	menu.visible = true
 	_load_preview()
-	if preview == null or _preview_stale():
+	# The baker serves this zone unless it was started before its scripts
+	# changed or for a region without it.
+	if preview == null or _preview_stale() or not _baker_running() or not layout_key in _baking_keys:
 		bake()
 	zone_root.update_gizmos()
 
@@ -139,6 +183,7 @@ func _load_preview() -> void:
 	var packed := ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
 	if packed == null:
 		return
+	_preview_time = FileAccess.get_modified_time(path)
 	preview = packed.instantiate()
 	# Trees and rocks: their copies' places, kept beside them by the bake.
 	for node in preview.find_children("*", "MultiMeshInstance3D", true, false):
@@ -158,24 +203,50 @@ func _load_preview() -> void:
 	zone_root.add_child(preview)
 	preview.visible = _show_preview
 	labels.visible = _show_names
+	# The creatures' gear patterns, which the bake can't keep.
+	var looks := preview.get_node_or_null("CreatureLooks")
+	if looks:
+		for mesh: MeshInstance3D in looks.find_children("*", "MeshInstance3D", true, false):
+			var material := mesh.material_override as ShaderMaterial
+			if material and material.shader and material.shader.resource_path.ends_with("character.gdshader"):
+				material.set_shader_parameter("gear_patterns", HumanoidModel._gear_patterns())
+	_creatures.clear()
+	_creature_root = Node3D.new()
+	_creature_root.name = "Creatures"
+	preview.add_child(_creature_root)
+	update_creatures()
 	update_labels()
 	zone_root.update_gizmos()
 
 
-## Bakes the zone's preview again in a headless run of the game (about a
-## minute for a big zone); the new one shows when it's done.
+## Starts the baker for the zone open (about a minute for a big zone before
+## the first preview), stopping one already running. It stays running,
+## saving the preview again whenever the layout or edits are saved.
 func bake() -> void:
-	if layout_key == "" or _bake_pid > 0 and OS.is_process_running(_bake_pid):
-		_bake_at = Time.get_ticks_msec() / 1000.0 + BAKE_WAIT
+	if layout_key == "":
 		return
+	_stop_baker()
 	var args := PackedStringArray([
 		"--headless", "--path", ProjectSettings.globalize_path("res://"), BAKE_SCENE, "--",
 		"--zone=" + layout_key, "--save=" + ProjectSettings.globalize_path(PREVIEW_DIR + "bake_save.json"),
+		"--serve", "--editor-pid=%d" % OS.get_process_id(),
 	])
 	_bake_pid = OS.create_process(OS.get_executable_path(), args)
-	_bake_at = -1.0
+	_bake_started = int(Time.get_unix_time_from_system())
+	_baking_keys = [layout_key]
 	menu.text = "Zone (building preview...)"
 	print("Zone Editor: building %s's preview" % layout_key)
+
+
+func _baker_running() -> bool:
+	return _bake_pid > 0 and OS.is_process_running(_bake_pid)
+
+
+func _stop_baker() -> void:
+	if _baker_running():
+		OS.kill(_bake_pid)
+	_bake_pid = -1
+	_baking_keys = []
 
 
 ## Whether the zone's script or layout changed since its preview was baked.
@@ -195,15 +266,18 @@ func _process(delta: float) -> void:
 	elif zone_root != null:
 		# The menu only over the zone's own tab.
 		menu.visible = EditorInterface.get_edited_scene_root() == zone_root
-	if _bake_pid > 0 and not OS.is_process_running(_bake_pid):
-		_bake_pid = -1
-		menu.text = "Zone"
-		_load_preview()
-	if _bake_at > 0.0 and Time.get_ticks_msec() / 1000.0 >= _bake_at:
-		bake()
 	_check_left -= delta
 	if _check_left <= 0.0 and layout and not dragging:
 		_check_left = CHECK_EVERY
+		# A new preview from the baker.
+		var path := PREVIEW_DIR + layout_key + ".scn"
+		var time := FileAccess.get_modified_time(path) if FileAccess.file_exists(path) else 0
+		if time > _preview_time and time >= _bake_started:
+			menu.text = "Zone"
+			_load_preview()
+		if _bake_pid > 0 and not _baker_running():
+			_bake_pid = -1
+			menu.text = "Zone"
 		# Edits made anywhere (handles, the Inspector, undo) are saved here.
 		if _snapshot() != _saved:
 			_save()
@@ -218,14 +292,34 @@ func _save() -> void:
 	ResourceSaver.save(layout, layout.resource_path)
 	if zone_root:
 		zone_root.update_gizmos()
+	update_creatures()
 	update_labels()
-	_bake_at = Time.get_ticks_msec() / 1000.0 + BAKE_WAIT
+	# The baker rebuilds it from the saved file (ContentWatch).
+	if not _baker_running():
+		bake()
+
+
+## A value changed in the Inspector: if it's the layout's or one of its
+## entries', its circles, names and creatures are drawn again at once (it's
+## saved at the next check).
+func _on_property_edited(_property: String) -> void:
+	if layout == null:
+		return
+	var edited := EditorInterface.get_inspector().get_edited_object()
+	if edited == layout:
+		layout_changed()
+		return
+	for list: String in Gizmo.LISTS:
+		if list != "stream" and edited in (layout.get(list) as Array):
+			layout_changed()
+			return
 
 
 ## Called when the layout changed (handles let go, undo and redo).
 func layout_changed() -> void:
 	if zone_root:
 		zone_root.update_gizmos()
+	update_creatures()
 	update_labels()
 
 
@@ -284,6 +378,8 @@ func update_labels() -> void:
 		return
 	for child in labels.get_children():
 		child.free()
+	# Names already placed, to stack the next one near them above them.
+	var placed: Array[Vector2] = []
 	for list: String in Gizmo.LISTS:
 		var entries: Array = gizmo_plugin.entries(list)
 		for i in entries.size():
@@ -301,7 +397,79 @@ func update_labels() -> void:
 			label.outline_size = 8
 			label.modulate = Gizmo.COLORS[list].lightened(0.35)
 			label.position = Vector3(at.x, ground_y(at.x, at.y) + LABEL_LIFT, at.y)
+			var below := 0
+			for other in placed:
+				if other.distance_to(at) < LABEL_NEAR:
+					below += 1
+			label.offset.y = below * LABEL_STACK
+			placed.append(at)
 			labels.add_child(label)
+
+
+## Each spawn's creatures where the game puts them (Zone.spawn_creatures:
+## one generator seeded with the zone's seed, drawn from group by group, a
+## point in the circle tried until it's out of the water; groups moved into
+## a cave stand on its spots), as copies of their looks from the preview.
+func update_creatures() -> void:
+	if _creature_root == null or layout == null or preview == null:
+		return
+	_creature_root.visible = not hidden.has("spawns")
+	var looks := preview.get_node_or_null("CreatureLooks")
+	var water: float = preview.get_meta("water_level", -1000.0)
+	var caves: Dictionary = preview.get_meta("cave_spawns", {})
+	var rng := RandomNumberGenerator.new()
+	rng.seed = preview.get_meta("spawn_seed", 0)
+	var seen := {}
+	for group in layout.spawns.size():
+		var spawn: ZoneSpawn = layout.spawns[group]
+		var cave: Array = caves.get(group, [])
+		# The cave's spots, while the group is where the cave took it from.
+		var spots: PackedVector3Array = cave[1] if cave.size() == 2 and cave[0] == spawn.center else PackedVector3Array()
+		for i in spawn.count:
+			var point := spawn.center
+			for attempt in 20:
+				var angle := rng.randf() * TAU
+				point = spawn.center + Vector2(cos(angle), sin(angle)) * sqrt(rng.randf()) * spawn.radius
+				if ground_y(point.x, point.y) > water + 0.3:
+					break
+			var at := Vector3(point.x, ground_y(point.x, point.y), point.y)
+			if not spots.is_empty():
+				at = spots[i % spots.size()]
+			var key := "%d_%d" % [group, i]
+			seen[key] = true
+			var shown: Array = _creatures.get(key, [])
+			if shown.is_empty() or shown[0] != spawn.entry or not is_instance_valid(shown[1]):
+				if shown.size() == 2 and is_instance_valid(shown[1]):
+					shown[1].free()
+				var look := looks.get_node_or_null(str(spawn.entry)) if looks else null
+				var node: Node3D = look.duplicate() if look else _marker()
+				node.visible = true
+				_creature_root.add_child(node)
+				shown = [spawn.entry, node]
+				_creatures[key] = shown
+			shown[1].position = at
+	for key in _creatures.keys():
+		if not seen.has(key):
+			if is_instance_valid(_creatures[key][1]):
+				_creatures[key][1].free()
+			_creatures.erase(key)
+
+
+## A creature whose look the preview hasn't got yet (a new kind in a spawn,
+## till the baker's next preview).
+func _marker() -> Node3D:
+	var mesh := MeshInstance3D.new()
+	var capsule := CapsuleMesh.new()
+	capsule.radius = 0.4
+	capsule.height = 1.8
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Gizmo.COLORS["spawns"]
+	capsule.material = material
+	mesh.mesh = capsule
+	var node := Node3D.new()
+	node.add_child(mesh)
+	mesh.position.y = 0.9
+	return node
 
 
 ## An entry was picked by its handle: it's shown in the Inspector.
@@ -341,13 +509,33 @@ func _on_menu(id: int) -> void:
 			popup.set_item_checked(popup.get_item_index(id), _show_names)
 			if labels:
 				labels.visible = _show_names
+		Menu.SHOW_ALL:
+			hidden.clear()
+			_kinds_changed()
 		Menu.ADD_POINT:
 			_add_point()
 		Menu.DELETE:
 			_delete_selected()
 		_:
-			if id >= Menu.ADD and id < Menu.ADD + ADDABLE.size():
+			if id >= Menu.SHOW and id < Menu.SHOW + Gizmo.LISTS.size():
+				var list: String = Gizmo.LISTS[id - Menu.SHOW]
+				if hidden.has(list):
+					hidden.erase(list)
+				else:
+					hidden[list] = true
+				_kinds_changed()
+			elif id >= Menu.ADD and id < Menu.ADD + ADDABLE.size():
 				_add(ADDABLE[id - Menu.ADD][1])
+
+
+## The Show Kinds menu changed: redraw, and remember it for the project.
+func _kinds_changed() -> void:
+	for i in Gizmo.LISTS.size():
+		_show_menu.set_item_checked(i, not hidden.has(Gizmo.LISTS[i]))
+	EditorInterface.get_editor_settings().set_project_metadata("zone_editor", "hidden", hidden.keys())
+	if selected.size() == 2 and hidden.has(selected[0]):
+		selected = []
+	layout_changed()
 
 
 func _set_list(list: String, value: Variant, action: String) -> void:
@@ -366,6 +554,9 @@ func _add(list: String) -> void:
 	if at == null:
 		push_warning("Zone Editor: point the 3D view at the ground first")
 		return
+	if hidden.has(list):
+		hidden.erase(list)
+		_kinds_changed()
 	var point := Vector2(at.x, at.z)
 	var entry: Resource
 	var near: Array = layout.get(list)
