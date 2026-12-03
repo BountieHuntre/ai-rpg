@@ -509,11 +509,25 @@ class LauncherForm : Form
 	}
 
 	// Where the game keeps the profile's characters, options and bots
-	// (GameState's profile folder, with --launcher-profile).
+	// (GameState's profile folder, with --launcher-profile): profiles/<id>/.
+	// The saves from before profiles move into Main's the first time it's
+	// asked for, as the game moves them (GameState._move_profile).
 	string SavesDir(Profile profile)
 	{
 		var user = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Godot", "app_userdata", "AI RPG");
-		return profile.Id == MainId ? user : Path.Combine(user, "profiles", profile.Id);
+		var folder = Path.Combine(user, "profiles", profile.Id);
+		if (profile.Id == MainId && !Directory.Exists(folder))
+		{
+			try
+			{
+				Directory.CreateDirectory(folder);
+				foreach (var file in new[] { "settings.cfg", "options.cfg", "playerbots.json", "character.json" })
+					if (File.Exists(Path.Combine(user, file))) File.Move(Path.Combine(user, file), Path.Combine(folder, file));
+				if (Directory.Exists(Path.Combine(user, "characters"))) Directory.Move(Path.Combine(user, "characters"), Path.Combine(folder, "characters"));
+			}
+			catch { }
+		}
+		return folder;
 	}
 
 	// profiles.json; the first time, one Main profile from launcher.cfg (the

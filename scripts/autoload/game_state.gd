@@ -99,6 +99,10 @@ var resume_name := ""
 var profile_dir := "user://"
 var characters_dir := "user://characters"
 const DEV_PROFILE := "user://dev/"
+## Launcher profiles' folders, under the profile folder, and the main one's id
+## (the launcher's Main profile, which the saves from before profiles join).
+const PROFILES := "profiles"
+const MAIN_PROFILE := "main"
 ## What the developer profile starts with, copied from the release profile.
 const PROFILE_FILES := ["settings.cfg", "options.cfg", "playerbots.json"]
 ## When the current character was created, to keep the character list in order.
@@ -126,19 +130,33 @@ func _init() -> void:
 
 ## A launcher profile's own characters, options and bots (release builds take
 ## it too, as the launcher always passes it): `--launcher-profile=<id>` puts
-## them in profiles/<id>/ under the usual folder; "main" keeps the usual one,
-## so the saves from before profiles stay the main profile's.
+## them in profiles/<id>/ under the usual folder. The first time the main
+## profile is played, the saves from before profiles move into its folder.
 func _use_launcher_profile() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if not arg.begins_with("--launcher-profile="):
 			continue
 		var id := arg.trim_prefix("--launcher-profile=")
-		if id == "" or id == "main" or not id.is_valid_filename():
+		if id == "" or not id.is_valid_filename():
 			return
-		profile_dir = profile_dir.path_join("profiles").path_join(id) + "/"
+		var base := profile_dir
+		profile_dir = base.path_join(PROFILES).path_join(id) + "/"
 		characters_dir = profile_dir.path_join("characters")
+		if id == MAIN_PROFILE and not DirAccess.dir_exists_absolute(profile_dir):
+			_move_profile(base, profile_dir)
 		DirAccess.make_dir_recursive_absolute(characters_dir)
 		return
+
+
+## Moves a profile's saves (characters/, the PROFILE_FILES and the save from
+## before character select) from one folder to another.
+static func _move_profile(from: String, to: String) -> void:
+	DirAccess.make_dir_recursive_absolute(to)
+	for file: String in PROFILE_FILES + [OLD_SAVE_PATH.get_file()]:
+		if FileAccess.file_exists(from.path_join(file)):
+			DirAccess.rename_absolute(from.path_join(file), to.path_join(file))
+	if DirAccess.dir_exists_absolute(from.path_join("characters")):
+		DirAccess.rename_absolute(from.path_join("characters"), to.path_join("characters"))
 
 
 func _ready() -> void:
@@ -242,27 +260,33 @@ func _use_dev_profile() -> void:
 	if DirAccess.dir_exists_absolute(DEV_PROFILE):
 		return
 	DirAccess.make_dir_recursive_absolute(characters_dir)
+	# The release profile: the launcher's main profile's, else the saves from
+	# before profiles.
+	var release := "user://".path_join(PROFILES).path_join(MAIN_PROFILE) + "/"
+	if not DirAccess.dir_exists_absolute(release):
+		release = "user://"
 	for file: String in PROFILE_FILES:
-		if FileAccess.file_exists("user://" + file):
-			DirAccess.copy_absolute("user://" + file, DEV_PROFILE + file)
-	if DirAccess.dir_exists_absolute("user://characters"):
-		for file in DirAccess.get_files_at("user://characters"):
-			DirAccess.copy_absolute("user://characters/" + file, characters_dir.path_join(file))
+		if FileAccess.file_exists(release + file):
+			DirAccess.copy_absolute(release + file, DEV_PROFILE + file)
+	if DirAccess.dir_exists_absolute(release + "characters"):
+		for file in DirAccess.get_files_at(release + "characters"):
+			DirAccess.copy_absolute(release + "characters/" + file, characters_dir.path_join(file))
 
 
 ## The save from before character select becomes a character named Hero.
 func _move_old_save() -> void:
 	DirAccess.make_dir_recursive_absolute(characters_dir)
-	if profile_dir != "user://" or not FileAccess.file_exists(OLD_SAVE_PATH):
+	var old := profile_dir.path_join(OLD_SAVE_PATH.get_file())
+	if not FileAccess.file_exists(old):
 		return
-	var data = JSON.parse_string(FileAccess.get_file_as_string(OLD_SAVE_PATH))
+	var data = JSON.parse_string(FileAccess.get_file_as_string(old))
 	if data is Dictionary and not data.has("name"):
 		data.name = "Hero"
 		var file := FileAccess.open(_character_path("Hero"), FileAccess.WRITE)
 		if file:
 			file.store_string(JSON.stringify(data, "\t"))
 			file.close()
-			DirAccess.remove_absolute(OLD_SAVE_PATH)
+			DirAccess.remove_absolute(old)
 
 
 ## The key binding action for an action bar slot: ability_1... for the main

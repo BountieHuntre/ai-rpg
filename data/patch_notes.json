@@ -1,5 +1,13 @@
 [
 	{
+		"version": "0.28.1",
+		"date": "12-02-2026",
+		"notes": [
+			"Every launcher profile now keeps its characters, options and bots in a folder of its own, the Main profile included; your existing characters move into Main's the first time you play it.",
+			"The launcher's profile and version lists are as wide as their buttons, and clicking the button again closes the list."
+		]
+	},
+	{
 		"version": "0.28.0",
 		"date": "12-02-2026",
 		"notes": [
