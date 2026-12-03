@@ -1,5 +1,16 @@
 [
 	{
+		"version": "0.28.0",
+		"date": "12-02-2026",
+		"notes": [
+			"New launcher: AI RPG now opens a launcher of its own, with the patch notes, Play and Verify Files.",
+			"Updates download only the parts of the game that changed, not the whole game again.",
+			"Profiles: each has its own characters, options and bots, and plays the version you pick. Keep a profile on an older version, or move it to the newest with Profile Options.",
+			"Mods: put mods in the mods folder and choose which ones each profile loads from the launcher's Mods menu.",
+			"Continents come as their own downloads; a missing one is fetched when a character travels there."
+		]
+	},
+	{
 		"version": "0.27.0",
 		"date": "11-27-2026",
 		"notes": [
