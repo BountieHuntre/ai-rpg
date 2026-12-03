@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept: the in-game world map</title>
+<style>
+@font-face { font-family: Cinzel; src: url("../../../../assets/fonts/cinzel/Cinzel-VariableFont_wght.ttf"); }
+:root { --gold: #c9a24a; --gold-dark: #6b5420; }
+html, body { margin: 0; height: 100%; background: #20262b; color: #e8dcc0; font-family: Georgia, serif; overflow: hidden; }
+/* The game behind, dimmed. */
+body::before { content: ""; position: fixed; inset: 0; background: radial-gradient(#3c4a3a, #151a1c); filter: blur(2px); }
+#window { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #0d0b09f5;
+	border: 2px solid var(--gold); border-radius: 6px; box-shadow: inset 0 0 0 4px #0d0b09, inset 0 0 0 5px var(--gold-dark), 0 10px 40px #000c; padding: 34px 10px 10px; }
+#title { position: absolute; left: 14px; top: 7px; font-family: Cinzel, serif; font-weight: 700; color: var(--gold); font-size: 17px; letter-spacing: 1px; }
+#picker { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); font-family: Cinzel, serif; background: #1a1612; color: #f0e2b8;
+	border: 1px solid var(--gold-dark); border-radius: 3px; padding: 2px 8px; font-size: 13px; }
+#close { position: absolute; right: 9px; top: 6px; width: 20px; height: 20px; border: 1px solid var(--gold); border-radius: 3px; color: var(--gold);
+	text-align: center; line-height: 18px; font-family: Cinzel; background: #2a1d10; }
+#caption { position: absolute; left: 50%; top: 42px; transform: translateX(-50%); font-family: Cinzel, serif; font-weight: 700; font-size: 20px;
+	color: #ffd100; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 2px #000; pointer-events: none; z-index: 2; white-space: nowrap; }
+#view { position: relative; overflow: hidden; border: 1px solid var(--gold-dark); background: #b9a77c; }
+svg { display: block; cursor: grab; }
+.zone-hit { fill: transparent; }
+.zone-hit:hover { fill: #fff3; stroke: #ffd100; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.fog { fill: #dccaa0; opacity: 0.55; pointer-events: none; }
+.fog-hatch { fill: url(#hatch); pointer-events: none; }
+.name { font-family: Cinzel, serif; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: #ecdcb2; stroke-linejoin: round; pointer-events: none; }
+.name.alliance { fill: #1d3c6e; } .name.horde { fill: #7a1e14; } .name.contested { fill: #4a3412; } .name.neutral { fill: #2c4a2a; }
+.name.unexplored { fill: #6f5e44; font-style: italic; font-weight: 400; }
+.lv { font-family: Georgia, serif; text-anchor: middle; fill: #3a2c1c; paint-order: stroke; stroke: #ecdcb2; pointer-events: none; }
+.water { font-family: Cinzel, serif; font-style: italic; text-anchor: middle; fill: #2f4d63; opacity: 0.8; pointer-events: none; letter-spacing: 6px; }
+.cont { font-family: Cinzel, serif; font-weight: 700; text-anchor: middle; fill: #3a2a18; opacity: 0.55; letter-spacing: 30px; pointer-events: none; }
+#side { position: absolute; left: calc(100% + 18px); top: 0; width: 280px; color: #d8cba8; font-size: 13px; line-height: 1.45; }
+#side h3 { font-family: Cinzel; color: var(--gold); margin: 0 0 6px; }
+#side label { display: block; }
+#tip { position: fixed; display: none; background: #0d0b09f0; border: 1px solid var(--gold); border-radius: 4px; padding: 5px 8px; font-size: 12px; pointer-events: none; z-index: 5; }
+</style>
+</head>
+<body>
+<div id="window">
+	<div id="title">World Map</div>
+	<select id="picker"><option value="aldmark">Aldmark</option><option value="kareth">Kareth</option></select>
+	<div id="close">×</div>
+	<div id="caption"></div>
+	<div id="view"><svg id="map"></svg></div>
+	<div id="side">
+		<h3>Concept</h3>
+		<p>The world map (M) in the game's frame. Pick a continent above. Hover a zone; wheel to zoom by whole steps, drag to pan; click a zone in the game to open its own map.</p>
+		<label><input type="checkbox" id="fog" checked> Unexplored zones under fog</label>
+		<label><input type="checkbox" id="lv" checked> Levels</label>
+		<label><input type="checkbox" id="names" checked> Seas, capes and isles</label>
+		<p style="opacity:.7">The player's arrow stands in Harrowfield (Aldmark). Names, compass and markers are drawn by the game over the painted picture.</p>
+	</div>
+</div>
+<div id="tip"></div>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+const view = document.getElementById("view");
+const cap = document.getElementById("caption");
+const tipEl = document.getElementById("tip");
+let data, zoom = 1, pan = [0, 0];
+function el(name, attrs, parent) {
+	const e = document.createElementNS(NS, name);
+	for (const k in attrs) e.setAttribute(k, attrs[k]);
+	if (parent) parent.appendChild(e);
+	return e;
+}
+
+async function load(cont) {
+	data = await (await fetch("../../../../data/world_map/" + cont + ".json")).json();
+	for (const z of data.zones) {
+		z.outline = z.loops.map(l => "M" + l.join(" ") + "Z").join("");
+		z.built = !z.planned;
+	}
+	const [bx, bz, bw, bh] = data.bounds;
+	// A whole number of screen pixels per map pixel, as the game shows it.
+	const room = Math.min(innerHeight - 90, innerWidth - 380);
+	const px = bh / 10;
+	zoom = room / px >= 1 ? Math.floor(room / px) : room / px;
+	const vw = Math.round(bw / 10 * zoom), vh = Math.round(bh / 10 * zoom);
+	svg.setAttribute("width", vw);
+	svg.setAttribute("height", vh);
+	pan = [bx, bz];
+	svg.innerHTML = "";
+	const defs = el("defs", {}, svg);
+	const pat = el("pattern", { id: "hatch", width: 60, height: 60, patternUnits: "userSpaceOnUse", patternTransform: "rotate(35)" }, defs);
+	el("rect", { width: 6, height: 60, fill: "#8a7350", opacity: 0.25 }, pat);
+	el("image", { href: "../../../../assets/textures/world_map/" + cont + ".png", x: bx, y: bz, width: bw, height: bh, preserveAspectRatio: "none", style: "image-rendering: pixelated" }, svg);
+	const fog = el("g", { id: "fogs" }, svg);
+	const names = el("g", {}, svg);
+	const waters = el("g", { id: "waters" }, svg);
+	el("text", { x: bx + bw / 2, y: bz + 620, class: "cont", "font-size": 380 }, waters).textContent = data.continent.toUpperCase();
+	const [ox, oz] = data.offset;
+	for (const f of data.waters) {
+		const t = el("text", { x: f.x, y: f.z, class: "water", "font-size": f.sea ? 150 : 95, transform: `rotate(${f.turn} ${f.x} ${f.z})` }, waters);
+		t.textContent = f.name;
+	}
+	const lvs = el("g", { id: "lvs" }, svg);
+	for (const z of data.zones) {
+		const unexplored = !z.built;
+		if (unexplored) {
+			el("path", { d: z.outline, class: "fog", "fill-rule": "evenodd" }, fog);
+			el("path", { d: z.outline, class: "fog-hatch", "fill-rule": "evenodd" }, fog);
+		}
+		const size = Math.max(85, Math.min(150, z.size / 6));
+		const [cx, cz] = z.middle;
+		const t = el("text", { x: cx, y: cz, class: "name " + z.faction + (unexplored ? " unexplored" : ""), "font-size": size, "stroke-width": size / 4 }, names);
+		t.textContent = z.name;
+		const lv = el("text", { x: cx, y: cz + size * 0.95, class: "lv", "font-size": size * 0.7, "stroke-width": size / 5 }, lvs);
+		lv.textContent = z.levels ? z.levels[0] + "–" + z.levels[1] : "Capital";
+		const hit = el("path", { d: z.outline, class: "zone-hit", "fill-rule": "evenodd" }, svg);
+		svg.insertBefore(hit, fog);
+		hit.addEventListener("mousemove", ev => {
+			cap.textContent = z.name;
+			tipEl.innerHTML = `<b>${z.name}</b><br>${z.levels ? "Levels " + z.levels[0] + "–" + z.levels[1] : "Capital"}${unexplored ? "<br><i>Unexplored</i>" : ""}`;
+			tipEl.style.display = "block";
+			tipEl.style.left = ev.clientX + 14 + "px";
+			tipEl.style.top = ev.clientY + 14 + "px";
+		});
+		hit.addEventListener("mouseleave", () => { cap.textContent = ""; tipEl.style.display = "none"; });
+	}
+	// Hit areas under the fog but over the picture.
+	for (const h of [...svg.querySelectorAll(".zone-hit")]) svg.insertBefore(h, fog);
+	svg.appendChild(fog); svg.appendChild(names); svg.appendChild(lvs); svg.appendChild(waters);
+	for (const h of [...svg.querySelectorAll(".zone-hit")]) svg.appendChild(h);
+	compass(bx + bw - 900, bz + bh - 1000);
+	if (cont === "aldmark") arrow(0 + ox, 640 + oz, -0.6);
+	apply();
+	document.getElementById("fog").dispatchEvent(new Event("change"));
+	document.getElementById("lv").dispatchEvent(new Event("change"));
+	document.getElementById("names").dispatchEvent(new Event("change"));
+}
+
+function compass(x, z) {
+	const g = el("g", { transform: `translate(${x} ${z})`, "pointer-events": "none" }, svg);
+	el("circle", { r: 330, fill: "none", stroke: "#4a3622", "stroke-width": 14 }, g);
+	el("circle", { r: 290, fill: "none", stroke: "#4a3622", "stroke-width": 5 }, g);
+	for (let a = 0; a < 8; a++) {
+		const long = a % 2 === 0, r = long ? 560 : 300, ang = a * Math.PI / 4;
+		const s = Math.sin(ang), c = -Math.cos(ang), ps = Math.sin(ang + Math.PI / 2) * 70, pc = -Math.cos(ang + Math.PI / 2) * 70;
+		el("path", { d: `M${s * r} ${c * r} L${ps} ${pc} L0 0 Z`, fill: "#3a2a18" }, g);
+		el("path", { d: `M${s * r} ${c * r} L${-ps} ${-pc} L0 0 Z`, fill: a === 0 ? "#9a3020" : "#e8d8b0", stroke: "#3a2a18", "stroke-width": 6 }, g);
+	}
+	el("text", { y: -610, class: "name contested", "font-size": 170, "stroke-width": 30 }, g).textContent = "N";
+}
+
+function arrow(x, z, facing) {
+	const g = el("g", { transform: `translate(${x} ${z}) rotate(${facing * 57.3})`, "pointer-events": "none" }, svg);
+	el("path", { d: "M0 -150 L95 90 L0 40 L-95 90 Z", fill: "#ffd100", stroke: "#000", "stroke-width": 18 }, g);
+}
+
+function apply() {
+	const w = +svg.getAttribute("width"), h = +svg.getAttribute("height");
+	svg.setAttribute("viewBox", `${pan[0]} ${pan[1]} ${w * 10 / zoom} ${h * 10 / zoom}`);
+}
+
+svg.addEventListener("wheel", ev => {
+	ev.preventDefault();
+	const r = svg.getBoundingClientRect();
+	const mx = pan[0] + (ev.clientX - r.left) * 10 / zoom, mz = pan[1] + (ev.clientY - r.top) * 10 / zoom;
+	zoom = Math.max(0.25, Math.min(4, zoom + (ev.deltaY < 0 ? 0.5 : -0.5)));
+	pan = [mx - (ev.clientX - r.left) * 10 / zoom, mz - (ev.clientY - r.top) * 10 / zoom];
+	apply();
+}, { passive: false });
+let drag = null;
+svg.addEventListener("mousedown", ev => drag = [ev.clientX, ev.clientY, pan[0], pan[1]]);
+addEventListener("mouseup", () => drag = null);
+addEventListener("mousemove", ev => {
+	if (!drag) return;
+	pan = [drag[2] - (ev.clientX - drag[0]) * 10 / zoom, drag[3] - (ev.clientY - drag[1]) * 10 / zoom];
+	apply();
+});
+document.getElementById("picker").addEventListener("change", ev => load(ev.target.value));
+document.getElementById("fog").addEventListener("change", ev => document.getElementById("fogs").style.display = ev.target.checked ? "" : "none");
+document.getElementById("lv").addEventListener("change", ev => document.getElementById("lvs").style.display = ev.target.checked ? "" : "none");
+document.getElementById("names").addEventListener("change", ev => document.getElementById("waters").style.display = ev.target.checked ? "" : "none");
+load("aldmark");
+</script>
+</body>
+</html>

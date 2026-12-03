@@ -58,6 +58,10 @@ Rerun it after `plan_world.py`:
 
     python tools/world/draw_map.py
 
+The game's own world map (M) shows each continent painted from the same land:
+`tools/world/draw_game_map.py` bakes `assets/textures/world_map/` and
+`data/world_map/` (rerun it after `draw_map.py`'s land changes, then re-import).
+
 ## Built so far
 
 - Aldmark: Ashford Vale and Harrowfield (Humans); Frosthollow and Highpeak (Dwarves and Gnomes); Gravesend and Duskmoor Glades (the Undead).

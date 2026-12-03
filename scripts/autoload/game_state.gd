@@ -77,6 +77,8 @@ var action_bar: Array[int] = []
 var party: Array[String] = []
 ## The friends list (the Social window): player names.
 var friends: Array[String] = []
+## The zones this character has been in (names), lifting the world map's fog.
+var explored_zones: Array[String] = []
 ## A Ranger's pet (Pet.record: PetDB.new_record, with "out" while called),
 ## its stabled pets, the stable slots bought, and the pet abilities the Ranger
 ## can teach (from taming beasts and the pet trainer).
@@ -412,6 +414,7 @@ func save_to_disk() -> bool:
 		"quests_done": Mods.names_in(quests_done) + _mod_kept.get("quests_done", []),
 		"party": party,
 		"friends": friends,
+		"explored_zones": explored_zones,
 		"pet": _mod_kept.get("pet", Mods.names_in(_live_pet_record())),
 		"stable": Mods.names_in(stable) + _mod_kept.get("stable", []),
 		"stable_slots": stable_slots,
@@ -515,6 +518,7 @@ func _start_fresh() -> void:
 	quests_done.clear()
 	party.clear()
 	friends.clear()
+	explored_zones.clear()
 	pet = {}
 	stable = []
 	stable_slots = 0
@@ -580,6 +584,7 @@ func _apply_save(data: Dictionary) -> void:
 	quests_done.assign(_numbers_only(data.get("quests_done", []), "quests_done"))
 	party.assign(data.get("party", []))
 	friends.assign(data.get("friends", []))
+	explored_zones.assign(data.get("explored_zones", []))
 	pet = data.get("pet", {}) if data.get("pet") is Dictionary else {}
 	if Mods.has_names(pet):
 		_mod_kept.pet = pet

@@ -410,6 +410,8 @@ func _check_zone() -> void:
 	if zone and zone.zone_name != _zone_name:
 		_zone_name = zone.zone_name
 		_hud.show_banner(_zone_name)
+	if zone and not GameState.explored_zones.has(zone.zone_name):
+		GameState.explored_zones.append(zone.zone_name)
 
 
 static func _is_wheel(event: InputEvent) -> bool:

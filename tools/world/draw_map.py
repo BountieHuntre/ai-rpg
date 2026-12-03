@@ -764,10 +764,11 @@ def roads(zones, edges):
 	return out
 
 
-def outlines(land):
-	"""Each zone's outline on the map, as an SVG path in yards, following its
-	pixels: the edges of its cells that face another zone, the sea or
-	highland, joined into loops."""
+def outline_loops(land):
+	"""Each zone's outline following its pixels: the edges of its cells that
+	face another zone, the sea or highland, joined into loops of corners in
+	map yards. Outer loops run clockwise on the map (x right, z down), holes
+	the other way."""
 	w, h, owner = land["w"], land["h"], land["owner"]
 	x0, z0 = land["x0"], land["z0"]
 	edges = {}
@@ -777,7 +778,7 @@ def outlines(land):
 			continue
 		i, j = k % w, k // w
 		e = edges.setdefault(z, {})
-		# Clockwise round the cell (x right, z down), only the sides facing out.
+		# Clockwise round the cell, only the sides facing out.
 		if j == 0 or owner[k - w] != z:
 			e.setdefault((i, j), []).append((i + 1, j))
 		if i == w - 1 or owner[k + 1] != z:
@@ -788,7 +789,7 @@ def outlines(land):
 			e.setdefault((i, j + 1), []).append((i, j))
 	out = {}
 	for z, e in edges.items():
-		parts = []
+		loops = []
 		while e:
 			start = next(iter(e))
 			loop = [start]
@@ -806,10 +807,24 @@ def outlines(land):
 			for n, p in enumerate(loop):
 				a, b = loop[n - 1], loop[(n + 1) % len(loop)]
 				if (p[0] - a[0]) * (b[1] - p[1]) != (p[1] - a[1]) * (b[0] - p[0]):
-					pts.append(p)
-			parts.append("M" + " ".join("%d %d" % (x0 + x * MAP_YARDS, z0 + y * MAP_YARDS) for x, y in pts) + "Z")
-		out[z] = "".join(parts)
+					pts.append((x0 + p[0] * MAP_YARDS, z0 + p[1] * MAP_YARDS))
+			loops.append(pts)
+		out[z] = loops
 	return out
+
+
+def is_hole(loop):
+	area = 0.0
+	for n, (x, z) in enumerate(loop):
+		x2, z2 = loop[(n + 1) % len(loop)]
+		area += x * z2 - x2 * z
+	return area < 0
+
+
+def outlines(land):
+	"""Each zone's outline as an SVG path in yards."""
+	return {z: "".join("M" + " ".join("%d %d" % p for p in loop) + "Z" for loop in loops)
+		for z, loops in outline_loops(land).items()}
 
 
 def page(plan, zones, edges, land, routes):
