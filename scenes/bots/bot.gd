@@ -613,6 +613,8 @@ func _choose_enemy() -> Combatant:
 
 ## The roles its class can play.
 func roles() -> Array:
+	if ClassicData.mod_classes.has(profile.char_class):
+		return ClassicData.mod_classes[profile.char_class].roles
 	return CLASS_ROLES.get(profile.char_class, ["Damage"])
 
 
@@ -621,6 +623,9 @@ func roles() -> Array:
 func current_role() -> String:
 	if role in roles():
 		return role
+	# A mod's class: the first role its file lists.
+	if ClassicData.mod_classes.has(profile.char_class):
+		return str(roles()[0]) if not roles().is_empty() else "Damage"
 	match profile.char_class:
 		ClassicData.CharClass.WARRIOR, ClassicData.CharClass.SPELLSWORD:
 			return "Tank" if in_party and _has_shield_on() else "Damage"
@@ -1225,6 +1230,68 @@ func _use_spells() -> void:
 			_use_ranger_spells()
 		ClassicData.CharClass.MAGE:
 			_use_magus_spells()
+		_:
+			_use_generic_spells()
+
+
+# Any other class (a mod's): its spells sorted by what they do. Out of a
+# fight it keeps its buffs on itself (and its group, for those it can cast
+# on others); in one it heals the most hurt below its heal line, puts its
+# debuffs on its enemy, then casts its damage spells, else it swings.
+
+## Known spells' names by kind ("heal", "buff", "debuff", "damage"), worked
+## out again when what it knows changes.
+var _generic_kinds := {}
+var _generic_known := -1
+
+
+func _generic_spells() -> Dictionary:
+	if _generic_known == profile.known_spells.size():
+		return _generic_kinds
+	_generic_known = profile.known_spells.size()
+	_generic_kinds = { "heal": [], "buff": [], "debuff": [], "damage": [] }
+	for id in profile.known_spells:
+		var spell := SpellDB.get_spell(id)
+		if spell.is_empty() or SpellDB.is_passive(spell) or SpellDB.is_weapon_skill(id) or SpellDB.is_hidden(spell):
+			continue
+		var name := str(spell.SpellName)
+		var kind := ""
+		var target := SpellDB.target_type(spell)
+		if SpellDB.has_effect(spell, SpellDB.EFFECT_HEAL):
+			kind = "heal"
+		elif target == SpellDB.TARGET_ENEMY or target == SpellDB.TARGET_ENEMIES_AROUND:
+			var harms := SpellDB.DAMAGE_EFFECTS.any(func(effect: int) -> bool: return SpellDB.has_effect(spell, effect))
+			kind = "damage" if harms else "debuff" if SpellDB.has_effect(spell, SpellDB.EFFECT_APPLY_AURA) else ""
+		elif SpellDB.has_effect(spell, SpellDB.EFFECT_APPLY_AURA) and SpellDB.duration(spell) > 0.0:
+			kind = "buff"
+		if kind != "" and not name in _generic_kinds[kind]:
+			_generic_kinds[kind].append(name)
+	return _generic_kinds
+
+
+func _use_generic_spells() -> void:
+	var me := combatant
+	var fighting := me.is_in_combat()
+	var kinds := _generic_spells()
+	var hurt := _most_hurt(_group_units())
+	if hurt != null and hurt.health < hurt.max_health * _heal_below():
+		for name: String in kinds.heal:
+			if _try(name, hurt):
+				return
+	if not fighting and not _resting:
+		for name: String in kinds.buff:
+			var on_others := SpellDB.target_type(SpellDB.get_spell(profile.best_rank(name))) != SpellDB.TARGET_SELF
+			for unit in _group_units() if on_others else [self] as Array[PlayerUnit]:
+				if unit.combatant.is_alive() and me.distance_to(unit.combatant) <= 30.0 						and _lacks(unit.combatant, name) and _try(name, unit.combatant):
+					return
+	if _enemy == null:
+		return
+	for name: String in kinds.debuff:
+		if _lacks(_enemy, name, false) and _try(name, _enemy):
+			return
+	for name: String in kinds.damage:
+		if _try(name, _enemy):
+			return
 
 
 # Magus spells: its armor and Arcane Insight on the group out of a fight;

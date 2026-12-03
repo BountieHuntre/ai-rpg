@@ -20,6 +20,9 @@ const CLASSES := [[1, "warrior", "man_at_arms"], [2, "paladin", "templar"], [3, 
 ## spell or the Spellsword's uses them).
 static var NEW_SPELL_IDS := 950000
 static var NEW_TALENT_IDS := 9500
+## Mods' classes' spell families: this plus the class's number (classic's
+## run to 15, the Spellsword's is 12).
+static var MOD_FAMILY_FROM := 100
 ## Side tables of spells.json keyed by spell id, kept in a spell's design.
 const SIDE_TABLES := ["judgement_procs", "holy_shock", "seal_of_righteousness_procs"]
 
@@ -32,7 +35,7 @@ static var warnings: Array[String] = []
 
 static func names() -> Dictionary:
 	if _names.is_empty():
-		_names = JSON.parse_string(FileAccess.get_file_as_string(NAMES_PATH))
+		_names = Mods.read_json(NAMES_PATH)
 		for table: String in _names:
 			var back := {}
 			for number: String in _names[table]:
@@ -726,7 +729,8 @@ const CLASS_FAMILIES := { "warrior": 4, "paladin": 10, "hunter": 9, "priest": 6,
 ## with those turned into numbers, for decode.
 static func _resolve_tags(design: Dictionary, where: String) -> Array:
 	var groups: Array = (design.get("spells", []) as Array).duplicate(true)
-	var family := int(CLASS_FAMILIES.get(str(design.get("trainer", "")), 0))
+	# A design may name its family (mods' classes, MOD_FAMILY_FROM up).
+	var family := int(design.get("family", CLASS_FAMILIES.get(str(design.get("trainer", "")), 0)))
 	# A group's tags (beside its name, before its ranks) are every rank's.
 	for group: Dictionary in groups:
 		if group.has("tags"):
@@ -893,6 +897,10 @@ static func apply(data: Dictionary) -> void:
 		var design: Variant = edited.get(str(spec[2]), null)
 		if design == null:
 			design = JSON.parse_string(FileAccess.get_file_as_string(path))
+		elif design is Dictionary:
+			design = design.duplicate(true)
+		# The mods' patches over it (Mods: spell groups by name, ranks by id).
+		design = Mods.patched(path, design)
 		if not design is Dictionary:
 			warnings.append("%s: not readable JSON" % path)
 			continue
@@ -911,8 +919,70 @@ static func apply(data: Dictionary) -> void:
 			if not data.has(table):
 				data[table] = {}
 			(data[table] as Dictionary).merge(built[table], true)
+	_apply_mod_classes(data)
 	for warning in warnings:
 		push_warning("Spell designs: " + warning)
+
+
+## Mods' classes' designs (their class file's "design", in the design
+## format: spells, talents, start spells), each under its class's number and
+## trainer list; their start spells for every race, else from start_spells.
+static func _apply_mod_classes(data: Dictionary) -> void:
+	for id: int in ClassicData.mod_classes:
+		var def: Dictionary = ClassicData.mod_classes[id]
+		var design: Variant = def.design
+		if not design is Dictionary or design.is_empty():
+			Mods.warnings.append("%s: the class %s has no \"design\" (its spells)" % [Mods.title_of(def.mod), def.name])
+			continue
+		design = design.duplicate(true)
+		design["class"] = id
+		design["trainer"] = def.trainer
+		# A spell family of its own, so its talents' tags reach only its spells.
+		if not design.has("family"):
+			design["family"] = MOD_FAMILY_FROM + id
+		_scrub_copied_ranks(design)
+		var before := warnings.size()
+		var built := decode_class(design, str(def.file))
+		for i in range(before, warnings.size()):
+			Mods.warnings.append("%s: %s" % [Mods.title_of(def.mod), warnings[i]])
+		for spell_id: String in built.spells:
+			data.spells[spell_id] = built.spells[spell_id]
+		data.chains.merge(built.chains, true)
+		data.trainers[def.trainer] = built.trainer
+		data.talents[str(id)] = built.talents
+		data.book_tabs[str(id)] = built.book_tabs
+		for key: String in built.start_spells:
+			data.start_spells[key] = built.start_spells[key]
+		for table: String in ["links", "procs", "bonus"] + SIDE_TABLES:
+			if not data.has(table):
+				data[table] = {}
+			(data[table] as Dictionary).merge(built[table], true)
+		# Start spells for every race that may take it.
+		var starts: Array = def.start_spells if not def.start_spells.is_empty() else []
+		if not starts.is_empty():
+			for race: int in ClassicData.RACE_NAMES:
+				var key := "%d-%d" % [race, id]
+				if not data.start_spells.has(key):
+					data.start_spells[key] = starts
+
+
+## Ranks a mod class copied from a game class's (`"like": 879`) keep that
+## class's spell family and trainer entry's teaching spell: those name the game
+## class's spell, so they're dropped (the class's own family and tags apply).
+static func _scrub_copied_ranks(design: Dictionary) -> void:
+	var family := int(design.family)
+	for group: Variant in design.get("spells", []):
+		if not group is Dictionary:
+			continue
+		for rank: Variant in group.get("ranks", []):
+			if not rank is Dictionary:
+				continue
+			if rank.has("family") and int(rank.family) != family:
+				rank.erase("family")
+				rank.erase("family_flags")
+			var learn: Variant = rank.get("trainer")
+			if learn is Dictionary and learn.has("teach") and int(learn.teach) != int(rank.get("id", 0)):
+				learn.erase("teach")
 
 
 ## Designs changed in the game (the Developer tab's spell editor) and not

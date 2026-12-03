@@ -47,7 +47,7 @@ static func all_ids() -> Array:
 
 static func _load() -> void:
 	if _data.is_empty():
-		_data = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+		_data = Mods.read_json(DATA_PATH)
 
 
 func object_type() -> int:

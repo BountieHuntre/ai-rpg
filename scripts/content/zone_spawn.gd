@@ -30,7 +30,7 @@ static var _names: Dictionary = {}
 
 static func _creature_name(id: int) -> String:
 	if _names.is_empty():
-		var data = JSON.parse_string(FileAccess.get_file_as_string("res://data/classic/creatures.json"))
+		var data = Mods.read_json("res://data/classic/creatures.json")
 		if data is Dictionary:
 			for key: String in data:
 				_names[int(key)] = str(data[key].get("Name", ""))

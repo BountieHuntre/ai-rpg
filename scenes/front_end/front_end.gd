@@ -1,24 +1,19 @@
 class_name FrontEnd
 extends Control
-## The screens before the game: a pretend account login, character select and
-## character creation. There's no server: any account name and password log in,
-## and characters are the save files in the profile's characters/ folder.
+## The screens before the game: character select and character creation (no
+## login: the launcher's profile is the account). Characters are the save files
+## in the profile's characters/ folder.
 ## Layout is in units of 1/270 of the window height, like the HUD.
 
 const GAME_SCENE := "res://scenes/main/main.tscn"
 ## Classic allows 10 characters per realm.
 static var MAX_CHARACTERS := 10
 const REALM := "Greywater"
-## Patch notes, newest first; the login screen shows the newest.
-const PATCH_NOTES_PATH := "res://data/patch_notes.json"
-static var PATCH_NOTES_WIDTH := 140.0
 static var FONT_SIZE := 8
 static var TITLE_SIZE := 28
 const GOLD := Color("ffd100")
 const PANEL_COLOR := UiStyle.BACK
 const BORDER_COLOR := UiStyle.GOLD
-## Pretend server steps after Login, with how long each shows.
-const LOGIN_STEPS := [["Connecting", 0.5], ["Authenticating", 0.6], ["Retrieving character list", 0.4]]
 
 const RACE_TEXT := {
 	ClassicData.Race.HUMAN: "Adaptable folk of the river kingdoms, at home in field and keep.",
@@ -48,25 +43,15 @@ const NAME_STARTS := ["Al", "Bran", "Cor", "Dun", "El", "Fen", "Gar", "Hal", "Is
 const NAME_ENDS := ["ric", "wyn", "dor", "mar", "eth", "ia", "on", "ald", "ra", "ith", "us", "en", "a", "os", "ell",
 	"win", "ard", "da", "ford", "mund", "rid", "ana", "ley", "ton", "ise", "aric", "elm", "una"]
 
-enum Screen { LOGIN, SELECT, CREATE }
+enum Screen { SELECT, CREATE }
 
-## Set before changing to this scene to skip the login, as when logging out.
-static var start_at_select := false
-
-var _screen := Screen.LOGIN
+var _screen := Screen.SELECT
 var _ui_scale := 1.0
 
 enum Anchor { TOP, BOTTOM, CENTER, STRETCH }
 var _layer := Control.new()
 var _modal: Control
 var _settings := ConfigFile.new()
-var _account := ""
-var _remember := false
-## Remembering the password keeps only its length: no server ever checks it,
-## so the field is refilled with stand-in characters rather than saving what
-## was typed.
-var _remember_password := false
-var _password_length := 0
 var _characters: Array[Dictionary] = []
 var _selected := 0
 var _race := ClassicData.Race.HUMAN
@@ -92,10 +77,6 @@ func _ready() -> void:
 		return
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_settings.load(_settings_path())
-	_remember = _settings.get_value("login", "remember", false)
-	_account = _settings.get_value("login", "account", "") if _remember else ""
-	_remember_password = _settings.get_value("login", "remember_password", false)
-	_password_length = _settings.get_value("login", "password_length", 0) if _remember_password else 0
 	_build_background()
 	_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_layer)
@@ -106,11 +87,12 @@ func _ready() -> void:
 		if key == "ui_scale":
 			_rebuild()
 	)
-	_screen = Screen.SELECT if start_at_select else Screen.LOGIN
-	start_at_select = false
-	if _screen == Screen.SELECT:
-		_load_characters(_settings.get_value("characters", "last", ""))
-	_rebuild()
+	# Straight to character select, or creation when there are none yet.
+	_load_characters(_settings.get_value("characters", "last", ""))
+	if _characters.is_empty():
+		_start_create()
+	else:
+		_rebuild()
 	# Restarted by the reload command: straight back into the world.
 	if not GameState.resume_name.is_empty():
 		var resume := GameState.resume_name
@@ -169,8 +151,6 @@ func _rebuild() -> void:
 		child.queue_free()
 	_modal = null
 	match _screen:
-		Screen.LOGIN:
-			_build_login()
 		Screen.SELECT:
 			_build_select()
 		Screen.CREATE:
@@ -182,124 +162,6 @@ func _rebuild() -> void:
 func _show_screen(screen: Screen) -> void:
 	_screen = screen
 	_rebuild()
-
-
-# Login.
-
-func _build_login() -> void:
-	var title := _label(ProjectSettings.get_setting("application/config/name", ""), GOLD, TITLE_SIZE)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_place(title, Vector2(0, 50), Vector2(_width(), 40), Anchor.CENTER)
-	var form := VBoxContainer.new()
-	form.add_theme_constant_override("separation", roundi(3 * _ui_scale))
-	_place(form, Vector2(_width() / 2 - 60, 140), Vector2(120, 0), Anchor.CENTER)
-	form.add_child(_label("Account Name", GOLD))
-	var account := LineEdit.new()
-	account.text = _account
-	account.text_changed.connect(func(text: String) -> void: _account = text)
-	form.add_child(account)
-	form.add_child(_label("Account Password", GOLD))
-	var password := LineEdit.new()
-	password.secret = true
-	password.text = "*".repeat(_password_length)
-	form.add_child(password)
-	var login := Button.new()
-	login.text = "Login"
-	form.add_child(login)
-	var remember := CheckBox.new()
-	OptionsWindow.style_check(remember, _ui_scale)
-	remember.text = "Remember Account Name"
-	remember.button_pressed = _remember
-	remember.toggled.connect(func(on: bool) -> void: _remember = on)
-	form.add_child(remember)
-	var remember_password := CheckBox.new()
-	OptionsWindow.style_check(remember_password, _ui_scale)
-	remember_password.text = "Remember Password"
-	remember_password.button_pressed = _remember_password
-	remember_password.toggled.connect(func(on: bool) -> void: _remember_password = on)
-	form.add_child(remember_password)
-	var submit := func(_text := "") -> void: _login(password.text)
-	login.pressed.connect(submit)
-	account.text_submitted.connect(submit)
-	password.text_submitted.connect(submit)
-	# The game's version (x.y.z) is application/config/version in project.godot;
-	# Windows exports take it too.
-	var version := _label("Version %s" % ProjectSettings.get_setting("application/config/version", ""), Color(0.7, 0.7, 0.75))
-	_place(version, Vector2(4, 258), Vector2(100, 10), Anchor.BOTTOM)
-	var quit := Button.new()
-	quit.text = "Quit"
-	quit.pressed.connect(get_tree().quit)
-	_place(quit, Vector2(_width() - 54, 252), Vector2(50, 14), Anchor.BOTTOM)
-	_add_options_button(Vector2(_width() - 54, 234))
-	_add_patch_notes()
-	var focus: Control = account if _account.is_empty() else login if not password.text.is_empty() else password
-	focus.grab_focus.call_deferred()
-
-
-## The latest patch's notes on the login screen's left: the first entry of
-## data/patch_notes.json (newest first; every push adds one).
-func _add_patch_notes() -> void:
-	var entries: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATCH_NOTES_PATH))
-	if not entries is Array or entries.is_empty():
-		return
-	var latest: Dictionary = entries[0]
-	var panel := _panel()
-	_place(panel, Vector2(8, 70), Vector2(PATCH_NOTES_WIDTH, 160), Anchor.STRETCH)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", roundi(3 * _ui_scale))
-	panel.add_child(box)
-	box.add_child(_label("Patch Notes", GOLD))
-	box.add_child(_label("Version %s, %s" % [latest.get("version", ""), latest.get("date", "")], Color(0.7, 0.7, 0.75), FONT_SIZE - 2))
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(scroll)
-	# A scroll bar when the notes run past the panel: gold on dark, with room
-	# between it and the text.
-	var bar := scroll.get_v_scroll_bar()
-	bar.custom_minimum_size.x = 5 * _ui_scale
-	bar.add_theme_stylebox_override("scroll", _box(Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), 0))
-	for state: String in ["grabber", "grabber_highlight", "grabber_pressed"]:
-		var grab := _box(GOLD.darkened(0.45 if state == "grabber" else 0.2), Color(0, 0, 0, 0), 0)
-		grab.set_corner_radius_all(roundi(2 * _ui_scale))
-		bar.add_theme_stylebox_override(state, grab)
-	var notes := VBoxContainer.new()
-	notes.add_theme_constant_override("separation", roundi(3 * _ui_scale))
-	notes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var gap := MarginContainer.new()
-	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	gap.add_theme_constant_override("margin_right", roundi(6 * _ui_scale))
-	scroll.add_child(gap)
-	gap.add_child(notes)
-	for note: String in latest.get("notes", []):
-		var line := _label("- " + note, Color(0.92, 0.9, 0.84), FONT_SIZE - 1)
-		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		line.custom_minimum_size.x = (PATCH_NOTES_WIDTH - 22) * _ui_scale
-		notes.add_child(line)
-
-
-## There's no server: any account and password get in, after the usual steps.
-func _login(password: String) -> void:
-	if _account.strip_edges().is_empty():
-		_show_modal("Please enter your account name.", ["OK"])
-		return
-	if password.is_empty():
-		_show_modal("Please enter your password.", ["OK"])
-		return
-	_settings.set_value("login", "remember", _remember)
-	_settings.set_value("login", "account", _account.strip_edges() if _remember else "")
-	_settings.set_value("login", "remember_password", _remember_password)
-	_settings.set_value("login", "password_length", password.length() if _remember_password else 0)
-	_settings.save(_settings_path())
-	for step: Array in LOGIN_STEPS:
-		_show_modal(step[0], ["Cancel"])
-		var cancelled := [false]
-		_modal.get_meta("buttons")[0].pressed.connect(func() -> void: cancelled[0] = true)
-		await get_tree().create_timer(step[1]).timeout
-		if cancelled[0] or _screen != Screen.LOGIN:
-			return
-	_load_characters(_settings.get_value("characters", "last", ""))
-	_show_screen(Screen.SELECT if not _characters.is_empty() else Screen.CREATE)
 
 
 # Character select.
@@ -329,8 +191,9 @@ func _build_select() -> void:
 		entry.button_group = group
 		entry.button_pressed = i == _selected
 		entry.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		entry.text = "%s\nLevel %d %s %s" % [character.name, character.level,
-			ClassicData.RACE_NAMES[character.race], ClassicData.CLASS_NAMES[character["class"]]]
+		entry.text = "%s\n%s" % [character.name, _summary(character)]
+		if character.get("needs", "") != "":
+			entry.modulate = Color(1, 1, 1, 0.5)
 		entry.pressed.connect(func() -> void:
 			_selected = i
 			_update_select_preview()
@@ -362,23 +225,41 @@ func _build_select() -> void:
 	delete.name = "Delete"
 	delete.pressed.connect(_confirm_delete)
 	_place(delete, Vector2(_width() - 130, 252), Vector2(74, 14), Anchor.BOTTOM)
-	var back := Button.new()
-	back.text = "Back"
-	back.pressed.connect(func() -> void: _show_screen(Screen.LOGIN))
-	_place(back, Vector2(_width() - 52, 252), Vector2(46, 14), Anchor.BOTTOM)
+	var quit := Button.new()
+	quit.text = "Quit"
+	quit.pressed.connect(get_tree().quit)
+	_place(quit, Vector2(_width() - 52, 252), Vector2(46, 14), Anchor.BOTTOM)
 	_add_options_button(Vector2(6, 252))
+	# The game's version (x.y.z) is application/config/version in project.godot;
+	# Windows exports take it too.
+	var version := _label("Version %s" % ProjectSettings.get_setting("application/config/version", ""), Color(0.7, 0.7, 0.75))
+	_place(version, Vector2(60, 256), Vector2(100, 10), Anchor.BOTTOM)
+	# Mods that didn't load cleanly (Mods.warnings) are named in mods.log.
+	if not Mods.warnings.is_empty():
+		var problems := _label("%d mod problem%s: see mods.log" % [Mods.warnings.size(), "" if Mods.warnings.size() == 1 else "s"], Color(1, 0.55, 0.4), 9)
+		problems.tooltip_text = Mods.report()
+		problems.mouse_filter = Control.MOUSE_FILTER_STOP
+		_place(problems, Vector2(6, 236), Vector2(150, 12), Anchor.BOTTOM)
 	_update_select_preview()
+
+
+## "Level 12 Human Templar", or the mod it needs when that isn't on.
+static func _summary(character: Dictionary) -> String:
+	if character.get("needs", "") != "":
+		return "Needs the %s mod" % Mods.title_of(character.needs)
+	return "Level %d %s %s" % [character.level, ClassicData.RACE_NAMES.get(character.race, "?"), ClassicData.CLASS_NAMES.get(character["class"], "?")]
 
 
 func _update_select_preview() -> void:
 	var has_character := _selected < _characters.size()
 	var name_label: Label = _layer.get_node("SelectedName")
 	name_label.text = _characters[_selected].name if has_character else ""
-	_layer.get_node("EnterWorld").disabled = not has_character
+	var playable: bool = has_character and _characters[_selected].get("needs", "") == ""
+	_layer.get_node("EnterWorld").disabled = not playable
 	_layer.get_node("Delete").disabled = not has_character
 	var preview: CharacterPreview = _layer.get_node("Preview")
-	preview.visible = has_character
-	if has_character:
+	preview.visible = playable
+	if playable:
 		var character := _characters[_selected]
 		preview.show_race(character.race, character.get("appearance", {}), character.get("equipment", {}))
 
@@ -387,6 +268,9 @@ func _enter_world() -> void:
 	if _selected >= _characters.size() or _modal or _entering:
 		return
 	var character := _characters[_selected]
+	if character.get("needs", "") != "":
+		_show_modal("%s needs the %s mod. Turn it on in the launcher's Mods." % [character.name, Mods.title_of(character.needs)], ["OK"])
+		return
 	if not GameState.select_character(character.path):
 		_show_modal("Couldn't load %s." % character.name, ["OK"])
 		return
@@ -407,9 +291,8 @@ func _confirm_delete() -> void:
 	if _selected >= _characters.size():
 		return
 	var character := _characters[_selected]
-	_show_modal("Do you want to permanently delete %s, level %d %s %s?\nType \"DELETE\" to confirm." % [
-		character.name, character.level, ClassicData.RACE_NAMES[character.race],
-		ClassicData.CLASS_NAMES[character["class"]]], ["Accept", "Cancel"])
+	_show_modal("Do you want to permanently delete %s, %s?\nType \"DELETE\" to confirm." % [
+		character.name, _summary(character).to_lower()], ["Accept", "Cancel"])
 	var confirm := LineEdit.new()
 	confirm.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_modal.get_meta("box").add_child(confirm)
@@ -455,7 +338,7 @@ func _build_create() -> void:
 		races.add_child(heading)
 		for race: ClassicData.Race in faction[1]:
 			_race_button(races, race, race_group)
-	var race_text := _label(RACE_TEXT[_race], Color.WHITE)
+	var race_text := _label(RACE_TEXT.get(_race, ClassicData.race_description(_race)), Color.WHITE)
 	race_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	races.add_child(race_text)
 	_build_classes()
@@ -502,7 +385,7 @@ func _build_classes() -> void:
 			_rebuild()
 		)
 		classes.add_child(button)
-	var class_text := CLASS_TEXT[_class] as String
+	var class_text := str(CLASS_TEXT.get(_class, ClassicData.class_description(_class)))
 	var class_label := _label(class_text, Color.WHITE)
 	class_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	classes.add_child(class_label)
@@ -540,7 +423,7 @@ func _build_classes() -> void:
 	back.text = "Back"
 	back.pressed.connect(func() -> void:
 		_load_characters()
-		_show_screen(Screen.SELECT if not _characters.is_empty() else Screen.LOGIN)
+		_show_screen(Screen.SELECT)
 	)
 	_place(back, Vector2(6, 252), Vector2(46, 14), Anchor.BOTTOM)
 	name_edit.grab_focus.call_deferred()
@@ -575,7 +458,7 @@ func _build_appearance() -> void:
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", roundi(4 * _ui_scale))
 	grid.add_theme_constant_override("v_separation", roundi(2 * _ui_scale))
-	for choice: Array in HumanoidModel.appearance_choices(HumanoidModel.model_race(_race), int(_look.body)):
+	for choice: Array in HumanoidModel.appearance_choices(HumanoidModel.model_race(_race), int(_look.body), HumanoidModel.look_race(_race)):
 		grid.add_child(_label(choice[1], Color.WHITE))
 		grid.add_child(_look_menu(choice[0], choice[2]))
 	box.add_child(grid)
@@ -811,8 +694,7 @@ func _start_update_check() -> void:
 	_updater.check()
 
 
-## A newer release: asks, once the screen is free of other dialogs (the
-## login's steps), unless the player skipped this version.
+## A newer release: asks, once the screen is free of other dialogs, unless the player skipped this version.
 func _on_update_found(version: String, size: int) -> void:
 	if _settings.get_value("update", "skipped", "") == version:
 		return
@@ -898,7 +780,7 @@ func _add_options_button(at: Vector2) -> void:
 	var options := Button.new()
 	options.text = "Options"
 	options.pressed.connect(func() -> void:
-		# Out of the login fields, so typing doesn't go into them behind the menu.
+		# Out of the text fields, so typing doesn't go into them behind the menu.
 		get_viewport().gui_release_focus()
 		_options_menu.toggle()
 	)
@@ -925,12 +807,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif event.keycode in [KEY_UP, KEY_DOWN] and not _characters.is_empty():
 				_selected = wrapi(_selected + (1 if event.keycode == KEY_DOWN else -1), 0, _characters.size())
 				_rebuild()
-			elif event.keycode == KEY_ESCAPE:
-				_show_screen(Screen.LOGIN)
 		Screen.CREATE:
 			if event.keycode == KEY_ESCAPE:
 				_load_characters()
-				_show_screen(Screen.SELECT if not _characters.is_empty() else Screen.LOGIN)
-		Screen.LOGIN:
-			if event.keycode == KEY_ESCAPE:
-				get_tree().quit()
+				_show_screen(Screen.SELECT)

@@ -103,8 +103,8 @@ static func xp_value(quest: Dictionary, player_level: int) -> int:
 
 static func _get_quests() -> Dictionary:
 	if _quests.is_empty():
-		var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RULES_PATH))
-		var texts: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEXT_PATH))
+		var rules: Dictionary = Mods.read_json(RULES_PATH)
+		var texts: Dictionary = Mods.read_json(TEXT_PATH)
 		for key: String in texts:
 			if not rules.has(key):
 				push_error("Quest %s has text but no rules in %s" % [key, RULES_PATH])

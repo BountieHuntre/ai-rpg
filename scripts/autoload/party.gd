@@ -1,10 +1,10 @@
 extends Node
 ## The player's party of playerbots, up to five members with the player, as
 ## in classic. Members are saved by name with the character (GameState.party)
-## and come back beside the player when the world loads. Kill rewards follow
-## Group::RewardGroupAtKill in CMaNGOS: members alive and within 74 yards
-## share the XP by level, with a bonus for three or more, and the player's
-## group splits money when looting (HandleLootMoneyOpcode).
+## and come back beside the player when the world loads. Every member alive
+## and within 74 yards of a kill gets its full XP for their own level (unlike
+## classic, which shared it), and the player's group splits money when
+## looting (HandleLootMoneyOpcode).
 
 signal changed
 ## Party lines for the HUD: "Aldric joins the party."
@@ -128,34 +128,21 @@ func reward_kill(enemy: Enemy, tapper: Combatant) -> bool:
 		group = units()
 	elif tapper.body is Bot:
 		group.append(tapper.body)
-	# Group::GetDataForXPAtKill: alive members within reach, their level sum,
-	# and the highest level among those for whom the kill isn't grey.
+	# Every member alive and within reach gets the full XP the kill is worth
+	# at their own level, as if they'd killed it alone (unlike classic's
+	# Group::RewardGroupAtKill, which split it by level).
 	var near: Array[PlayerUnit] = []
-	var sum_level := 0
-	var top_level := 0
-	var top_not_grey := 0
 	for unit in group:
 		if unit.combatant.is_alive() and unit.global_position.distance_to(enemy.global_position) <= REWARD_DISTANCE:
 			near.append(unit)
-			sum_level += unit.profile.level
-			top_level = maxi(top_level, unit.profile.level)
-			if enemy.level > CombatRules.gray_level(unit.profile.level):
-				top_not_grey = maxi(top_not_grey, unit.profile.level)
-	if not near.is_empty() and top_not_grey > 0:
-		var xp := CombatRules.kill_xp(top_not_grey, enemy.level, enemy.elite)
-		var rate := group_rate(near.size())
-		for unit in near:
-			# RewardGroupAtKill_helper: members above the top non-grey level
-			# get nothing; when a higher member made the kill grey, the rest
-			# get half.
-			if unit.profile.level > top_not_grey:
-				continue
-			var share := rate * unit.profile.level / sum_level
-			var amount := int(xp * share) if top_level == top_not_grey else int(xp * share / 2.0) + 1
-			_progression(unit).add_xp(amount)
-			# A Ranger's pet earns the same (Pet::GivePetXP).
-			if unit.pet and is_instance_valid(unit.pet):
-				unit.pet.give_xp(amount)
+	for unit in near:
+		var amount := CombatRules.kill_xp(unit.profile.level, enemy.level, enemy.elite)
+		if amount <= 0:
+			continue
+		_progression(unit).add_xp(amount)
+		# A Ranger's pet earns the same (Pet::GivePetXP).
+		if unit.pet and is_instance_valid(unit.pet):
+			unit.pet.give_xp(amount)
 	if player and player in near:
 		QuestLog.on_kill(enemy.creature_entry)
 	# A bot on its own counts the kill for its own quests.
@@ -175,19 +162,6 @@ func share_quest_xp(amount: int) -> void:
 	for bot in members:
 		if is_instance_valid(bot):
 			bot.progression.add_xp(amount)
-
-
-## MaNGOS::XP::xp_in_group_rate: up to two share evenly, three get 116.6%
-## between them, four 130%, five 140%.
-static func group_rate(count: int) -> float:
-	match count:
-		0, 1, 2:
-			return 1.0
-		3:
-			return 1.166
-		4:
-			return 1.3
-	return 1.4
 
 
 static func _progression(unit: PlayerUnit) -> Progression:

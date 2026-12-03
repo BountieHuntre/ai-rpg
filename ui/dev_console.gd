@@ -37,6 +37,7 @@ const COMMANDS := {
 	"save": ["", "Save the game now."],
 	"clear": ["", "Clear the console."],
 	"reload": ["", "Save, restart the game and come back in, picking up any changes."],
+	"mods": ["", "List the content mods on and any problems they have (also in mods.log)."],
 	"shipdefaults": ["[keys | clear]", "Make your current options the defaults release builds start with (editor only); keys includes key bindings."],
 	"bots": ["", "List the playerbots in the world."],
 	"invite": ["[name]", "Invite a playerbot (or your target) to your party."],
@@ -843,6 +844,11 @@ func _change_continent(zone_name: String) -> String:
 		return "!Couldn't start a new copy of the game."
 	get_tree().quit.call_deferred()
 	return "Travelling to %s..." % zone_name
+
+
+func _cmd_mods(_args: PackedStringArray) -> String:
+	Mods.write_log(GameState.profile_dir)
+	return Mods.report()
 
 
 func _cmd_reload(_args: PackedStringArray) -> String:

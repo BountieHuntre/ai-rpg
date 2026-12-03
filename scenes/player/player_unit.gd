@@ -67,6 +67,13 @@ var _calm_for := 0.0
 @onready var _visual: Node3D = $Visual
 
 
+## A mod race's size beside its model's (its race file's "scale"), else 1.
+static func mod_race_scale(race: int) -> float:
+	if ClassicData.mod_races.has(race):
+		return clampf(float(ClassicData.mod_races[race].scale), 0.5, 2.0)
+	return 1.0
+
+
 static func race_scale(race: ClassicData.Race) -> Vector3:
 	return RACE_LOOKS.get(race, RACE_LOOKS[ClassicData.Race.HUMAN])[0]
 
@@ -84,7 +91,8 @@ func apply_race_look() -> void:
 	var race_model := HumanoidModel.model_race(profile.race)
 	for part in ["Body", "Nose"]:
 		_visual.get_node(part).visible = race_model == ""
-	if model and model.race != race_model:
+	var look := HumanoidModel.look_race(profile.race)
+	if model and (model.race != race_model or model.look_name != look):
 		model.queue_free()
 		model = null
 	if race_model != "":
@@ -92,6 +100,8 @@ func apply_race_look() -> void:
 		if not model:
 			model = HumanoidModel.new()
 			model.race = race_model
+			model.look_name = look
+			model.scale = Vector3.ONE * mod_race_scale(profile.race)
 			_visual.add_child(model)
 			model.attach(self)
 			watch_sheath()

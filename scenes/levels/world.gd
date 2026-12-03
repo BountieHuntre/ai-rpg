@@ -209,8 +209,19 @@ static func all_zone_names() -> Array[String]:
 
 ## The zone a race begins in (built).
 static func start_zone(race: int) -> String:
-	var zone_name: String = START_ZONES.get(race, FALLBACK_START)
+	var zone_name := start_zone_wanted(race)
 	return zone_name if zone_exists(zone_name) else FALLBACK_START
+
+
+## The zone a race begins in, built or not: a mod race's own (its race
+## file's "start_zone", a zone's name), else the race it follows'.
+static func start_zone_wanted(race: int) -> String:
+	if ClassicData.mod_races.has(race):
+		var own := str(ClassicData.mod_races[race].start_zone)
+		if own != "" and continent_of(own) != "":
+			return own
+		return str(START_ZONES.get(ClassicData.rules_race(race), FALLBACK_START))
+	return str(START_ZONES.get(race, FALLBACK_START))
 
 
 ## The continent a saved player is on: the save's, else the race's start's
@@ -228,7 +239,7 @@ static func continent_for(player_state: Dictionary, race: int) -> String:
 ## fetches the pack of (Packs) when it's missing.
 static func wanted_continent(player_state: Dictionary, race: int) -> String:
 	if player_state.is_empty():
-		var start := continent_of(str(START_ZONES.get(race, FALLBACK_START)))
+		var start := continent_of(start_zone_wanted(race))
 		return start if start != "" else DEFAULT_CONTINENT
 	return continent_for(player_state, race)
 

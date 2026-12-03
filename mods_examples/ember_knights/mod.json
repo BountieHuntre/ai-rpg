@@ -1,0 +1,9 @@
+{
+	"id": "ember_knights",
+	"name": "Ember Knights",
+	"version": "1.0",
+	"author": "AI RPG",
+	"description": "An example mod: the Ember Knight class, the Emberkin race, a trainer in Ashford Vale, a sword, a creature and a quest.",
+	"game": "0.29.0",
+	"requires": []
+}

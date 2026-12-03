@@ -144,7 +144,7 @@ static var CORPSE_CLICK_MARGIN := 0.2
 ## A creature_template entry's data from data/classic/creatures.json.
 static func creature_data(entry: int) -> Dictionary:
 	if _creatures.is_empty():
-		_creatures = JSON.parse_string(FileAccess.get_file_as_string(CREATURES_PATH))
+		_creatures = Mods.read_json(CREATURES_PATH)
 	return _creatures.get(str(entry), {})
 
 
@@ -799,7 +799,7 @@ func _roll_level() -> void:
 ## The template still gives its class, look, spells, speed and faction.
 func _scale_to_level(new_level: int) -> void:
 	if _class_stats.is_empty():
-		_class_stats = JSON.parse_string(FileAccess.get_file_as_string(CLASS_STATS_PATH))
+		_class_stats = Mods.read_json(CLASS_STATS_PATH)
 	var table: Array = _class_stats.get(str(int(_data.get("UnitClass", 1))), _class_stats.get("1"))
 	level = clampi(new_level, 1, table.size())
 	var row: Array = table[level - 1]

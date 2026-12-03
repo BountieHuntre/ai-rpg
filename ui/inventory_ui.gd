@@ -20,6 +20,8 @@ signal trade_requested(ref: Dictionary)
 signal give_requested(ref: Dictionary)
 ## An item that starts a quest was used: the HUD offers its quest.
 signal quest_item_used(item_id: int)
+## The Mod Items button (shown while GameState.mod_items holds anything).
+signal mod_items_requested
 
 const SLOT := 16.0
 static var GAP := 2.0
@@ -50,6 +52,7 @@ var _character_page: Control
 var _skills_page: Control
 var _skills_shown := false
 var _money_text: Label
+var _mod_button: Button
 ## One entry per slot box: { "box": ColorRect, "ref": inventory ref }.
 var _views: Array[Dictionary] = []
 ## Container sizes the windows were built for. A change means a rebuild.
@@ -104,6 +107,9 @@ func setup(player: Player, ui_scale: float, screen: Vector2, tooltip: ItemToolti
 		if key == "bags_display":
 			_rebuild())
 	GameState.money_changed.connect(func() -> void: _money_text.text = ItemDB.money_text(GameState.money))
+	GameState.mod_items_changed.connect(func() -> void:
+		if _mod_button and is_instance_valid(_mod_button):
+			_mod_button.visible = not GameState.mod_items.is_empty())
 	GameState.professions_changed.connect(func() -> void:
 		if _skills_page and is_instance_valid(_skills_page):
 			_update_skills())
@@ -399,6 +405,7 @@ func _build_combined_bags() -> void:
 	for i in refs.size():
 		_slot(_bags_window, Vector2(GAP + (i % columns) * (SLOT + GAP), header + floori(i / float(columns)) * (SLOT + GAP)), refs[i])
 	_money_text = _text(_bags_window, Vector2(4, header + rows * (SLOT + GAP)), ItemDB.money_text(GameState.money), Color(1, 0.85, 0.4), FONT_SIZE)
+	_mod_items_button(_bags_window, Vector2(width - 44, header + rows * (SLOT + GAP)))
 	_bags_window.visible = false
 
 
@@ -446,6 +453,7 @@ func _build_bag_frames() -> void:
 		_bag_slots(frame, bag, Vector2(GAP, y))
 		if bag == 0:
 			_money_text = _text(frame, Vector2(4, y + _bag_rows_height(size)), ItemDB.money_text(GameState.money), Color(1, 0.85, 0.4), FONT_SIZE)
+			_mod_items_button(frame, Vector2(width - 44, y + _bag_rows_height(size)))
 		frame.visible = _bag_shown.get(bag, true)
 		_bag_frames[bag] = frame
 		bottom -= height + 4.0
@@ -749,3 +757,17 @@ func _text(parent: Node, at: Vector2, text: String, color: Color, font_size: int
 	label.add_theme_constant_override("shadow_offset_y", maxi(roundi(_ui_scale), 1))
 	parent.add_child(label)
 	return label
+
+
+## A small button beside the money opening Mod Items: items of mods that
+## aren't on, or were, held apart from the bags (ModItemsWindow).
+func _mod_items_button(parent: Control, at: Vector2) -> void:
+	_mod_button = Button.new()
+	_mod_button.text = "Mod Items"
+	_mod_button.tooltip_text = "Items of mods that aren't on, kept for when they are"
+	_mod_button.position = at * _ui_scale
+	_mod_button.size = Vector2(40, 10) * _ui_scale
+	_mod_button.add_theme_font_size_override("font_size", roundi(5 * _ui_scale))
+	_mod_button.visible = not GameState.mod_items.is_empty()
+	_mod_button.pressed.connect(func() -> void: mod_items_requested.emit())
+	parent.add_child(_mod_button)

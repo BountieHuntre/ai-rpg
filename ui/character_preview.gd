@@ -83,14 +83,16 @@ func show_race(race: ClassicData.Race, appearance := {}, equipment := {}) -> voi
 	var race_model := HumanoidModel.model_race(race)
 	_body.visible = race_model == ""
 	_nose.visible = race_model == ""
-	if _human and _human.race != race_model:
+	var look := HumanoidModel.look_race(race)
+	if _human and (_human.race != race_model or _human.look_name != look):
 		_human.queue_free()
 		_human = null
 	if race_model != "":
-		_model.scale = Vector3.ONE
+		_model.scale = Vector3.ONE * Player.mod_race_scale(race)
 		if not _human:
 			_human = HumanoidModel.new()
 			_human.race = race_model
+			_human.look_name = look
 			_model.add_child(_human)
 		_human.visible = true
 		_human.set_appearance(appearance if not appearance.is_empty() else HumanoidModel.random_appearance(0))

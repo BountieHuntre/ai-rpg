@@ -16,8 +16,9 @@ const CHARACTERS_PATH := "res://data/classic/characters.json"
 ## and ClassicData merge it over the classic data.
 const CLASS_FILES := ["res://data/classes/spellsword.json"]
 
-## The game's own class names; the enum keeps classic's.
-const CLASS_NAMES := {
+## The game's own class names; the enum keeps classic's. Mods' classes are
+## added at load (static vars for that).
+static var CLASS_NAMES := {
 	CharClass.WARRIOR: "Man-at-Arms", CharClass.PALADIN: "Templar", CharClass.HUNTER: "Ranger",
 	CharClass.ROGUE: "Cutpurse", CharClass.PRIEST: "Cleric", CharClass.SHAMAN: "Seer",
 	CharClass.MAGE: "Magus", CharClass.WARLOCK: "Hexer", CharClass.DRUID: "Wildwarden",
@@ -27,23 +28,151 @@ const CLASS_NAMES := {
 
 ## A class's name for many of them: Men-at-Arms, Magi, Templars.
 static func class_plural(char_class: int) -> String:
+	if mod_classes.has(char_class):
+		return str(mod_classes[char_class].plural)
 	match char_class:
 		CharClass.WARRIOR:
 			return "Men-at-Arms"
 		CharClass.MAGE:
 			return "Magi"
 	return CLASS_NAMES.get(char_class, "") + "s"
-const RACE_NAMES := {
+static var RACE_NAMES := {
 	Race.HUMAN: "Human", Race.ORC: "Orc", Race.DWARF: "Dwarf", Race.NIGHT_ELF: "Wood Elf",
 	Race.UNDEAD: "Undead", Race.TAUREN: "Hornkin", Race.GNOME: "Gnome", Race.TROLL: "Troll",
 }
 const STAT_NAMES := ["Strength", "Agility", "Stamina", "Intellect", "Spirit"]
 ## The two factions' races, as character creation lists them.
-const ALLIANCE := [Race.HUMAN, Race.DWARF, Race.NIGHT_ELF, Race.GNOME]
-const HORDE := [Race.ORC, Race.UNDEAD, Race.TAUREN, Race.TROLL]
+static var ALLIANCE := [Race.HUMAN, Race.DWARF, Race.NIGHT_ELF, Race.GNOME]
+static var HORDE := [Race.ORC, Race.UNDEAD, Race.TAUREN, Race.TROLL]
 ## Races finished enough to play (a character model, HumanoidModel.RACE_MODELS):
 ## the only ones character creation offers and bots are made as.
-const PLAYABLE_RACES := [Race.HUMAN, Race.ORC, Race.DWARF, Race.NIGHT_ELF, Race.UNDEAD, Race.TAUREN, Race.GNOME, Race.TROLL]
+static var PLAYABLE_RACES := [Race.HUMAN, Race.ORC, Race.DWARF, Race.NIGHT_ELF, Race.UNDEAD, Race.TAUREN, Race.GNOME, Race.TROLL]
+
+## Mods' classes and races (classes/*.json and races/*.json in a mod), by
+## number: what they're called, the class or race they follow (`like`: its
+## rules and stats wherever the game keys them by class or race) and their
+## own choices. Read when this script loads, after Packs has set up Mods.
+static var mod_classes: Dictionary = {}
+static var mod_races: Dictionary = {}
+static var _mods_read := _read_mod_definitions()
+
+
+static func _read_mod_definitions() -> bool:
+	for pair: Array in Mods.files_in("classes"):
+		var def: Variant = Mods.json_of(pair[0], pair[1])
+		var what := "%s: %s" % [Mods.title_of(pair[0]), pair[1]]
+		if not def is Dictionary or int(def.get("id", 0)) <= 0:
+			Mods.warnings.append("%s: a class needs an \"id\" (a name such as \"@knight\")" % what)
+			continue
+		var like := _class_number(def.get("like", "warrior"))
+		if like <= 0 or mod_classes.has(like):
+			Mods.warnings.append("%s: \"like\" must be one of the game's classes (%s)" % [what, ", ".join(CLASS_NAMES.values())])
+			continue
+		var id := int(def.id)
+		var title := str(def.get("name", "Adventurer"))
+		mod_classes[id] = { "id": id, "mod": pair[0], "file": pair[1].get_file().get_basename(), "name": title,
+			"plural": str(def.get("plural", title + "s")), "description": str(def.get("description", "")),
+			"like": like, "power": str(def.get("power", "")), "stats": _five(def.get("stats", [])),
+			"races": Array(def.get("races", [])).map(func(r: Variant) -> int: return _race_number(r)),
+			"kit": def.get("kit", {}), "roles": Array(def.get("roles", ["Damage"])),
+			"trainer": str(def.get("trainer", "mod_%d" % id)), "design": def.get("design", {}),
+			"start_spells": Array(def.get("start_spells", [])).map(func(v: Variant) -> int: return int(v)),
+			"bot_trees": Array(def.get("bot_trees", [0, 1, 2])).map(func(v: Variant) -> int: return int(v)) }
+		CLASS_NAMES[id] = title
+	for pair: Array in Mods.files_in("races"):
+		var def: Variant = Mods.json_of(pair[0], pair[1])
+		var what := "%s: %s" % [Mods.title_of(pair[0]), pair[1]]
+		if not def is Dictionary or int(def.get("id", 0)) <= 0:
+			Mods.warnings.append("%s: a race needs an \"id\" (a name such as \"@emberfolk\")" % what)
+			continue
+		var like := _race_number(def.get("like", "human"))
+		if like <= 0 or mod_races.has(like):
+			Mods.warnings.append("%s: \"like\" must be one of the game's races (%s)" % [what, ", ".join(RACE_NAMES.values())])
+			continue
+		var id := int(def.id)
+		var side := str(def.get("side", "alliance" if like in ALLIANCE else "horde")).to_lower()
+		mod_races[id] = { "id": id, "mod": pair[0], "name": str(def.get("name", "Wanderer")),
+			"description": str(def.get("description", "")), "like": like, "side": side,
+			"model": str(def.get("model", "")), "look": def.get("look", {}), "scale": def.get("scale", 1.0),
+			"start_zone": str(def.get("start_zone", "")), "stats": _five(def.get("stats", [])),
+			"classes": Array(def.get("classes", [])).map(func(c: Variant) -> int: return _class_number(c)) }
+		RACE_NAMES[id] = mod_races[id].name
+		(ALLIANCE if side == "alliance" else HORDE).append(id)
+		PLAYABLE_RACES.append(id)
+	return true
+
+
+static func _five(values: Variant) -> Array:
+	var out := [0, 0, 0, 0, 0]
+	if values is Array:
+		for i in mini(values.size(), 5):
+			out[i] = int(values[i])
+	return out
+
+
+## A class by its number, the game's name ("Templar"), classic's ("paladin")
+## or the enum's ("PALADIN"); 0 when there's none.
+static func _class_number(value: Variant) -> int:
+	if value is float or value is int:
+		return int(value)
+	var text := str(value).strip_edges()
+	for id: int in CLASS_NAMES:
+		if str(CLASS_NAMES[id]).to_lower() == text.to_lower():
+			return id
+	var key := text.to_upper().replace(" ", "_").replace("-", "_")
+	if CharClass.has(key):
+		return CharClass[key]
+	return 0
+
+
+static func _race_number(value: Variant) -> int:
+	if value is float or value is int:
+		return int(value)
+	var text := str(value).strip_edges()
+	for id: int in RACE_NAMES:
+		if str(RACE_NAMES[id]).to_lower() == text.to_lower():
+			return id
+	var key := text.to_upper().replace(" ", "_").replace("-", "_")
+	if Race.has(key):
+		return Race[key]
+	return 0
+
+
+## The game's class whose rules a class follows: a mod class's `like`, else
+## itself.
+static func rules_class(char_class: int) -> int:
+	return int(mod_classes[char_class].like) if mod_classes.has(char_class) else char_class
+
+
+## The game's race whose rules a race follows: a mod race's `like`, else
+## itself.
+static func rules_race(race: int) -> int:
+	return int(mod_races[race].like) if mod_races.has(race) else race
+
+
+## Whether a class fights on rage (the Man-at-Arms, and mod classes saying so).
+static func uses_rage(char_class: int) -> bool:
+	if mod_classes.has(char_class) and mod_classes[char_class].power != "":
+		return mod_classes[char_class].power == "rage"
+	return rules_class(char_class) == CharClass.WARRIOR
+
+
+## The mod a class or race comes from, or "" for the game's own.
+static func mod_of_class(char_class: int) -> String:
+	return str(mod_classes[char_class].mod) if mod_classes.has(char_class) else ""
+
+
+static func mod_of_race(race: int) -> String:
+	return str(mod_races[race].mod) if mod_races.has(race) else ""
+
+
+## A race's description for character creation, a mod's own or "".
+static func race_description(race: int) -> String:
+	return str(mod_races[race].description) if mod_races.has(race) else ""
+
+
+static func class_description(char_class: int) -> String:
+	return str(mod_classes[char_class].description) if mod_classes.has(char_class) else ""
 
 static var _tables: Dictionary
 static var _characters: Dictionary
@@ -59,15 +188,29 @@ static func is_playable(race: int, char_class: int) -> bool:
 
 
 static func base_stats(race: Race, char_class: CharClass, level: int) -> Array:
-	return _get_tables().level_stats["%d-%d" % [race, char_class]][_index(level)]
+	var key := "%d-%d" % [race, char_class]
+	if _get_tables().level_stats.has(key):
+		return _get_tables().level_stats[key][_index(level)]
+	# A mod's race or class: the races' and classes' they follow, with their
+	# own differences on top.
+	var stats: Array = _get_tables().level_stats[_rules_key(race, char_class)][_index(level)].duplicate()
+	for def: Variant in [mod_races.get(race), mod_classes.get(char_class)]:
+		if def is Dictionary:
+			for i in 5:
+				stats[i] = maxi(1, int(stats[i]) + int(def.stats[i]))
+	return stats
 
 
 static func base_health(char_class: CharClass, level: int) -> int:
-	return int(_get_tables().class_stats[str(char_class)][_index(level)][0])
+	return int(_get_tables().class_stats[str(rules_class(char_class))][_index(level)][0])
 
 
 static func base_mana(char_class: CharClass, level: int) -> int:
-	return int(_get_tables().class_stats[str(char_class)][_index(level)][1])
+	var mana := int(_get_tables().class_stats[str(rules_class(char_class))][_index(level)][1])
+	# A mod class on mana following one without (a Man-at-Arms): the Templar's.
+	if mana == 0 and mod_classes.has(char_class) and mod_classes[char_class].power == "mana":
+		mana = int(_get_tables().class_stats[str(CharClass.PALADIN)][_index(level)][1])
+	return mana
 
 
 ## XP needed to go from this level to the next. Zero at the level cap.
@@ -84,22 +227,54 @@ static func _index(level: int) -> int:
 ## Whether classic allows this race and class together (Human Paladin yes,
 ## Orc Paladin no). Every allowed pair has base stats in player_levelstats.
 static func is_allowed(race: Race, char_class: CharClass) -> bool:
-	return _get_tables().level_stats.has("%d-%d" % [race, char_class])
+	if _get_tables().level_stats.has("%d-%d" % [race, char_class]):
+		return true
+	if not mod_races.has(race) and not mod_classes.has(char_class):
+		return false
+	# A mod's race or class: within its own lists, and only where the race
+	# and class it follows go together.
+	if mod_races.has(race) and not mod_races[race].classes.is_empty() and not char_class in mod_races[race].classes:
+		return false
+	if mod_classes.has(char_class) and not mod_classes[char_class].races.is_empty() and not race in mod_classes[char_class].races:
+		return false
+	# Named in a mod's own list: allowed (on the Man-at-Arms' stats where the
+	# race doesn't take the class followed).
+	if mod_races.has(race) and char_class in mod_races[race].classes or mod_classes.has(char_class) and race in mod_classes[char_class].races:
+		return true
+	return _get_tables().level_stats.has("%d-%d" % [rules_race(race), rules_class(char_class)])
+
+
+## The game's race and class whose stats and kit a pair takes: those its
+## race and class follow, else the race's Man-at-Arms'.
+static func _rules_key(race: int, char_class: int) -> String:
+	var key := "%d-%d" % [rules_race(race), rules_class(char_class)]
+	return key if _get_tables().level_stats.has(key) else "%d-%d" % [rules_race(race), CharClass.WARRIOR]
 
 
 ## A new character's items ([[id, count], ...]) and proficiencies
 ## ("item class:subclass") for this race and class.
 static func starting_kit(race: Race, char_class: CharClass) -> Dictionary:
 	if _characters.is_empty():
-		_characters = JSON.parse_string(FileAccess.get_file_as_string(CHARACTERS_PATH))
+		_characters = Mods.read_json(CHARACTERS_PATH)
 		for extra in class_files():
 			_characters.merge(extra.get("characters", {}), true)
-	return _characters.get("%d-%d" % [race, char_class], { "items": [], "proficiencies": [] })
+	var key := "%d-%d" % [race, char_class]
+	if _characters.has(key):
+		return _characters[key]
+	# A mod's race or class: the kit of those it follows, with a mod class's
+	# own items in place of theirs.
+	var kit: Dictionary = _characters.get(_rules_key(race, char_class), { "items": [], "proficiencies": [] }).duplicate(true)
+	if mod_classes.has(char_class) and mod_classes[char_class].kit is Dictionary:
+		var own: Dictionary = mod_classes[char_class].kit
+		for field in ["items", "proficiencies"]:
+			if own.has(field):
+				kit[field] = own[field]
+	return kit
 
 
 static func _get_tables() -> Dictionary:
 	if _tables.is_empty():
-		_tables = JSON.parse_string(FileAccess.get_file_as_string(TABLES_PATH))
+		_tables = Mods.read_json(TABLES_PATH)
 		for extra in class_files():
 			_tables.level_stats.merge(extra.get("level_stats", {}), true)
 			_tables.class_stats.merge(extra.get("class_stats", {}), true)
@@ -114,7 +289,7 @@ static func class_files() -> Array:
 	if _class_files.is_empty():
 		for path: String in CLASS_FILES:
 			if FileAccess.file_exists(path):
-				_class_files.append(JSON.parse_string(FileAccess.get_file_as_string(path)))
+				_class_files.append(Mods.read_json(path))
 	return _class_files
 
 
@@ -133,7 +308,7 @@ static var _factions: Dictionary
 ## How a creature's faction template regards a player of this race.
 static func creature_reaction(creature_faction: int, race: Race) -> Reaction:
 	var creature := _template(creature_faction)
-	var player := _template(int(_get_factions().races.get(str(race), 1)))
+	var player := _template(int(_get_factions().races.get(str(rules_race(race)), 1)))
 	if _is_hostile(creature, player):
 		return Reaction.HOSTILE
 	if _is_friendly(creature, player):
@@ -176,5 +351,5 @@ static func _template(id: int) -> Dictionary:
 
 static func _get_factions() -> Dictionary:
 	if _factions.is_empty():
-		_factions = JSON.parse_string(FileAccess.get_file_as_string(FACTIONS_PATH))
+		_factions = Mods.read_json(FACTIONS_PATH)
 	return _factions

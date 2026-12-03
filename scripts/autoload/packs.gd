@@ -9,7 +9,8 @@ extends Node
 ## newest there; here its
 ## packs are loaded, over the boot pack: the game pack, every core pack and
 ## each continent pack present. Then the mods the launcher profile has on
-## (`--mod=<file>`, from mods/ beside the launcher, in that order). A continent's pack
+## (`--mod=<name>`, from mods/ beside the launcher, in that order; content
+## mods go to Mods). A continent's pack
 ## missing (a new continent, or one deleted) is fetched when a character goes
 ## there (fetch_continent, from LoadingScreen). Editor runs load nothing.
 
@@ -30,8 +31,14 @@ var mods: Array[String] = []
 
 
 func _init() -> void:
-	if not OS.has_feature("template"):
-		return
+	if OS.has_feature("template"):
+		_load_version()
+	_load_mods()
+	if OS.has_feature("template") or not Mods.mods.is_empty():
+		print("Packs: %s%s" % [", ".join(loaded) if not loaded.is_empty() else "no packs", "; mods: " + ", ".join(mods) if not mods.is_empty() else ""])
+
+
+func _load_version() -> void:
 	var version := chosen_version()
 	if version == "":
 		print("Packs: no version installed")
@@ -50,15 +57,30 @@ func _init() -> void:
 			loaded.append(file)
 		elif pack.kind == "core":
 			push_error("Packs: the core pack %s is missing or damaged" % path)
-	# The mods the launcher profile has turned on (`--mod=<file>`, each from
-	# mods/ beside the launcher, in the order given: later ones win).
-	var folder := root().path_join("mods")
+
+
+## The mods the launcher profile has turned on (`--mod=<name>`, each a folder
+## or file in mods_dir(), in the order given). Content mods (with a mod.json)
+## go to Mods; other .pck and .zip files are packs laid over the game's files
+## (later ones win).
+func _load_mods() -> void:
+	var sources := []
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--mod="):
-			var file := arg.trim_prefix("--mod=").get_file()
-			if file.get_extension().to_lower() in ["pck", "zip"] and ProjectSettings.load_resource_pack(folder.path_join(file)):
-				mods.append(file)
-	print("Packs: %s: %s%s" % [version, ", ".join(loaded), "; mods: " + ", ".join(mods) if not mods.is_empty() else ""])
+			sources.append(mods_dir().path_join(arg.trim_prefix("--mod=").get_file()))
+	for source: String in Mods.setup(sources):
+		if source.get_extension().to_lower() in ["pck", "zip"] and ProjectSettings.load_resource_pack(source):
+			mods.append(source.get_file())
+	for mod in Mods.mods:
+		mods.append(mod.name)
+
+
+## Where mods are: mods/ beside the launcher, or in the project's own folder
+## for editor runs (a folder Godot and git leave alone).
+static func mods_dir() -> String:
+	if OS.has_feature("template"):
+		return root().path_join("mods")
+	return ProjectSettings.globalize_path("res://").path_join("mods")
 
 
 ## The install's folder: the one holding the engine's folder (engine/, where

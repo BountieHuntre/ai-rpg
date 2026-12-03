@@ -38,7 +38,7 @@ var _kills_seen := 0
 ## Rangers Skinning, fighters the gathering ones; the same for the same name.
 static func choose(profile: CharacterProfile) -> Array:
 	var options: Array
-	match profile.char_class:
+	match ClassicData.rules_class(profile.char_class):
 		ClassicData.CharClass.PRIEST, ClassicData.CharClass.MAGE, ClassicData.CharClass.WARLOCK:
 			options = [["enchanting", "herbalism"], ["enchanting", "herbalism"], ["herbalism", "mining"], ["herbalism", "skinning"]]
 		ClassicData.CharClass.HUNTER:

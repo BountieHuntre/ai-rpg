@@ -17,6 +17,13 @@ static var _textures: Dictionary = {}
 ## The icon for a key, or the fallback when it hasn't been baked.
 static func texture(key: String) -> Texture2D:
 	if not _textures.has(key):
+		# A mod's own picture (icons/<key>.png in it) comes first.
+		var own := Mods.file("icons/" + key + ".png")
+		if not own.is_empty():
+			var image := Image.new()
+			if image.load_png_from_buffer(own) == OK:
+				_textures[key] = ImageTexture.create_from_image(image)
+				return _textures[key]
 		var path := DIR + key + ".png"
 		_textures[key] = load(path) if ResourceLoader.exists(path) else (load(DIR + "unknown.png") if ResourceLoader.exists(DIR + "unknown.png") else null)
 	return _textures[key]
@@ -49,6 +56,9 @@ const BAG_COLORS := ["red", "blue", "green", "white", "black", "brown"]
 static func item_key(item: Dictionary) -> String:
 	if item.is_empty():
 		return "unknown"
+	# Mods may name an item's icon (theirs or the game's).
+	if item.has("icon"):
+		return str(item.icon)
 	var item_class := int(item.get("class", 0))
 	var subclass := int(item.get("subclass", 0))
 	var quality: String = QUALITY[clampi(int(item.get("Quality", 1)), 0, QUALITY.size() - 1)]

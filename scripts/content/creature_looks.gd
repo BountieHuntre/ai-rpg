@@ -91,6 +91,42 @@ static func _load(fresh := false) -> void:
 			_looks[look.entry] = look
 			_paths[look.entry] = path
 	_read_models(fresh)
+	_add_mod_looks()
+
+
+## Mods' looks (looks/creatures.json: entry -> { like, model, size, color,
+## dressed, band, cloak, main, off, helm }), over the game's.
+static func _add_mod_looks() -> void:
+	for pair: Array in Mods.files_in("looks"):
+		if pair[1].get_file() != "creatures.json":
+			continue
+		var looks: Variant = Mods.json_of(pair[0], pair[1])
+		if not looks is Dictionary:
+			continue
+		for key: String in looks:
+			var fields: Variant = looks[key]
+			if not key.is_valid_int() or not fields is Dictionary:
+				Mods.warnings.append("%s: looks/creatures.json: \"%s\" isn't a creature" % [Mods.title_of(pair[0]), key])
+				continue
+			var entry := int(key)
+			var base: CreatureLook = _looks.get(int(fields.get("like", -1)))
+			var look: CreatureLook = base.duplicate() if base else CreatureLook.new()
+			look.entry = entry
+			if fields.has("size"):
+				var size: Variant = fields.size
+				look.size = Vector3(size[0], size[1], size[2]) if size is Array and size.size() == 3 else Vector3.ONE * float(size)
+			for field in ["color", "band"]:
+				if fields.has(field):
+					look.set(field, Color.from_string(str(fields[field]), look.get(field)))
+			for field in ["model", "main", "off", "helm"]:
+				if fields.has(field):
+					look.set(field, str(fields[field]))
+			for field in ["dressed", "cloak"]:
+				if fields.has(field):
+					look.set(field, bool(fields[field]))
+			if look.model != "" and model(look.model) == null and not look.model in CreatureLook.RACES:
+				Mods.warnings.append("%s: looks/creatures.json: no model \"%s\" (the models are %s)" % [Mods.title_of(pair[0]), look.model, ", ".join(model_names())])
+			_looks[entry] = look
 
 
 static func _read_models(fresh: bool) -> void:

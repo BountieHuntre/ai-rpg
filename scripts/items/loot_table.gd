@@ -171,5 +171,5 @@ static func _add(entry: Dictionary, drops: Array[Dictionary]) -> void:
 
 static func _get_tables() -> Dictionary:
 	if _tables.is_empty():
-		_tables = JSON.parse_string(FileAccess.get_file_as_string(LOOT_PATH))
+		_tables = Mods.read_json(LOOT_PATH)
 	return _tables

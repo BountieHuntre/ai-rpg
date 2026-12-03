@@ -1,0 +1,18 @@
+{
+	"id": "@emberkin",
+	"name": "Emberkin",
+	"description": "Humans of the old forge-towns, their skin touched with ash and their eyes with the glow of the coals they were born beside.",
+	"like": "Human",
+	"side": "alliance",
+	"model": "human",
+	"scale": 1.04,
+	"start_zone": "Ashford Vale",
+	"stats": [1, 0, 1, -1, -1],
+	"classes": ["Man-at-Arms", "Templar", "Cleric", "@ember_knight"],
+	"look": {
+		"skins": ["#b98a6e", "#9c6f55", "#7d5644", "#c9a08a"],
+		"hair_colors": ["#2b1a14", "#5a2a18", "#8a3a1c", "#c25a22", "#d8d0c8"],
+		"eye_color": "#ff8a2a",
+		"glowing_eyes": true
+	}
+}

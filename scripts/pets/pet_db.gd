@@ -31,7 +31,7 @@ static var _data: Dictionary
 
 static func _table() -> Dictionary:
 	if _data.is_empty():
-		_data = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+		_data = Mods.read_json(PATH)
 	return _data
 
 

@@ -13,8 +13,10 @@ signal bots_changed
 const FILE_NAME := "playerbots.json"
 const BOT_SCENE := preload("res://scenes/bots/bot.tscn")
 ## Bots are of the player's faction, so they're friendly.
-const ALLIANCE := ClassicData.ALLIANCE
-const HORDE := ClassicData.HORDE
+static var ALLIANCE: Array:
+	get: return ClassicData.ALLIANCE
+static var HORDE: Array:
+	get: return ClassicData.HORDE
 ## Seconds to wait after an option changes, so dragging a slider doesn't
 ## make and remove bots at every step.
 static var SYNC_DELAY := 0.4
@@ -237,14 +239,16 @@ func _spawn(entry: Dictionary, at: Vector3) -> Bot:
 	bot.name = "Bot_%s" % entry.name
 	bot.profile = profile
 	bot.manager = self
-	bot.quests = BotQuests.from_dict(entry.get("quests", {}))
+	bot.quests = BotQuests.from_dict(Mods.without_names(entry.get("quests", {})))
 	bot.bag = BotBag.from_dict(entry.get("bag", {}))
+	_hold_mod_items(entry)
+	_give_back_mod_items(entry, bot.bag)
 	bot.add_child(profile)
 	_world.get_parent().add_child(bot)
 	bot.global_position = at
 	bot.facing = randf() * TAU
 	bot.progression.level_cap = max_level()
-	bot.restore_state(entry.get("state", {}))
+	bot.restore_state(Mods.without_names(entry.get("state", {})))
 	bot.progression.leveled_up.connect(_chatter.on_level.bind(bot))
 	bot.revived.connect(_chatter.on_revived.bind(bot))
 	bot.arrived.connect(_chatter.on_arrived.bind(bot))
@@ -315,6 +319,7 @@ func _despawn(bot_name: String) -> void:
 func _store(bot: Bot) -> void:
 	var entry := _entry(bot.profile.char_name)
 	if not entry.is_empty():
+		_hold_mod_items(entry)
 		entry.level = bot.profile.level
 		entry.xp = bot.profile.xp
 		entry.state = bot.saved_state()
@@ -324,6 +329,42 @@ func _store(bot: Bot) -> void:
 		entry.professions = bot.profile.professions
 		if not bot.profile.appearance.is_empty():
 			entry.appearance = bot.profile.appearance
+
+
+## Items of mods that aren't on, in a bot's saved bag or gear, are held in
+## its roster entry (`mod_items`) until their mod is on again.
+static func _hold_mod_items(entry: Dictionary) -> void:
+	var held: Array = entry.get("mod_items", [])
+	var bag: Variant = entry.get("bag", {})
+	if bag is Dictionary:
+		var kept := []
+		for stack: Variant in bag.get("stacks", []):
+			if stack is Dictionary and Mods.is_name(stack.get("id")):
+				held.append(stack)
+			else:
+				kept.append(stack)
+		bag.stacks = kept
+	var worn: Variant = entry.get("equipment", {})
+	if worn is Dictionary:
+		for slot: Variant in worn.keys():
+			if worn[slot] is Dictionary and Mods.is_name(worn[slot].get("id")):
+				held.append(worn[slot])
+				worn.erase(slot)
+	entry.mod_items = held
+
+
+## Gives a bot back the held items whose mods are on again.
+static func _give_back_mod_items(entry: Dictionary, bag: BotBag) -> void:
+	var still := []
+	for stack: Dictionary in entry.get("mod_items", []):
+		if Mods.is_name(stack.get("id")) or ItemDB.get_item(int(stack.id)).is_empty():
+			still.append(stack)
+		else:
+			var given := stack.duplicate()
+			if Mods.is_name(given.get("enchant")):
+				given.erase("enchant")
+			bag.add_stack(given)
+	entry.mod_items = still
 
 
 func _number_party() -> void:
@@ -739,10 +780,15 @@ func _load_roster() -> void:
 	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not data is Array:
 		return
-	for entry in data:
-		if entry is Dictionary and entry.has("name"):
+	for saved in data:
+		if saved is Dictionary and saved.has("name"):
+			# Mods' content is saved by name (Mods.names_in): this run's
+			# numbers, and names kept for mods that aren't on. A bot of an off
+			# mod's race or class (0 here) waits in the roster.
+			var entry: Dictionary = Mods.numbers_in(saved)
 			_roster.append({
-				"name": str(entry.name), "race": int(entry.race), "class": int(entry["class"]),
+				"name": str(entry.name), "race": Mods.read_race(saved.race), "class": Mods.read_class(saved["class"]),
+				"saved_race": saved.race, "saved_class": saved["class"],
 				"level": int(entry.level), "xp": int(entry.get("xp", 0)),
 				"state": entry.get("state", {}),
 				"quests": entry.get("quests", {}),
@@ -750,12 +796,21 @@ func _load_roster() -> void:
 				"equipment": entry.get("equipment", {}),
 				"appearance": entry.get("appearance", {}),
 				"professions": entry.get("professions", {}),
+				"mod_items": entry.get("mod_items", []),
 			})
 
 
 func save_roster() -> void:
 	for bot: Bot in _bots.values():
 		_store(bot)
+	var saved := []
+	for entry in _roster:
+		var out: Dictionary = Mods.names_in(entry)
+		out.race = Mods.saved_race(int(entry.race)) if int(entry.race) > 0 else entry.get("saved_race", 0)
+		out["class"] = Mods.saved_class(int(entry["class"])) if int(entry["class"]) > 0 else entry.get("saved_class", 0)
+		out.erase("saved_race")
+		out.erase("saved_class")
+		saved.append(out)
 	var file := FileAccess.open(Settings.folder().path_join(FILE_NAME), FileAccess.WRITE)
 	if file:
-		file.store_string(JSON.stringify(_roster, "\t"))
+		file.store_string(JSON.stringify(saved, "\t"))

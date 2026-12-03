@@ -1,0 +1,11 @@
+{
+	"npcs": [
+		{
+			"name": "Knight-Captain Vessa", "subname": "Ember Knight Trainer", "node": "KnightCaptainVessa",
+			"x": 9, "z": 6, "facing": 200, "race": "human", "trainer": "ember_knight"
+		}
+	],
+	"spawns": [
+		{ "creature": "@emberwolf", "x": 70, "z": 80, "radius": 18, "count": 6 }
+	]
+}

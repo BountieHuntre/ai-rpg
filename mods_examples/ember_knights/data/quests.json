@@ -1,0 +1,11 @@
+{
+	"@embers_in_the_meadow": {
+		"title": "Embers in the Meadow",
+		"giver": "KnightCaptainVessa",
+		"ender": "KnightCaptainVessa",
+		"details": "Something has come down out of the hills with the wolves: beasts with coals for eyes and a coat that smokes in the rain. Emberwolves, the old forge-folk called them.\n\nThey'll set the meadow alight before the summer's out. Put six of them down, and bring me word.",
+		"objectives": "Kill 6 Emberwolves in the meadow south of the priory, then return to Knight-Captain Vessa.",
+		"progress": "The meadow still smells of smoke. Are the emberwolves dealt with?",
+		"completion": "Good. The grass will grow back.\n\nTake this blade. It was forged in the old way, and it remembers the fire."
+	}
+}

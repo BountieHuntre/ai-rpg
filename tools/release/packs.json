@@ -4,7 +4,7 @@
 		{
 			"name": "boot",
 			"kind": "boot",
-			"paths": ["project.binary", ".godot/global_script_class_cache.cfg", ".godot/uid_cache.bin", "scripts/autoload/packs.gd*", "icon.svg*"]
+			"paths": ["project.binary", ".godot/global_script_class_cache.cfg", ".godot/uid_cache.bin", "scripts/autoload/packs.gd*", "scripts/mods/mods.gd*", "icon.svg*"]
 		},
 		{
 			"name": "aldmark",

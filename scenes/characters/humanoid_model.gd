@@ -92,7 +92,7 @@ const STYLE_NAMES := {
 
 ## The look choices a race's model offers for a body, as character creation
 ## shows them: [[appearance key, title, [[name, swatch colour or null], ...]], ...].
-static func appearance_choices(race_name: String, body: int) -> Array:
+static func appearance_choices(race_name: String, body: int, look_name := "") -> Array:
 	var swatches := func(colors: Array, word: String) -> Array:
 		var out := []
 		for i in colors.size():
@@ -100,7 +100,7 @@ static func appearance_choices(race_name: String, body: int) -> Array:
 		return out
 	var named := func(parts: Array) -> Array:
 		return parts.map(func(part: String) -> Array: return [STYLE_NAMES.get(part, part), null])
-	var look := CharacterLooks.race(race_name)
+	var look := CharacterLooks.race(look_name if look_name != "" else race_name)
 	var choices := [
 		["skin", "Skin", swatches.call(Array(look.skins), "Skin")],
 		["hair", "Hair", named.call(RACE_HAIR_STYLES.get(race_name, HAIR_STYLES)[body])],
@@ -259,6 +259,9 @@ static var _tree_root: AnimationNodeBlendTree
 
 ## Which model: "human", "dwarf", "gnome", "orc"... (RACE_MODELS). Set before adding.
 var race := "human"
+## The look it wears (CharacterLooks: a mod race's colours), else race's.
+## Set before adding.
+var look_name := ""
 ## Props for a creature, which has no gear: { "main": prop, "off": prop,
 ## "helm": helm part } (MAIN_PROPS values, "Off_..." or "Shield_..." parts).
 var creature_gear: Dictionary = {}
@@ -448,9 +451,23 @@ static func _load(race_name: String) -> void:
 		_tree_root = _build_tree()
 
 
-## The model a race uses, or "" for none yet (the placeholder capsule).
+## The model a race uses, or "" for none yet (the placeholder capsule): a
+## mod race's own choice of the races' models, else the race it follows'.
 static func model_race(race_id: int) -> String:
+	if ClassicData.mod_races.has(race_id):
+		var chosen := str(ClassicData.mod_races[race_id].model)
+		if chosen in RACE_MODELS.values():
+			return chosen
+		return RACE_MODELS.get(ClassicData.rules_race(race_id), "")
 	return RACE_MODELS.get(race_id, "")
+
+
+## The look (CharacterLooks) a race's model wears: a mod race's own, else
+## its model's.
+static func look_race(race_id: int) -> String:
+	if ClassicData.mod_races.has(race_id):
+		return CharacterLooks.MOD_PREFIX + str(race_id)
+	return model_race(race_id)
 
 
 ## Locomotion and lasting states (a crossfading choice, sped up to match the
@@ -542,7 +559,7 @@ func _apply_appearance() -> void:
 	var body: int = appearance.body
 	for i in BODIES.size():
 		_show(BODIES[i], i == body)
-	var look := CharacterLooks.race(race)
+	var look := CharacterLooks.race(look_name if look_name != "" else race)
 	var skins := look.skins
 	_colors[SKIN] = skins[mini(appearance.skin, skins.size() - 1)] if skin_override.a <= 0.0 else skin_override
 	_colors[TUSK] = look.tusk_color

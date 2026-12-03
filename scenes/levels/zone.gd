@@ -1914,6 +1914,94 @@ func load_layout() -> void:
 			set(code, i)
 
 
+## The mods' additions to this zone: zones/<zone key>.json in each
+## (ZoneEdits.key_for: "ashford_vale"), in load order.
+func mod_additions() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var file := ZoneEdits.key_for(zone_name) + ".json"
+	for pair: Array in Mods.files_in("zones"):
+		if pair[1].get_file() == file:
+			var data: Variant = Mods.json_of(pair[0], pair[1])
+			if data is Dictionary:
+				data["_mod"] = pair[0]
+				out.append(data)
+	return out
+
+
+## Mods' creature spawns, after the zone's own (so its creatures keep their
+## names; added as its creatures are made, as zones set their spawns after
+## reading their layouts): { creature, x, z, radius, count }.
+func _add_mod_spawns() -> void:
+	for data in mod_additions():
+		for spawn: Variant in data.get("spawns", []):
+			if spawn is Dictionary and spawn.has("creature"):
+				spawns.append([int(spawn.creature), Vector2(float(spawn.get("x", 0)), float(spawn.get("z", 0))),
+					float(spawn.get("radius", 10)), int(spawn.get("count", 1))])
+			else:
+				Mods.warnings.append("%s: zones: a spawn needs a creature" % Mods.title_of(data._mod))
+
+
+## Mods' NPCs, chests and things to use, placed on the ground:
+## npcs { name, subname, node, x, z, facing (degrees), race, appearance,
+## trainer, vendor, stable, creature_entry, beast, beast_color, beast_size };
+## chests { object, x, z, radius, count }; quest_objects { object, node, x,
+## z, facing }. Quests name an NPC or thing by its node (else its name
+## without spaces).
+func _add_mod_things() -> void:
+	var additions := mod_additions()
+	if additions.is_empty():
+		return
+	var things := Node3D.new()
+	things.name = "ModThings"
+	add_child(things)
+	var npc_scene: PackedScene = load("res://scenes/npcs/npc.tscn")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = spawn_seed + 91
+	for data in additions:
+		for spec: Variant in data.get("npcs", []):
+			if not spec is Dictionary:
+				continue
+			var npc: Npc = npc_scene.instantiate()
+			npc.npc_name = str(spec.get("name", "Stranger"))
+			npc.subname = str(spec.get("subname", ""))
+			npc.name = str(spec.get("node", npc.npc_name.replace(" ", "")))
+			for field in ["trainer", "race", "beast"]:
+				if spec.has(field):
+					npc.set(field, str(spec[field]))
+			for field in ["vendor", "creature_entry"]:
+				if spec.has(field):
+					npc.set(field, int(spec[field]))
+			if spec.has("stable"):
+				npc.stable = bool(spec.stable)
+			if spec.has("beast_size"):
+				npc.beast_size = float(spec.beast_size)
+			if spec.has("beast_color"):
+				npc.beast_color = Color.from_string(str(spec.beast_color), npc.beast_color)
+			if spec.get("appearance") is Dictionary:
+				npc.appearance = spec.appearance
+			npc.position = ground_point(float(spec.get("x", 0)), float(spec.get("z", 0)))
+			npc.rotation.y = deg_to_rad(float(spec.get("facing", 0)))
+			things.add_child(npc)
+		for spec: Variant in data.get("quest_objects", []):
+			if not spec is Dictionary:
+				continue
+			var thing := QuestObject.new()
+			thing.entry = int(spec.get("object", 0))
+			thing.name = str(spec.get("node", "Object%d" % thing.entry))
+			thing.position = ground_point(float(spec.get("x", 0)), float(spec.get("z", 0)))
+			thing.rotation.y = deg_to_rad(float(spec.get("facing", 0)))
+			things.add_child(thing)
+		for spec: Variant in data.get("chests", []):
+			if not spec is Dictionary:
+				continue
+			for i in int(spec.get("count", 1)):
+				var chest := GameObject.new()
+				chest.entry = int(spec.get("object", 0))
+				chest.position = _spawn_point(rng, Vector2(float(spec.get("x", 0)), float(spec.get("z", 0))), float(spec.get("radius", 5)), spawn_water)
+				chest.rotation.y = rng.randf() * TAU
+				things.add_child(chest)
+
+
 func ground_point(x: float, z: float) -> Vector3:
 	return Vector3(x, height_at(x, z), z)
 
@@ -2542,6 +2630,7 @@ var spawn_water := 0.0
 func spawn_creatures(rng_seed: int, prefix: String, passive_entries: Array, water_level: float) -> void:
 	spawn_seed = rng_seed
 	spawn_water = water_level
+	_add_mod_spawns()
 	build_placed()
 	move_props()
 	build_caves()
@@ -2569,6 +2658,7 @@ func spawn_creatures(rng_seed: int, prefix: String, passive_entries: Array, wate
 			enemy.passive = spawn[0] in passive_entries
 			enemy.position = at + Vector3(0, 0.1, 0)
 			creatures.add_child(enemy)
+	_add_mod_things()
 
 
 func _spawn_point(rng: RandomNumberGenerator, around: Vector2, radius: float, water_level: float) -> Vector3:

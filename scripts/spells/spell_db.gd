@@ -522,15 +522,22 @@ static func start_spells(race: int, char_class: int) -> Array:
 	return _get_data().start_spells.get("%d-%d" % [race, char_class], [])
 
 
-## The class each trainer list teaches (code keeps classic's class names).
-const TRAINER_CLASSES := {
+## The class each trainer list teaches (code keeps classic's class names),
+## and mods' classes' (their `trainer`, else "mod_<number>").
+static var TRAINER_CLASSES := _with_mod_trainers({
 	"warrior": ClassicData.CharClass.WARRIOR,
 	"paladin": ClassicData.CharClass.PALADIN,
 	"priest": ClassicData.CharClass.PRIEST,
 	"hunter": ClassicData.CharClass.HUNTER,
 	"mage": ClassicData.CharClass.MAGE,
 	"spellsword": ClassicData.CharClass.SPELLSWORD,
-}
+})
+
+
+static func _with_mod_trainers(trainers: Dictionary) -> Dictionary:
+	for id: int in ClassicData.mod_classes:
+		trainers[str(ClassicData.mod_classes[id].trainer)] = id
+	return trainers
 
 
 ## A trainer's whole list. Pass a race to leave out other races' spells
@@ -621,7 +628,7 @@ static func book_tab(char_class: int, id: int) -> int:
 
 static func _get_data() -> Dictionary:
 	if _data.is_empty():
-		_data = JSON.parse_string(FileAccess.get_file_as_string(SPELLS_PATH))
+		_data = Mods.read_json(SPELLS_PATH)
 		# The game's own classes, over classic's.
 		for extra: Dictionary in ClassicData.class_files():
 			for key in ["spells", "chains", "start_spells", "talents", "book_tabs", "links", "trainers"]:

@@ -105,7 +105,7 @@ func refresh() -> void:
 	# Deep Mind raises maximum mana (SPELL_AURA_MOD_INCREASE_ENERGY_PERCENT).
 	c.max_mana = int(c.max_mana * (1.0 + c.aura_total(AURA_MOD_MANA_PERCENT) / 100.0))
 	# The Man-at-Arms fights on rage instead of mana.
-	if char_class == ClassicData.CharClass.WARRIOR:
+	if ClassicData.uses_rage(char_class):
 		if c.power_type != SpellDB.POWER_RAGE:
 			c.power_type = SpellDB.POWER_RAGE
 			c.mana = 0.0
@@ -162,7 +162,7 @@ func refresh() -> void:
 	c.melee_crit = agility / _agility_rate(char_class, level, true) + c.aura_total(SpellDB.AURA_MOD_CRIT_PERCENT) - ranged_only_crit
 	c.ranged_crit = c.melee_crit + ranged_only_crit
 	# Moon's Grace adds dodge.
-	c.dodge = BASE_DODGE.get(char_class, 0.0) + agility / _agility_rate(char_class, level, false) + c.aura_total(SpellDB.AURA_MOD_DODGE_PERCENT)
+	c.dodge = BASE_DODGE.get(ClassicData.rules_class(char_class), 0.0) + agility / _agility_rate(char_class, level, false) + c.aura_total(SpellDB.AURA_MOD_DODGE_PERCENT)
 	# Parry has to be trained, and players need a melee weapon to parry.
 	var armed: bool = gear.weapon != Inventory.UNARMED_WEAPON
 	# Deflection adds to it (SPELL_AURA_MOD_PARRY_PERCENT).
@@ -258,6 +258,7 @@ static func mana_from_intellect(intellect: int) -> int:
 
 
 static func ranged_attack_power(c: ClassicData.CharClass, level: int, agility: int) -> int:
+	c = ClassicData.rules_class(c) as ClassicData.CharClass
 	match c:
 		ClassicData.CharClass.WARRIOR, ClassicData.CharClass.ROGUE, ClassicData.CharClass.SPELLSWORD:
 			return level + agility - 10
@@ -268,6 +269,7 @@ static func ranged_attack_power(c: ClassicData.CharClass, level: int, agility: i
 
 
 static func melee_attack_power(c: ClassicData.CharClass, level: int, strength: int, agility: int) -> int:
+	c = ClassicData.rules_class(c) as ClassicData.CharClass
 	match c:
 		ClassicData.CharClass.WARRIOR, ClassicData.CharClass.PALADIN, ClassicData.CharClass.SPELLSWORD:
 			return level * 3 + strength * 2 - 20
@@ -305,6 +307,7 @@ const AGILITY_RATES := {
 
 
 static func _agility_rate(c: ClassicData.CharClass, level: int, crit: bool) -> float:
+	c = ClassicData.rules_class(c) as ClassicData.CharClass
 	var rates: Array = AGILITY_RATES.get(c, [4.6, 20.0, 4.6, 20.0])
 	var at_1: float = rates[0] if crit else rates[2]
 	var at_60: float = rates[1] if crit else rates[3]
@@ -324,12 +327,14 @@ const SPELL_CRIT_DATA := {
 
 
 static func spell_crit_from_intellect(c: ClassicData.CharClass, level: int, intellect: int) -> float:
+	c = ClassicData.rules_class(c) as ClassicData.CharClass
 	var data: Array = SPELL_CRIT_DATA.get(c, [0.0, 0.0, 10.0])
 	return data[0] + intellect / (data[1] + data[2] * level)
 
 
 ## Mana per 2-second tick from Spirit, outside the five-second rule.
 static func mana_regen_per_tick(c: ClassicData.CharClass, spirit: int) -> float:
+	c = ClassicData.rules_class(c) as ClassicData.CharClass
 	match c:
 		ClassicData.CharClass.MAGE, ClassicData.CharClass.PRIEST:
 			return spirit / 4.0 + 12.5
@@ -343,6 +348,7 @@ static func mana_regen_per_tick(c: ClassicData.CharClass, spirit: int) -> float:
 
 ## Health per 2-second tick from Spirit, out of combat only.
 static func health_regen_per_tick(c: ClassicData.CharClass, spirit: int) -> float:
+	c = ClassicData.rules_class(c) as ClassicData.CharClass
 	var value := 0.0
 	match c:
 		ClassicData.CharClass.DRUID, ClassicData.CharClass.MAGE:

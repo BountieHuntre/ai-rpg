@@ -1,0 +1,73 @@
+{
+	"id": "@ember_knight",
+	"name": "Ember Knight",
+	"plural": "Ember Knights",
+	"description": "Knights of the old forge-orders, who carry the fire of the forge into battle: a strike that burns, a mending warmth for their companions and a boon that kindles the arm.",
+	"like": "Templar",
+	"trainer": "ember_knight",
+	"stats": [1, 0, 0, -1, 0],
+	"races": ["Human", "Dwarf", "@emberkin"],
+	"roles": ["Tank", "Damage"],
+	"kit": {
+		"items": [["@ember_blade", 1], [45, 1], [43, 1], [44, 1], [159, 5], [2070, 5]],
+		"proficiencies": ["2:7", "2:8", "2:4", "2:5", "4:0", "4:1", "4:2", "4:3", "4:6", "4:7"]
+	},
+	"start_spells": ["@ember_strike_1"],
+	"bot_trees": [0],
+	"design": {
+		"spells": [
+			{ "name": "Ember Strike", "tags": ["ember_strike"], "ranks": [
+				{ "id": "@ember_strike_1", "like": 879, "name": "Ember Strike", "rank": 1,
+					"school": "fire", "level": 1, "base_level": 1, "max_level": 7,
+					"creature_types": null, "category": null, "category_cooldown": null, "trainer": null,
+					"cooldown": 6, "cost": 20, "range": 10, "icon": "fire", "book_tab": 0,
+					"text": "Strikes the target with the forge's fire for {amount1} fire damage.",
+					"effects": [ { "type": "school_damage", "value": [10, 14], "per_level": 0.6, "target": "enemy" } ] },
+				{ "id": "@ember_strike_2", "like": "@ember_strike_1", "rank": 2,
+					"level": 8, "base_level": 8, "max_level": 15, "cost": 35,
+					"trainer": { "level": 8, "price": 300 },
+					"effects": [ { "type": "school_damage", "value": [24, 30], "per_level": 0.9, "target": "enemy" } ] }
+			] },
+			{ "name": "Kindled Mending", "ranks": [
+				{ "id": "@kindled_mending_1", "like": 2050, "name": "Kindled Mending", "rank": 1,
+					"school": "fire", "level": 4, "base_level": 4, "max_level": 10,
+					"stances": null, "attributes_ex2": null, "icon": "flame_gold", "book_tab": 0,
+					"trainer": { "level": 4, "price": 100 },
+					"text": "Warms a friendly target, healing {amount1}.",
+					"effects": [ { "type": "heal", "value": [40, 50], "per_level": 0.9, "target": "friend" } ] }
+			] },
+			{ "name": "Boon of Embers", "ranks": [
+				{ "id": "@boon_of_embers_1", "like": 19740, "name": "Boon of Embers", "rank": 1,
+					"school": "fire", "level": 6, "base_level": 6, "icon": "flame_orange", "book_tab": 0,
+					"trainer": { "level": 6, "price": 200 },
+					"text": "Kindles a friendly target's arm, raising its attack power by {amount1} for {duration}.",
+					"effects": [ { "type": "apply_aura", "aura": "attack_power", "value": 25, "target": "friend" } ] }
+			] },
+			{ "name": "Smouldering Might", "ranks": [
+				{ "id": "@smouldering_might_1", "like": 20262, "name": "Smouldering Might", "rank": 1, "book_tab": 1,
+					"effects": [ { "type": "apply_aura", "aura": "total_stat_percent", "value": 2, "stat": "strength", "target": "self" } ] },
+				{ "id": "@smouldering_might_2", "like": "@smouldering_might_1", "rank": 2,
+					"effects": [ { "type": "apply_aura", "aura": "total_stat_percent", "value": 4, "stat": "strength", "target": "self" } ] },
+				{ "id": "@smouldering_might_3", "like": "@smouldering_might_1", "rank": 3,
+					"effects": [ { "type": "apply_aura", "aura": "total_stat_percent", "value": 6, "stat": "strength", "target": "self" } ] }
+			] },
+			{ "name": "Fanned Flames", "ranks": [
+				{ "id": "@fanned_flames_1", "name": "Fanned Flames", "rank": 1, "duration": "until_cancelled",
+					"attributes": ["passive", "hidden"], "book_tab": 1,
+					"effects": [ { "type": "apply_aura", "aura": "percent_modifier", "value": 10, "modifies": "damage",
+						"affects": ["ember_strike"], "target": "self" } ] },
+				{ "id": "@fanned_flames_2", "like": "@fanned_flames_1", "rank": 2,
+					"effects": [ { "type": "apply_aura", "aura": "percent_modifier", "value": 20, "modifies": "damage",
+						"affects": ["ember_strike"], "target": "self" } ] }
+			] }
+		],
+		"talents": [
+			{ "name": "Cinders", "id": "@cinders", "order": 0, "talents": [
+				{ "name": "Smouldering Might", "id": "@t_smouldering_might", "tier": 0, "column": 1,
+					"ranks": ["@smouldering_might_1", "@smouldering_might_2", "@smouldering_might_3"] },
+				{ "name": "Fanned Flames", "id": "@t_fanned_flames", "tier": 0, "column": 2,
+					"ranks": ["@fanned_flames_1", "@fanned_flames_2"] }
+			] }
+		]
+	}
+}

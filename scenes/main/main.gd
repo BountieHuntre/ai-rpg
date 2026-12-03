@@ -33,7 +33,7 @@ var _bots := BotManager.new()
 func _enter_tree() -> void:
 	if GameState.has_character():
 		return
-	var characters := GameState.list_characters()
+	var characters := GameState.list_characters().filter(func(c: Dictionary) -> bool: return c.needs == "")
 	if characters.is_empty():
 		GameState.create_character("Hero", ClassicData.Race.HUMAN, ClassicData.CharClass.PALADIN)
 	else:
@@ -41,6 +41,11 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	# What the mods' data turned up once the world has read it.
+	Mods.write_log.call_deferred(GameState.profile_dir)
+	if not GameState.mod_items.is_empty():
+		var count := GameState.mod_items.size()
+		Chat.system.call_deferred("%d item%s from mods wait%s in Mod Items (the button in your bags)." % [count, "" if count == 1 else "s", "s" if count == 1 else ""])
 	_camera.target = _player
 	_camera.snap_to_target()
 	if _camera is OrbitCamera:
@@ -360,7 +365,6 @@ func _on_camera_clicked(window_position: Vector2, button: MouseButton) -> void:
 ## Saves and goes back to character select.
 func _log_out() -> void:
 	save_game()
-	FrontEnd.start_at_select = true
 	get_tree().change_scene_to_file("res://scenes/front_end/front_end.tscn")
 
 

@@ -14,3 +14,6 @@ tools/models/**/*.blend1
 
 # Claude Code session settings (preview servers)
 .claude/
+
+# Mods for editor runs (--mod=), see docs/MODDING.md
+/mods/

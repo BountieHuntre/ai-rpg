@@ -159,6 +159,9 @@ class GiltCheck : Control
 {
 	bool hover;
 	public bool Checked;
+	// A second line under the text (a mod's details), and whether it warns.
+	public string Note = "";
+	public bool NoteWarns;
 	public event EventHandler Toggled;
 
 	public GiltCheck(string text, Font font)
@@ -183,7 +186,7 @@ class GiltCheck : Control
 	{
 		var g = e.Graphics;
 		g.Clear(Parent.BackColor);
-		var size = Height - 8;
+		var size = Math.Min(Height - 8, 20);
 		var box = new Rectangle(1, (Height - size) / 2, size, size);
 		using (var brush = new SolidBrush(Theme.Slot))
 			g.FillRectangle(brush, box);
@@ -192,7 +195,14 @@ class GiltCheck : Control
 		if (Checked)
 			using (var brush = new SolidBrush(Theme.GoldBright))
 				g.FillRectangle(brush, Rectangle.Inflate(box, -4, -4));
-		TextRenderer.DrawText(g, Text, Font, new Point(box.Right + 8, (Height - Font.Height) / 2), Theme.Text);
+		if (Note == "")
+		{
+			TextRenderer.DrawText(g, Text, Font, new Point(box.Right + 8, (Height - Font.Height) / 2), Theme.Text);
+			return;
+		}
+		TextRenderer.DrawText(g, Text, Font, new Point(box.Right + 8, Height / 2 - Font.Height), Theme.Text);
+		using (var small = Theme.Body(12))
+			TextRenderer.DrawText(g, Note, small, new Point(box.Right + 8, Height / 2 + 1), NoteWarns ? Color.FromArgb(230, 130, 100) : Theme.GoldDark);
 	}
 }
 
@@ -504,14 +514,47 @@ class LauncherForm : Form
 
 	string ModsDir { get { return Path.Combine(root, "mods"); } }
 
-	// The mods in mods/, by name (the order they load in).
+	// The mods in mods/, by name (the order they load in; the game puts a
+	// content mod's requirements first): .pck and .zip files, and folders
+	// holding a mod.json (content mods, docs/MODDING.md).
 	List<string> ModFiles()
 	{
 		if (!Directory.Exists(ModsDir)) return new List<string>();
 		var files = Directory.GetFiles(ModsDir).Select(Path.GetFileName)
 			.Where(f => f.EndsWith(".pck", StringComparison.OrdinalIgnoreCase) || f.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)).ToList();
+		files.AddRange(Directory.GetDirectories(ModsDir).Where(d => File.Exists(Path.Combine(d, "mod.json"))).Select(Path.GetFileName));
 		files.Sort(StringComparer.Ordinal);
 		return files;
+	}
+
+	// A content mod's mod.json (in its folder, or at the top of its zip or in
+	// one folder there), or null for packs and unreadable ones.
+	Dictionary<string, object> ModInfo(string file)
+	{
+		try
+		{
+			var path = Path.Combine(ModsDir, file);
+			string text = null;
+			if (Directory.Exists(path))
+				text = File.ReadAllText(Path.Combine(path, "mod.json"));
+			else if (file.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
+				using (var zip = ZipFile.OpenRead(path))
+				{
+					var entry = zip.Entries.Where(e => e.Name == "mod.json" && e.FullName.Count(c => c == '/') <= 1)
+						.OrderBy(e => e.FullName.Length).FirstOrDefault();
+					if (entry != null)
+						using (var reader = new StreamReader(entry.Open()))
+							text = reader.ReadToEnd();
+				}
+			return text == null ? null : json.DeserializeObject(text) as Dictionary<string, object>;
+		}
+		catch { return null; }
+	}
+
+	static string Field(Dictionary<string, object> info, string key)
+	{
+		object value;
+		return info != null && info.TryGetValue(key, out value) && value != null ? value.ToString() : "";
 	}
 
 	// Where the game keeps the profile's characters, options and bots
@@ -564,7 +607,8 @@ class LauncherForm : Form
 			// The mods there were all loaded before profiles, unless turned off.
 			var main = new Profile { Id = MainId, Name = "Main", AutoUpdate = true, Version = Newest() };
 			var modsOn = !File.Exists(ConfigPath) || !File.ReadAllLines(ConfigPath).Any(l => l.StartsWith("mods=") && l.Contains("false"));
-			if (modsOn) main.Mods = ModFiles();
+			// Content mods came after profiles: only packs.
+			if (modsOn) main.Mods = ModFiles().Where(f => ModInfo(f) == null).ToList();
 			profiles.Add(main);
 		}
 		current = profiles.FirstOrDefault(p => p.Id == selected) ?? profiles[0];
@@ -784,24 +828,68 @@ class LauncherForm : Form
 		var files = ModFiles();
 		var rows = Math.Max(1, Math.Min(files.Count, 7));
 		// Heading, the list, two rows of buttons.
-		var box = OpenSheet("MODS", 92 + rows * 32 + 24 + 48 + 38 + 24);
+		var box = OpenSheet("MODS", 92 + rows * 44 + 24 + 48 + 38 + 24);
 		Field(box, "Turned on for " + profile.Name + ". They load in name order: a later one wins.", 62);
 		var checks = new List<GiltCheck>();
 		var y = 92;
 		if (files.Count == 0)
-			Field(box, "No mods yet: put .pck or .zip mods in the mods folder.", y).ForeColor = Theme.Text;
-		var list = new Panel { Bounds = new Rectangle(24, y, 472, rows * 32), AutoScroll = files.Count > 7, BackColor = Theme.Slot };
+			Field(box, "No mods yet: put mods (folders, .zip or .pck) in the mods folder.", y).ForeColor = Theme.Text;
+		const int row = 44;
+		var list = new Panel { Bounds = new Rectangle(24, y, 472, rows * row), AutoScroll = files.Count > 7, BackColor = Theme.Slot };
 		box.Controls.Add(list);
+		// Content mods: their name, version, author, what they were made for,
+		// and the mods they need that aren't ticked (worked out as ticks change).
+		var infos = files.ToDictionary(f => f, f => ModInfo(f));
+		var ids = new Dictionary<string, string>();
+		foreach (var file in files)
+			if (infos[file] != null) ids[file] = Field(infos[file], "id");
+		Action notes = () =>
+		{
+			var on = new HashSet<string>(checks.Where(c => c.Checked).Select(c => (string)c.Tag).Where(ids.ContainsKey).Select(f => ids[f]));
+			foreach (var check in checks)
+			{
+				var info = infos[(string)check.Tag];
+				if (info == null) continue;
+				var parts = new List<string>();
+				var author = Field(info, "author");
+				if (author != "") parts.Add("by " + author);
+				var made = Field(info, "game");
+				if (made != "" && profile.Version != "" && Compare(made, profile.Version) < 0) parts.Add("made for " + made);
+				var needs = new List<string>();
+				var requires = info.ContainsKey("requires") ? info["requires"] as IEnumerable : null;
+				if (requires != null && !(requires is string))
+					foreach (var need in requires.Cast<object>().Select(r => r.ToString()))
+						if (!on.Contains(need))
+						{
+							var named = files.FirstOrDefault(f => ids.ContainsKey(f) && ids[f] == need);
+							needs.Add(named != null && Field(infos[named], "name") != "" ? Field(infos[named], "name") : need);
+						}
+				check.NoteWarns = needs.Count > 0 && check.Checked;
+				if (needs.Count > 0) parts.Add("needs " + string.Join(", ", needs));
+				check.Note = parts.Count > 0 ? string.Join("  ·  ", parts) : (Field(info, "description") != "" ? Field(info, "description") : " ");
+				check.Invalidate();
+			}
+		};
 		for (var i = 0; i < files.Count; i++)
 		{
-			var size = new FileInfo(Path.Combine(ModsDir, files[i])).Length;
-			var check = new GiltCheck(files[i] + "   (" + (size < 1 << 20 ? Math.Max(1, size >> 10) + " KB" : (size / 1048576.0).ToString("0.0") + " MB") + ")", Theme.Body(15))
-				{ Bounds = new Rectangle(0, i * 32, 450, 28), Checked = profile.Mods.Contains(files[i]), BackColor = Theme.Slot };
+			var info = infos[files[i]];
+			string text;
+			if (info != null)
+				text = (Field(info, "name") != "" ? Field(info, "name") : files[i]) + (Field(info, "version") != "" ? "   " + Field(info, "version") : "");
+			else
+			{
+				var size = new FileInfo(Path.Combine(ModsDir, files[i])).Length;
+				text = files[i] + "   (" + (size < 1 << 20 ? Math.Max(1, size >> 10) + " KB" : (size / 1048576.0).ToString("0.0") + " MB") + ")";
+			}
+			var check = new GiltCheck(text, Theme.Body(15))
+				{ Bounds = new Rectangle(0, i * row, 450, row - 4), Checked = profile.Mods.Contains(files[i]), BackColor = Theme.Slot };
 			check.Tag = files[i];
+			check.Toggled += (s, e) => notes();
 			checks.Add(check);
 			list.Controls.Add(check);
 		}
-		var buttonsY = y + rows * 32 + 24;
+		notes();
+		var buttonsY = y + rows * row + 24;
 		var open = SheetButton(box, "Open Mods Folder", 24, buttonsY, 228);
 		open.Click += (s, e) => { OpenFolder(ModsDir); };
 		var reload = SheetButton(box, "Refresh", 268, buttonsY, 228);

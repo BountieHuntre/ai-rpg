@@ -279,6 +279,10 @@ static func _requirement_met(spell: Dictionary, equipment: Dictionary, form: int
 ## then Sharpshooting.
 static func bot_trees(char_class: int, role: String) -> Array[int]:
 	var order: Array[int] = [0, 1, 2]
+	# A mod's class: its file's bot_trees.
+	if ClassicData.mod_classes.has(char_class):
+		order.assign(ClassicData.mod_classes[char_class].bot_trees)
+		return order
 	match char_class:
 		ClassicData.CharClass.WARRIOR:
 			if role == "Tank":

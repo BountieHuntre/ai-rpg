@@ -569,7 +569,7 @@ func scaled_value(spell: Dictionary, effect: int) -> float:
 ## creature_template_classlevelstats BaseDamageExp0 for a class and level.
 static func class_damage(unit_class: int, level: int) -> float:
 	if _class_damage.is_empty():
-		_class_damage = JSON.parse_string(FileAccess.get_file_as_string(CLASS_DAMAGE_PATH))
+		_class_damage = Mods.read_json(CLASS_DAMAGE_PATH)
 	var table: Array = _class_damage.get(str(unit_class), _class_damage.get("1", []))
 	return float(table[clampi(level, 1, table.size()) - 1]) if not table.is_empty() else 0.0
 

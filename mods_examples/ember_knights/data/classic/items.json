@@ -1,0 +1,8 @@
+{
+	"@ember_blade": {
+		"like": 25, "name": "Emberforged Blade", "description": "Still warm from the forge.",
+		"Quality": 2, "ItemLevel": 6, "RequiredLevel": 1, "BuyPrice": 400, "SellPrice": 80,
+		"delay": 2200, "dmg_min1": 3, "dmg_max1": 7, "MaxDurability": 35,
+		"stats": [[4, 1], [7, 1]], "icon": "ember_blade"
+	}
+}

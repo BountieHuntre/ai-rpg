@@ -20,7 +20,7 @@ static var _data: Dictionary
 
 static func data() -> Dictionary:
 	if _data.is_empty():
-		_data = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+		_data = Mods.read_json(DATA_PATH)
 		ProfessionDesigns.apply(_data)
 	return _data
 

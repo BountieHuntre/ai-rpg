@@ -95,7 +95,7 @@ static func spec(who: CharacterProfile = null) -> Dictionary:
 			tied = true
 	var specs: Array = SPECS.get(who.char_class, [])
 	if best < 0 or tied or best >= specs.size():
-		return (WEIGHTS.get(who.char_class, DEFAULT_WEIGHTS) as Dictionary).merged({ "tree": "" })
+		return (WEIGHTS.get(ClassicData.rules_class(who.char_class), DEFAULT_WEIGHTS) as Dictionary).merged({ "tree": "" })
 	return (specs[best] as Dictionary).merged({ "tree": trees[best].name })
 
 

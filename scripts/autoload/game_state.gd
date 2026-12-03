@@ -42,7 +42,7 @@ const ERR_NAME_LONG := "Names must be no more than 12 characters long."
 const ERR_NAME_LETTERS := "Names can only contain letters."
 const ERR_NAME_TAKEN := "That name is unavailable."
 ## Bump when the save format changes, and convert older saves in _apply_save.
-static var SAVE_VERSION := 1
+static var SAVE_VERSION := 2
 ## What the last unlearning of talents cost, in copper (Talents.reset_cost).
 var talent_reset_cost := 0
 
@@ -84,6 +84,15 @@ var pet: Dictionary = {}
 var stable: Array = []
 var stable_slots := 0
 var pet_spells: Array[int] = []
+## Items of mods that aren't on (or were taken out of the bags and gear for
+## that), held in the Mod Items window until their mod is on again and
+## they're taken back: stacks as saved, their `id` a number when their mod
+## is on and its name ("@mod:name") when it isn't, with the item's `name`.
+var mod_items: Array = []
+## What the save held of mods that aren't on, kept out of the game and saved
+## again as it was: spells, action bar slots, talents, quests...
+var _mod_kept: Dictionary = {}
+signal mod_items_changed
 
 ## The current character's save file; empty until one is picked.
 var save_path := ""
@@ -160,7 +169,14 @@ static func _move_profile(from: String, to: String) -> void:
 
 
 func _ready() -> void:
+	Mods.write_log(profile_dir)
 	if single_save:
+		# A character needing a mod that isn't on is never started over.
+		var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(save_path)) if FileAccess.file_exists(save_path) else null
+		if saved is Dictionary and _needed_mod(saved) != "":
+			push_error("%s needs the %s mod; pass --mod=%s" % [save_path, Mods.title_of(_needed_mod(saved)), _needed_mod(saved)])
+			get_tree().quit.call_deferred(1)
+			return
 		if not load_from_disk():
 			char_name = "Hero"
 			Inventory.start_character(self)
@@ -187,12 +203,23 @@ func list_characters() -> Array[Dictionary]:
 		var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 		if data is Dictionary and data.has("name"):
 			characters.append({
-				"name": str(data.name), "race": int(data.race), "class": int(data["class"]),
+				"name": str(data.name), "race": Mods.read_race(data.race), "class": Mods.read_class(data["class"]),
+				# The mod a character needs and isn't on ("" when it's playable).
+				"needs": _needed_mod(data),
 				"level": int(data.level), "path": path, "created": int(data.get("created", 0)),
-				"appearance": data.get("appearance", {}), "equipment": _read_equipment(data.get("equipment", {})),
+				"appearance": data.get("appearance", {}), "equipment": _read_equipment(Mods.without_names(Mods.numbers_in(data.get("equipment", {})))),
 			})
 	characters.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.created < b.created)
 	return characters
+
+
+## The mod a saved character's class or race comes from when that mod isn't
+## on, else "".
+static func _needed_mod(data: Dictionary) -> String:
+	for key in ["race", "class"]:
+		if Mods.is_name(data.get(key)) and Mods.read_class(data[key]) <= 0:
+			return Mods.mod_of_name(data[key])
+	return ""
 
 
 ## Classic name formatting: the first letter capitalized, the rest lower case.
@@ -352,31 +379,32 @@ func save_to_disk() -> bool:
 		"version": SAVE_VERSION,
 		"name": char_name,
 		"created": _created,
-		"race": race,
-		"class": char_class,
+		"race": Mods.saved_race(race),
+		"class": Mods.saved_class(char_class),
 		"appearance": appearance,
 		"level": level,
 		"xp": xp,
 		"money": money,
 		"proficiencies": proficiencies,
-		"equipment": equipment,
-		"bags": bags,
-		"containers": containers,
-		"player": player_state,
+		"equipment": Mods.names_in(_labelled(equipment)),
+		"bags": Mods.names_in(_labelled(bags)),
+		"containers": Mods.names_in(_labelled(containers)),
+		"player": Mods.names_in(player_state),
 		"world": world_state,
-		"spells": known_spells,
-		"talents": talents,
+		"spells": Mods.names_in(known_spells) + _mod_kept.get("spells", []),
+		"talents": _with_kept(Mods.names_in(talents), "talents"),
 		"talent_reset_cost": talent_reset_cost,
 		"professions": professions,
-		"action_bar": action_bar,
-		"quests": quests,
-		"quests_done": quests_done,
+		"action_bar": _saved_action_bar(),
+		"quests": _with_kept(Mods.names_in(quests), "quests"),
+		"quests_done": Mods.names_in(quests_done) + _mod_kept.get("quests_done", []),
 		"party": party,
 		"friends": friends,
-		"pet": _live_pet_record(),
-		"stable": stable,
+		"pet": _mod_kept.get("pet", Mods.names_in(_live_pet_record())),
+		"stable": Mods.names_in(stable) + _mod_kept.get("stable", []),
 		"stable_slots": stable_slots,
-		"pet_spells": pet_spells,
+		"pet_spells": Mods.names_in(pet_spells) + _mod_kept.get("pet_spells", []),
+		"mod_items": Mods.names_in(mod_items),
 	}
 	var temp_path := save_path + ".tmp"
 	var file := FileAccess.open(temp_path, FileAccess.WRITE)
@@ -392,6 +420,46 @@ func save_to_disk() -> bool:
 	return true
 
 
+## Items with their names where they're a mod's (shown in Mod Items when
+## that mod is off).
+static func _labelled(value: Variant) -> Variant:
+	if value is Array:
+		return (value as Array).map(_labelled)
+	if value is Dictionary and value.has("id") and value.has("count"):
+		var stack: Dictionary = value.duplicate()
+		if Mods.is_mod_number(int(stack.id)):
+			stack.name = str(ItemDB.get_item(int(stack.id)).get("name", ""))
+		# An off mod's enchant on the game's item, kept as it was.
+		if stack.has("mod_enchant"):
+			stack.enchant = stack.mod_enchant
+			stack.erase("mod_enchant")
+		return stack
+	if value is Dictionary:
+		var out := {}
+		for key: Variant in value:
+			out[key] = _labelled(value[key])
+		return out
+	return value
+
+
+## A saved table with what was kept of off mods' added back.
+func _with_kept(saved: Dictionary, what: String) -> Dictionary:
+	var out := saved.duplicate()
+	out.merge(_mod_kept.get(what, {}))
+	return out
+
+
+## The action bar to save: off mods' spells back in the slots they had
+## (unless something else went there since).
+func _saved_action_bar() -> Array:
+	var out: Array = Mods.names_in(action_bar)
+	var kept: Dictionary = _mod_kept.get("action_bar", {})
+	for slot: String in kept:
+		if int(slot) < out.size() and int(out[int(slot)]) == 0:
+			out[int(slot)] = kept[slot]
+	return out
+
+
 ## Returns false when there's no save, or it can't be read.
 func load_from_disk() -> bool:
 	if not FileAccess.file_exists(save_path):
@@ -399,6 +467,9 @@ func load_from_disk() -> bool:
 	var data = JSON.parse_string(FileAccess.get_file_as_string(save_path))
 	if not data is Dictionary or int(data.get("version", 0)) > SAVE_VERSION:
 		push_error("Ignoring unreadable save %s" % save_path)
+		return false
+	if _needed_mod(data) != "":
+		push_error("%s needs the %s mod, which isn't on" % [save_path, Mods.title_of(_needed_mod(data))])
 		return false
 	_apply_save(data)
 	return true
@@ -443,8 +514,17 @@ func _apply_save(data: Dictionary) -> void:
 	char_name = str(data.get("name", "Hero"))
 	_created = int(data.get("created", 0))
 	buyback.clear()
-	race = int(data.race) as ClassicData.Race
-	char_class = int(data["class"]) as ClassicData.CharClass
+	race = Mods.read_race(data.race) as ClassicData.Race
+	char_class = Mods.read_class(data["class"]) as ClassicData.CharClass
+	# Mods' content saved by name, as this run's numbers; what belongs to
+	# mods that aren't on is kept aside (and its items go to Mod Items).
+	data = Mods.numbers_in(data)
+	_mod_kept = {}
+	mod_items = Array(data.get("mod_items", [])).filter(func(stack: Variant) -> bool: return stack is Dictionary)
+	for stack: Dictionary in mod_items:
+		stack.count = int(stack.get("count", 1))
+		if not Mods.is_name(stack.id):
+			stack.id = int(stack.id)
 	appearance = data.get("appearance", {}) if data.get("appearance") is Dictionary else {}
 	level = clampi(int(data.level), 1, ClassicData.MAX_LEVEL)
 	xp = int(data.xp)
@@ -458,12 +538,15 @@ func _apply_save(data: Dictionary) -> void:
 			equipment[int(slot)] = worn
 	bags.assign(data.bags.map(_read_stack))
 	containers = data.containers.map(func(container: Array) -> Array: return container.map(_read_stack))
-	player_state = data.get("player", {})
+	player_state = Mods.without_names(data.get("player", {}))
 	world_state = data.get("world", {})
 	quests = {}
 	var saved_quests: Dictionary = data.get("quests", {})
 	for id: String in saved_quests:
 		var saved: Dictionary = saved_quests[id]
+		if Mods.is_name(id):
+			_keep("quests", {}).set(id, saved)
+			continue
 		quests[int(id)] = {
 			"kills": saved.kills.map(func(count: float) -> int: return int(count)),
 			# Objects used and spells cast on things (QuestLog.credit_object).
@@ -478,17 +561,30 @@ func _apply_save(data: Dictionary) -> void:
 			quests[int(id)].time_left = float(saved.time_left)
 		if saved.get("failed", false):
 			quests[int(id)].failed = true
-	quests_done.assign(data.get("quests_done", []).map(func(id: float) -> int: return int(id)))
+	quests_done.assign(_numbers_only(data.get("quests_done", []), "quests_done"))
 	party.assign(data.get("party", []))
 	friends.assign(data.get("friends", []))
 	pet = data.get("pet", {}) if data.get("pet") is Dictionary else {}
-	stable = data.get("stable", [])
+	if Mods.has_names(pet):
+		_mod_kept.pet = pet
+		pet = {}
+	stable = []
+	for kept_pet: Variant in data.get("stable", []):
+		if Mods.has_names(kept_pet):
+			_keep("stable", []).append(kept_pet)
+		else:
+			stable.append(kept_pet)
 	stable_slots = int(data.get("stable_slots", 0))
-	pet_spells.assign(data.get("pet_spells", []).map(func(id: float) -> int: return int(id)))
+	pet_spells.assign(_numbers_only(data.get("pet_spells", []), "pet_spells"))
 	# Saves from before spells existed start with the class's starting spells.
 	if data.has("spells"):
-		known_spells.assign(data.spells.map(func(id: float) -> int: return int(id)))
-		action_bar.assign(data.action_bar.map(func(id: float) -> int: return int(id)))
+		known_spells.assign(_numbers_only(data.spells, "spells"))
+		var bar: Array = data.action_bar.duplicate()
+		for i in bar.size():
+			if Mods.is_name(bar[i]):
+				_keep("action_bar", {})[str(i)] = bar[i]
+				bar[i] = 0
+		action_bar.assign(bar.map(func(id: Variant) -> int: return int(id)))
 		# Saves from before the extra bars have only the main bar's slots.
 		if action_bar.size() < ALL_SLOTS:
 			var had := action_bar.size()
@@ -508,10 +604,32 @@ func _apply_save(data: Dictionary) -> void:
 	talents = {}
 	var saved_talents: Dictionary = data.get("talents", {})
 	for key: String in saved_talents:
-		talents[key] = int(saved_talents[key])
+		if Mods.is_name(key):
+			_keep("talents", {})[key] = saved_talents[key]
+		else:
+			talents[key] = int(saved_talents[key])
 	talent_reset_cost = int(data.get("talent_reset_cost", 0))
 	professions = Professions.read_saved(data.get("professions", {}))
 	Talents.validate(self)
+	mod_items_changed.emit()
+
+
+## What was kept of off mods' content of one kind (made when first needed).
+func _keep(what: String, empty: Variant) -> Variant:
+	if not _mod_kept.has(what):
+		_mod_kept[what] = empty
+	return _mod_kept[what]
+
+
+## A saved list of numbers as numbers; names of off mods' content kept aside.
+func _numbers_only(saved: Array, what: String) -> Array:
+	var out := []
+	for value: Variant in saved:
+		if Mods.is_name(value):
+			_keep(what, []).append(value)
+		else:
+			out.append(int(value))
+	return out
 
 
 ## Saved equipment ({ "slot": stack }) as Inventory.Slot -> stack.
@@ -526,6 +644,10 @@ func _read_equipment(saved) -> Dictionary:
 
 
 func _read_stack(stack: Dictionary) -> Dictionary:
+	# An off mod's item goes to Mod Items until the mod is on again.
+	if Mods.is_name(stack.get("id")):
+		mod_items.append(stack.duplicate())
+		return {}
 	# Items no longer in the game (arrows and shot) are gone.
 	if stack.is_empty() or ItemDB.get_item(int(stack.get("id", 0))).is_empty():
 		return {}
@@ -534,7 +656,11 @@ func _read_stack(stack: Dictionary) -> Dictionary:
 		read.durability = int(stack.durability)
 	# Its enchant (Enchanting).
 	if stack.has("enchant"):
-		read.enchant = int(stack.enchant)
+		# An off mod's enchant is kept on it, unseen, and saved again.
+		if Mods.is_name(stack.enchant):
+			read.mod_enchant = stack.enchant
+		else:
+			read.enchant = int(stack.enchant)
 	return read
 
 

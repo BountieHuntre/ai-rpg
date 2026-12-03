@@ -123,6 +123,7 @@ var _trade_skill: TradeSkillWindow
 ## The Ranger's Beast Training and a stable master's stable.
 var _beast_training: BeastTrainingWindow
 var _stable: StableWindow
+var _mod_items: ModItemsWindow
 var _trainer_npc: Node3D
 var _vendor: VendorWindow
 var _vendor_npc: Node3D
@@ -551,6 +552,13 @@ func _build() -> void:
 	add_child(_beast_training)
 	_beast_training.message.connect(_on_loot_message)
 	_player.spells.ranger().beast_training_requested.connect(func() -> void: _beast_training.open(_player, _ui_scale))
+	_mod_items = ModItemsWindow.new()
+	_mod_items.position = Vector2(130, 50) * _ui_scale
+	_mod_items.visible = false
+	add_child(_mod_items)
+	_mod_items.message.connect(_on_loot_message)
+	_mod_items.hovered.connect(_tooltip.show_item)
+	_inventory.mod_items_requested.connect(func() -> void: _mod_items.toggle(_ui_scale))
 	_stable = StableWindow.new()
 	_stable.position = Vector2(130, 50) * _ui_scale
 	_stable.visible = false

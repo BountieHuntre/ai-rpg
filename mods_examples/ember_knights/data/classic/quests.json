@@ -1,0 +1,8 @@
+{
+	"@embers_in_the_meadow": {
+		"level": 3, "min_level": 1, "prev": 0, "flags": 8, "kills": [["@emberwolf", 6]], "objects": [],
+		"time_limit": 0, "special": 0, "items": [], "sources": [], "reward_choices": [],
+		"reward_items": [["@ember_blade", 1]], "money": 50, "money_max_level": 102, "source_item": 0,
+		"races": 0, "classes": 0, "learns": []
+	}
+}

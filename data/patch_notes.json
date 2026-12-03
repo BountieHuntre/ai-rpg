@@ -1,5 +1,17 @@
 [
 	{
+		"version": "0.29.0",
+		"date": "12-03-2026",
+		"notes": [
+			"Mods: the game can now be modded with plain data files, no Godot needed. A mod is a folder or zip with a mod.json, and can change the game's data or add new classes, races, spells, talents, items, creatures, NPCs and quests. See MODDING.md in the mods folder.",
+			"An example mod, Ember Knights, comes in the mods folder (off until you turn it on): a new class and race, a trainer, a sword, a creature and a quest.",
+			"The launcher's Mods page shows each mod's name, version and author, and warns when a mod is made for an older version or needs another mod that isn't on.",
+			"Characters keep a turned-off mod's content: its items wait in the new Mod Items window (a button in your bags) until the mod is on again, and characters of its class or race show greyed until then.",
+			"The login screen is gone: the game opens on character select, or character creation when you have no characters yet.",
+			"Party members now each get the full XP for a kill at their own level, rather than sharing it."
+		]
+	},
+	{
 		"version": "0.28.2",
 		"date": "12-02-2026",
 		"notes": [

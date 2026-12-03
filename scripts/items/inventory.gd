@@ -651,7 +651,7 @@ static func repair_cost(stack: Dictionary) -> int:
 	if lost <= 0:
 		return 0
 	if _durability_tables.is_empty():
-		_durability_tables = JSON.parse_string(FileAccess.get_file_as_string(DURABILITY_PATH))
+		_durability_tables = Mods.read_json(DURABILITY_PATH)
 	var item := ItemDB.get_item(stack.id)
 	var costs: Array = _durability_tables.costs.get(str(int(item.ItemLevel)), [])
 	if costs.is_empty():

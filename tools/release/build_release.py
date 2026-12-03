@@ -12,7 +12,8 @@
 5. lays out build/release/AI RPG/ as it's installed: the launcher
    (AI RPG.exe), engine/ (the engine with this version's boot pack, and
    engine.txt naming it), versions/<v>/ with every pack and the manifest, and
-   mods/;
+   mods/ (with the example content mod, mods_examples/ember_knights, and
+   docs/MODDING.md);
 6. zips it twice: AI-RPG-v<v>-full.zip (everything, for new players) and
    AI-RPG-v<v>-windows.zip (the launcher and the engine: what the old in-game
    updater installs, its pack landing beside the launcher, which deletes it;
@@ -148,8 +149,12 @@ def main():
     with open(os.path.join(version_dir, "manifest.json"), "w", encoding="utf-8") as handle:
         json.dump(manifest, handle, indent="\t")
     with open(os.path.join(game, "mods", "README.txt"), "w", encoding="utf-8") as handle:
-        handle.write("Put mods here: .pck or .zip packs, loaded after the game's own in name order (later ones win).\n"
-                     "Turn them off with the launcher's Load mods box.\n")
+        handle.write("Put mods here: content mods (a folder or .zip holding a mod.json) and .pck/.zip packs.\n"
+                     "Turn them on for a profile in the launcher's Mods. How to make one: MODDING.md.\n"
+                     "ember_knights is an example content mod (off until you turn it on).\n")
+    # The example content mod, and the guide.
+    shutil.copytree(os.path.join(ROOT, "mods_examples", "ember_knights"), os.path.join(game, "mods", "ember_knights"))
+    shutil.copy(os.path.join(ROOT, "docs", "MODDING.md"), os.path.join(game, "mods", "MODDING.md"))
 
     # 6. The zips, and 7. the assets.
     assets = os.path.join(out, "assets")

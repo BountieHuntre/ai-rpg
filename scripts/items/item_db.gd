@@ -66,13 +66,13 @@ static var _own: Dictionary
 ## data/items.json: the game's own items and what vendors sell of them.
 static func own_items() -> Dictionary:
 	if _own.is_empty() and FileAccess.file_exists(OWN_ITEMS_PATH):
-		_own = JSON.parse_string(FileAccess.get_file_as_string(OWN_ITEMS_PATH))
+		_own = Mods.read_json(OWN_ITEMS_PATH)
 	return _own
 
 
 static func get_item(id: int) -> Dictionary:
 	if _items.is_empty():
-		_items = JSON.parse_string(FileAccess.get_file_as_string(ITEMS_PATH))
+		_items = Mods.read_json(ITEMS_PATH)
 		# The game's own classes' items (the Spellsword's starting sword).
 		for extra: Dictionary in ClassicData.class_files():
 			_items.merge(extra.get("items", {}), true)
