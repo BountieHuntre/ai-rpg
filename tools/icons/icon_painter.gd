@@ -973,6 +973,18 @@ func _d_heart(v: String) -> void:
 	_fill(shape, [Color("ff8a8a"), Color("c8202a"), Color("4a0606")], 60)
 
 
+## The game's own icon (the launcher's and the game's exe, the window): a
+## greatsword laid across behind a crimson shield trimmed in gold, on gold.
+## tools/icons/bake_app_icon.gd bakes it into icon.png and icon.ico.
+func _d_app(_v: String) -> void:
+	_bg("gold")
+	_blade(Vector2(74, 182), Vector2(228, 28), 30, _metal("steel"), 0.14)
+	_bar(Vector2(42, 150), Vector2(106, 214), 16, _metal("gold"))
+	_grip(Vector2(66, 190), Vector2(34, 222), 15)
+	_gem(Vector2(28, 228), 11, Color("c0303a"))
+	_d_shield_shape(Vector2(120, 128), 1.0)
+
+
 func _d_unknown(v: String) -> void:
 	_d_bag("brown")
 

@@ -128,6 +128,39 @@ func on_kill(creature_entry: int) -> void:
 				progress.items[i] = int(progress.items[i]) + 1
 
 
+## Items that start a quest when used (item_template.startquest): a bot
+## that finds one on its kill takes its quest at once, as a player would by
+## reading it, when it may (The Coin Collection Ledger, leading to Manhunt).
+## The chance is the creature's classic drop chance, as for quest items.
+## Returns the quest taken, or 0.
+func on_kill_starters(creature_entry: int, level: int, race: int) -> int:
+	var loot_id := int(Enemy.creature_data(creature_entry).get("LootId", 0))
+	if loot_id <= 0:
+		return 0
+	for item: int in starter_items():
+		var quest := QuestLog.quest_from_item(item)
+		if not can_take(quest, level, race):
+			continue
+		if randf() * 100.0 < LootTable.drop_chance(loot_id, item):
+			accept(quest)
+			return quest
+	return 0
+
+
+## Every item that starts a quest, found once.
+static var _starters: Array[int] = []
+static var _starters_found := false
+
+
+static func starter_items() -> Array[int]:
+	if not _starters_found:
+		_starters_found = true
+		for id: Variant in ItemDB.all_ids():
+			if QuestLog.quest_from_item(int(id)) > 0:
+				_starters.append(int(id))
+	return _starters
+
+
 ## Creature entries the active quests still need: to kill, or that drop a
 ## wanted item.
 func wanted_creatures(spawn_entries: Array) -> Array[int]:

@@ -51,6 +51,12 @@ static var FRAME_INNER := 84.0
 static var PORTRAIT := 31.0
 static var PARTY_PORTRAIT := 21.0
 static var NAME_LEVEL_GAP := 4.0
+## The target of target frame right of the target frame: its width and
+## height, its gap from the target frame and its name's text size.
+static var TOT_WIDTH := 64.0
+static var TOT_HEIGHT := 19.0
+static var TOT_GAP := 3.0
+static var TOT_FONT_SIZE := 6
 const PARTY_XP := Color(0.55, 0.3, 0.85)
 ## Unit menu entries.
 enum MenuItem { WHISPER, INVITE, REMOVE, FOLLOW, STAY, TRADE, CANCEL }
@@ -107,6 +113,11 @@ var _target_auras_height := 0.0
 static var TARGET_AURA := 10.0
 static var TARGET_AURAS_PER_ROW := 8
 var _target_cast_fill: Control
+## Target of target: the frame, its name, health bar and the unit shown.
+var _tot_frame: Control
+var _tot_name: Label
+var _tot_health: ColorRect
+var _tot_unit: Combatant
 var _target_cast_name: Label
 var _message: Label
 var _message_left := 0.0
@@ -393,6 +404,7 @@ func _process(delta: float) -> void:
 		if key != _target_portrait_key:
 			_target_portrait_key = key
 			_target_portrait.texture = Icons.texture(key)
+	_update_target_of_target(target if target else (bot.combatant if bot else null))
 	_update_target_auras(target if target else (bot.combatant if bot else null))
 	_update_target_cast(target if target else (bot.combatant if bot else null))
 
@@ -783,6 +795,68 @@ func _build_target_frame() -> void:
 	_target_cast_fill = _bar(_target_cast, Vector2(1.5, 1.5), Vector2(FRAME_INNER + 5 + PORTRAIT, 7), Color(0.9, 0.65, 0.2))
 	_target_cast_name = _bar_text(_target_cast, Vector2(1.5, 1.5), Vector2(FRAME_INNER + 5 + PORTRAIT, 7), XP_FONT_SIZE + 1)
 	_target_cast.visible = false
+	_build_target_of_target()
+
+
+## Target of target, as classic's: a small frame right of the target frame
+## with the name and health of whom the target is fighting or aiming at.
+## Click it to target that unit.
+func _build_target_of_target() -> void:
+	_tot_frame = _frame(Vector2.ZERO, Vector2(TOT_WIDTH, TOT_HEIGHT))
+	_tot_frame.mouse_filter = Control.MOUSE_FILTER_STOP
+	_tot_frame.gui_input.connect(_on_tot_input)
+	_tot_name = _label(_tot_frame, Vector2(2.5, -0.5), "")
+	_tot_name.add_theme_font_size_override("font_size", roundi(TOT_FONT_SIZE * _ui_scale))
+	_tot_name.size.x = (TOT_WIDTH - 5.0) * _ui_scale
+	_tot_name.clip_text = true
+	_tot_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_trough(_tot_frame, Vector2(2.5, 10), Vector2(TOT_WIDTH - 5.0, 6))
+	_tot_health = _bar(_tot_frame, Vector2(2.5, 10), Vector2(TOT_WIDTH - 5.0, 6), TARGET_HEALTH) as ColorRect
+	_tot_frame.visible = false
+	_tot_unit = null
+
+
+## Whom a unit is fighting or aiming at: a creature's victim, a playerbot's
+## enemy (else the friend it's helping), or null.
+static func target_of(c: Combatant) -> Combatant:
+	if not c or not is_instance_valid(c) or not c.is_alive():
+		return null
+	var found: Combatant = null
+	if c.body is Enemy:
+		found = (c.body as Enemy).current_victim()
+	elif c.body is Bot:
+		var bot := c.body as Bot
+		found = bot.enemy_target() if bot.enemy_target() else bot.friendly_target()
+	if found and is_instance_valid(found) and is_instance_valid(found.body):
+		return found
+	return null
+
+
+func _update_target_of_target(c: Combatant) -> void:
+	var tot := target_of(c) if _target_frame.visible else null
+	_tot_unit = tot
+	_tot_frame.visible = tot != null
+	if not tot:
+		return
+	_tot_frame.position = _target_frame.position + Vector2(_target_frame.size.x + TOT_GAP * _ui_scale, 0.0)
+	_tot_name.text = tot.display_name
+	var friendly := tot.body is PlayerUnit
+	_tot_name.add_theme_color_override("font_color", Targeting.PLAYER_COLOR if friendly else Targeting.name_color(tot.body))
+	_tot_health.color = Color(0.25, 0.7, 0.25) if friendly else TARGET_HEALTH
+	_set_bar(_tot_health, tot.health, tot.max_health)
+
+
+func _on_tot_input(event: InputEvent) -> void:
+	var click := event as InputEventMouseButton
+	if not click or not click.pressed or not _tot_unit or not is_instance_valid(_tot_unit):
+		return
+	var body := _tot_unit.body as Node3D
+	# The player can't target themself here; bots and creatures can be.
+	if click.button_index == MOUSE_BUTTON_LEFT and body != _player:
+		_player.targeting.set_target(body)
+		get_viewport().set_input_as_handled()
+	elif click.button_index == MOUSE_BUTTON_RIGHT and body is Bot:
+		open_unit_menu(body as Bot)
 
 
 ## The spell a unit is casting and how far along, or [] when it isn't.

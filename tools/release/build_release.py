@@ -6,7 +6,8 @@
    (--export-release, of which only the exe is kept);
 2. splits the zip into packs (tools/release/split_packs.gd, by packs.json);
 3. compiles the launcher (launcher/Launcher.cs) with the C# compiler every
-   Windows has (.NET Framework 4.8), the Cinzel font inside it;
+   Windows has (.NET Framework 4.8), the Cinzel font inside it and the game's
+   icon (icon.ico, tools/icons/bake_app_icon.gd) as its own;
 4. writes manifest.json: the version, the engine, the launcher's sha256, the
    newest patch notes and each pack's file, size, sha256, kind and continent;
 5. lays out build/release/AI RPG/ as it's installed: the launcher
@@ -113,11 +114,13 @@ def main():
     font = os.path.join(ROOT, "assets", "fonts", "cinzel", "Cinzel-VariableFont_wght.ttf")
     # The compiler doesn't make the same bytes twice: launchers are told apart
     # by this fingerprint of their source and font, built into each.
-    launcher_id = hashlib.sha256(open(source, "rb").read() + open(font, "rb").read()).hexdigest()
+    icon = os.path.join(ROOT, "icon.ico")
+    launcher_id = hashlib.sha256(open(source, "rb").read() + open(font, "rb").read() + open(icon, "rb").read()).hexdigest()
     id_file = os.path.join(work, "launcher", "LauncherId.txt")
     with open(id_file, "w", encoding="utf-8") as handle:
         handle.write(launcher_id)
     run([CSC, "-nologo", "-target:winexe", "-optimize+", "-codepage:65001", "-out:" + launcher,
+         "-win32icon:" + icon,
          "-resource:" + font + ",Cinzel.ttf", "-resource:" + id_file + ",LauncherId.txt"]
         + ["-r:" + ref for ref in LAUNCHER_REFS] + [source])
 

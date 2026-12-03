@@ -241,6 +241,11 @@ func _on_player_spoke(kind: String, text: String, target: String) -> void:
 				get_tree().create_timer(randf_range(REPLY_MIN, REPLY_MAX)).timeout.connect(func() -> void:
 					if is_instance_valid(bot):
 						Chat.add("emote", reply, bot.profile.char_name)
+						# It turns to you and plays it, as you do.
+						if bot.combatant.is_alive() and not bot.combatant.is_in_combat():
+							bot._face(_player_position())
+						if bot.model:
+							bot.model.emote(text)
 				)
 
 
