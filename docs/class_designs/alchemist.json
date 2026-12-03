@@ -1,0 +1,1762 @@
+{
+	"class": {
+		"name": "Alchemist",
+		"plural": "Alchemists",
+		"crest": "flask",
+		"tagline": "A scholar who fights with thrown flasks and heals with tonics.",
+		"fantasy": "Alchemists are the guild scholars who took their work out of the laboratory: a bandolier of flasks across the chest, each one fire, frost, acid or cure. They throw them at whatever needs burning and at whoever needs mending, and the art of it is in the mixing: two flasks on the same target react, and the right pair makes something far stronger than either.",
+		"role": [
+			"Ranged damage",
+			"Healer"
+		],
+		"role_text": "Both roles from one belt: flasks for damage and tonics for healing, thrown the same way. Damage comes in reactions, set off by landing a second flask on a target that carries the first; the Tonics tree makes a healer of the same kit.",
+		"races": [
+			"Human",
+			"Orc",
+			"Dwarf",
+			"Wood Elf",
+			"Undead",
+			"Hornkin",
+			"Gnome",
+			"Troll"
+		],
+		"armor": [
+			"Cloth",
+			"Leather"
+		],
+		"weapons": [
+			"Daggers",
+			"One-Handed Maces",
+			"Staves",
+			"Thrown"
+		],
+		"resource": "Mana",
+		"resource_short": "Mana",
+		"stats": "Intellect first, then Stamina and Spirit. Flasks and tonics scale with spell power and healing.",
+		"starting_gear": [
+			"Mortar Pestle (one-handed mace)",
+			"Flask Bandolier (no stats, shown across the chest)",
+			"Apprentice's Apron",
+			"Laboratory Boots",
+			"Spring Water x4"
+		],
+		"compare": [
+			[
+				"Lanternbearer",
+				"The other healer. The Lanternbearer heals with spells, wards and a lantern; the Alchemist throws its heals and cures, mixes reactions for damage, and wears no mail."
+			],
+			[
+				"Gravecaller",
+				"The other ranged spell damage. The Gravecaller wears down with curses and a thrall; the Alchemist bursts with reactions."
+			]
+		]
+	},
+	"ability_categories": [
+		{
+			"name": "Flask",
+			"tint": "gules"
+		},
+		{
+			"name": "Tonic",
+			"tint": "vert"
+		},
+		{
+			"name": "Brew",
+			"tint": "azure"
+		},
+		{
+			"name": "Reaction",
+			"tint": "or"
+		},
+		{
+			"name": "Utility",
+			"tint": "argent"
+		}
+	],
+	"overview_counts": [
+		[
+			"Flasks",
+			"Flask"
+		],
+		[
+			"Tonics",
+			"Tonic"
+		],
+		[
+			"Brews",
+			"Brew"
+		]
+	],
+	"mechanics": [
+		{
+			"name": "Brewed draughts",
+			"icon": "potion_red",
+			"summary": "Drinks the Alchemist makes for anyone.",
+			"text": [
+				"Brew Healing Draught and Brew Mana Draught make stacks of drinks in the bags: each restores a share of the drinker's health or mana over 6 seconds (15% at the first rank, 3% more each rank), usable in combat, sharing a 1 minute cooldown with other draughts (not with eating and drinking).",
+				"They can be traded and given to anyone, party members and other players' bots alike, but they're brewed fresh: every brewed draught vanishes when its holder logs out or leaves the game, wherever it is (bags, a bot's bag, a trade window). They can't be sold to vendors."
+			]
+		},
+		{
+			"name": "Reactions",
+			"icon": "nova_arcane",
+			"summary": "Two flasks on one target react.",
+			"text": [
+				"Fire, frost, acid and storm flasks leave their mark on the target for 10 sec. Landing a flask of another kind on it sets off a reaction and uses up the mark:",
+				"Fire and frost make a Steam Cloud (blinds for 3 sec); fire and acid an Explosion (double damage to all within 5 yards); frost and acid Brittle (the target takes 15% more physical damage for 8 sec); storm and anything a Shock (stuns for 2 sec, then the other effect)."
+			]
+		},
+		{
+			"name": "The bandolier",
+			"icon": "pouch",
+			"summary": "Flasks cost mana, not reagents.",
+			"text": [
+				"Every flask and tonic is made fresh from the bandolier as it's thrown, so there's nothing to buy or carry. Profession Alchemy, if the game adds it, would be apart from this."
+			]
+		}
+	],
+	"abilities": [
+		{
+			"name": "Firebrand Flask",
+			"icon": "fire",
+			"category": "Flask",
+			"level": 1,
+			"cost": "8% of base mana",
+			"range": "30 yd",
+			"cast": "1.5 sec",
+			"cooldown": "None",
+			"text": "Throws a flask of fire: {0} fire damage and {1} more over 6 sec. Leaves a fire mark.",
+			"ranks": [
+				[
+					1,
+					[
+						12,
+						6.0
+					]
+				],
+				[
+					6,
+					[
+						23,
+						11
+					]
+				],
+				[
+					12,
+					[
+						38,
+						19
+					]
+				],
+				[
+					18,
+					[
+						56,
+						28
+					]
+				],
+				[
+					24,
+					[
+						76,
+						38
+					]
+				],
+				[
+					30,
+					[
+						97,
+						48
+					]
+				],
+				[
+					36,
+					[
+						120,
+						60
+					]
+				],
+				[
+					42,
+					[
+						144,
+						72
+					]
+				],
+				[
+					48,
+					[
+						170,
+						85
+					]
+				],
+				[
+					54,
+					[
+						197,
+						99
+					]
+				],
+				[
+					60,
+					[
+						225,
+						113
+					]
+				]
+			]
+		},
+		{
+			"name": "Healing Tonic",
+			"icon": "potion_red",
+			"category": "Tonic",
+			"level": 1,
+			"cost": "10% of base mana",
+			"range": "30 yd",
+			"cast": "2 sec",
+			"cooldown": "None",
+			"text": "Throws a tonic that heals a friendly target for {0} to {1}.",
+			"ranks": [
+				[
+					1,
+					[
+						16,
+						22
+					]
+				],
+				[
+					8,
+					[
+						37,
+						51
+					]
+				],
+				[
+					14,
+					[
+						58,
+						80
+					]
+				],
+				[
+					20,
+					[
+						83,
+						114
+					]
+				],
+				[
+					26,
+					[
+						110,
+						151
+					]
+				],
+				[
+					32,
+					[
+						139,
+						191
+					]
+				],
+				[
+					38,
+					[
+						170,
+						234
+					]
+				],
+				[
+					44,
+					[
+						204,
+						280
+					]
+				],
+				[
+					50,
+					[
+						238,
+						328
+					]
+				],
+				[
+					56,
+					[
+						275,
+						378
+					]
+				]
+			]
+		},
+		{
+			"name": "Acid Vial",
+			"icon": "poison",
+			"category": "Flask",
+			"level": 2,
+			"cost": "7% of base mana",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Acid that eats in: {0} nature damage over 12 sec. Leaves an acid mark.",
+			"ranks": [
+				[
+					2,
+					[
+						20
+					]
+				],
+				[
+					10,
+					[
+						47
+					]
+				],
+				[
+					20,
+					[
+						89
+					]
+				],
+				[
+					30,
+					[
+						139
+					]
+				],
+				[
+					40,
+					[
+						194
+					]
+				],
+				[
+					50,
+					[
+						256
+					]
+				],
+				[
+					58,
+					[
+						309
+					]
+				]
+			]
+		},
+		{
+			"name": "Frostbite Flask",
+			"icon": "frost",
+			"category": "Flask",
+			"level": 4,
+			"cost": "8% of base mana",
+			"range": "30 yd",
+			"cast": "1.5 sec",
+			"cooldown": "None",
+			"text": "Throws a freezing flask: {0} frost damage and slows by 40% for 6 sec. Leaves a frost mark.",
+			"ranks": [
+				[
+					4,
+					[
+						14
+					]
+				],
+				[
+					12,
+					[
+						29
+					]
+				],
+				[
+					22,
+					[
+						53
+					]
+				],
+				[
+					32,
+					[
+						80
+					]
+				],
+				[
+					42,
+					[
+						111
+					]
+				],
+				[
+					52,
+					[
+						144
+					]
+				]
+			]
+		},
+		{
+			"name": "Mending Draught",
+			"icon": "heal_green",
+			"category": "Tonic",
+			"level": 6,
+			"cost": "9% of base mana",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "A draught that heals {0} over 12 sec.",
+			"ranks": [
+				[
+					6,
+					[
+						40
+					]
+				],
+				[
+					16,
+					[
+						87
+					]
+				],
+				[
+					26,
+					[
+						145
+					]
+				],
+				[
+					36,
+					[
+						210
+					]
+				],
+				[
+					46,
+					[
+						283
+					]
+				],
+				[
+					56,
+					[
+						362
+					]
+				]
+			]
+		},
+		{
+			"name": "Brew Mana Draught",
+			"icon": "potion_blue",
+			"category": "Brew",
+			"level": 4,
+			"cost": "20% of base mana",
+			"range": "Self",
+			"cast": "3 sec",
+			"cooldown": "None",
+			"text": "Brews 4 Mana Draughts. Drinking one restores {0}% of your mana over 6 sec (1 min cooldown shared with other draughts). Brewed draughts can be traded, and vanish when you log out.",
+			"ranks": [
+				[
+					4,
+					[
+						15
+					]
+				],
+				[
+					12,
+					[
+						18
+					]
+				],
+				[
+					20,
+					[
+						21
+					]
+				],
+				[
+					28,
+					[
+						24
+					]
+				],
+				[
+					36,
+					[
+						27
+					]
+				],
+				[
+					44,
+					[
+						30
+					]
+				],
+				[
+					52,
+					[
+						33
+					]
+				],
+				[
+					60,
+					[
+						36
+					]
+				]
+			]
+		},
+		{
+			"name": "Brew Healing Draught",
+			"icon": "potion_red",
+			"category": "Brew",
+			"level": 8,
+			"cost": "20% of base mana",
+			"range": "Self",
+			"cast": "3 sec",
+			"cooldown": "None",
+			"text": "Brews 4 Healing Draughts. Drinking one restores {0}% of your health over 6 sec (1 min cooldown shared with other draughts). Brewed draughts can be traded, and vanish when you log out.",
+			"ranks": [
+				[
+					8,
+					[
+						15
+					]
+				],
+				[
+					16,
+					[
+						18
+					]
+				],
+				[
+					24,
+					[
+						21
+					]
+				],
+				[
+					32,
+					[
+						24
+					]
+				],
+				[
+					40,
+					[
+						27
+					]
+				],
+				[
+					48,
+					[
+						30
+					]
+				],
+				[
+					56,
+					[
+						33
+					]
+				]
+			]
+		},
+		{
+			"name": "Brew a Batch",
+			"icon": "flask_juice",
+			"category": "Brew",
+			"level": 34,
+			"cost": "45% of base mana",
+			"range": "Self",
+			"cast": "6 sec",
+			"cooldown": "None",
+			"text": "Brews 20 of your highest-rank Healing or Mana Draughts at once, enough for a party.",
+			"ranks": [
+				[
+					34,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Antidote",
+			"icon": "cleanse",
+			"category": "Tonic",
+			"level": 8,
+			"cost": "6% of base mana",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Cures one poison and one disease.",
+			"ranks": [
+				[
+					8,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Quicksilver",
+			"icon": "boon_unfettering",
+			"category": "Utility",
+			"level": 10,
+			"cost": "5% of base mana",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "30 sec",
+			"text": "You move 40% faster for 4 sec and are freed from slows.",
+			"ranks": [
+				[
+					10,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Stun Powder",
+			"icon": "stun",
+			"category": "Utility",
+			"level": 12,
+			"cost": "6% of base mana",
+			"range": "10 yd",
+			"cast": "Instant",
+			"cooldown": "15 sec",
+			"text": "A puff of powder in the face: interrupts the target's spell and dazes it for 2 sec.",
+			"ranks": [
+				[
+					12,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Caustic Cloud",
+			"icon": "poison",
+			"category": "Flask",
+			"level": 14,
+			"cost": "16% of base mana",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Throws a flask that bursts into a cloud 8 yards across for 8 sec: {0} nature damage a second to enemies in it. Leaves acid marks.",
+			"ranks": [
+				[
+					14,
+					[
+						8.0
+					]
+				],
+				[
+					24,
+					[
+						14
+					]
+				],
+				[
+					34,
+					[
+						20
+					]
+				],
+				[
+					44,
+					[
+						28
+					]
+				],
+				[
+					54,
+					[
+						36
+					]
+				]
+			]
+		},
+		{
+			"name": "Toad Form",
+			"icon": "sheep",
+			"category": "Utility",
+			"level": 16,
+			"cost": "10% of base mana",
+			"range": "30 yd",
+			"cast": "1.5 sec",
+			"cooldown": "None",
+			"text": "Transmutes a beast or humanoid into a harmless toad for 20 sec; damage breaks it.",
+			"ranks": [
+				[
+					16,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Sticky Tar",
+			"icon": "hobble",
+			"category": "Flask",
+			"level": 18,
+			"cost": "6% of base mana",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "20 sec",
+			"text": "A flask of tar that roots the target for 6 sec.",
+			"ranks": [
+				[
+					18,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Restorative Mist",
+			"icon": "heal_white",
+			"category": "Tonic",
+			"level": 20,
+			"cost": "24% of base mana",
+			"range": "Party, 30 yd",
+			"cast": "2.5 sec",
+			"cooldown": "None",
+			"text": "A mist over the party: heals party members within 30 yards for {0}.",
+			"ranks": [
+				[
+					20,
+					[
+						90
+					]
+				],
+				[
+					28,
+					[
+						130
+					]
+				],
+				[
+					36,
+					[
+						173
+					]
+				],
+				[
+					44,
+					[
+						221
+					]
+				],
+				[
+					52,
+					[
+						272
+					]
+				],
+				[
+					60,
+					[
+						326
+					]
+				]
+			]
+		},
+		{
+			"name": "Storm Phial",
+			"icon": "bolt_blue",
+			"category": "Flask",
+			"level": 22,
+			"cost": "9% of base mana",
+			"range": "30 yd",
+			"cast": "1.5 sec",
+			"cooldown": "None",
+			"text": "Lightning in a bottle: {0} nature damage. Leaves a storm mark.",
+			"ranks": [
+				[
+					22,
+					[
+						60
+					]
+				],
+				[
+					34,
+					[
+						98
+					]
+				],
+				[
+					46,
+					[
+						141
+					]
+				],
+				[
+					58,
+					[
+						188
+					]
+				]
+			]
+		},
+		{
+			"name": "Alchemical Barrier",
+			"icon": "ward",
+			"category": "Tonic",
+			"level": 24,
+			"cost": "12% of base mana",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "10 sec",
+			"text": "Coats a party member in a hardening salve that absorbs {0} damage for 20 sec.",
+			"ranks": [
+				[
+					24,
+					[
+						120
+					]
+				],
+				[
+					38,
+					[
+						203
+					]
+				],
+				[
+					52,
+					[
+						299
+					]
+				]
+			]
+		},
+		{
+			"name": "Elixir of Vigor",
+			"icon": "potion_blue",
+			"category": "Tonic",
+			"level": 26,
+			"cost": "15% of base mana",
+			"range": "Party, 30 yd",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "The party drinks: Stamina increased by {0} for 1 hour.",
+			"ranks": [
+				[
+					26,
+					[
+						8.0
+					]
+				],
+				[
+					40,
+					[
+						13
+					]
+				],
+				[
+					54,
+					[
+						19
+					]
+				]
+			]
+		},
+		{
+			"name": "Thunder Phial",
+			"icon": "nova_arcane",
+			"category": "Reaction",
+			"level": 30,
+			"cost": "18% of base mana",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "30 sec",
+			"text": "A phial that bursts with a thunderclap: {0} nature damage and stuns enemies within 6 yards for 3 sec. Reacts with every mark it touches.",
+			"ranks": [
+				[
+					30,
+					[
+						80
+					]
+				],
+				[
+					42,
+					[
+						119
+					]
+				],
+				[
+					54,
+					[
+						163
+					]
+				]
+			]
+		},
+		{
+			"name": "Philosopher's Salve",
+			"icon": "revive",
+			"category": "Tonic",
+			"level": 32,
+			"cost": "60% of base mana",
+			"range": "30 yd",
+			"cast": "10 sec",
+			"cooldown": "None",
+			"text": "Brings a dead party member back with a third of their health and mana.",
+			"ranks": [
+				[
+					32,
+					[]
+				]
+			]
+		}
+	],
+	"passives": [
+		{
+			"name": "Reactions",
+			"icon": "nova_arcane",
+			"level": 1,
+			"text": "Flasks of two kinds on one target react. See Mechanics."
+		},
+		{
+			"name": "Bandolier",
+			"icon": "pouch",
+			"level": 1,
+			"text": "Your flasks and tonics need no reagents."
+		}
+	],
+	"trees": [
+		{
+			"name": "Volatile",
+			"tint": "gules",
+			"role": "Bombs",
+			"text": "Bigger and more reactions: stronger flasks, wider splashes, and the Grand Reaction that sets off every flask on the target.",
+			"talents": [
+				{
+					"name": "Strong Spirits",
+					"icon": "fire",
+					"row": 1,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your flasks deal {0}% more damage.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					]
+				},
+				{
+					"name": "Wide Splash",
+					"icon": "nova_fire",
+					"row": 1,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your flasks splash {0} yards wider.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "Quick Fuse",
+					"icon": "flask_juice",
+					"row": 2,
+					"col": 0,
+					"ranks": 3,
+					"text": "Your thrown flasks fly {0}% faster.",
+					"values": [
+						[
+							10,
+							20,
+							30
+						]
+					]
+				},
+				{
+					"name": "Unstable Mix",
+					"icon": "nova_arcane",
+					"row": 2,
+					"col": 1,
+					"ranks": 2,
+					"text": "Reactions deal {0}% more damage.",
+					"values": [
+						[
+							10,
+							20
+						]
+					]
+				},
+				{
+					"name": "Burning Oil",
+					"icon": "burn",
+					"row": 2,
+					"col": 3,
+					"ranks": 5,
+					"text": "Firebrand Flask's burn lasts {0} sec longer.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "Shrapnel",
+					"icon": "bleed",
+					"row": 3,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your bombs make their targets bleed for {0}% of their damage over 6 sec.",
+					"values": [
+						[
+							4,
+							8,
+							12,
+							16,
+							20
+						]
+					]
+				},
+				{
+					"name": "Fulminating Flask",
+					"icon": "nova_fire",
+					"row": 3,
+					"col": 1,
+					"ranks": 1,
+					"text": "Instant (14% of base mana, 20 sec): a flask that bursts twice, 2 sec apart, each a reaction with whatever is already on the target.",
+					"ability": true
+				},
+				{
+					"name": "Catalytic Glass",
+					"icon": "nova_arcane",
+					"row": 3,
+					"col": 2,
+					"ranks": 3,
+					"text": "Your reactions refund {0}% of their flask's mana.",
+					"values": [
+						[
+							10,
+							20,
+							30
+						]
+					]
+				},
+				{
+					"name": "Hot Hands",
+					"icon": "fire",
+					"row": 4,
+					"col": 1,
+					"ranks": 5,
+					"text": "Your flasks have a {0}% higher chance to critically strike.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					],
+					"requires": "Fulminating Flask"
+				},
+				{
+					"name": "Sticky Mixture",
+					"icon": "hobble",
+					"row": 4,
+					"col": 3,
+					"ranks": 3,
+					"text": "Sticky Tar also makes the target take {0}% more fire damage.",
+					"values": [
+						[
+							5,
+							10,
+							15
+						]
+					]
+				},
+				{
+					"name": "Steam Burns",
+					"icon": "nova_frost",
+					"row": 5,
+					"col": 0,
+					"ranks": 2,
+					"text": "Steam Cloud also burns those in it for {0}% of the flask's damage.",
+					"values": [
+						[
+							25,
+							50
+						]
+					]
+				},
+				{
+					"name": "Chain Reaction",
+					"icon": "nova_fire",
+					"row": 5,
+					"col": 1,
+					"ranks": 1,
+					"text": "A reaction that kills its target sets off the same reaction on enemies within 6 yards.",
+					"requires": "Hot Hands"
+				},
+				{
+					"name": "Blast Radius",
+					"icon": "nova_fire",
+					"row": 5,
+					"col": 2,
+					"ranks": 3,
+					"text": "Thunder Phial's stun reaches {0} yards further.",
+					"values": [
+						[
+							1,
+							2,
+							3
+						]
+					]
+				},
+				{
+					"name": "Volatility",
+					"icon": "fire",
+					"row": 6,
+					"col": 0,
+					"ranks": 3,
+					"text": "Your critical strikes with flasks deal {0}% more damage.",
+					"values": [
+						[
+							10,
+							20,
+							30
+						]
+					]
+				},
+				{
+					"name": "Master Bombardier",
+					"icon": "flask_juice",
+					"row": 6,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your spell power is increased by {0}% of your Intellect.",
+					"values": [
+						[
+							4,
+							8,
+							12,
+							16,
+							20
+						]
+					]
+				},
+				{
+					"name": "Grand Reaction",
+					"icon": "nova_arcane",
+					"row": 7,
+					"col": 1,
+					"ranks": 1,
+					"text": "Cooldown (2 min): sets off every flask on the target and enemies within 10 yards at once, each as a reaction.",
+					"ability": true,
+					"requires": "Chain Reaction"
+				}
+			]
+		},
+		{
+			"name": "Tonics",
+			"tint": "vert",
+			"role": "Healing",
+			"text": "Healing with tonics and mists: stronger heals, tonics that reach the whole party, and the Elixir of Life.",
+			"talents": [
+				{
+					"name": "Pure Water",
+					"icon": "flask_water",
+					"row": 1,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your tonics heal for {0}% more.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					]
+				},
+				{
+					"name": "Bitter Herbs",
+					"icon": "herb_sage",
+					"row": 1,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your tonics cost {0}% less mana.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					]
+				},
+				{
+					"name": "Fast Corks",
+					"icon": "potion_red",
+					"row": 2,
+					"col": 0,
+					"ranks": 3,
+					"text": "Healing Tonic's cast time is {0} sec shorter.",
+					"values": [
+						[
+							0.1,
+							0.2,
+							0.3
+						]
+					]
+				},
+				{
+					"name": "Strong Brew",
+					"icon": "potion_red",
+					"row": 2,
+					"col": 1,
+					"ranks": 2,
+					"text": "Mending Draught heals {0}% more.",
+					"values": [
+						[
+							5,
+							10
+						]
+					]
+				},
+				{
+					"name": "Soothing Mist",
+					"icon": "boon_quietude",
+					"row": 2,
+					"col": 3,
+					"ranks": 5,
+					"text": "Your heals cause {0}% less threat.",
+					"values": [
+						[
+							6,
+							12,
+							18,
+							24,
+							30
+						]
+					]
+				},
+				{
+					"name": "Aftertaste",
+					"icon": "heal_green",
+					"row": 3,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your direct heals leave a heal over time for {0}% of the heal.",
+					"values": [
+						[
+							4,
+							8,
+							12,
+							16,
+							20
+						]
+					]
+				},
+				{
+					"name": "Bottled Spring",
+					"icon": "flask_water",
+					"row": 3,
+					"col": 1,
+					"ranks": 1,
+					"text": "Instant (12% of base mana, 30 sec): throws a flask that bursts on a party member, healing them and all within 6 yards for a third as much as Healing Tonic.",
+					"ability": true
+				},
+				{
+					"name": "Herbalist",
+					"icon": "herb_blossom",
+					"row": 3,
+					"col": 2,
+					"ranks": 3,
+					"text": "Your Spirit is increased by {0}%.",
+					"values": [
+						[
+							2,
+							4,
+							6
+						]
+					]
+				},
+				{
+					"name": "Restorative",
+					"icon": "heal_green",
+					"row": 4,
+					"col": 1,
+					"ranks": 5,
+					"text": "Restorative Mist heals {0}% more.",
+					"values": [
+						[
+							5,
+							10,
+							15,
+							20,
+							25
+						]
+					],
+					"requires": "Bottled Spring"
+				},
+				{
+					"name": "Antitoxin",
+					"icon": "cleanse",
+					"row": 4,
+					"col": 3,
+					"ranks": 3,
+					"text": "Antidote also heals {0}% of the target's health.",
+					"values": [
+						[
+							3,
+							6,
+							9
+						]
+					]
+				},
+				{
+					"name": "Reserve Stock",
+					"icon": "pouch",
+					"row": 5,
+					"col": 0,
+					"ranks": 2,
+					"text": "You start each fight with {0} free tonic.",
+					"values": [
+						[
+							1,
+							2
+						]
+					]
+				},
+				{
+					"name": "Philosopher's Draught",
+					"icon": "potion_blue",
+					"row": 5,
+					"col": 1,
+					"ranks": 1,
+					"text": "Mending Draught heals 30% more on targets below half health.",
+					"requires": "Restorative"
+				},
+				{
+					"name": "Bedside Manner",
+					"icon": "heart",
+					"row": 5,
+					"col": 2,
+					"ranks": 3,
+					"text": "Party members you heal take {0}% less damage for 6 sec.",
+					"values": [
+						[
+							1,
+							2,
+							3
+						]
+					]
+				},
+				{
+					"name": "Distillation",
+					"icon": "flask_milk",
+					"row": 6,
+					"col": 0,
+					"ranks": 3,
+					"text": "Your mana regeneration is increased by {0}% of your Intellect.",
+					"values": [
+						[
+							3,
+							6,
+							9
+						]
+					]
+				},
+				{
+					"name": "Vital Essence",
+					"icon": "potion_red",
+					"row": 6,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your healing is increased by {0}% of your Intellect.",
+					"values": [
+						[
+							5,
+							10,
+							15,
+							20,
+							25
+						]
+					]
+				},
+				{
+					"name": "Elixir of Life",
+					"icon": "potion_red",
+					"row": 7,
+					"col": 1,
+					"ranks": 1,
+					"text": "Cooldown (3 min): a party member drinks an elixir, healing all their health over 10 sec.",
+					"ability": true,
+					"requires": "Philosopher's Draught"
+				}
+			]
+		},
+		{
+			"name": "Transmutation",
+			"tint": "purpure",
+			"role": "Changing things",
+			"text": "Changing what's there: longer Toad Form, transmuted gear and reagents, and Quicksilver Form for the Alchemist.",
+			"talents": [
+				{
+					"name": "Clear Formula",
+					"icon": "book",
+					"row": 1,
+					"col": 0,
+					"ranks": 5,
+					"text": "Toad Form lasts {0} sec longer.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					]
+				},
+				{
+					"name": "Cheap Reagents",
+					"icon": "pouch_gold",
+					"row": 1,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your spells cost {0}% less mana.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "Steady Glass",
+					"icon": "flask_milk",
+					"row": 2,
+					"col": 0,
+					"ranks": 3,
+					"text": "Your spells lose {0}% less time to pushback.",
+					"values": [
+						[
+							23,
+							46,
+							69
+						]
+					]
+				},
+				{
+					"name": "Dissolve",
+					"icon": "poison",
+					"row": 2,
+					"col": 1,
+					"ranks": 2,
+					"text": "Acid Vial also lowers the target's armor by {0}%.",
+					"values": [
+						[
+							5,
+							10
+						]
+					]
+				},
+				{
+					"name": "Mercury",
+					"icon": "boon_unfettering",
+					"row": 2,
+					"col": 3,
+					"ranks": 5,
+					"text": "Quicksilver lasts {0} sec longer.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "Leaden Skin",
+					"icon": "stone",
+					"row": 3,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your armor is increased by {0}%.",
+					"values": [
+						[
+							10,
+							20,
+							30,
+							40,
+							50
+						]
+					]
+				},
+				{
+					"name": "Transmute Gold",
+					"icon": "coin",
+					"row": 3,
+					"col": 1,
+					"ranks": 1,
+					"text": "Out of combat (1 hour): turns 20 stacks of reagents into a profession's rarer reagent of the same kind.",
+					"ability": true
+				},
+				{
+					"name": "Fool's Gold",
+					"icon": "coin",
+					"row": 3,
+					"col": 2,
+					"ranks": 3,
+					"text": "Creatures you kill drop {0}% more money.",
+					"values": [
+						[
+							5,
+							10,
+							15
+						]
+					]
+				},
+				{
+					"name": "Unmaking",
+					"icon": "nova_arcane",
+					"row": 4,
+					"col": 1,
+					"ranks": 5,
+					"text": "Your flasks ignore {0}% of the target's resistances.",
+					"values": [
+						[
+							5,
+							10,
+							15,
+							20,
+							25
+						]
+					],
+					"requires": "Transmute Gold"
+				},
+				{
+					"name": "Lead into Lightning",
+					"icon": "bolt_blue",
+					"row": 4,
+					"col": 3,
+					"ranks": 3,
+					"text": "Thunder Phial's cooldown is {0} sec shorter.",
+					"values": [
+						[
+							3,
+							6,
+							9
+						]
+					]
+				},
+				{
+					"name": "Strange Matter",
+					"icon": "gem_shadowgem",
+					"row": 5,
+					"col": 0,
+					"ranks": 2,
+					"text": "Toad Form can be on {0} targets at once.",
+					"values": [
+						[
+							1,
+							2
+						]
+					]
+				},
+				{
+					"name": "Philosopher's Stone",
+					"icon": "gem_garnet",
+					"row": 5,
+					"col": 1,
+					"ranks": 1,
+					"text": "Your flasks and tonics have a 10% chance to cost nothing and take no time.",
+					"requires": "Unmaking"
+				},
+				{
+					"name": "Base Metals",
+					"icon": "ore_iron",
+					"row": 5,
+					"col": 2,
+					"ranks": 3,
+					"text": "Your Stamina is increased by {0}%.",
+					"values": [
+						[
+							2,
+							4,
+							6
+						]
+					]
+				},
+				{
+					"name": "Silver Tongue",
+					"icon": "potion_blue",
+					"row": 6,
+					"col": 0,
+					"ranks": 3,
+					"text": "Elixirs you give the party last {0}% longer.",
+					"values": [
+						[
+							20,
+							40,
+							60
+						]
+					]
+				},
+				{
+					"name": "Great Work",
+					"icon": "book",
+					"row": 6,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your critical strike chance with all spells is increased by {0}%.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "Quicksilver Form",
+					"icon": "nova_frost",
+					"row": 7,
+					"col": 1,
+					"ranks": 1,
+					"text": "Cooldown (2 min): you turn to living quicksilver for 10 sec, immune to physical damage and moving 30% faster.",
+					"ability": true,
+					"requires": "Philosopher's Stone"
+				}
+			]
+		}
+	],
+	"builds": [
+		{
+			"name": "Bombardier",
+			"role": "Ranged damage",
+			"points": [
+				31,
+				0,
+				20
+			],
+			"text": "Reactions as often as possible: Fulminating Flask sets off two at once, Chain Reaction spreads them and Grand Reaction ends the fight.",
+			"talents": {
+				"Fulminating Flask": 1,
+				"Hot Hands": 5,
+				"Chain Reaction": 1,
+				"Grand Reaction": 1,
+				"Strong Spirits": 5,
+				"Wide Splash": 5,
+				"Quick Fuse": 3,
+				"Unstable Mix": 2,
+				"Burning Oil": 5,
+				"Shrapnel": 3,
+				"Clear Formula": 5,
+				"Cheap Reagents": 5,
+				"Steady Glass": 3,
+				"Dissolve": 2,
+				"Mercury": 5
+			}
+		},
+		{
+			"name": "Apothecary",
+			"role": "Healer",
+			"points": [
+				20,
+				31,
+				0
+			],
+			"text": "The healer: Bottled Spring, Philosopher's Draught and the Elixir of Life, with Volatile for some damage between heals.",
+			"talents": {
+				"Strong Spirits": 5,
+				"Wide Splash": 5,
+				"Quick Fuse": 3,
+				"Unstable Mix": 2,
+				"Burning Oil": 5,
+				"Bottled Spring": 1,
+				"Restorative": 5,
+				"Philosopher's Draught": 1,
+				"Elixir of Life": 1,
+				"Pure Water": 5,
+				"Bitter Herbs": 5,
+				"Fast Corks": 3,
+				"Strong Brew": 2,
+				"Soothing Mist": 5,
+				"Aftertaste": 3
+			}
+		},
+		{
+			"name": "Transmuter",
+			"role": "Ranged damage",
+			"points": [
+				20,
+				0,
+				31
+			],
+			"text": "Control and survival: two toads, Quicksilver Form and the Philosopher's Stone, for playing alone.",
+			"talents": {
+				"Strong Spirits": 5,
+				"Wide Splash": 5,
+				"Quick Fuse": 3,
+				"Unstable Mix": 2,
+				"Burning Oil": 5,
+				"Transmute Gold": 1,
+				"Unmaking": 5,
+				"Philosopher's Stone": 1,
+				"Quicksilver Form": 1,
+				"Clear Formula": 5,
+				"Cheap Reagents": 5,
+				"Steady Glass": 3,
+				"Dissolve": 2,
+				"Mercury": 5,
+				"Leaden Skin": 3
+			}
+		}
+	],
+	"bots_intro": "How an Alchemist bot would fight or heal, choosing its flasks for reactions.",
+	"bots": [
+		"Damage: opens with Acid Vial, then Firebrand Flask for an Explosion; Frostbite Flask on what runs at it; Storm Phial on casters for the stun; Caustic Cloud and Thunder Phial against three or more.",
+		"Healing: Mending Draught on whoever is taking damage, Healing Tonic below 60%, Restorative Mist when two or more are below 70%, Alchemical Barrier on the tank before the pull.",
+		"Cures poisons and diseases with Antidote; Stun Powder on casting creatures; Toad Form on an extra humanoid or beast when the party is crowded.",
+		"Keeps Elixir of Vigor on the party, and out of combat brews draughts and gives each party member a few (Mana Draughts to those with mana) when theirs run low.",
+		"Party bar: Role (Damage, Healer) for a member, as the Spellsword's Form."
+	],
+	"implementation": [
+		[
+			"Class slot",
+			"A class id of our own, a trainer list, race pairings and talents from its design file."
+		],
+		[
+			"Spells",
+			"Thrown flasks are spells with a missile speed (as Gavel of Reckoning), drawn as a spinning flask (Vfx's bolt with a new flask body). Caustic Cloud is a ground area like Hailstorm; Toad Form a polymorph with a toad model; Philosopher's Salve a resurrection."
+		],
+		[
+			"Reactions",
+			"A mark aura per kind on the target, read when a flask of another kind lands (in SpellCaster's effect code) to set off the reaction and remove the mark."
+		],
+		[
+			"Bandolier",
+			"A worn item without stats, shown across the chest by the character model."
+		],
+		[
+			"Brewed draughts",
+			"Items of the game's own (one per rank) with a Use: heal or mana over time spell, a shared draught cooldown category, no vendor price and a new `brewed` flag. The flag makes `GameState` drop them when saving on log out or quitting (and on load, should a save still hold some), and the roster drop them from bots' bags. Trading them uses the existing trade window."
+		],
+		[
+			"Bots",
+			"Damage and healer routines, with the reaction table to pick its next flask."
+		]
+	]
+}

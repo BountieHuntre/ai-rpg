@@ -1,0 +1,1597 @@
+{
+	"class": {
+		"name": "Gravecaller",
+		"plural": "Gravecallers",
+		"crest": "skull",
+		"tagline": "A caster who calls on the dead: a bound thrall, curses and the cold of the grave.",
+		"fantasy": "Gravecallers learned their art from the old crypts and the things that walk out of them. They bind the bones of the dead into a thrall that fights at their side, curse their enemies to rot where they stand, and draw strength from the fallen: every death near them leaves Grave Dust they gather for their darkest spells. Some kingdoms hang them; most simply look away while they're useful.",
+		"role": [
+			"Ranged damage"
+		],
+		"role_text": "Damage from range that grows over a fight: curses that tick, a thrall that holds enemies off (and can tank with talents), and drains that keep the Gravecaller alive alone. Grave Dust from the dead fuels the strongest spells.",
+		"races": [
+			"Human",
+			"Orc",
+			"Dwarf",
+			"Wood Elf",
+			"Undead",
+			"Hornkin",
+			"Gnome",
+			"Troll"
+		],
+		"armor": [
+			"Cloth"
+		],
+		"weapons": [
+			"Daggers",
+			"Staves",
+			"One-Handed Swords",
+			"Wands"
+		],
+		"resource": "Mana, with Grave Dust (0 to 5)",
+		"resource_short": "Mana and Grave Dust",
+		"stats": "Intellect and Stamina, then Spirit. Spell power and shadow damage from gear; the thrall takes a share of the Gravecaller's Stamina and spell power.",
+		"starting_gear": [
+			"Gravedigger's Knife (dagger)",
+			"Bone Wand",
+			"Mourner's Robe",
+			"Worn Slippers",
+			"Spring Water x4"
+		],
+		"compare": [
+			[
+				"Falconer",
+				"The other class with a companion. The falcon is fast and hits hard; the thrall is slow and sturdy, and can be raised as a Bonewarden to tank."
+			],
+			[
+				"Alchemist",
+				"The other ranged spell damage. The Alchemist bursts with reactions; the Gravecaller wears enemies down."
+			]
+		]
+	},
+	"ability_categories": [
+		{
+			"name": "Shadow",
+			"tint": "purpure"
+		},
+		{
+			"name": "Curse",
+			"tint": "vert"
+		},
+		{
+			"name": "Thrall",
+			"tint": "argent"
+		},
+		{
+			"name": "Utility",
+			"tint": "or"
+		}
+	],
+	"overview_counts": [
+		[
+			"Curses",
+			"Curse"
+		],
+		[
+			"Thrall",
+			"Thrall"
+		]
+	],
+	"mechanics": [
+		{
+			"name": "The thrall",
+			"icon": "tooth",
+			"summary": "A skeleton raised from the dead, from level 1.",
+			"text": [
+				"Raise Thrall calls up a skeleton that fights for the Gravecaller until it falls apart or is dismissed. It grows with the Gravecaller's level and gear rather than by its own levels.",
+				"With the Bonewarden talent it can be raised with a shield, to tank."
+			]
+		},
+		{
+			"name": "Grave Dust",
+			"icon": "ground",
+			"summary": "Gathered from the dead, 0 to 5.",
+			"text": [
+				"Each enemy that dies within 20 yards of the Gravecaller gives 1 Grave Dust (2 if its own curse was on it). It fades 30 seconds after combat.",
+				"Deathknell and Corpse Burst spend it; the more spent, the stronger."
+			]
+		}
+	],
+	"abilities": [
+		{
+			"name": "Grave Bolt",
+			"icon": "shadow",
+			"category": "Shadow",
+			"level": 1,
+			"cost": "8% of base mana",
+			"range": "30 yd",
+			"cast": "2 sec",
+			"cooldown": "None",
+			"text": "A bolt of grave-cold shadow: {0} to {1} shadow damage.",
+			"ranks": [
+				[
+					1,
+					[
+						12,
+						16
+					]
+				],
+				[
+					6,
+					[
+						23,
+						30
+					]
+				],
+				[
+					12,
+					[
+						38,
+						51
+					]
+				],
+				[
+					18,
+					[
+						56,
+						75
+					]
+				],
+				[
+					24,
+					[
+						76,
+						101
+					]
+				],
+				[
+					30,
+					[
+						97,
+						129
+					]
+				],
+				[
+					36,
+					[
+						120,
+						160
+					]
+				],
+				[
+					42,
+					[
+						144,
+						192
+					]
+				],
+				[
+					48,
+					[
+						170,
+						227
+					]
+				],
+				[
+					54,
+					[
+						197,
+						263
+					]
+				],
+				[
+					60,
+					[
+						225,
+						300
+					]
+				]
+			]
+		},
+		{
+			"name": "Raise Thrall",
+			"icon": "tooth",
+			"category": "Thrall",
+			"level": 1,
+			"cost": "30% of base mana",
+			"range": "Self",
+			"cast": "6 sec",
+			"cooldown": "None",
+			"text": "Raises a skeletal thrall to fight for you.",
+			"ranks": [
+				[
+					1,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Rot",
+			"icon": "poison",
+			"category": "Curse",
+			"level": 2,
+			"cost": "7% of base mana",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Curses the target to rot: {0} shadow damage over 18 sec.",
+			"ranks": [
+				[
+					2,
+					[
+						24
+					]
+				],
+				[
+					10,
+					[
+						56
+					]
+				],
+				[
+					18,
+					[
+						96
+					]
+				],
+				[
+					26,
+					[
+						142
+					]
+				],
+				[
+					34,
+					[
+						192
+					]
+				],
+				[
+					42,
+					[
+						248
+					]
+				],
+				[
+					50,
+					[
+						307
+					]
+				],
+				[
+					58,
+					[
+						370
+					]
+				]
+			]
+		},
+		{
+			"name": "Bone Armor",
+			"icon": "ward_dread",
+			"category": "Utility",
+			"level": 4,
+			"cost": "10% of base mana",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Bones knit round you: armor increased by {0} for 30 min.",
+			"ranks": [
+				[
+					4,
+					[
+						40
+					]
+				],
+				[
+					20,
+					[
+						137
+					]
+				],
+				[
+					36,
+					[
+						263
+					]
+				],
+				[
+					52,
+					[
+						413
+					]
+				]
+			]
+		},
+		{
+			"name": "Siphon",
+			"icon": "heal_green",
+			"category": "Shadow",
+			"level": 6,
+			"cost": "12% of base mana",
+			"range": "30 yd",
+			"cast": "Channeled",
+			"cooldown": "None",
+			"text": "Drains {0} health from the target over 5 sec, healing you for as much.",
+			"ranks": [
+				[
+					6,
+					[
+						30
+					]
+				],
+				[
+					14,
+					[
+						58
+					]
+				],
+				[
+					22,
+					[
+						91
+					]
+				],
+				[
+					30,
+					[
+						128
+					]
+				],
+				[
+					38,
+					[
+						168
+					]
+				],
+				[
+					46,
+					[
+						212
+					]
+				],
+				[
+					54,
+					[
+						260
+					]
+				]
+			]
+		},
+		{
+			"name": "Mend Bones",
+			"icon": "heal_white",
+			"category": "Thrall",
+			"level": 8,
+			"cost": "10% of base mana",
+			"range": "30 yd",
+			"cast": "Channeled",
+			"cooldown": "None",
+			"text": "Heals your thrall for {0} over 10 sec.",
+			"ranks": [
+				[
+					8,
+					[
+						70
+					]
+				],
+				[
+					16,
+					[
+						126
+					]
+				],
+				[
+					24,
+					[
+						191
+					]
+				],
+				[
+					32,
+					[
+						264
+					]
+				],
+				[
+					40,
+					[
+						344
+					]
+				],
+				[
+					48,
+					[
+						431
+					]
+				],
+				[
+					56,
+					[
+						522
+					]
+				]
+			]
+		},
+		{
+			"name": "Grave Chill",
+			"icon": "frost",
+			"category": "Curse",
+			"level": 10,
+			"cost": "6% of base mana",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Curses the target with the grave's cold: slowed by 30% for 12 sec.",
+			"ranks": [
+				[
+					10,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Dread Howl",
+			"icon": "fear",
+			"category": "Utility",
+			"level": 12,
+			"cost": "10% of base mana",
+			"range": "20 yd",
+			"cast": "1.5 sec",
+			"cooldown": "30 sec",
+			"text": "A howl from beyond: the target flees in fear for 8 sec.",
+			"ranks": [
+				[
+					12,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Hush of the Grave",
+			"icon": "boon_quietude",
+			"category": "Utility",
+			"level": 14,
+			"cost": "6% of base mana",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "12 sec",
+			"text": "Hushes the target: interrupts its spell and locks that school for 4 sec.",
+			"ranks": [
+				[
+					14,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Wither",
+			"icon": "hex",
+			"category": "Curse",
+			"level": 16,
+			"cost": "8% of base mana",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Curses the target to wither: it deals 10% less damage and takes {0} shadow damage over 2 min.",
+			"ranks": [
+				[
+					16,
+					[
+						70
+					]
+				],
+				[
+					28,
+					[
+						126
+					]
+				],
+				[
+					40,
+					[
+						191
+					]
+				],
+				[
+					52,
+					[
+						264
+					]
+				]
+			]
+		},
+		{
+			"name": "Soul Tap",
+			"icon": "boon_clarity",
+			"category": "Utility",
+			"level": 18,
+			"cost": "None",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Turns {0} of your health into as much mana.",
+			"ranks": [
+				[
+					18,
+					[
+						60
+					]
+				],
+				[
+					30,
+					[
+						104
+					]
+				],
+				[
+					42,
+					[
+						155
+					]
+				],
+				[
+					54,
+					[
+						212
+					]
+				]
+			]
+		},
+		{
+			"name": "Corpse Burst",
+			"icon": "nova_arcane",
+			"category": "Shadow",
+			"level": 20,
+			"cost": "10% of base mana, all Grave Dust",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "6 sec",
+			"text": "Bursts a corpse: {0} shadow damage to enemies within 8 yards of it, 25% more per Grave Dust spent.",
+			"ranks": [
+				[
+					20,
+					[
+						50
+					]
+				],
+				[
+					28,
+					[
+						72
+					]
+				],
+				[
+					36,
+					[
+						96
+					]
+				],
+				[
+					44,
+					[
+						123
+					]
+				],
+				[
+					52,
+					[
+						151
+					]
+				],
+				[
+					60,
+					[
+						181
+					]
+				]
+			]
+		},
+		{
+			"name": "Bone Prison",
+			"icon": "stone",
+			"category": "Utility",
+			"level": 22,
+			"cost": "8% of base mana",
+			"range": "30 yd",
+			"cast": "1.5 sec",
+			"cooldown": "None",
+			"text": "Bones rise round the target, rooting it for 10 sec.",
+			"ranks": [
+				[
+					22,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Plague Cloud",
+			"icon": "poison",
+			"category": "Curse",
+			"level": 26,
+			"cost": "18% of base mana",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "A cloud of plague 8 yards across for 10 sec: {0} shadow damage a second to enemies in it.",
+			"ranks": [
+				[
+					26,
+					[
+						12
+					]
+				],
+				[
+					34,
+					[
+						16
+					]
+				],
+				[
+					42,
+					[
+						21
+					]
+				],
+				[
+					50,
+					[
+						26
+					]
+				],
+				[
+					58,
+					[
+						31
+					]
+				]
+			]
+		},
+		{
+			"name": "Deathknell",
+			"icon": "execute",
+			"category": "Shadow",
+			"level": 32,
+			"cost": "12% of base mana, all Grave Dust",
+			"range": "30 yd",
+			"cast": "1.5 sec",
+			"cooldown": "10 sec",
+			"text": "Tolls the target's knell: {0} shadow damage, 30% more per Grave Dust spent.",
+			"ranks": [
+				[
+					32,
+					[
+						160
+					]
+				],
+				[
+					38,
+					[
+						196
+					]
+				],
+				[
+					44,
+					[
+						234
+					]
+				],
+				[
+					50,
+					[
+						274
+					]
+				],
+				[
+					56,
+					[
+						316
+					]
+				]
+			]
+		},
+		{
+			"name": "Unhallowed Ground",
+			"icon": "ground",
+			"category": "Curse",
+			"level": 36,
+			"cost": "15% of base mana",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "30 sec",
+			"text": "Makes the ground under you unhallowed for 10 sec: enemies in it take {0} shadow damage a second and heal 50% less.",
+			"ranks": [
+				[
+					36,
+					[
+						20
+					]
+				],
+				[
+					48,
+					[
+						28
+					]
+				],
+				[
+					60,
+					[
+						38
+					]
+				]
+			]
+		},
+		{
+			"name": "Dismiss Thrall",
+			"icon": "tooth",
+			"category": "Thrall",
+			"level": 1,
+			"cost": "None",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Lets your thrall fall apart. It gives 1 Grave Dust.",
+			"ranks": [
+				[
+					1,
+					[]
+				]
+			]
+		}
+	],
+	"passives": [
+		{
+			"name": "Thrall",
+			"icon": "tooth",
+			"level": 1,
+			"text": "A skeletal thrall from level 1. See Mechanics."
+		},
+		{
+			"name": "Grave Dust",
+			"icon": "ground",
+			"level": 1,
+			"text": "The dead near you give Grave Dust, spent by Corpse Burst and Deathknell. See Mechanics."
+		}
+	],
+	"trees": [
+		{
+			"name": "Bone",
+			"tint": "argent",
+			"role": "The thrall",
+			"text": "A sturdier thrall: more health and damage, a Bonewarden that tanks, and the Ossuary to raise a second.",
+			"talents": [
+				{
+					"name": "Thick Bones",
+					"icon": "tooth",
+					"row": 1,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your thrall's health is increased by {0}%.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "Grave Strength",
+					"icon": "slam",
+					"row": 1,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your thrall deals {0}% more damage.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "Bonemeal",
+					"icon": "heal_green",
+					"row": 2,
+					"col": 0,
+					"ranks": 3,
+					"text": "Mend Bones heals {0}% more.",
+					"values": [
+						[
+							10,
+							20,
+							30
+						]
+					]
+				},
+				{
+					"name": "Rattling Bones",
+					"icon": "taunt",
+					"row": 2,
+					"col": 1,
+					"ranks": 2,
+					"text": "Your thrall's attacks cause {0}% more threat.",
+					"values": [
+						[
+							15,
+							30
+						]
+					]
+				},
+				{
+					"name": "Hollow Ribs",
+					"icon": "shield_wood",
+					"row": 2,
+					"col": 3,
+					"ranks": 5,
+					"text": "Your thrall's armor is increased by {0}%.",
+					"values": [
+						[
+							10,
+							20,
+							30,
+							40,
+							50
+						]
+					]
+				},
+				{
+					"name": "Bound Soul",
+					"icon": "heart",
+					"row": 3,
+					"col": 0,
+					"ranks": 5,
+					"text": "You and your thrall share {0}% of each other's Stamina.",
+					"values": [
+						[
+							4,
+							8,
+							12,
+							16,
+							20
+						]
+					]
+				},
+				{
+					"name": "Bonewarden",
+					"icon": "shield_common",
+					"row": 3,
+					"col": 1,
+					"ranks": 1,
+					"text": "Raise Thrall can raise a Bonewarden instead: a skeleton with a shield and 30% more health that taunts what it fights.",
+					"ability": true
+				},
+				{
+					"name": "Dead Weight",
+					"icon": "stun",
+					"row": 3,
+					"col": 2,
+					"ranks": 3,
+					"text": "Your thrall's attacks have a {0}% chance to stun for 2 sec.",
+					"values": [
+						[
+							2,
+							4,
+							6
+						]
+					]
+				},
+				{
+					"name": "Undying Servant",
+					"icon": "revive",
+					"row": 4,
+					"col": 1,
+					"ranks": 5,
+					"text": "Your thrall gains {0}% of your spell power as attack power.",
+					"values": [
+						[
+							6,
+							12,
+							18,
+							24,
+							30
+						]
+					],
+					"requires": "Bonewarden"
+				},
+				{
+					"name": "Marrow Feast",
+					"icon": "meat_raw",
+					"row": 4,
+					"col": 3,
+					"ranks": 3,
+					"text": "Your thrall heals {0}% of its health when it kills.",
+					"values": [
+						[
+							5,
+							10,
+							15
+						]
+					]
+				},
+				{
+					"name": "Grave Bond",
+					"icon": "oath_binding",
+					"row": 5,
+					"col": 0,
+					"ranks": 2,
+					"text": "Damage you take is shared with your thrall: it takes {0}%.",
+					"values": [
+						[
+							10,
+							20
+						]
+					]
+				},
+				{
+					"name": "Unbreakable",
+					"icon": "shield_common",
+					"row": 5,
+					"col": 1,
+					"ranks": 1,
+					"text": "Your thrall can't be crowd-controlled and takes 15% less damage from areas.",
+					"requires": "Undying Servant"
+				},
+				{
+					"name": "Ancient Bones",
+					"icon": "tooth",
+					"row": 5,
+					"col": 2,
+					"ranks": 3,
+					"text": "Your thrall's chance to block is increased by {0}%.",
+					"values": [
+						[
+							3,
+							6,
+							9
+						]
+					]
+				},
+				{
+					"name": "Cold Hands",
+					"icon": "frost",
+					"row": 6,
+					"col": 0,
+					"ranks": 3,
+					"text": "Your thrall's attacks slow by {0}% for 4 sec.",
+					"values": [
+						[
+							10,
+							20,
+							30
+						]
+					]
+				},
+				{
+					"name": "Master of Bones",
+					"icon": "tooth",
+					"row": 6,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your thrall's health and damage are increased by {0}% of your Stamina.",
+					"values": [
+						[
+							4,
+							8,
+							12,
+							16,
+							20
+						]
+					]
+				},
+				{
+					"name": "Ossuary",
+					"icon": "tooth",
+					"row": 7,
+					"col": 1,
+					"ranks": 1,
+					"text": "Cooldown (5 min): raises a second thrall for 1 min.",
+					"ability": true,
+					"requires": "Unbreakable"
+				}
+			]
+		},
+		{
+			"name": "Rot",
+			"tint": "vert",
+			"role": "Curses and decay",
+			"text": "Damage over time: stronger Rot, Wither and Plague Cloud, curses that spread, and Pestilence.",
+			"talents": [
+				{
+					"name": "Creeping Rot",
+					"icon": "poison",
+					"row": 1,
+					"col": 0,
+					"ranks": 5,
+					"text": "Rot deals {0}% more damage.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "Black Tongue",
+					"icon": "shadow",
+					"row": 1,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your curses cost {0}% less mana.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "Lingering Decay",
+					"icon": "poison",
+					"row": 2,
+					"col": 0,
+					"ranks": 3,
+					"text": "Rot and Wither last {0} sec longer.",
+					"values": [
+						[
+							1,
+							2,
+							3
+						]
+					]
+				},
+				{
+					"name": "Grave Chill",
+					"icon": "frost",
+					"row": 2,
+					"col": 1,
+					"ranks": 2,
+					"text": "Grave Chill slows by {0}% more.",
+					"values": [
+						[
+							5,
+							10
+						]
+					]
+				},
+				{
+					"name": "Putrefaction",
+					"icon": "poison",
+					"row": 2,
+					"col": 3,
+					"ranks": 5,
+					"text": "Your damage over time effects have a {0}% chance to critically strike.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "Carrion Feast",
+					"icon": "meat_raw",
+					"row": 3,
+					"col": 0,
+					"ranks": 5,
+					"text": "When an enemy with your Rot dies, you regain {0}% of your mana.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					]
+				},
+				{
+					"name": "Pestilence",
+					"icon": "poison",
+					"row": 3,
+					"col": 1,
+					"ranks": 1,
+					"text": "Instant (10% of base mana, 10 sec): spreads your curses on the target to every enemy within 10 yards.",
+					"ability": true
+				},
+				{
+					"name": "Weakened Flesh",
+					"icon": "bleed",
+					"row": 3,
+					"col": 2,
+					"ranks": 3,
+					"text": "Wither also lowers the target's Stamina by {0}%.",
+					"values": [
+						[
+							3,
+							6,
+							9
+						]
+					]
+				},
+				{
+					"name": "Fester",
+					"icon": "poison",
+					"row": 4,
+					"col": 1,
+					"ranks": 5,
+					"text": "Your damage over time effects deal {0}% more damage.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					],
+					"requires": "Pestilence"
+				},
+				{
+					"name": "Graveyard Earth",
+					"icon": "ground",
+					"row": 4,
+					"col": 3,
+					"ranks": 3,
+					"text": "Unhallowed Ground lasts {0} sec longer.",
+					"values": [
+						[
+							2,
+							4,
+							6
+						]
+					]
+				},
+				{
+					"name": "Plaguebearer",
+					"icon": "poison",
+					"row": 5,
+					"col": 0,
+					"ranks": 2,
+					"text": "Plague Cloud's damage grows {0}% a second while enemies stay in it.",
+					"values": [
+						[
+							5,
+							10
+						]
+					]
+				},
+				{
+					"name": "Soul Rot",
+					"icon": "shadow",
+					"row": 5,
+					"col": 1,
+					"ranks": 1,
+					"text": "Rot ticks give 1 Grave Dust once every 6 sec.",
+					"requires": "Fester"
+				},
+				{
+					"name": "Hungry Grave",
+					"icon": "heal_green",
+					"row": 5,
+					"col": 2,
+					"ranks": 3,
+					"text": "Your damage over time effects heal you for {0}% of their damage.",
+					"values": [
+						[
+							2,
+							4,
+							6
+						]
+					]
+				},
+				{
+					"name": "Malice",
+					"icon": "hex",
+					"row": 6,
+					"col": 0,
+					"ranks": 3,
+					"text": "Your shadow damage is increased by {0}%.",
+					"values": [
+						[
+							1,
+							2,
+							3
+						]
+					]
+				},
+				{
+					"name": "Deep Rot",
+					"icon": "poison",
+					"row": 6,
+					"col": 2,
+					"ranks": 5,
+					"text": "Rot can stack {0} more times on the same target.",
+					"values": [
+						[
+							1,
+							1,
+							1,
+							2,
+							2
+						]
+					]
+				},
+				{
+					"name": "Blight",
+					"icon": "poison",
+					"row": 7,
+					"col": 1,
+					"ranks": 1,
+					"text": "Cooldown (2 min): every curse on the target and those near it ticks at once.",
+					"ability": true,
+					"requires": "Soul Rot"
+				}
+			]
+		},
+		{
+			"name": "Shade",
+			"tint": "purpure",
+			"role": "Shadow and drains",
+			"text": "Direct shadow damage and drains: stronger Grave Bolt and Siphon, Grave Dust spent on Deathknell, and Soul Harvest.",
+			"talents": [
+				{
+					"name": "Dark Bolt",
+					"icon": "shadow",
+					"row": 1,
+					"col": 0,
+					"ranks": 5,
+					"text": "Grave Bolt deals {0}% more damage.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "Quick Hands",
+					"icon": "missiles",
+					"row": 1,
+					"col": 2,
+					"ranks": 5,
+					"text": "Grave Bolt's cast time is {0} sec shorter.",
+					"values": [
+						[
+							0.1,
+							0.2,
+							0.3,
+							0.4,
+							0.5
+						]
+					]
+				},
+				{
+					"name": "Deep Drink",
+					"icon": "heal_green",
+					"row": 2,
+					"col": 0,
+					"ranks": 3,
+					"text": "Siphon heals you for {0}% more.",
+					"values": [
+						[
+							5,
+							10,
+							15
+						]
+					]
+				},
+				{
+					"name": "Cold Gaze",
+					"icon": "eye",
+					"row": 2,
+					"col": 1,
+					"ranks": 2,
+					"text": "Your shadow spells have a {0}% higher chance to critically strike.",
+					"values": [
+						[
+							1,
+							2
+						]
+					]
+				},
+				{
+					"name": "Unseen Hand",
+					"icon": "mind",
+					"row": 2,
+					"col": 3,
+					"ranks": 5,
+					"text": "Your spells cause {0}% less threat.",
+					"values": [
+						[
+							6,
+							12,
+							18,
+							24,
+							30
+						]
+					]
+				},
+				{
+					"name": "Shadow Weaving",
+					"icon": "shadow",
+					"row": 3,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your shadow spells make the target take {0}% more shadow damage for 12 sec, stacking 5 times.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "Death Coil",
+					"icon": "shout_dark",
+					"row": 3,
+					"col": 1,
+					"ranks": 1,
+					"text": "Instant (14% of base mana, 2 min): a coil of shadow for heavy damage that makes the target flee for 3 sec and heals you for the damage.",
+					"ability": true
+				},
+				{
+					"name": "Tomb Silence",
+					"icon": "boon_quietude",
+					"row": 3,
+					"col": 2,
+					"ranks": 3,
+					"text": "Hush of the Grave also silences for {0} sec.",
+					"values": [
+						[
+							1,
+							2,
+							3
+						]
+					]
+				},
+				{
+					"name": "Grave Lord",
+					"icon": "shadow",
+					"row": 4,
+					"col": 1,
+					"ranks": 5,
+					"text": "Your critical strikes with shadow spells deal {0}% more damage.",
+					"values": [
+						[
+							10,
+							20,
+							30,
+							40,
+							50
+						]
+					],
+					"requires": "Death Coil"
+				},
+				{
+					"name": "Corpse Light",
+					"icon": "candle",
+					"row": 4,
+					"col": 3,
+					"ranks": 3,
+					"text": "Corpse Burst deals {0}% more damage.",
+					"values": [
+						[
+							10,
+							20,
+							30
+						]
+					]
+				},
+				{
+					"name": "Soul Tax",
+					"icon": "pouch",
+					"row": 5,
+					"col": 0,
+					"ranks": 2,
+					"text": "Soul Tap gives {0}% more mana.",
+					"values": [
+						[
+							20,
+							40
+						]
+					]
+				},
+				{
+					"name": "Final Word",
+					"icon": "execute",
+					"row": 5,
+					"col": 1,
+					"ranks": 1,
+					"text": "Deathknell deals 40% more damage to targets below 20% health.",
+					"requires": "Grave Lord"
+				},
+				{
+					"name": "Gloom",
+					"icon": "shadow",
+					"row": 5,
+					"col": 2,
+					"ranks": 3,
+					"text": "Your spell power is increased by {0}% of your Spirit.",
+					"values": [
+						[
+							4,
+							8,
+							12
+						]
+					]
+				},
+				{
+					"name": "Hollow Eyes",
+					"icon": "fear",
+					"row": 6,
+					"col": 0,
+					"ranks": 3,
+					"text": "Dread Howl's cooldown is {0} sec shorter.",
+					"values": [
+						[
+							5,
+							10,
+							15
+						]
+					]
+				},
+				{
+					"name": "Grave Mastery",
+					"icon": "hex",
+					"row": 6,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your shadow damage is increased by {0}%.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					]
+				},
+				{
+					"name": "Soul Harvest",
+					"icon": "shout_dark",
+					"row": 7,
+					"col": 1,
+					"ranks": 1,
+					"text": "Cooldown (3 min): gathers every Grave Dust you could hold from the dead within 30 yards.",
+					"ability": true,
+					"requires": "Final Word"
+				}
+			]
+		}
+	],
+	"builds": [
+		{
+			"name": "Bonelord",
+			"role": "Ranged damage",
+			"points": [
+				31,
+				20,
+				0
+			],
+			"text": "A Bonewarden that tanks for a party of bots or for a lone Gravecaller, with Master of Bones and the Ossuary's second thrall.",
+			"talents": {
+				"Bonewarden": 1,
+				"Undying Servant": 5,
+				"Unbreakable": 1,
+				"Ossuary": 1,
+				"Thick Bones": 5,
+				"Grave Strength": 5,
+				"Bonemeal": 3,
+				"Rattling Bones": 2,
+				"Hollow Ribs": 5,
+				"Bound Soul": 3,
+				"Creeping Rot": 5,
+				"Black Tongue": 5,
+				"Lingering Decay": 3,
+				"Grave Chill": 2,
+				"Putrefaction": 5
+			}
+		},
+		{
+			"name": "Plaguebringer",
+			"role": "Ranged damage",
+			"points": [
+				0,
+				31,
+				20
+			],
+			"text": "Curses everywhere: Pestilence to spread them, Plague Cloud that grows, Blight to tick them all at once.",
+			"talents": {
+				"Pestilence": 1,
+				"Fester": 5,
+				"Soul Rot": 1,
+				"Blight": 1,
+				"Creeping Rot": 5,
+				"Black Tongue": 5,
+				"Lingering Decay": 3,
+				"Grave Chill": 2,
+				"Putrefaction": 5,
+				"Carrion Feast": 3,
+				"Dark Bolt": 5,
+				"Quick Hands": 5,
+				"Deep Drink": 3,
+				"Cold Gaze": 2,
+				"Unseen Hand": 5
+			}
+		},
+		{
+			"name": "Reaper",
+			"role": "Ranged damage",
+			"points": [
+				0,
+				20,
+				31
+			],
+			"text": "Grave Bolt, Death Coil and Deathknell, with Soul Harvest for a full count of Grave Dust after every pull.",
+			"talents": {
+				"Creeping Rot": 5,
+				"Black Tongue": 5,
+				"Lingering Decay": 3,
+				"Grave Chill": 2,
+				"Putrefaction": 5,
+				"Death Coil": 1,
+				"Grave Lord": 5,
+				"Final Word": 1,
+				"Soul Harvest": 1,
+				"Dark Bolt": 5,
+				"Quick Hands": 5,
+				"Deep Drink": 3,
+				"Cold Gaze": 2,
+				"Unseen Hand": 5,
+				"Shadow Weaving": 3
+			}
+		}
+	],
+	"bots_intro": "How a Gravecaller bot would fight with its thrall.",
+	"bots": [
+		"Raises its thrall out of combat and keeps Bone Armor up; sends the thrall in first.",
+		"Rotation: Rot and Wither on the target, Grave Bolt between, Deathknell at 3 Grave Dust or more, Corpse Burst when three enemies are near a corpse, Plague Cloud against three or more.",
+		"Siphon when below 60% health, Soul Tap when low on mana and above 70% health, Mend Bones on the thrall below 50%.",
+		"Hush of the Grave on casting creatures; Dread Howl or Bone Prison on a second attacker.",
+		"Party bar: Thrall (Skeleton, Bonewarden) when the talent is known."
+	],
+	"implementation": [
+		[
+			"Class slot",
+			"A class id of our own, a trainer list, race pairings and talents from its design file."
+		],
+		[
+			"Thrall",
+			"A pet from level 1 on the pet system, raised by a summon spell, with stats from the owner. Its model is the Undead's skeleton creature model with the game's own skeleton gear, a shield for the Bonewarden."
+		],
+		[
+			"Grave Dust",
+			"A second counter beside mana, like Resonance, filled by deaths near the caster (Combatant's death events)."
+		],
+		[
+			"Spells",
+			"Curses are damage over time auras with classic effect types; Siphon is a leech channel; Corpse Burst needs a corpse target (Targeting already picks corpses); Bone Prison a root; Unhallowed Ground an area centred on the caster."
+		],
+		[
+			"Bots",
+			"Bots that know Raise Thrall use it as the pet routine does."
+		]
+	]
+}

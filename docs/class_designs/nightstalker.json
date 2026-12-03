@@ -1,0 +1,1537 @@
+{
+	"class": {
+		"name": "Nightstalker",
+		"plural": "Nightstalkers",
+		"crest": "dagger",
+		"tagline": "A blade in the dark: stealth, poison and two knives.",
+		"fantasy": "Nightstalkers are the cutthroats of the city's underworld, the queen's quiet agents and the hunters of things that walk at night, depending on who pays. They move veiled in shadow until the moment they strike, open their quarry's veins with poisoned knives, and are gone before the body falls. Every cut feeds the Shadow they gather for the killing blow.",
+		"role": [
+			"Melee damage"
+		],
+		"role_text": "Melee damage from behind: open from Veil with Ambush, build Shadow with quick strikes, spend it on finishers. Stuns, blinds and escapes keep the Nightstalker alive in the open, at its strongest against one target.",
+		"races": [
+			"Human",
+			"Orc",
+			"Dwarf",
+			"Wood Elf",
+			"Undead",
+			"Hornkin",
+			"Gnome",
+			"Troll"
+		],
+		"armor": [
+			"Cloth",
+			"Leather"
+		],
+		"weapons": [
+			"Daggers",
+			"One-Handed Swords",
+			"One-Handed Maces",
+			"Fist Weapons",
+			"Thrown"
+		],
+		"resource": "Energy (0 to 100), with Shadow (0 to 5)",
+		"resource_short": "Energy and Shadow",
+		"stats": "Agility first, then Stamina and Strength. Attack power from Agility and Strength; Agility also gives critical strike and dodge.",
+		"starting_gear": [
+			"Cutpurse's Knife (dagger)",
+			"Worn Shiv (dagger, off hand)",
+			"Darkened Leather Vest",
+			"Soft Boots",
+			"Tough Jerky x4"
+		],
+		"compare": [
+			[
+				"Spellsword",
+				"The other melee damage. The Spellsword stands in front and can tank; the Nightstalker fights from behind and from stealth, and never tanks."
+			],
+			[
+				"Falconer",
+				"Also hunts alone with stuns and escapes, but from range with a companion."
+			]
+		]
+	},
+	"ability_categories": [
+		{
+			"name": "Strike",
+			"tint": "gules"
+		},
+		{
+			"name": "Finisher",
+			"tint": "or"
+		},
+		{
+			"name": "Veil",
+			"tint": "purpure"
+		},
+		{
+			"name": "Poison",
+			"tint": "vert"
+		},
+		{
+			"name": "Utility",
+			"tint": "argent"
+		}
+	],
+	"overview_counts": [
+		[
+			"Finishers",
+			"Finisher"
+		],
+		[
+			"Poisons",
+			"Poison"
+		]
+	],
+	"mechanics": [
+		{
+			"name": "Energy",
+			"icon": "zeal",
+			"summary": "The resource, from 0 to 100.",
+			"text": [
+				"Energy comes back 10 a second, in and out of combat. Strikes cost it, so a Nightstalker's pace is set by its regeneration rather than by running dry."
+			]
+		},
+		{
+			"name": "Shadow",
+			"icon": "shadow",
+			"summary": "Built by strikes, 0 to 5, kept by the Nightstalker.",
+			"text": [
+				"Cutthroat Strike, Ambush and Hamstring Cut give 1 Shadow (2 for Ambush). Finishers spend it all: the more Shadow, the stronger.",
+				"Shadow is the Nightstalker's own, not the target's: it stays when the target dies or another is picked, so Shadow built on one enemy can finish the next. It fades 20 seconds after combat."
+			]
+		},
+		{
+			"name": "Veil",
+			"icon": "shadow",
+			"summary": "Stealth.",
+			"text": [
+				"Out of combat a Nightstalker can veil itself in shadow, moving slower and unseen until close. Openers (Ambush, Blackout) work only from Veil."
+			]
+		}
+	],
+	"abilities": [
+		{
+			"name": "Cutthroat Strike",
+			"icon": "dagger_common",
+			"category": "Strike",
+			"level": 1,
+			"cost": "40 energy",
+			"range": "Melee",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "A quick strike for weapon damage plus {0}. Adds 1 Shadow.",
+			"ranks": [
+				[
+					1,
+					[
+						4.0
+					]
+				],
+				[
+					6,
+					[
+						7.6
+					]
+				],
+				[
+					12,
+					[
+						13
+					]
+				],
+				[
+					18,
+					[
+						19
+					]
+				],
+				[
+					24,
+					[
+						25
+					]
+				],
+				[
+					30,
+					[
+						32
+					]
+				],
+				[
+					36,
+					[
+						40
+					]
+				],
+				[
+					42,
+					[
+						48
+					]
+				],
+				[
+					48,
+					[
+						57
+					]
+				],
+				[
+					54,
+					[
+						66
+					]
+				],
+				[
+					60,
+					[
+						75
+					]
+				]
+			]
+		},
+		{
+			"name": "Open Veins",
+			"icon": "bleed",
+			"category": "Finisher",
+			"level": 1,
+			"cost": "35 energy",
+			"range": "Melee",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Finisher: {0} damage plus {1} per Shadow.",
+			"ranks": [
+				[
+					1,
+					[
+						6.0,
+						4.0
+					]
+				],
+				[
+					8,
+					[
+						14,
+						9.2
+					]
+				],
+				[
+					16,
+					[
+						25,
+						17
+					]
+				],
+				[
+					24,
+					[
+						38,
+						25
+					]
+				],
+				[
+					32,
+					[
+						52,
+						35
+					]
+				],
+				[
+					40,
+					[
+						68,
+						45
+					]
+				],
+				[
+					48,
+					[
+						85,
+						57
+					]
+				],
+				[
+					56,
+					[
+						103,
+						69
+					]
+				]
+			]
+		},
+		{
+			"name": "Veil",
+			"icon": "shadow",
+			"category": "Veil",
+			"level": 2,
+			"cost": "None",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "10 sec",
+			"text": "Veils you in shadow: unseen until close, moving at 70% speed. Higher ranks move faster and are noticed later.",
+			"ranks": [
+				[
+					2,
+					[]
+				],
+				[
+					20,
+					[]
+				],
+				[
+					40,
+					[]
+				],
+				[
+					58,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Ambush",
+			"icon": "dagger_uncommon",
+			"category": "Veil",
+			"level": 4,
+			"cost": "60 energy",
+			"range": "Melee",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Opener from behind: 250% weapon damage plus {0}. Adds 2 Shadow.",
+			"ranks": [
+				[
+					4,
+					[
+						10
+					]
+				],
+				[
+					14,
+					[
+						24
+					]
+				],
+				[
+					24,
+					[
+						41
+					]
+				],
+				[
+					34,
+					[
+						62
+					]
+				],
+				[
+					44,
+					[
+						84
+					]
+				],
+				[
+					54,
+					[
+						108
+					]
+				]
+			]
+		},
+		{
+			"name": "Hamstring Cut",
+			"icon": "hobble",
+			"category": "Strike",
+			"level": 6,
+			"cost": "35 energy",
+			"range": "Melee",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Cuts the target's leg: weapon damage and slowed by 40% for 10 sec. Adds 1 Shadow.",
+			"ranks": [
+				[
+					6,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Blackout",
+			"icon": "stun",
+			"category": "Veil",
+			"level": 8,
+			"cost": "40 energy",
+			"range": "Melee",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Opener: knocks a humanoid or beast out for 30 sec; damage wakes it.",
+			"ranks": [
+				[
+					8,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Venom",
+			"icon": "poison",
+			"category": "Poison",
+			"level": 10,
+			"cost": "None",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Coats your blades with Wasting Venom for 30 min: hits have a 20% chance to deal {0} nature damage.",
+			"ranks": [
+				[
+					10,
+					[
+						12
+					]
+				],
+				[
+					20,
+					[
+						23
+					]
+				],
+				[
+					30,
+					[
+						35
+					]
+				],
+				[
+					40,
+					[
+						50
+					]
+				],
+				[
+					50,
+					[
+						65
+					]
+				],
+				[
+					60,
+					[
+						82
+					]
+				]
+			]
+		},
+		{
+			"name": "Hilt Jab",
+			"icon": "bash",
+			"category": "Utility",
+			"level": 12,
+			"cost": "25 energy",
+			"range": "Melee",
+			"cast": "Instant",
+			"cooldown": "10 sec",
+			"text": "A jab to the throat: interrupts the target's spell and locks that school for 5 sec.",
+			"ranks": [
+				[
+					12,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Rupture",
+			"icon": "bleed",
+			"category": "Finisher",
+			"level": 14,
+			"cost": "25 energy",
+			"range": "Melee",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Finisher: the target bleeds for {0} plus {1} per Shadow over 16 sec.",
+			"ranks": [
+				[
+					14,
+					[
+						20,
+						8.0
+					]
+				],
+				[
+					22,
+					[
+						31,
+						13
+					]
+				],
+				[
+					30,
+					[
+						44,
+						18
+					]
+				],
+				[
+					38,
+					[
+						58,
+						23
+					]
+				],
+				[
+					46,
+					[
+						74,
+						29
+					]
+				],
+				[
+					54,
+					[
+						90,
+						36
+					]
+				]
+			]
+		},
+		{
+			"name": "Dash",
+			"icon": "boon_unfettering",
+			"category": "Utility",
+			"level": 16,
+			"cost": "None",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "5 min",
+			"text": "You run 70% faster for 15 sec.",
+			"ranks": [
+				[
+					16,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Pommel Smash",
+			"icon": "stun",
+			"category": "Finisher",
+			"level": 18,
+			"cost": "25 energy",
+			"range": "Melee",
+			"cast": "Instant",
+			"cooldown": "20 sec",
+			"text": "Finisher: stuns the target for 1 sec per Shadow.",
+			"ranks": [
+				[
+					18,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Whirling Knives",
+			"icon": "cyclone",
+			"category": "Strike",
+			"level": 20,
+			"cost": "50 energy",
+			"range": "Self, 8 yd",
+			"cast": "Instant",
+			"cooldown": "10 sec",
+			"text": "You spin with both knives, striking every enemy within 8 yards for {0}% weapon damage.",
+			"ranks": [
+				[
+					20,
+					[
+						80
+					]
+				]
+			]
+		},
+		{
+			"name": "Slip",
+			"icon": "shadow",
+			"category": "Veil",
+			"level": 22,
+			"cost": "None",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "5 min",
+			"text": "Slips away into Veil even in combat; enemies lose track of you.",
+			"ranks": [
+				[
+					22,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Numbing Venom",
+			"icon": "herb_bruise",
+			"category": "Poison",
+			"level": 26,
+			"cost": "None",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Coats your blades with Numbing Venom for 30 min: hits have a 30% chance to slow the target by 50% for 12 sec.",
+			"ranks": [
+				[
+					26,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Fade",
+			"icon": "parry",
+			"category": "Utility",
+			"level": 28,
+			"cost": "None",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "5 min",
+			"text": "You fade in and out of shadow: 50% more chance to dodge for 15 sec.",
+			"ranks": [
+				[
+					28,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Throw Knife",
+			"icon": "dagger_poor",
+			"category": "Strike",
+			"level": 32,
+			"cost": "35 energy",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Throws a knife for {0} damage and applies your poisons. Adds 1 Shadow.",
+			"ranks": [
+				[
+					32,
+					[
+						40
+					]
+				],
+				[
+					42,
+					[
+						55
+					]
+				],
+				[
+					52,
+					[
+						72
+					]
+				]
+			]
+		},
+		{
+			"name": "Blind",
+			"icon": "fear",
+			"category": "Utility",
+			"level": 34,
+			"cost": "30 energy",
+			"range": "10 yd",
+			"cast": "Instant",
+			"cooldown": "5 min",
+			"text": "Throws dust in the target's eyes: it wanders blind for 10 sec.",
+			"ranks": [
+				[
+					34,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Mark for Death",
+			"icon": "eye",
+			"category": "Utility",
+			"level": 38,
+			"cost": "None",
+			"range": "30 yd",
+			"cast": "Instant",
+			"cooldown": "2 min",
+			"text": "Marks the target: it takes 10% more damage from you for 30 sec and its death refunds your energy.",
+			"ranks": [
+				[
+					38,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Mindrot Venom",
+			"icon": "mind",
+			"category": "Poison",
+			"level": 46,
+			"cost": "None",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Coats your blades with Mindrot Venom for 30 min: hits have a 25% chance to slow the target's casting by 40%.",
+			"ranks": [
+				[
+					46,
+					[]
+				]
+			]
+		}
+	],
+	"passives": [
+		{
+			"name": "Energy",
+			"icon": "zeal",
+			"level": 1,
+			"text": "Nightstalkers fight on energy and Shadow. See Mechanics."
+		},
+		{
+			"name": "Dual Wield",
+			"icon": "dual",
+			"level": 1,
+			"text": "Fights with a weapon in each hand from level 1."
+		}
+	],
+	"trees": [
+		{
+			"name": "Veil",
+			"tint": "purpure",
+			"role": "Stealth and ambush",
+			"text": "Stealth and openers: faster stealth, stronger Ambush and Shadowstep, and Nightfall to vanish mid-fight.",
+			"talents": [
+				{
+					"name": "Soft Steps",
+					"icon": "passive",
+					"row": 1,
+					"col": 0,
+					"ranks": 5,
+					"text": "You move {0}% faster while veiled.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "Dark Corners",
+					"icon": "shadow",
+					"row": 1,
+					"col": 2,
+					"ranks": 5,
+					"text": "Enemies notice you {0} yards later while veiled.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "First Blood",
+					"icon": "bleed",
+					"row": 2,
+					"col": 0,
+					"ranks": 3,
+					"text": "Ambush deals {0}% more damage.",
+					"values": [
+						[
+							5,
+							10,
+							15
+						]
+					]
+				},
+				{
+					"name": "Quick Veil",
+					"icon": "shadow",
+					"row": 2,
+					"col": 1,
+					"ranks": 2,
+					"text": "Veil's cooldown is {0} sec shorter.",
+					"values": [
+						[
+							2,
+							4
+						]
+					]
+				},
+				{
+					"name": "Unseen",
+					"icon": "eye",
+					"row": 2,
+					"col": 3,
+					"ranks": 5,
+					"text": "Your chance to dodge is increased by {0}% for 6 sec after leaving Veil.",
+					"values": [
+						[
+							10,
+							20,
+							30,
+							40,
+							50
+						]
+					]
+				},
+				{
+					"name": "Opportunist",
+					"icon": "dagger_uncommon",
+					"row": 3,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your attacks from behind deal {0}% more damage.",
+					"values": [
+						[
+							4,
+							8,
+							12,
+							16,
+							20
+						]
+					]
+				},
+				{
+					"name": "Shadowstep",
+					"icon": "blink",
+					"row": 3,
+					"col": 1,
+					"ranks": 1,
+					"text": "Instant (25 energy, 30 sec): steps through the shadows to behind the target; your next attack deals 20% more damage.",
+					"ability": true
+				},
+				{
+					"name": "Waylay",
+					"icon": "stun",
+					"row": 3,
+					"col": 2,
+					"ranks": 3,
+					"text": "Ambush stuns the target for {0} sec.",
+					"values": [
+						[
+							1,
+							2,
+							3
+						]
+					]
+				},
+				{
+					"name": "Murk",
+					"icon": "shadow",
+					"row": 4,
+					"col": 1,
+					"ranks": 5,
+					"text": "Your critical strike chance is increased by {0}% for 10 sec after leaving Veil.",
+					"values": [
+						[
+							4,
+							8,
+							12,
+							16,
+							20
+						]
+					],
+					"requires": "Shadowstep"
+				},
+				{
+					"name": "Patience",
+					"icon": "mind_calm",
+					"row": 4,
+					"col": 3,
+					"ranks": 3,
+					"text": "You regain {0} energy a second while veiled.",
+					"values": [
+						[
+							2,
+							4,
+							6
+						]
+					]
+				},
+				{
+					"name": "Shade's Gift",
+					"icon": "heal_white",
+					"row": 5,
+					"col": 0,
+					"ranks": 2,
+					"text": "Leaving Veil heals you for {0}% of your health.",
+					"values": [
+						[
+							5,
+							10
+						]
+					]
+				},
+				{
+					"name": "Ghost Walk",
+					"icon": "shadow",
+					"row": 5,
+					"col": 1,
+					"ranks": 1,
+					"text": "Slip leaves you veiled even in combat, and enemies forget you.",
+					"requires": "Murk"
+				},
+				{
+					"name": "Dirty Tricks",
+					"icon": "hobble",
+					"row": 5,
+					"col": 2,
+					"ranks": 3,
+					"text": "Blackout and Blind last {0} sec longer.",
+					"values": [
+						[
+							2,
+							4,
+							6
+						]
+					]
+				},
+				{
+					"name": "Lethal Pause",
+					"icon": "eye",
+					"row": 6,
+					"col": 0,
+					"ranks": 3,
+					"text": "Your first strike after Shadowstep is a certain critical strike {0}% of the time.",
+					"values": [
+						[
+							20,
+							40,
+							60
+						]
+					]
+				},
+				{
+					"name": "Master of Shadows",
+					"icon": "shadow",
+					"row": 6,
+					"col": 2,
+					"ranks": 5,
+					"text": "You deal {0}% more damage for 6 sec after leaving Veil.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					]
+				},
+				{
+					"name": "Nightfall",
+					"icon": "shadow",
+					"row": 7,
+					"col": 1,
+					"ranks": 1,
+					"text": "Cooldown (3 min): darkness falls round you for 8 sec; you may use Veil openers at will within it.",
+					"ability": true,
+					"requires": "Ghost Walk"
+				}
+			]
+		},
+		{
+			"name": "Venom",
+			"tint": "vert",
+			"role": "Poisons",
+			"text": "Poisoned blades: stronger venoms, two at once, Rupture that spreads them, and Black Lotus.",
+			"talents": [
+				{
+					"name": "Bitter Edge",
+					"icon": "poison",
+					"row": 1,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your poisons deal {0}% more damage.",
+					"values": [
+						[
+							4,
+							8,
+							12,
+							16,
+							20
+						]
+					]
+				},
+				{
+					"name": "Quick Coating",
+					"icon": "poison",
+					"row": 1,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your poisons have a {0}% higher chance to apply.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					]
+				},
+				{
+					"name": "Thinned Blood",
+					"icon": "bleed",
+					"row": 2,
+					"col": 0,
+					"ranks": 3,
+					"text": "Open Veins deals {0}% more damage.",
+					"values": [
+						[
+							5,
+							10,
+							15
+						]
+					]
+				},
+				{
+					"name": "Lasting Venom",
+					"icon": "poison",
+					"row": 2,
+					"col": 1,
+					"ranks": 2,
+					"text": "Your poisons last {0} sec longer.",
+					"values": [
+						[
+							3,
+							6
+						]
+					]
+				},
+				{
+					"name": "Nightshade",
+					"icon": "herb_bruise",
+					"row": 2,
+					"col": 3,
+					"ranks": 5,
+					"text": "Numbing Venom slows by {0}% more.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "Seeping Wounds",
+					"icon": "bleed",
+					"row": 3,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your bleeds deal {0}% more damage.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "Envenom",
+					"icon": "poison",
+					"row": 3,
+					"col": 1,
+					"ranks": 1,
+					"text": "Finisher (35 energy): drinks the poison from the target's wounds, dealing nature damage for each Shadow, and your poisons apply 50% more often for a few seconds.",
+					"ability": true
+				},
+				{
+					"name": "Vile Poisons",
+					"icon": "poison",
+					"row": 3,
+					"col": 2,
+					"ranks": 3,
+					"text": "Your poisons' damage is increased by {0}% of your attack power.",
+					"values": [
+						[
+							1,
+							2,
+							3
+						]
+					]
+				},
+				{
+					"name": "Toxicologist",
+					"icon": "flask_juice",
+					"row": 4,
+					"col": 1,
+					"ranks": 5,
+					"text": "Your Agility is increased by {0}%.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					],
+					"requires": "Envenom"
+				},
+				{
+					"name": "Blood in the Water",
+					"icon": "bleed",
+					"row": 4,
+					"col": 3,
+					"ranks": 3,
+					"text": "You deal {0}% more damage to bleeding targets.",
+					"values": [
+						[
+							2,
+							4,
+							6
+						]
+					]
+				},
+				{
+					"name": "Twin Venoms",
+					"icon": "poison",
+					"row": 5,
+					"col": 0,
+					"ranks": 2,
+					"text": "You may coat both blades with different poisons, at {0}% strength each.",
+					"values": [
+						[
+							80,
+							100
+						]
+					]
+				},
+				{
+					"name": "Paralytic",
+					"icon": "stun",
+					"row": 5,
+					"col": 1,
+					"ranks": 1,
+					"text": "Your poisons have a small chance to stun for 2 sec.",
+					"requires": "Toxicologist"
+				},
+				{
+					"name": "Wasting",
+					"icon": "poison",
+					"row": 5,
+					"col": 2,
+					"ranks": 3,
+					"text": "Your poisons lower healing on the target by {0}%.",
+					"values": [
+						[
+							10,
+							20,
+							30
+						]
+					]
+				},
+				{
+					"name": "Venom Sac",
+					"icon": "poison",
+					"row": 6,
+					"col": 0,
+					"ranks": 3,
+					"text": "Each poison tick gives you {0} energy.",
+					"values": [
+						[
+							1,
+							2,
+							3
+						]
+					]
+				},
+				{
+					"name": "Master Poisoner",
+					"icon": "poison",
+					"row": 6,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your poisons and bleeds deal {0}% more damage.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					]
+				},
+				{
+					"name": "Black Lotus",
+					"icon": "herb_blossom",
+					"row": 7,
+					"col": 1,
+					"ranks": 1,
+					"text": "Cooldown (2 min): a lethal venom for 10 sec: every hit adds a stacking poison, up to 10.",
+					"ability": true,
+					"requires": "Paralytic"
+				}
+			]
+		},
+		{
+			"name": "Duel",
+			"tint": "gules",
+			"role": "Blades",
+			"text": "Fighting in the open: two blades, parries and ripostes, Whirling Knives, and Thousand Cuts.",
+			"talents": [
+				{
+					"name": "Precision",
+					"icon": "dagger_common",
+					"row": 1,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your chance to hit is increased by {0}%.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "Keen Daggers",
+					"icon": "dagger_uncommon",
+					"row": 1,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your critical strike chance with daggers is increased by {0}%.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "Off-Hand Training",
+					"icon": "dual",
+					"row": 2,
+					"col": 0,
+					"ranks": 3,
+					"text": "Your off-hand weapon deals {0}% more damage.",
+					"values": [
+						[
+							10,
+							20,
+							30
+						]
+					]
+				},
+				{
+					"name": "Quick Recovery",
+					"icon": "heart",
+					"row": 2,
+					"col": 1,
+					"ranks": 2,
+					"text": "Cutthroat Strike costs {0} less energy.",
+					"values": [
+						[
+							2,
+							4
+						]
+					]
+				},
+				{
+					"name": "Deflection",
+					"icon": "parry",
+					"row": 2,
+					"col": 3,
+					"ranks": 5,
+					"text": "Your chance to parry is increased by {0}%.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "Lightning Reflexes",
+					"icon": "boon_unfettering",
+					"row": 3,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your chance to dodge is increased by {0}%.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "Riposte",
+					"icon": "parry_red",
+					"row": 3,
+					"col": 1,
+					"ranks": 1,
+					"text": "Instant (10 energy, 6 sec, after a parry): strikes back for weapon damage and disarms the target for 6 sec.",
+					"ability": true
+				},
+				{
+					"name": "Blade Twisting",
+					"icon": "dagger_common",
+					"row": 3,
+					"col": 2,
+					"ranks": 3,
+					"text": "Your attacks have a {0}% chance to daze the target.",
+					"values": [
+						[
+							10,
+							20,
+							30
+						]
+					]
+				},
+				{
+					"name": "Endurance",
+					"icon": "heart",
+					"row": 4,
+					"col": 1,
+					"ranks": 5,
+					"text": "Your Stamina is increased by {0}%.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					],
+					"requires": "Riposte"
+				},
+				{
+					"name": "Swordmanship",
+					"icon": "sword_common",
+					"row": 4,
+					"col": 3,
+					"ranks": 3,
+					"text": "Your critical strikes with one-handed swords deal {0}% more damage.",
+					"values": [
+						[
+							6,
+							12,
+							18
+						]
+					]
+				},
+				{
+					"name": "Aggression",
+					"icon": "strike_red",
+					"row": 5,
+					"col": 0,
+					"ranks": 2,
+					"text": "Cutthroat Strike and Open Veins deal {0}% more damage.",
+					"values": [
+						[
+							5,
+							10
+						]
+					]
+				},
+				{
+					"name": "Blade Dance",
+					"icon": "dual",
+					"row": 5,
+					"col": 1,
+					"ranks": 1,
+					"text": "Whirling Knives hits every enemy within 8 yards twice.",
+					"requires": "Endurance"
+				},
+				{
+					"name": "Weapon Expertise",
+					"icon": "sword_rare",
+					"row": 5,
+					"col": 2,
+					"ranks": 3,
+					"text": "Your weapon skill is increased by {0}.",
+					"values": [
+						[
+							2,
+							4,
+							6
+						]
+					]
+				},
+				{
+					"name": "Adrenaline",
+					"icon": "zeal",
+					"row": 6,
+					"col": 0,
+					"ranks": 3,
+					"text": "Your energy regenerates {0}% faster.",
+					"values": [
+						[
+							5,
+							10,
+							15
+						]
+					]
+				},
+				{
+					"name": "Surprise Attacks",
+					"icon": "stun",
+					"row": 6,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your finishers can't be dodged and deal {0}% more damage.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					]
+				},
+				{
+					"name": "Thousand Cuts",
+					"icon": "dual",
+					"row": 7,
+					"col": 1,
+					"ranks": 1,
+					"text": "Cooldown (2 min): for 15 sec you attack 40% faster and each strike adds 1 Shadow.",
+					"ability": true,
+					"requires": "Blade Dance"
+				}
+			]
+		}
+	],
+	"builds": [
+		{
+			"name": "Assassin",
+			"role": "Melee damage",
+			"points": [
+				31,
+				20,
+				0
+			],
+			"text": "From the dark: Shadowstep, Ghost Walk and Nightfall to open again and again, with Venom for heavier poisons.",
+			"talents": {
+				"Shadowstep": 1,
+				"Murk": 5,
+				"Ghost Walk": 1,
+				"Nightfall": 1,
+				"Soft Steps": 5,
+				"Dark Corners": 5,
+				"First Blood": 3,
+				"Quick Veil": 2,
+				"Unseen": 5,
+				"Opportunist": 3,
+				"Bitter Edge": 5,
+				"Quick Coating": 5,
+				"Thinned Blood": 3,
+				"Lasting Venom": 2,
+				"Nightshade": 5
+			}
+		},
+		{
+			"name": "Poisoner",
+			"role": "Melee damage",
+			"points": [
+				20,
+				31,
+				0
+			],
+			"text": "Two venoms at once, Envenom and Black Lotus, with Rupture always ticking.",
+			"talents": {
+				"Soft Steps": 5,
+				"Dark Corners": 5,
+				"First Blood": 3,
+				"Quick Veil": 2,
+				"Unseen": 5,
+				"Envenom": 1,
+				"Toxicologist": 5,
+				"Paralytic": 1,
+				"Black Lotus": 1,
+				"Bitter Edge": 5,
+				"Quick Coating": 5,
+				"Thinned Blood": 3,
+				"Lasting Venom": 2,
+				"Nightshade": 5,
+				"Seeping Wounds": 3
+			}
+		},
+		{
+			"name": "Duelist",
+			"role": "Melee damage",
+			"points": [
+				0,
+				20,
+				31
+			],
+			"text": "In the open: Riposte off parries, Blade Dance for crowds and Thousand Cuts, the steadiest for party play.",
+			"talents": {
+				"Bitter Edge": 5,
+				"Quick Coating": 5,
+				"Thinned Blood": 3,
+				"Lasting Venom": 2,
+				"Nightshade": 5,
+				"Riposte": 1,
+				"Endurance": 5,
+				"Blade Dance": 1,
+				"Thousand Cuts": 1,
+				"Precision": 5,
+				"Keen Daggers": 5,
+				"Off-Hand Training": 3,
+				"Quick Recovery": 2,
+				"Deflection": 5,
+				"Lightning Reflexes": 3
+			}
+		}
+	],
+	"bots_intro": "How a Nightstalker bot would fight.",
+	"bots": [
+		"On its own: Veil when out of combat, Ambush to open from behind (Blackout first on a second humanoid), then Cutthroat Strike to 4 or 5 Shadow, Rupture on long fights, Open Veins otherwise.",
+		"In a party: fights from behind the tank's target; Hilt Jab on casting creatures; Pommel Smash at 3 Shadow on a caster it couldn't interrupt.",
+		"Whirling Knives against three or more; Fade when attacked by two; Slip below 20% health; Blind on a second attacker when alone.",
+		"Keeps Wasting Venom on its main hand and Numbing Venom on the off hand.",
+		"Party bar buff categories: Venom (Auto, Wasting, Numbing, Mindrot)."
+	],
+	"implementation": [
+		[
+			"Class slot",
+			"A class id of our own, a trainer list, race pairings and talents from its design file."
+		],
+		[
+			"Energy and Shadow",
+			"Energy is a new power type (regenerating 10 a second); Shadow is a counter on the Nightstalker like the Spellsword's Resonance, kept through kills and target changes and shown on the player frame."
+		],
+		[
+			"Veil",
+			"Stealth for players: a new aura that makes creatures notice the unit only within a short range (Enemy's aggro check reads it), with the model drawn faint. Openers check for it."
+		],
+		[
+			"Venoms",
+			"Weapon imbues on the existing Edge and enchant proc path, chance per hit."
+		],
+		[
+			"Bots",
+			"A melee routine with Veil openers, positioning behind the target as party bots already follow the tank."
+		]
+	]
+}

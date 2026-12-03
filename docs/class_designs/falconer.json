@@ -1,0 +1,1563 @@
+{
+	"class": {
+		"name": "Falconer",
+		"plural": "Falconers",
+		"crest": "falcon",
+		"tagline": "A bowman who hunts with a falcon on the glove.",
+		"fantasy": "Falconers are the lords' huntsmen and the border's scouts: a bow in the hand and a falcon on the glove from their first day. The bird is their eyes and their second weapon, stooping from the sky to stun what the arrows haven't brought down, and the snares they lay in the grass keep their quarry at bow's length.",
+		"role": [
+			"Ranged damage"
+		],
+		"role_text": "Damage from range with a companion that fights beside them, with traps, slows and escapes to keep enemies away. The falcon can be sent in alone or circle overhead out of reach.",
+		"races": [
+			"Human",
+			"Orc",
+			"Dwarf",
+			"Wood Elf",
+			"Undead",
+			"Hornkin",
+			"Gnome",
+			"Troll"
+		],
+		"armor": [
+			"Cloth",
+			"Leather",
+			"Mail (from level 40)"
+		],
+		"weapons": [
+			"Bows",
+			"Crossbows",
+			"One-Handed Axes",
+			"Daggers",
+			"Thrown"
+		],
+		"resource": "Mana",
+		"resource_short": "Mana",
+		"stats": "Agility, then Stamina and Intellect. Ranged attack power from Agility; the falcon takes a share of the Falconer's attack power and Stamina.",
+		"starting_gear": [
+			"Hunting Bow",
+			"Skinning Hatchet (one-handed axe)",
+			"Glove and Jesses (worn on the off hand, no stats)",
+			"Scout's Jerkin",
+			"Tough Jerky x4"
+		],
+		"compare": [
+			[
+				"Spellsword",
+				"A melee fighter; the Falconer fights from range and never wants to be in melee, though a hand axe and Wingbeat get them out of it."
+			],
+			[
+				"Gravecaller",
+				"The other class with a companion. The Gravecaller's thrall is raised from the dead and can tank; the falcon is fast, fragile and hits hard."
+			]
+		]
+	},
+	"ability_categories": [
+		{
+			"name": "Shot",
+			"tint": "or"
+		},
+		{
+			"name": "Falcon",
+			"tint": "azure"
+		},
+		{
+			"name": "Trap",
+			"tint": "vert"
+		},
+		{
+			"name": "Utility",
+			"tint": "argent"
+		}
+	],
+	"overview_counts": [
+		[
+			"Shots",
+			"Shot"
+		],
+		[
+			"Falcon",
+			"Falcon"
+		],
+		[
+			"Traps",
+			"Trap"
+		]
+	],
+	"mechanics": [
+		{
+			"name": "The falcon",
+			"icon": "feather",
+			"summary": "A companion from level 1, always a falcon.",
+			"text": [
+				"Every Falconer has their own falcon, named at character creation. It attacks what it's sent at, and can circle overhead out of reach (Hood) when it would only die.",
+				"It grows with the Falconer's level and gear (a share of their attack power and Stamina) rather than by its own levels. If it dies, Whistle brings it back after 10 sec out of combat, or at once with Mend Feathers' top rank."
+			]
+		},
+		{
+			"name": "Traps",
+			"icon": "hobble",
+			"summary": "Laid on the ground, armed after 2 sec.",
+			"text": [
+				"One trap at a time (more with talents). Each springs on the first enemy to walk over it: Snare Trap roots, Thorn Trap bleeds, Smoke Trap blinds."
+			]
+		}
+	],
+	"abilities": [
+		{
+			"name": "Steady Shot",
+			"icon": "bow_common",
+			"category": "Shot",
+			"level": 1,
+			"cost": "5% of base mana",
+			"range": "35 yd",
+			"cast": "1 sec",
+			"cooldown": "None",
+			"text": "A careful shot for weapon damage plus {0}.",
+			"ranks": [
+				[
+					1,
+					[
+						6.0
+					]
+				],
+				[
+					8,
+					[
+						14
+					]
+				],
+				[
+					16,
+					[
+						25
+					]
+				],
+				[
+					24,
+					[
+						38
+					]
+				],
+				[
+					32,
+					[
+						52
+					]
+				],
+				[
+					40,
+					[
+						68
+					]
+				],
+				[
+					48,
+					[
+						85
+					]
+				],
+				[
+					56,
+					[
+						103
+					]
+				]
+			]
+		},
+		{
+			"name": "Talons",
+			"icon": "tooth_claw",
+			"category": "Falcon",
+			"level": 1,
+			"cost": "None",
+			"range": "40 yd",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Sends your falcon at the target. It attacks until called back, and Stoop and Screech come from it.",
+			"ranks": [
+				[
+					1,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Quarry",
+			"icon": "eye",
+			"category": "Utility",
+			"level": 2,
+			"cost": "3% of base mana",
+			"range": "50 yd",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Marks a target as your quarry for 2 min: your shots and your falcon deal {0} more damage to it.",
+			"ranks": [
+				[
+					2,
+					[
+						3.0
+					]
+				],
+				[
+					12,
+					[
+						8.2
+					]
+				],
+				[
+					22,
+					[
+						15
+					]
+				],
+				[
+					32,
+					[
+						22
+					]
+				],
+				[
+					42,
+					[
+						31
+					]
+				],
+				[
+					52,
+					[
+						40
+					]
+				]
+			]
+		},
+		{
+			"name": "Barbed Arrow",
+			"icon": "bleed",
+			"category": "Shot",
+			"level": 4,
+			"cost": "6% of base mana",
+			"range": "35 yd",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "An arrow that tears: {0} damage over 15 sec.",
+			"ranks": [
+				[
+					4,
+					[
+						24
+					]
+				],
+				[
+					10,
+					[
+						43
+					]
+				],
+				[
+					18,
+					[
+						74
+					]
+				],
+				[
+					26,
+					[
+						109
+					]
+				],
+				[
+					34,
+					[
+						148
+					]
+				],
+				[
+					42,
+					[
+						190
+					]
+				],
+				[
+					50,
+					[
+						236
+					]
+				],
+				[
+					58,
+					[
+						284
+					]
+				]
+			]
+		},
+		{
+			"name": "Mend Feathers",
+			"icon": "heart",
+			"category": "Falcon",
+			"level": 6,
+			"cost": "10% of base mana",
+			"range": "40 yd",
+			"cast": "Channeled",
+			"cooldown": "None",
+			"text": "Heals your falcon for {0} over 10 sec.",
+			"ranks": [
+				[
+					6,
+					[
+						60
+					]
+				],
+				[
+					14,
+					[
+						116
+					]
+				],
+				[
+					22,
+					[
+						181
+					]
+				],
+				[
+					30,
+					[
+						255
+					]
+				],
+				[
+					38,
+					[
+						337
+					]
+				],
+				[
+					46,
+					[
+						425
+					]
+				],
+				[
+					54,
+					[
+						519
+					]
+				]
+			]
+		},
+		{
+			"name": "Stoop",
+			"icon": "feather",
+			"category": "Falcon",
+			"level": 8,
+			"cost": "8% of base mana",
+			"range": "40 yd",
+			"cast": "Instant",
+			"cooldown": "10 sec",
+			"text": "Your falcon dives on the target from on high for {0} damage.",
+			"ranks": [
+				[
+					8,
+					[
+						30
+					]
+				],
+				[
+					20,
+					[
+						68
+					]
+				],
+				[
+					30,
+					[
+						105
+					]
+				],
+				[
+					40,
+					[
+						148
+					]
+				],
+				[
+					50,
+					[
+						194
+					]
+				],
+				[
+					60,
+					[
+						245
+					]
+				]
+			]
+		},
+		{
+			"name": "Snare Trap",
+			"icon": "hobble",
+			"category": "Trap",
+			"level": 10,
+			"cost": "8% of base mana",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "15 sec",
+			"text": "Lays a snare that roots the first enemy to cross it for 8 sec.",
+			"ranks": [
+				[
+					10,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Screech",
+			"icon": "shout_red",
+			"category": "Falcon",
+			"level": 12,
+			"cost": "4% of base mana",
+			"range": "40 yd",
+			"cast": "Instant",
+			"cooldown": "8 sec",
+			"text": "Your falcon screeches at the target, making it attack the falcon for 3 sec and interrupting its spell.",
+			"ranks": [
+				[
+					12,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Pinning Shot",
+			"icon": "hobble",
+			"category": "Shot",
+			"level": 14,
+			"cost": "6% of base mana",
+			"range": "35 yd",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Pins the target's foot: slowed by 50% for 10 sec.",
+			"ranks": [
+				[
+					14,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Thorn Trap",
+			"icon": "bleed",
+			"category": "Trap",
+			"level": 16,
+			"cost": "9% of base mana",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "15 sec",
+			"text": "Lays a trap of thorns: {0} damage over 15 sec to the first enemy and those within 5 yards.",
+			"ranks": [
+				[
+					16,
+					[
+						60
+					]
+				],
+				[
+					28,
+					[
+						108
+					]
+				],
+				[
+					40,
+					[
+						164
+					]
+				],
+				[
+					52,
+					[
+						227
+					]
+				]
+			]
+		},
+		{
+			"name": "Hood",
+			"icon": "feather",
+			"category": "Falcon",
+			"level": 18,
+			"cost": "None",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "None",
+			"text": "Calls your falcon to circle overhead out of reach; it heals 2% a second while it circles.",
+			"ranks": [
+				[
+					18,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Volley",
+			"icon": "missiles",
+			"category": "Shot",
+			"level": 20,
+			"cost": "18% of base mana",
+			"range": "35 yd",
+			"cast": "Channeled",
+			"cooldown": "None",
+			"text": "Looses arrows over an area 8 yards across for 6 sec: {0} damage every second to enemies in it.",
+			"ranks": [
+				[
+					20,
+					[
+						22
+					]
+				],
+				[
+					30,
+					[
+						34
+					]
+				],
+				[
+					40,
+					[
+						48
+					]
+				],
+				[
+					50,
+					[
+						63
+					]
+				],
+				[
+					60,
+					[
+						80
+					]
+				]
+			]
+		},
+		{
+			"name": "Fleet Foot",
+			"icon": "boon_unfettering",
+			"category": "Utility",
+			"level": 22,
+			"cost": "5% of base mana",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "1 min",
+			"text": "You run 40% faster for 6 sec.",
+			"ranks": [
+				[
+					22,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Aimed Shot",
+			"icon": "eye",
+			"category": "Shot",
+			"level": 24,
+			"cost": "12% of base mana",
+			"range": "35 yd",
+			"cast": "3 sec",
+			"cooldown": "6 sec",
+			"text": "A slow, careful shot for weapon damage plus {0}.",
+			"ranks": [
+				[
+					24,
+					[
+						70
+					]
+				],
+				[
+					32,
+					[
+						97
+					]
+				],
+				[
+					40,
+					[
+						126
+					]
+				],
+				[
+					48,
+					[
+						158
+					]
+				],
+				[
+					56,
+					[
+						191
+					]
+				]
+			]
+		},
+		{
+			"name": "Smoke Trap",
+			"icon": "cyclone",
+			"category": "Trap",
+			"level": 26,
+			"cost": "8% of base mana",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "30 sec",
+			"text": "Lays a trap that blinds the first enemy to cross it for 10 sec; damage breaks it.",
+			"ranks": [
+				[
+					26,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Spread Shot",
+			"icon": "missiles",
+			"category": "Shot",
+			"level": 28,
+			"cost": "14% of base mana",
+			"range": "35 yd",
+			"cast": "Instant",
+			"cooldown": "10 sec",
+			"text": "Splits your shot among the target and two enemies near it, each for weapon damage plus {0}.",
+			"ranks": [
+				[
+					28,
+					[
+						40
+					]
+				],
+				[
+					36,
+					[
+						54
+					]
+				],
+				[
+					44,
+					[
+						68
+					]
+				],
+				[
+					52,
+					[
+						84
+					]
+				],
+				[
+					60,
+					[
+						101
+					]
+				]
+			]
+		},
+		{
+			"name": "Startle",
+			"icon": "fear",
+			"category": "Utility",
+			"level": 36,
+			"cost": "8% of base mana",
+			"range": "20 yd",
+			"cast": "Instant",
+			"cooldown": "30 sec",
+			"text": "A whistle and a beat of wings: beasts within 10 yards flee for 6 sec.",
+			"ranks": [
+				[
+					36,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Hawk's Eye",
+			"icon": "eye",
+			"category": "Utility",
+			"level": 38,
+			"cost": "5% of base mana",
+			"range": "Anywhere in sight",
+			"cast": "Channeled",
+			"cooldown": "None",
+			"text": "Sees through your falcon's eyes as it flies over a spot up to 500 yards away.",
+			"ranks": [
+				[
+					38,
+					[]
+				]
+			]
+		}
+	],
+	"passives": [
+		{
+			"name": "Falcon",
+			"icon": "feather",
+			"level": 1,
+			"text": "A falcon of your own from level 1. See Mechanics."
+		},
+		{
+			"name": "Archery",
+			"icon": "bow_common",
+			"level": 1,
+			"text": "Knows Bows from the start, and Crossbows from the weapon master."
+		},
+		{
+			"name": "Mail",
+			"icon": "chest_mail_common",
+			"level": 40,
+			"text": "Learns to wear mail at level 40."
+		}
+	],
+	"trees": [
+		{
+			"name": "Aerie",
+			"tint": "azure",
+			"role": "The falcon",
+			"text": "A stronger falcon: more damage and health, faster dives, and Talon Storm for the falcon's frenzy.",
+			"talents": [
+				{
+					"name": "Fed Well",
+					"icon": "meat_raw",
+					"row": 1,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your falcon's health is increased by {0}%.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "Sharp Talons",
+					"icon": "tooth_claw",
+					"row": 1,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your falcon deals {0}% more damage.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "High Circling",
+					"icon": "feather",
+					"row": 2,
+					"col": 0,
+					"ranks": 3,
+					"text": "Stoop's cooldown is {0} sec shorter.",
+					"values": [
+						[
+							1,
+							2,
+							3
+						]
+					]
+				},
+				{
+					"name": "Trained Eye",
+					"icon": "eye",
+					"row": 2,
+					"col": 1,
+					"ranks": 2,
+					"text": "Your falcon's critical strike chance is increased by {0}%.",
+					"values": [
+						[
+							3,
+							6
+						]
+					]
+				},
+				{
+					"name": "Bond of the Glove",
+					"icon": "heart",
+					"row": 2,
+					"col": 3,
+					"ranks": 5,
+					"text": "Mend Feathers heals {0}% more and frees the falcon from slows.",
+					"values": [
+						[
+							10,
+							20,
+							30,
+							40,
+							50
+						]
+					]
+				},
+				{
+					"name": "Twin Wings",
+					"icon": "feather",
+					"row": 3,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your falcon's attacks have a {0}% chance to strike twice.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "Hooded Fury",
+					"icon": "rage",
+					"row": 3,
+					"col": 1,
+					"ranks": 1,
+					"text": "Cooldown (2 min): your falcon attacks 40% faster for 15 sec and can't be crowd-controlled.",
+					"ability": true
+				},
+				{
+					"name": "Screaming Dive",
+					"icon": "shout_red",
+					"row": 3,
+					"col": 2,
+					"ranks": 3,
+					"text": "Stoop stuns the target for {0} sec.",
+					"values": [
+						[
+							1,
+							1,
+							2
+						]
+					]
+				},
+				{
+					"name": "One Mind",
+					"icon": "mind",
+					"row": 4,
+					"col": 1,
+					"ranks": 5,
+					"text": "You and your falcon gain {0}% Agility.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					],
+					"requires": "Hooded Fury"
+				},
+				{
+					"name": "Watchful Wings",
+					"icon": "eye",
+					"row": 4,
+					"col": 3,
+					"ranks": 3,
+					"text": "Your falcon's Screech also lowers the target's attack power by {0}%.",
+					"values": [
+						[
+							5,
+							10,
+							15
+						]
+					]
+				},
+				{
+					"name": "Swift Return",
+					"icon": "boon_unfettering",
+					"row": 5,
+					"col": 0,
+					"ranks": 2,
+					"text": "Your falcon moves {0}% faster and comes back to the glove at once when called.",
+					"values": [
+						[
+							30,
+							60
+						]
+					]
+				},
+				{
+					"name": "Kindred Spirit",
+					"icon": "heart",
+					"row": 5,
+					"col": 1,
+					"ranks": 1,
+					"text": "Damage your falcon takes is shared with you: you take 20% of it.",
+					"requires": "One Mind"
+				},
+				{
+					"name": "Hunter's Bond",
+					"icon": "tooth_paw",
+					"row": 5,
+					"col": 2,
+					"ranks": 3,
+					"text": "Your critical strikes make your falcon's next attack deal {0}% more damage.",
+					"values": [
+						[
+							20,
+							40,
+							60
+						]
+					]
+				},
+				{
+					"name": "Old Feathers",
+					"icon": "feather",
+					"row": 6,
+					"col": 0,
+					"ranks": 3,
+					"text": "Your falcon's armor is increased by {0}%.",
+					"values": [
+						[
+							10,
+							20,
+							30
+						]
+					]
+				},
+				{
+					"name": "Sky Lord",
+					"icon": "rage",
+					"row": 6,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your falcon gains {0}% of your attack power.",
+					"values": [
+						[
+							4,
+							8,
+							12,
+							16,
+							20
+						]
+					]
+				},
+				{
+					"name": "Talon Storm",
+					"icon": "cyclone",
+					"row": 7,
+					"col": 1,
+					"ranks": 1,
+					"text": "Cooldown (2 min): your falcon strikes every enemy within 8 yards of its target three times.",
+					"ability": true,
+					"requires": "Kindred Spirit"
+				}
+			]
+		},
+		{
+			"name": "Fletching",
+			"tint": "or",
+			"role": "Shots",
+			"text": "Better shooting: harder Aimed Shots, faster Steady Shots, longer range and Piercing Volley.",
+			"talents": [
+				{
+					"name": "Straight Shafts",
+					"icon": "quiver",
+					"row": 1,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your ranged critical strike chance is increased by {0}%.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "Steady Hands",
+					"icon": "bow_common",
+					"row": 1,
+					"col": 2,
+					"ranks": 5,
+					"text": "Steady Shot deals {0}% more damage.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "Long Draw",
+					"icon": "bow_uncommon",
+					"row": 2,
+					"col": 0,
+					"ranks": 3,
+					"text": "Your shots reach {0} yards further.",
+					"values": [
+						[
+							2,
+							4,
+							6
+						]
+					]
+				},
+				{
+					"name": "Barbed Heads",
+					"icon": "bleed",
+					"row": 2,
+					"col": 1,
+					"ranks": 2,
+					"text": "Barbed Arrow lasts {0} sec longer.",
+					"values": [
+						[
+							2,
+							4
+						]
+					]
+				},
+				{
+					"name": "Light Feet",
+					"icon": "boon_unfettering",
+					"row": 2,
+					"col": 3,
+					"ranks": 5,
+					"text": "You move {0}% faster.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "Swift Nock",
+					"icon": "quiver",
+					"row": 3,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your ranged attack speed is increased by {0}%.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "Piercing Arrow",
+					"icon": "missiles",
+					"row": 3,
+					"col": 1,
+					"ranks": 1,
+					"text": "Instant (6% of base mana, 10 sec): a shot that passes through the target, hitting everything in a line 30 yards long for weapon damage.",
+					"ability": true
+				},
+				{
+					"name": "Patient Aim",
+					"icon": "eye",
+					"row": 3,
+					"col": 2,
+					"ranks": 3,
+					"text": "Aimed Shot's cast time is {0} sec shorter.",
+					"values": [
+						[
+							0.2,
+							0.4,
+							0.6
+						]
+					]
+				},
+				{
+					"name": "Mortal Shots",
+					"icon": "strike_red",
+					"row": 4,
+					"col": 1,
+					"ranks": 5,
+					"text": "Your ranged critical strikes deal {0}% more damage.",
+					"values": [
+						[
+							6,
+							12,
+							18,
+							24,
+							30
+						]
+					],
+					"requires": "Piercing Arrow"
+				},
+				{
+					"name": "Light Quivers",
+					"icon": "quiver",
+					"row": 4,
+					"col": 3,
+					"ranks": 3,
+					"text": "Your shots cost {0}% less mana.",
+					"values": [
+						[
+							3,
+							6,
+							9
+						]
+					]
+				},
+				{
+					"name": "Pinning",
+					"icon": "hobble",
+					"row": 5,
+					"col": 0,
+					"ranks": 2,
+					"text": "Pinning Shot lasts {0} sec longer.",
+					"values": [
+						[
+							1,
+							2
+						]
+					]
+				},
+				{
+					"name": "Deadeye",
+					"icon": "eye",
+					"row": 5,
+					"col": 1,
+					"ranks": 1,
+					"text": "Aimed Shot ignores 25% of the target's armor.",
+					"requires": "Mortal Shots"
+				},
+				{
+					"name": "Crosswind",
+					"icon": "cyclone",
+					"row": 5,
+					"col": 2,
+					"ranks": 3,
+					"text": "Volley deals {0}% more damage.",
+					"values": [
+						[
+							10,
+							20,
+							30
+						]
+					]
+				},
+				{
+					"name": "Fletcher's Pride",
+					"icon": "quiver",
+					"row": 6,
+					"col": 0,
+					"ranks": 3,
+					"text": "Your ranged attack power is increased by {0}%.",
+					"values": [
+						[
+							2,
+							4,
+							6
+						]
+					]
+				},
+				{
+					"name": "Marksman's Calm",
+					"icon": "mind_calm",
+					"row": 6,
+					"col": 2,
+					"ranks": 5,
+					"text": "Your shots have a {0}% chance to cost no mana.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					]
+				},
+				{
+					"name": "Hail of Arrows",
+					"icon": "missiles",
+					"row": 7,
+					"col": 1,
+					"ranks": 1,
+					"text": "Cooldown (1 min): your next three shots strike up to 3 enemies each.",
+					"ability": true,
+					"requires": "Deadeye"
+				}
+			]
+		},
+		{
+			"name": "Wildcraft",
+			"tint": "vert",
+			"role": "Traps and survival",
+			"text": "Traps and staying alive: stronger traps, escapes, a melee fallback with a hand axe, and Wild Snare.",
+			"talents": [
+				{
+					"name": "Woodwise",
+					"icon": "herb_thistle",
+					"row": 1,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your traps deal {0}% more damage and last longer.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "Hide and Seek",
+					"icon": "passive",
+					"row": 1,
+					"col": 2,
+					"ranks": 5,
+					"text": "Enemies notice you {0} yards later.",
+					"values": [
+						[
+							1,
+							2,
+							3,
+							4,
+							5
+						]
+					]
+				},
+				{
+					"name": "Quick Set",
+					"icon": "hobble",
+					"row": 2,
+					"col": 0,
+					"ranks": 3,
+					"text": "Your traps' cooldowns are {0} sec shorter.",
+					"values": [
+						[
+							2,
+							4,
+							6
+						]
+					]
+				},
+				{
+					"name": "Thick Hide",
+					"icon": "pelt",
+					"row": 2,
+					"col": 1,
+					"ranks": 2,
+					"text": "Your armor is increased by {0}%.",
+					"values": [
+						[
+							5,
+							10
+						]
+					]
+				},
+				{
+					"name": "Hatchet Work",
+					"icon": "axe_common",
+					"row": 2,
+					"col": 3,
+					"ranks": 5,
+					"text": "Your melee attacks deal {0}% more damage.",
+					"values": [
+						[
+							3,
+							6,
+							9,
+							12,
+							15
+						]
+					]
+				},
+				{
+					"name": "Survivalist",
+					"icon": "heart",
+					"row": 3,
+					"col": 0,
+					"ranks": 5,
+					"text": "Your Stamina is increased by {0}%.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					]
+				},
+				{
+					"name": "Wingbeat",
+					"icon": "blink",
+					"row": 3,
+					"col": 1,
+					"ranks": 1,
+					"text": "Instant (5% of base mana, 20 sec): leap 15 yards back, and your falcon screeches at the enemy before you.",
+					"ability": true
+				},
+				{
+					"name": "Cold Trail",
+					"icon": "frost",
+					"row": 3,
+					"col": 2,
+					"ranks": 3,
+					"text": "Snare Trap also slows by {0}% for 6 sec after it breaks.",
+					"values": [
+						[
+							10,
+							20,
+							30
+						]
+					]
+				},
+				{
+					"name": "Trapper",
+					"icon": "hobble",
+					"row": 4,
+					"col": 1,
+					"ranks": 5,
+					"text": "You can have {0} more trap set at once.",
+					"values": [
+						[
+							1,
+							1,
+							1,
+							2,
+							2
+						]
+					],
+					"requires": "Wingbeat"
+				},
+				{
+					"name": "Barbed Wire",
+					"icon": "bleed",
+					"row": 4,
+					"col": 3,
+					"ranks": 3,
+					"text": "Your traps make their victims bleed for {0}% of their damage.",
+					"values": [
+						[
+							15,
+							30,
+							45
+						]
+					]
+				},
+				{
+					"name": "Clever Escapes",
+					"icon": "blink",
+					"row": 5,
+					"col": 0,
+					"ranks": 2,
+					"text": "Wingbeat's cooldown is {0} sec shorter.",
+					"values": [
+						[
+							3,
+							6
+						]
+					]
+				},
+				{
+					"name": "Wild Snare",
+					"icon": "hobble",
+					"row": 5,
+					"col": 1,
+					"ranks": 1,
+					"text": "Snare Trap catches every enemy within 6 yards when it springs.",
+					"requires": "Trapper"
+				},
+				{
+					"name": "Lucky Feather",
+					"icon": "feather",
+					"row": 5,
+					"col": 2,
+					"ranks": 3,
+					"text": "Your chance to dodge is increased by {0}%.",
+					"values": [
+						[
+							1,
+							2,
+							3
+						]
+					]
+				},
+				{
+					"name": "Bloodhound",
+					"icon": "tooth_tusk",
+					"row": 6,
+					"col": 0,
+					"ranks": 3,
+					"text": "You deal {0}% more damage to beasts and humanoids.",
+					"values": [
+						[
+							1,
+							2,
+							3
+						]
+					]
+				},
+				{
+					"name": "Dead Fall",
+					"icon": "stone",
+					"row": 6,
+					"col": 2,
+					"ranks": 5,
+					"text": "Enemies caught in your traps take {0}% more damage from you and your falcon.",
+					"values": [
+						[
+							2,
+							4,
+							6,
+							8,
+							10
+						]
+					]
+				},
+				{
+					"name": "Lay of the Land",
+					"icon": "ground",
+					"row": 7,
+					"col": 1,
+					"ranks": 1,
+					"text": "Cooldown (3 min): for 20 sec your traps arm at once and spring on two enemies each.",
+					"ability": true,
+					"requires": "Wild Snare"
+				}
+			]
+		}
+	],
+	"builds": [
+		{
+			"name": "Austringer",
+			"role": "Ranged damage",
+			"points": [
+				31,
+				20,
+				0
+			],
+			"text": "The falcon first: Hooded Fury, One Mind and Talon Storm, with Fletching for steadier shots.",
+			"talents": {
+				"Hooded Fury": 1,
+				"One Mind": 5,
+				"Kindred Spirit": 1,
+				"Talon Storm": 1,
+				"Fed Well": 5,
+				"Sharp Talons": 5,
+				"High Circling": 3,
+				"Trained Eye": 2,
+				"Bond of the Glove": 5,
+				"Twin Wings": 3,
+				"Straight Shafts": 5,
+				"Steady Hands": 5,
+				"Long Draw": 3,
+				"Barbed Heads": 2,
+				"Light Feet": 5
+			}
+		},
+		{
+			"name": "Longbowman",
+			"role": "Ranged damage",
+			"points": [
+				20,
+				31,
+				0
+			],
+			"text": "Shots first: Piercing Arrow, Deadeye Aimed Shots and Hail of Arrows, with the falcon as support.",
+			"talents": {
+				"Fed Well": 5,
+				"Sharp Talons": 5,
+				"High Circling": 3,
+				"Trained Eye": 2,
+				"Bond of the Glove": 5,
+				"Piercing Arrow": 1,
+				"Mortal Shots": 5,
+				"Deadeye": 1,
+				"Hail of Arrows": 1,
+				"Straight Shafts": 5,
+				"Steady Hands": 5,
+				"Long Draw": 3,
+				"Barbed Heads": 2,
+				"Light Feet": 5,
+				"Swift Nock": 3
+			}
+		},
+		{
+			"name": "Trapper",
+			"role": "Ranged damage",
+			"points": [
+				20,
+				0,
+				31
+			],
+			"text": "For playing alone: traps that spring on two, Wild Snare, Wingbeat and Lay of the Land, a falcon that tanks a little.",
+			"talents": {
+				"Fed Well": 5,
+				"Sharp Talons": 5,
+				"High Circling": 3,
+				"Trained Eye": 2,
+				"Bond of the Glove": 5,
+				"Wingbeat": 1,
+				"Trapper": 5,
+				"Wild Snare": 1,
+				"Lay of the Land": 1,
+				"Woodwise": 5,
+				"Hide and Seek": 5,
+				"Quick Set": 3,
+				"Thick Hide": 2,
+				"Hatchet Work": 5,
+				"Survivalist": 3
+			}
+		}
+	],
+	"bots_intro": "How a Falconer bot would fight, and how it keeps its falcon alive.",
+	"bots": [
+		"Sends the falcon in first and shoots once it has the creature's attention; Quarry on elites and bosses.",
+		"Rotation: Barbed Arrow on everything, Stoop on cooldown, Aimed Shot on elites, Steady Shot otherwise, Spread Shot or Volley against three or more.",
+		"Keeps range: Pinning Shot or Snare Trap when something comes for it, Wingbeat when it can't, the hand axe only when cornered.",
+		"Screech to interrupt casting creatures. Mend Feathers below 50%, Hood the falcon below 20%.",
+		"Party bar: Falcon (Attack with me, Guard me, Hooded)."
+	],
+	"implementation": [
+		[
+			"Class slot",
+			"A class id of our own, a trainer list, race pairings and talents from its design file."
+		],
+		[
+			"Falcon",
+			"A pet from level 1 on the existing pet system (`Pet`, the pet frame and bar), always the falcon family, with stats from the owner rather than its own levels. A new flying bird model on the bird rig, which perches on the glove when not fighting."
+		],
+		[
+			"Shots and traps",
+			"RangedAbilities already has ranged shots on the classic table, traps that arm and spring, and ground-channelled rain for Volley."
+		],
+		[
+			"Glove",
+			"Glove and Jesses is a new off-hand item with no stats, shown on the hand: the falcon lands on it."
+		],
+		[
+			"Bots",
+			"Bots that know Talons send and call the falcon as bots used to with pets."
+		]
+	]
+}
