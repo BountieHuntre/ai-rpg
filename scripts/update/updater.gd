@@ -36,7 +36,8 @@ var _downloading := false
 
 ## Whether this run should look for updates at all.
 static func should_check() -> bool:
-	if not Settings.get_value("check_updates"):
+	# Started by the launcher, which keeps the game up to date itself.
+	if Packs.launched() or not Settings.get_value("check_updates"):
 		return false
 	if "--check-updates" in _dev_args():
 		return true

@@ -396,8 +396,10 @@ func _enter_world() -> void:
 	LoadingScreen.enter(get_tree(), GAME_SCENE)
 
 
+## A single save's run: into the world through the loading screen, which
+## fetches the character's continent if its pack isn't here.
 func _enter_game() -> void:
-	get_tree().change_scene_to_file(GAME_SCENE)
+	LoadingScreen.enter(get_tree(), GAME_SCENE)
 
 
 ## Classic makes you type DELETE to delete a character; here any case does.

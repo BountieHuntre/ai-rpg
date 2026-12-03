@@ -94,7 +94,8 @@ var single_save := false
 var resume_name := ""
 ## Holds characters/, settings.cfg, options.cfg and playerbots.json: user://
 ## for released games, DEV_PROFILE for editor and debug runs, so developing
-## never touches the saves of the game as players get it. Set by `--profile=`.
+## never touches the saves of the game as players get it. Set by `--profile=`,
+## and by the launcher's `--launcher-profile=` (a profile's own folder in it).
 var profile_dir := "user://"
 var characters_dir := "user://characters"
 const DEV_PROFILE := "user://dev/"
@@ -119,7 +120,25 @@ func _init() -> void:
 			characters_dir = profile_dir.path_join("characters")
 		elif arg.begins_with("--resume="):
 			resume_name = arg.trim_prefix("--resume=")
+	_use_launcher_profile()
 	_reset_items()
+
+
+## A launcher profile's own characters, options and bots (release builds take
+## it too, as the launcher always passes it): `--launcher-profile=<id>` puts
+## them in profiles/<id>/ under the usual folder; "main" keeps the usual one,
+## so the saves from before profiles stay the main profile's.
+func _use_launcher_profile() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if not arg.begins_with("--launcher-profile="):
+			continue
+		var id := arg.trim_prefix("--launcher-profile=")
+		if id == "" or id == "main" or not id.is_valid_filename():
+			return
+		profile_dir = profile_dir.path_join("profiles").path_join(id) + "/"
+		characters_dir = profile_dir.path_join("characters")
+		DirAccess.make_dir_recursive_absolute(characters_dir)
+		return
 
 
 func _ready() -> void:

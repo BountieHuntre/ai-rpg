@@ -12,7 +12,10 @@ extends EditorNode3DGizmoPlugin
 ## them and, once picked, ones to turn and size them. The scene's NPCs get a
 ## handle each. Shift-clicking handles gathers a group (plugin.group, drawn
 ## yellow): dragging any of them moves them all, and a building's turning
-## handle turns them all about it (layout_group.gd).
+## handle turns them all about it (layout_group.gd). NPCs and walled places
+## standing in a building (the smallest whose outline holds them) go with it
+## when it's moved or turned, shown by a line to its middle, unless detached
+## (the layout's `detached`, the Zone menu's Detach / Attach).
 
 const Group := preload("res://addons/zone_editor/layout_group.gd")
 
@@ -48,6 +51,9 @@ var plugin: EditorPlugin
 var last_point := -1
 ## Where each fanned handle is drawn from its real spot, by handle id.
 var offsets := {}
+## What goes with which building, as last worked out: "list:index" (an NPC
+## or walled place) to [list, index] (a building or added building).
+var _attached := {}
 ## The handle being dragged and its offset, kept while it's dragged.
 var _drag_id := -1
 var _drag_offset := Vector2.ZERO
@@ -65,6 +71,7 @@ func _init(owner_plugin: EditorPlugin) -> void:
 		create_handle_material("handles_" + list)
 	create_material("fan", Color(1, 1, 1, 0.6), false, true)
 	create_handle_material("handles_group")
+	create_material("attach", Color(1.0, 0.55, 0.85, 0.7), false, true)
 
 
 func _get_gizmo_name() -> String:
@@ -168,6 +175,8 @@ func _redraw(gizmo: EditorNode3DGizmo) -> void:
 	gizmo.clear()
 	if gizmo.get_node_3d() != plugin.zone_root or plugin.layout == null:
 		return
+	if not plugin.dragging:
+		_attached = attachments()
 	# Every handle's real spot: [list number, id, spot].
 	var spots_all: Array = []
 	for l in LISTS.size():
@@ -282,6 +291,19 @@ func _redraw(gizmo: EditorNode3DGizmo) -> void:
 		ids[bucket].append(spot[1])
 	if not fan_lines.is_empty():
 		gizmo.add_lines(fan_lines, get_material("fan", gizmo))
+	# Each NPC's and walled place's line to the building it goes with.
+	var links := PackedVector3Array()
+	for key: String in _attached:
+		var owner: Array = _attached[key]
+		var member: Array = key.split(":")
+		var member_entries := entries(member[0])
+		var owner_entries := entries(owner[0])
+		if int(member[1]) >= member_entries.size() or owner[1] >= owner_entries.size():
+			continue
+		links.append(_point(anchor(member[0], member_entries[int(member[1])])) + Vector3.UP * 0.3)
+		links.append(_point(_middle(owner[0], owner_entries[owner[1]])) + Vector3.UP * 0.3)
+	if not links.is_empty():
+		gizmo.add_lines(links, get_material("attach", gizmo))
 	for l in LISTS.size() + 1:
 		if handles[l].is_empty():
 			continue
@@ -351,8 +373,15 @@ func _get_handle_name(gizmo: EditorNode3DGizmo, id: int, _secondary: bool) -> St
 		return ""
 	if target[2] == "buildings":
 		return "%s %s: %s" % [target[0].kind, target[0].id, "turn" if target[4] == 1 else "move"]
-	if target[2] == "npcs":
-		return "NPC %s" % target[0].name
+	if target[2] in ["npcs", "enclosures"]:
+		var where := ""
+		if _attached.has("%s:%d" % [target[2], target[3]]):
+			where = " (goes with its building)"
+		elif plugin.is_detached(target[2], target[0]):
+			where = " (detached from buildings)"
+		if target[2] == "npcs":
+			return "NPC %s%s" % [target[0].name, where]
+		return "walled place %s: %s%s" % [label_of(target[2], target[0]), target[1], where]
 	var text := label_of(target[2], target[0])
 	return "%s %s: %s" % [target[2].trim_suffix("s"), text, target[1]]
 
@@ -378,9 +407,21 @@ func _get_handle_value(gizmo: EditorNode3DGizmo, id: int, _secondary: bool) -> V
 	var part: int = target[4]
 	var turning: bool = part == 1 and target[2] in ["buildings", "placed"]
 	var moving: bool = part == 0 or target[2] in ["roads", "stream", "enclosures"]
-	if (in_group and (moving or turning)) or target[2] == "npcs":
+	var building: bool = target[2] in ["buildings", "placed"] and (moving or turning)
+	if (in_group and (moving or turning)) or target[2] == "npcs" or building:
 		_group = Group.new()
-		for member: Array in (plugin.group if in_group else [key]):
+		# The members, and what stands in the buildings among them.
+		var keys: Array = (plugin.group if in_group else [key]).duplicate()
+		_attached = attachments()
+		for member: Array in keys.duplicate():
+			if member[0] in ["buildings", "placed"]:
+				for inside: String in _attached:
+					if _attached[inside] == member:
+						var parts := inside.split(":")
+						var joined := [parts[0], int(parts[1])]
+						if not keys.has(joined):
+							keys.append(joined)
+		for member: Array in keys:
 			var member_entries := entries(member[0])
 			if member[1] < member_entries.size():
 				_group.add(plugin, member[0], member_entries[member[1]])
@@ -420,7 +461,9 @@ func _set_handle(gizmo: EditorNode3DGizmo, id: int, _secondary: bool, camera: Ca
 				var turn := snappedf(rad_to_deg(atan2(-aim.y, aim.x)), 5.0)
 				_group.apply(Vector2.ZERO, deg_to_rad(turn - _group.start_turn), Callable(plugin, "ground_y"))
 		else:
-			_group.apply(at - _group.start_at, 0.0, Callable(plugin, "ground_y"))
+			# Moved in whole half yards, wherever its middle is.
+			var shift: Vector2 = (Vector2(hit.x, hit.z) - _drag_offset - _group.start_at).snappedf(0.5)
+			_group.apply(shift, 0.0, Callable(plugin, "ground_y"))
 		gizmo.get_node_3d().update_gizmos()
 		plugin.update_buildings()
 		plugin.update_placed()
@@ -478,7 +521,7 @@ func _commit_handle(gizmo: EditorNode3DGizmo, id: int, _secondary: bool, restore
 		if cancel:
 			group.restore(plugin.layout)
 		else:
-			group.commit(plugin, "Move zone group" if group.members.size() > 1 else "Move NPC")
+			group.commit(plugin, "Move zone group" if group.members.size() > 1 else "Move zone " + str(group.members[0].list).trim_suffix("s") if not group.members.is_empty() else "Move zone group")
 		plugin.layout_changed()
 		return
 	var target := _target(id)
@@ -589,3 +632,64 @@ func _spot(target: Array) -> Vector2:
 		"placed", "quest_objects", "spell_focuses":
 			return entry.at
 	return entry.center
+
+
+## A building's or added building's outline where it stands now (x, z).
+func outline_of(list: String, entry: Variant) -> PackedVector2Array:
+	var outline := PackedVector2Array()
+	if list == "buildings":
+		var place := building_place(entry, plugin.building_move(entry.id))
+		for point in (entry.hull as PackedVector2Array):
+			outline.append(turned(point, entry.pivot, place))
+	elif list == "placed":
+		var added: ZonePlaced = entry
+		var place := [added.at, deg_to_rad(added.turn)]
+		var corners := added.corners()
+		if added.kind in ZonePlaced.ROUND_KINDS:
+			for k in 16:
+				outline.append(added.at + Vector2(cos(TAU * k / 16.0), sin(TAU * k / 16.0)) * corners[2].x)
+		else:
+			for corner in corners:
+				outline.append(turned(corner, Vector2.ZERO, place))
+	return outline
+
+
+## A building's or added building's middle now (x, z).
+func _middle(list: String, entry: Variant) -> Vector2:
+	if list == "buildings":
+		return building_place(entry, plugin.building_move(entry.id))[0]
+	return entry.at
+
+
+## What goes with which building: each NPC and walled place (its middle)
+## standing in a building's outline goes with the smallest such, unless it's
+## detached. "list:index" to [list, index].
+func attachments() -> Dictionary:
+	var found := {}
+	var shapes: Array = []
+	for list: String in ["buildings", "placed"]:
+		var list_entries := entries(list)
+		for i in list_entries.size():
+			var outline := outline_of(list, list_entries[i])
+			if outline.size() < 3:
+				continue
+			var box := Rect2(outline[0], Vector2.ZERO)
+			for point in outline:
+				box = box.expand(point)
+			shapes.append([list, i, outline, box, box.get_area()])
+	for list: String in ["npcs", "enclosures"]:
+		var list_entries := entries(list)
+		for i in list_entries.size():
+			if plugin.is_detached(list, list_entries[i]):
+				continue
+			var at := anchor(list, list_entries[i])
+			var best: Array = []
+			var best_area := INF
+			for shape: Array in shapes:
+				if shape[4] < best_area and (shape[3] as Rect2).has_point(at) \
+						and Geometry2D.is_point_in_polygon(at, shape[2]):
+					best = [shape[0], shape[1]]
+					best_area = shape[4]
+			if not best.is_empty():
+				found["%s:%d" % [list, i]] = best
+	return found

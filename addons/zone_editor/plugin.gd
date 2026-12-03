@@ -31,7 +31,7 @@ static var LABEL_NEAR := 6.0
 ## Pixels between stacked names.
 static var LABEL_STACK := 34.0
 
-enum Menu { REFRESH, SHOW_PREVIEW, SHOW_NAMES, SHOW_ALL, ADD_POINT = 10, DELETE, SELECT_INSIDE, CLEAR_GROUP, ADD = 100, SHOW = 200, ADD_PLACED = 300 }
+enum Menu { REFRESH, SHOW_PREVIEW, SHOW_NAMES, SHOW_ALL, ADD_POINT = 10, DELETE, SELECT_INSIDE, CLEAR_GROUP, DETACH, ADD = 100, SHOW = 200, ADD_PLACED = 300 }
 ## The Show Kinds menu's names for the layout's lists.
 const KIND_NAMES := {
 	"places": "Places", "woods": "Woods", "hills": "Hills", "flats": "Flats", "roads": "Roads",
@@ -139,6 +139,7 @@ func _enter_tree() -> void:
 	popup.add_separator()
 	popup.add_item("Select Everything Inside (picked circle or walled place)", Menu.SELECT_INSIDE)
 	popup.add_item("Clear Group (Shift-click handles to group them)", Menu.CLEAR_GROUP)
+	popup.add_item("Detach / Attach Picked NPC or Walled Place (from its building)", Menu.DETACH)
 	popup.id_pressed.connect(_on_menu)
 	add_control_to_container(CONTAINER_SPATIAL_EDITOR_MENU, menu)
 	scene_changed.connect(_on_scene_changed)
@@ -633,6 +634,8 @@ func _on_menu(id: int) -> void:
 			select_inside()
 		Menu.CLEAR_GROUP:
 			clear_group()
+		Menu.DETACH:
+			toggle_detached()
 		_:
 			if id >= Menu.SHOW and id < Menu.SHOW + Gizmo.LISTS.size():
 				var list: String = Gizmo.LISTS[id - Menu.SHOW]
@@ -676,6 +679,47 @@ func npcs() -> Array:
 		_npcs = zone_root.find_children("*", "Node3D", true, true).filter(
 			func(node: Node) -> bool: return node is Npc and node.owner == zone_root)
 	return _npcs
+
+
+## An NPC's or walled place's name in the layout's `detached`.
+func member_key(list: String, entry: Variant) -> String:
+	if list == "npcs":
+		return "npc:" + String(zone_root.get_path_to(entry))
+	if list == "enclosures":
+		return "enclosure:" + (entry.name if entry.name != "" else str(entry.least))
+	return ""
+
+
+## Whether an NPC or walled place stays put when the building it stands in
+## moves.
+func is_detached(list: String, entry: Variant) -> bool:
+	return layout != null and layout.detached.has(member_key(list, entry))
+
+
+## The picked NPC or walled place stops going with its building, or goes
+## with it again.
+func toggle_detached() -> void:
+	if selected.size() != 2 or not selected[0] in ["npcs", "enclosures"]:
+		push_warning("Zone Editor: pick an NPC or a walled place first (click its handle)")
+		return
+	var list_entries: Array = gizmo_plugin.entries(selected[0])
+	if selected[1] >= list_entries.size():
+		return
+	var key := member_key(selected[0], list_entries[selected[1]])
+	var now := layout.detached.duplicate()
+	if now.has(key):
+		now.remove_at(now.find(key))
+		print("Zone Editor: %s goes with its building again" % key)
+	else:
+		now.append(key)
+		print("Zone Editor: %s stays put when its building moves" % key)
+	var undo := get_undo_redo()
+	undo.create_action("Detach or attach zone NPC", UndoRedo.MERGE_DISABLE, layout)
+	undo.add_do_property(layout, "detached", now)
+	undo.add_undo_property(layout, "detached", layout.detached)
+	undo.add_do_method(self, "layout_changed")
+	undo.add_undo_method(self, "layout_changed")
+	undo.commit_action()
 
 
 ## Shift-click: an entry joins the group, or leaves it.

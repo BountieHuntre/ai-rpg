@@ -12,6 +12,8 @@ static var LOAD_SHARE := 0.6
 ## Frames to keep covering the new world while it warms up (shaders, first draw).
 static var SETTLE_FRAMES := 8
 static var FADE_TIME := 0.35
+## Seconds a failed continent download is shown before going back.
+static var FAILED_WAIT := 4.0
 const TIPS := [
 	"Right-click a creature to attack it, or a townsperson to speak with them.",
 	"Creatures shown in yellow won't attack unless provoked.",
@@ -133,6 +135,22 @@ func _set_progress(value: float) -> void:
 
 func _load(scene_path: String) -> void:
 	var tree := get_tree()
+	# The character's continent fetched first if its pack isn't here (a
+	# release with packs; Packs).
+	var continent := World.wanted_continent(GameState.player_state, GameState.race)
+	if not Packs.has_continent(continent):
+		_status.text = "Downloading %s" % continent.capitalize()
+		var shown := func(fraction: float) -> void: _set_progress(fraction * LOAD_SHARE * 0.5)
+		Packs.fetch_progress.connect(shown)
+		var problem: String = await Packs.fetch_continent(continent)
+		Packs.fetch_progress.disconnect(shown)
+		if problem != "":
+			_status.text = problem
+			await tree.create_timer(FAILED_WAIT).timeout
+			tree.change_scene_to_file(str(ProjectSettings.get_setting("application/run/main_scene")))
+			queue_free()
+			return
+		_status.text = "Loading"
 	ResourceLoader.load_threaded_request(scene_path)
 	var progress := []
 	while ResourceLoader.load_threaded_get_status(scene_path, progress) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:

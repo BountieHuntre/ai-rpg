@@ -36,6 +36,10 @@ extends Resource
 @export var buildings: Array[ZoneBuilding] = []
 ## Buildings and props added in the editor (Zone.build_placed).
 @export var placed: Array[ZonePlaced] = []
+## NPCs ("npc:<node path in the zone's scene>") and walled places
+## ("enclosure:<name>") the editor doesn't move with the building they stand
+## in.
+@export var detached := PackedStringArray()
 
 
 ## The lists in the shapes the zone scripts' tables had, by table name.
@@ -56,6 +60,7 @@ func tables() -> Dictionary:
 		"BUILDINGS": buildings.map(func(b: ZoneBuilding) -> Array: return [b.id, b.pivot, b.offset, b.turn, b.lift]),
 		"PLACED": placed.map(func(p: ZonePlaced) -> Array:
 			return [p.name, p.kind, p.style, p.at, p.turn, p.size, p.scale, p.hollow, p.furnish, p.storeys, p.lift]),
+		"DETACHED": Array(detached),
 	}
 
 

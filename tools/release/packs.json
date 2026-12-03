@@ -1,0 +1,45 @@
+{
+	"note": "How a release's files are split into packs (tools/release/split_packs.gd). Each file goes to the first pack whose paths match it (res:// paths, * matching anything), else to game. Scripts always go to game, as other code refers to their classes. Converted and imported files (.godot/exported, .godot/imported) go with their source. kind: boot is the engine's own pack (engine/AI RPG.pck: project settings, class list, Packs), kept per version as boot.pck and copied beside the engine by the launcher when that version is played; core packs are always loaded; continent packs only when present (Packs.fetch_continent gets a missing one).",
+	"packs": [
+		{
+			"name": "boot",
+			"kind": "boot",
+			"paths": ["project.binary", ".godot/global_script_class_cache.cfg", ".godot/uid_cache.bin", "scripts/autoload/packs.gd*", "icon.svg*"]
+		},
+		{
+			"name": "aldmark",
+			"kind": "continent",
+			"continent": "aldmark",
+			"paths": [
+				"scenes/levels/ashford_vale/*", "scenes/levels/harrowfield/*", "scenes/levels/gravesend/*",
+				"scenes/levels/duskmoor/*", "scenes/levels/frosthollow/*", "scenes/levels/highpeak/*",
+				"data/zones/ashford_vale.tres*", "data/zones/harrowfield.tres*", "data/zones/gravesend.tres*",
+				"data/zones/duskmoor.tres*", "data/zones/frosthollow.tres*", "data/zones/highpeak.tres*",
+				"data/zone_edits/ashford_vale/*", "data/zone_edits/harrowfield/*", "data/zone_edits/gravesend/*",
+				"data/zone_edits/duskmoor_glades/*", "data/zone_edits/frosthollow/*", "data/zone_edits/highpeak/*",
+				"assets/models/bat/*", "assets/models/bear/*", "assets/models/burrowling/*", "assets/models/mirefin/*"
+			]
+		},
+		{
+			"name": "kareth",
+			"kind": "continent",
+			"continent": "kareth",
+			"paths": [
+				"scenes/levels/emberhollow/*", "scenes/levels/redsand_coast/*", "scenes/levels/sunfold/*",
+				"scenes/levels/tallgrass/*", "scenes/levels/mossglen/*", "scenes/levels/eldergrove/*",
+				"data/zones/emberhollow.tres*", "data/zones/redsand_coast.tres*", "data/zones/sunfold.tres*",
+				"data/zones/tallgrass.tres*", "data/zones/mossglen.tres*", "data/zones/eldergrove.tres*",
+				"data/zone_edits/emberhollow/*", "data/zone_edits/redsand_coast/*", "data/zone_edits/sunfold_camp/*",
+				"data/zone_edits/the_tallgrass/*", "data/zone_edits/mossglen/*", "data/zone_edits/eldergrove_isle/*",
+				"assets/models/barkling/*", "assets/models/centaur/*", "assets/models/crab/*", "assets/models/harpy/*",
+				"assets/models/imp/*", "assets/models/owl/*", "assets/models/raptor/*", "assets/models/scorpion/*",
+				"assets/models/swoop/*", "assets/models/tallbird/*", "assets/models/thunder_lizard/*", "assets/models/tuskfolk/*"
+			]
+		},
+		{ "name": "data", "kind": "core", "paths": ["data/*"] },
+		{ "name": "models", "kind": "core", "paths": ["assets/models/*"] },
+		{ "name": "textures", "kind": "core", "paths": ["assets/textures/*", "assets/icons/*"] },
+		{ "name": "audio", "kind": "core", "paths": ["assets/audio/*"] },
+		{ "name": "game", "kind": "core", "paths": ["*"] }
+	]
+}

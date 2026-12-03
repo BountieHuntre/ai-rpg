@@ -128,6 +128,8 @@ Open a zone's scene (`scenes/levels/<zone>/<zone>.tscn`). The Zone Editor plugin
 - Dragging any member's handle moves the whole group: entries, buildings, props, added buildings and NPCs, each NPC kept on the ground. A circle's rim still sizes just that one.
 - Dragging a building's (or an added building's) turning handle turns the whole group about it, NPCs and quest objects facing round with it.
 - **Select Everything Inside** (Zone menu) groups everything inside the circle or walled place last picked, with it: a camp, a village or the priory in one go. **Clear Group**, or clicking a handle outside the group, ends it.
+- **What stands in a building goes with it.** An NPC or walled place whose middle is inside a building's outline (the smallest one, if they nest) moves and turns with that building, shown by a pink line to its middle; with a group, with each building in it.
+- **Detach / Attach Picked** (Zone menu): click an NPC's or walled place's handle, then this, and it stays put when its building moves (its line goes); again puts it back. Kept in the layout's `detached` list, with undo.
 - One Ctrl+Z puts the whole group back. When NPCs moved, the change is the scene's: save the scene (Ctrl+S) to keep them; the layout saves itself as ever.
 
 **NPCs** are the scene's own nodes. Move them with their handles or Godot's gizmo. The preview has collision, so Snap Object to Floor (Page Down) stands them on the ground or a floor.

@@ -223,6 +223,16 @@ static func continent_for(player_state: Dictionary, race: int) -> String:
 	return DEFAULT_CONTINENT
 
 
+## The continent a saved player belongs on, whether its zones are here or
+## not (continent_for falls back to a built start): what the loading screen
+## fetches the pack of (Packs) when it's missing.
+static func wanted_continent(player_state: Dictionary, race: int) -> String:
+	if player_state.is_empty():
+		var start := continent_of(str(START_ZONES.get(race, FALLBACK_START)))
+		return start if start != "" else DEFAULT_CONTINENT
+	return continent_for(player_state, race)
+
+
 ## Whether one can walk between two points: their zones joined by passes,
 ## directly or through others (a continent's zones aren't all joined yet).
 func reachable(from: Vector3, to: Vector3) -> bool:
