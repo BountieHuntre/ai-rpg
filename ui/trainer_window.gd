@@ -22,12 +22,6 @@ const UNAVAILABLE := Color(1, 0.25, 0.25)
 const USED := Color(0.55, 0.55, 0.55)
 const NOT_IN_GAME := Color(0.35, 0.35, 0.4)
 const SELECTED := Color(1, 1, 1, 0.12)
-## Spells that need another player (a party member to protect or bring back).
-## Revival (raising a party member) works; these show but can't be trained yet.
-const NEEDS_PARTY := ["Hallowed Ransom", "Boon of the Martyr"]
-## Spells whose effect the game doesn't have yet: taking over a creature,
-## seeing through its eyes, and a well others click to heal.
-const NOT_YET := ["Dominate Will", "Borrowed Eyes", "Font of Light"]
 
 var npc: Node3D
 
@@ -89,10 +83,6 @@ static func entry_state(entry: Dictionary) -> Array:
 	var proficiencies := SpellDB.proficiencies_of(spell)
 	if not proficiencies.is_empty() and proficiencies.all(func(p: String) -> bool: return p in GameState.proficiencies):
 		return ["used", ""]
-	if spell.SpellName in NEEDS_PARTY:
-		return ["not_in_game", "Needs a party"]
-	if spell.SpellName in NOT_YET:
-		return ["not_in_game", "Not in the game yet"]
 	if int(entry.level) > GameState.level:
 		return ["unavailable", "Requires Level %d" % entry.level]
 	var previous := SpellDB.previous_rank(main_id)
@@ -243,13 +233,17 @@ func _build() -> void:
 	UiStyle.title(self, Vector2(5, 1.5), "%s - %s" % [npc.npc_name, npc.subname], _ui_scale)
 	UiStyle.close_button(self, Vector2(WIDTH - 10, 2), _ui_scale, close)
 
+	var refusal_text := ""
 	if npc.trainer == SpellDB.WEAPON_TRAINER and list.is_empty():
-		trainer_class = 0
-	# The pet trainer teaches Rangers what their pets can learn.
-	if npc.trainer == SpellDB.PET_TRAINER:
-		trainer_class = ClassicData.CharClass.HUNTER
-	if trainer_class != GameState.char_class and not Professions.is_trainer(npc.trainer):
-		var refusal := _text(self, Vector2(6, 20), "I can only train %s. Seek out a trainer of your own calling." % ClassicData.class_plural(trainer_class), Color.WHITE, FONT_SIZE)
+		refusal_text = "There's nothing I can teach you yet."
+	elif npc.trainer == SpellDB.PET_TRAINER:
+		# The pet trainer teaches those who keep pets what their pets can learn.
+		if not RangedAbilities.has_pets(GameState):
+			refusal_text = "I train those who keep pets, and you keep none."
+	elif trainer_class != GameState.char_class and not Professions.is_trainer(npc.trainer):
+		refusal_text = "I can only train %s. Seek out a trainer of your own calling." % ClassicData.class_plural(trainer_class)
+	if not refusal_text.is_empty():
+		var refusal := _text(self, Vector2(6, 20), refusal_text, Color.WHITE, FONT_SIZE)
 		refusal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		refusal.custom_minimum_size.x = (WIDTH - 12) * _ui_scale
 		size.y = 50 * _ui_scale

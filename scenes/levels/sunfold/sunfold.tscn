@@ -46,17 +46,6 @@ appearance = {
 }
 race = "hornkin"
 
-[node name="HarrokStormhorn" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-487.5, 5.05, 1174)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Harrok Stormhorn"
-subname = "Man-at-Arms Trainer"
-trainer = "warrior"
-appearance = {
-"body": 0
-}
-race = "hornkin"
-
 [node name="TahnaSoftstride" parent="." instance=ExtResource("2_npc")]
 position = Vector3(-506, 5, 1204)
 rotation = Vector3(0, 1.57080, 0)
@@ -68,12 +57,12 @@ appearance = {
 }
 race = "hornkin"
 
-[node name="YonaSkywatcher" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-468, 5, 1192)
-rotation = Vector3(0, -1.57080, 0)
-npc_name = "Yona Skywatcher"
-subname = "Ranger Trainer"
-trainer = "hunter"
+[node name="TahnaRunehorn" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-487.5, 5.05, 1174)
+rotation = Vector3(0, 3.14159, 0)
+npc_name = "Tahna Runehorn"
+subname = "Spellsword Trainer"
+trainer = "spellsword"
 appearance = {
 "body": 1
 }

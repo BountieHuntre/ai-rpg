@@ -34,17 +34,11 @@ var _making := {}
 var _kills_seen := 0
 
 
-## The two professions a bot takes: casters often Enchanting with Herbalism,
-## Rangers Skinning, fighters the gathering ones; the same for the same name.
+## The two professions a bot takes, the same for the same name: mostly the
+## gathering ones, now and then Enchanting.
 static func choose(profile: CharacterProfile) -> Array:
-	var options: Array
-	match ClassicData.rules_class(profile.char_class):
-		ClassicData.CharClass.PRIEST, ClassicData.CharClass.MAGE, ClassicData.CharClass.WARLOCK:
-			options = [["enchanting", "herbalism"], ["enchanting", "herbalism"], ["herbalism", "mining"], ["herbalism", "skinning"]]
-		ClassicData.CharClass.HUNTER:
-			options = [["skinning", "herbalism"], ["skinning", "mining"], ["skinning", "herbalism"], ["mining", "herbalism"]]
-		_:
-			options = [["mining", "skinning"], ["herbalism", "skinning"], ["mining", "herbalism"], ["mining", "enchanting"]]
+	var options: Array = [["mining", "skinning"], ["herbalism", "skinning"], ["mining", "herbalism"],
+		["mining", "enchanting"], ["enchanting", "herbalism"]]
 	return options[absi(hash(profile.char_name + ":professions")) % options.size()]
 
 

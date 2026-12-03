@@ -5,8 +5,8 @@ extends RefCounted
 ## tools/icons/bake_icons.gd renders into assets/icons/<key>.png. Items pick
 ## theirs by kind (weapon type, armor slot and material, quality for gems and
 ## trim) and, for consumables, goods and quest items, by words in their name;
-## spells by name (data/icons.tres, IconMaps), by family ("Boon of", "Oath of", "...
-## Presence"), else by school and effect.
+## spells by name (data/icons.tres, IconMaps), by family ("... Stance"), else
+## by school and effect.
 
 const DIR := "res://assets/icons/"
 const QUALITY := ["poor", "common", "uncommon", "rare", "epic", "epic", "epic"]
@@ -124,17 +124,8 @@ static func spell_key(spell: Dictionary) -> String:
 		return maps.spell_icons[spell_name]
 	if maps.weapon_skill_icons.has(spell_name):
 		return maps.weapon_skill_icons[spell_name]
-	if spell_name.begins_with("Boon of ") or spell_name.begins_with("Greater Boon of "):
-		var word := spell_name.get_slice(" of ", 1).replace("the ", "").to_lower()
-		return "boon_" + word
-	if spell_name.begins_with("Oath of "):
-		return "oath_" + spell_name.get_slice(" of ", 1).replace("the ", "").to_lower()
-	if spell_name.ends_with(" Presence"):
-		return "presence_" + spell_name.get_slice(" ", 0).to_lower()
 	if spell_name.ends_with(" Stance"):
 		return "stance_" + spell_name.get_slice(" ", 0).to_lower()
-	if spell_name.begins_with("Boons") or spell_name.begins_with("Greater Boons"):
-		return "boon_radiance"
 	# "Improved Mighty Blow" shows Mighty Blow's icon.
 	if spell_name.begins_with("Improved "):
 		var base := spell.duplicate()
@@ -158,8 +149,7 @@ static func spell_key(spell: Dictionary) -> String:
 
 ## A class's emblem, for the portraits of the player and playerbots.
 const CLASS_PORTRAITS := {
-	1: "stance_vanguard", 2: "boon_radiance", 3: "bow_common", 4: "dagger_common", 5: "heal_white",
-	7: "frost", 8: "fire", 9: "shadow", 10: "sword_rare", 11: "renew",
+	10: "sword_rare",
 }
 ## Words in a creature's name and its portrait, then its kind.
 ## Words in creature names pick portraits: IconMaps.creature_portraits (data/icons.tres).
@@ -172,7 +162,7 @@ static var CREATURE_TYPE_UNDEAD := 6
 ## token for an NPC.
 static func portrait_key(unit: Node) -> String:
 	if unit is PlayerUnit:
-		return CLASS_PORTRAITS.get(int((unit as PlayerUnit).profile.char_class), "strike")
+		return CLASS_PORTRAITS.get(ClassicData.rules_class((unit as PlayerUnit).profile.char_class), "strike")
 	if unit is Enemy:
 		var enemy := unit as Enemy
 		var creature_name := enemy.combatant.display_name

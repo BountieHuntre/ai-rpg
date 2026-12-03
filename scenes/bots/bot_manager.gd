@@ -780,7 +780,13 @@ func _load_roster() -> void:
 	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not data is Array:
 		return
+	var removed: Array[String] = []
 	for saved in data:
+		# Bots of classic's scrapped classes are deleted, and leave the party
+		# and the friends list (ClassicData.REMOVED_CLASSES).
+		if saved is Dictionary and saved.has("name") and (saved.get("class") is float or saved.get("class") is int) and int(saved["class"]) in ClassicData.REMOVED_CLASSES:
+			removed.append(str(saved.name).to_lower())
+			continue
 		if saved is Dictionary and saved.has("name"):
 			# Mods' content is saved by name (Mods.names_in): this run's
 			# numbers, and names kept for mods that aren't on. A bot of an off
@@ -798,6 +804,10 @@ func _load_roster() -> void:
 				"professions": entry.get("professions", {}),
 				"mod_items": entry.get("mod_items", []),
 			})
+	if not removed.is_empty():
+		GameState.party.assign(GameState.party.filter(func(n: String) -> bool: return not n.to_lower() in removed))
+		GameState.friends.assign(GameState.friends.filter(func(n: String) -> bool: return not n.to_lower() in removed))
+		save_roster()
 
 
 func save_roster() -> void:

@@ -64,28 +64,6 @@ appearance = {
 }
 race = "troll"
 
-[node name="TorgSkullsplitter" parent="." instance=ExtResource("2_npc")]
-position = Vector3(2054.5, 5.1, -1812.8)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Torg Skullsplitter"
-subname = "Man-at-Arms Trainer"
-trainer = "warrior"
-appearance = {
-"body": 0
-}
-race = "orc"
-
-[node name="Jinwazi" parent="." instance=ExtResource("2_npc")]
-position = Vector3(2057.5, 5.1, -1812.8)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Jin'wazi"
-subname = "Cleric Trainer"
-trainer = "priest"
-appearance = {
-"body": 1
-}
-race = "troll"
-
 [node name="VashkaRuneblade" parent="." instance=ExtResource("2_npc")]
 position = Vector3(2063.5, 5.1, -1812.8)
 rotation = Vector3(0, 3.14159, 0)
@@ -207,39 +185,6 @@ appearance = {
 }
 race = "gnome"
 
-[node name="TharkaBloodarrow" parent="." instance=ExtResource("2_npc")]
-position = Vector3(2053.0, 5.1, -1810)
-rotation = Vector3(0, -1.5708, 0)
-npc_name = "Tharka Bloodarrow"
-subname = "Ranger Trainer"
-trainer = "hunter"
-appearance = {
-"body": 1
-}
-race = "orc"
-
-[node name="GrukkFangtamer" parent="." instance=ExtResource("2_npc")]
-position = Vector3(2070, 5, -1780)
-rotation = Vector3(0, -1.57080, 0)
-npc_name = "Grukk Fangtamer"
-subname = "Pet Trainer"
-trainer = "pet"
-appearance = {
-"body": 0
-}
-race = "orc"
-
-[node name="Zunjari" parent="." instance=ExtResource("2_npc")]
-position = Vector3(2054, 5, -1780)
-rotation = Vector3(0, -1.57080, 0)
-npc_name = "Zun'jari"
-subname = "Stable Master"
-stable = true
-appearance = {
-"body": 1
-}
-race = "troll"
-
 [node name="MiningTrainer" parent="." instance=ExtResource("2_npc")]
 position = Vector3(2050.0, 5.05, -1783.1)
 rotation = Vector3(0, -1.5593, 0)
@@ -288,13 +233,3 @@ subname = "Enchanting Supplies"
 vendor = 15419
 race = "troll"
 
-[node name="Tazmo" parent="." instance=ExtResource("2_npc")]
-position = Vector3(2061.90, 5.1, -1812.80)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Tazmo"
-subname = "Magus Trainer"
-trainer = "mage"
-appearance = {
-"body": 0
-}
-race = "troll"

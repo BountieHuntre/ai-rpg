@@ -365,19 +365,16 @@ func _choice_slot(bot: Bot, category: String, choice: String, x: float, y: float
 ## What Auto keeps up, for its picture: the first it knows in the order it
 ## tries them.
 static func _auto_pick(bot: Bot, category: String, known: Array[String]) -> String:
-	if known.is_empty() or (category == "Warding"):
+	if known.is_empty():
 		return ""
+	# The Spellsword's: Bladesong Form, and Flame Edge, unless it tanks.
 	match category:
-		"Presence":
-			for name: String in Bot.PRESENCES:
-				if name in known:
-					return name
-		"Oath":
-			for name: String in Bot.OATHS:
-				if name in known:
-					return name
-		"Boon":
-			return "Boon of Strength" if "Boon of Strength" in known else known[0]
+		"Form":
+			var form := "Wardweave Form" if bot.current_role() == "Tank" else "Bladesong Form"
+			return form if form in known else known[0]
+		"Edge":
+			var edge := "Warding Edge" if bot.current_role() == "Tank" else "Flame Edge"
+			return edge if edge in known else known[0]
 	return known[0]
 
 

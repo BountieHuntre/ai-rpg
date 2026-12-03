@@ -1,8 +1,9 @@
 class_name SpellCaster
 extends Node
 ## Casts a player character's classic WoW spells: checks, global cooldown,
-## cooldowns, cast times, channels and the effects of each Templar (Paladin)
-## and Cleric (Priest) spell. Formulas follow the CMaNGOS classic code; see
+## cooldowns, cast times, channels and spells' effects by kind, asking each
+## class's own file and the building blocks (MeleeAbilities, RangedAbilities)
+## first. Formulas follow the CMaNGOS classic code; see
 ## data/classic/SOURCE.md.
 ## Must be a child of a PlayerUnit: the Player, or a playerbot, whose AI picks
 ## its targets.
@@ -37,28 +38,12 @@ const ERR_PASSIVE := "That ability is passive."
 ## Seconds before the Homing Token can be used again. Classic's is an hour
 ## (the spell's CategoryRecoveryTime); here it's 15 minutes.
 static var HOMING_TOKEN_COOLDOWN := 900.0
-const ERR_NO_OATH := "You have no Oath to pass Verdict on."
-const ERR_TARGET_HEALTH := "Target must be below 20% health."
-## Spells that only affect undead and demons (Banishment, Rebuke the Dead
-## undead only), as their spell_template TargetCreatureType in classic.
-const UNDEAD_OR_DEMON := ["Banishment", "Radiant Fury"]
-const UNDEAD_ONLY := ["Rebuke the Dead"]
-## Proficiencies taught by spells: "item class:subclass".
-const PROFICIENCY_SPELLS := { "Plate Mail": "4:4" }
 ## InterruptFlags: taking damage delays the cast.
 const INTERRUPT_DAMAGE_PUSHBACK := 0x02
-## The Ranger's spell family, whose shots fly by their own Projectile.
-static var RANGER_FAMILY := 9
 const ERR_IN_COMBAT := "You are in combat"
 const ERR_ITEM_NOT_READY := "Item is not ready yet."
 const ERR_CANT_YET := "You can't do that yet"
 const ERR_SHAPESHIFTED := "You can't do that while shapeshifted."
-## Dread Wail frightens up to this many enemies (MaxAffectedTargets in classic).
-static var MAX_FEAR_TARGETS := 5
-## Leeching Embrace heals the caster's party for this share of shadow damage.
-static var EMBRACE_SHARE := 0.2
-## Stillness: the next spell costs no mana and has this much more crit chance.
-static var STILLNESS_CRIT := 25.0
 ## item_template spelltrigger: 0 is "Use:".
 static var ITEM_SPELL_ON_USE := 0
 
@@ -87,16 +72,14 @@ var _item_cooldowns: Dictionary = {}
 var _item_ref: Dictionary = {}
 ## The spell of the item being used, which costs no mana.
 var _item_spell := 0
-## Combat-driven effects: Oath procs, damage shields, hallowed ground.
+## Combat-driven effects: enchant and on-hit procs, the Spellsword's Reprisal.
 var _procs := SpellProcs.new()
-## The Man-at-Arms' abilities: stances, next-swing attacks, rushing in.
-var _warrior := WarriorAbilities.new()
+## Melee building blocks: forms and stances, rage, next-swing attacks, rushing in.
+var _melee := MeleeAbilities.new()
 ## The Spellsword's: forms, Edges, Resonance and Release.
 var _spellsword := SpellswordAbilities.new()
-## The Ranger's: shots, Spirits, traps, Still as Death, tracking.
-var _ranger := RangerAbilities.new()
-## The Magus's spells (scripts/spells/magus_abilities.gd).
-var _magus := MagusAbilities.new()
+## Ranged building blocks: shots, traps, tracking, far sight, pets.
+var _ranged := RangedAbilities.new()
 
 @onready var _unit: PlayerUnit = get_parent()
 
@@ -114,17 +97,14 @@ var _quest_target: Node3D
 func _ready() -> void:
 	# The Player's own @onready references aren't set yet while children are readied.
 	var combatant: Combatant = $"../Combatant"
-	combatant.auto_attack_landed.connect(_on_auto_attack_landed)
 	_procs.name = "SpellProcs"
 	add_child(_procs)
-	_warrior.name = "WarriorAbilities"
-	add_child(_warrior)
+	_melee.name = "MeleeAbilities"
+	add_child(_melee)
 	_spellsword.name = "SpellswordAbilities"
 	add_child(_spellsword)
-	_ranger.name = "RangerAbilities"
-	add_child(_ranger)
-	_magus.name = "MagusAbilities"
-	add_child(_magus)
+	_ranged.name = "RangedAbilities"
+	add_child(_ranged)
 	var talent_procs := TalentProcs.new()
 	talent_procs.name = "TalentProcs"
 	add_child(talent_procs)
@@ -159,7 +139,7 @@ func cast(id: int) -> void:
 	if id == SpellDB.ATTACK:
 		_toggle_attack()
 		return
-	if id == SpellDB.SHOOT or id == RangerAbilities.AUTO_SHOT:
+	if id == SpellDB.SHOOT or id == RangedAbilities.AUTO_SHOT:
 		toggle_shoot()
 		return
 	var spell := SpellDB.get_spell(id)
@@ -272,36 +252,24 @@ func cooldown_fraction(id: int) -> float:
 	return fraction
 
 
-## Stillness makes the next spell free.
+## What a spell costs this caster now.
 func mana_cost(spell: Dictionary) -> int:
 	# Spells cast from an item cost nothing (Spell::CalculatePowerCost).
 	if _item_spell != 0 and int(spell.get("Id", 0)) == _item_spell:
 		return 0
 	if _spellsword.costs_nothing(spell):
 		return 0
-	var cost := SpellDB.mana_cost(spell, ClassicData.base_mana(_unit.profile.char_class, _unit.profile.level), _unit.combatant)
-	return 0 if cost > 0 and _stillness() else cost
+	return SpellDB.mana_cost(spell, ClassicData.base_mana(_unit.profile.char_class, _unit.profile.level), _unit.combatant)
 
 
-## The ability waiting for the next swing (Mighty Blow), or {}: its button glows.
+## The ability waiting for the next swing, or {}: its button glows.
 func queued_swing() -> Dictionary:
-	return _warrior.queued
+	return _melee.queued
 
 
-## The Man-at-Arms' stance form (17, 18 or 19), or 0.
+## The form or stance the caster is in (SpellDB.stance_form), or 0.
 func current_form() -> int:
-	return _warrior.current_form()
-
-
-## Stillness waiting for the next spell, or {}.
-func _stillness() -> Dictionary:
-	# By name: percentage talents are spell modifiers too.
-	return _unit.combatant.find_aura(func(spell: Dictionary) -> bool: return spell.SpellName == "Stillness")
-
-
-## Stillness's extra crit chance for the next spell.
-func _extra_crit() -> float:
-	return STILLNESS_CRIT if not _stillness().is_empty() else 0.0
+	return _melee.current_form()
 
 
 ## Talents' extra crit chance for a spell: for the spell itself (SpellMods)
@@ -314,7 +282,7 @@ func _talent_crit(spell: Dictionary) -> float:
 ## Whether the current target is out of the spell's range, for the action bar.
 func out_of_range(id: int) -> bool:
 	var spell := SpellDB.get_spell(id)
-	if id == SpellDB.SHOOT or id == RangerAbilities.AUTO_SHOT:
+	if id == SpellDB.SHOOT or id == RangedAbilities.AUTO_SHOT:
 		var shot_at := _unit.enemy_target()
 		return shot_at != null and not _unit.combatant.ranged_weapon.is_empty() \
 			and _unit.combatant.distance_to(shot_at) > float(_unit.combatant.ranged_weapon.range)
@@ -466,28 +434,18 @@ func _find_problem(spell: Dictionary, target: Combatant, starting: bool) -> Stri
 			return ERR_NOT_READY
 		if SpellDB.cast_time(spell, _unit.combatant) > 0.0 and _unit.is_moving():
 			return ERR_MOVING
-	# Unlike classic, Verdict without an Oath it can unleash fails before costing
-	# mana, the global cooldown or its own cooldown.
-	if spell.SpellName == "Verdict" and _judgeable_seal().is_empty():
-		return ERR_NO_OATH
 	if SpellDB.is_passive(spell):
 		return ERR_PASSIVE
 	# Rage, stances, shields and the moments some abilities wait for.
-	var warrior_problem := _warrior.problem(spell, target)
-	if not warrior_problem.is_empty():
-		return warrior_problem
+	var melee_problem := _melee.problem(spell, target)
+	if not melee_problem.is_empty():
+		return melee_problem
 	var spellsword_problem := _spellsword.problem(spell, target)
 	if not spellsword_problem.is_empty():
 		return spellsword_problem
-	var ranger_problem: String = _ranger.problem(spell, target)
-	if not ranger_problem.is_empty():
-		return ranger_problem
-	var magus_problem := _magus.problem(spell, target)
-	if not magus_problem.is_empty():
-		return magus_problem
-	# Shroud of Shadow shuts out Holy spells (Shadowform in classic).
-	if int(spell.get("School", 0)) == SpellDB.School.HOLY and _in_shroud():
-		return ERR_SHAPESHIFTED
+	var ranged_problem := _ranged.problem(spell, target)
+	if not ranged_problem.is_empty():
+		return ranged_problem
 	if me.mana < mana_cost(spell):
 		return ERR_NO_MANA
 	if is_resurrection(spell):
@@ -498,9 +456,6 @@ func _find_problem(spell: Dictionary, target: Combatant, starting: bool) -> Stri
 	# (Shield Crush strikes whether or not there's anything to strip.)
 	if int(spell.Effect1) == SpellDB.EFFECT_DISPEL and not SpellDB.has_effect(spell, SpellDB.EFFECT_SCHOOL_DAMAGE) and not _has_dispellable(spell, target):
 		return ERR_NOTHING_TO_DISPEL
-	# Sanctified Ward leaves a Spent Soul that keeps another off for a while.
-	if spell.SpellName == "Sanctified Ward" and target and not target.find_aura(func(other: Dictionary) -> bool: return int(other.Id) == SpellDB.WEAKENED_SOUL).is_empty():
-		return ERR_CANT_YET
 	if target and target != me and target.is_player:
 		# Helping another player: in range and in sight, but facing doesn't matter.
 		if me.distance_to(target) > SpellDB.spell_range(spell, _unit.combatant):
@@ -513,18 +468,12 @@ func _find_problem(spell: Dictionary, target: Combatant, starting: bool) -> Stri
 			return ERR_NO_TARGET
 		if not target.is_alive():
 			return ERR_DEAD_TARGET
-		if spell.SpellName in UNDEAD_OR_DEMON and not _creature_type(target) in [SpellDB.CREATURE_UNDEAD, SpellDB.CREATURE_DEMON]:
-			return ERR_DEAD_TARGET
-		if spell.SpellName in UNDEAD_ONLY and _creature_type(target) != SpellDB.CREATURE_UNDEAD:
-			return ERR_DEAD_TARGET
 		# Creature types the spell takes (Bind the Dead undead, Calm Mind humanoids).
 		var types := int(spell.get("TargetCreatureType", 0))
 		if types != 0 and (_creature_type(target) == 0 or types & (1 << (_creature_type(target) - 1)) == 0):
 			return ERR_DEAD_TARGET
 		if int(spell.Effect1) == SpellDB.EFFECT_POWER_BURN and target.max_mana <= 0:
 			return ERR_DEAD_TARGET
-		if spell.SpellName == "Gavel of Reckoning" and target.health > target.max_health * 0.2:
-			return ERR_TARGET_HEALTH
 		if me.distance_to(target) > SpellDB.spell_range(spell, _unit.combatant):
 			return ERR_RANGE
 		if not _unit.is_facing(target.body.global_position):
@@ -555,16 +504,12 @@ func _has_dispellable(spell: Dictionary, target: Combatant) -> bool:
 
 
 ## Cleansing a friend takes only harmful effects: ones an enemy put on them,
-## not the Templar's own Boons and Presences (most are magic effects too).
+## not players' own buffs (most are magic effects too).
 ## Unweave on an enemy takes its own buffs instead.
 func _dispellable(aura: Dictionary, target: Combatant) -> bool:
 	var caster: Combatant = aura.caster
 	var from_creature := caster == null or not is_instance_valid(caster) or not caster.is_player
 	return from_creature if target.is_player else (from_creature and int(aura.spell.get("Dispel", 0)) != 0)
-
-
-func _in_shroud() -> bool:
-	return not _unit.combatant.find_aura(func(spell: Dictionary) -> bool: return spell.SpellName == "Shroud of Shadow").is_empty()
 
 
 func _has_line_of_sight(target: Combatant) -> bool:
@@ -583,16 +528,12 @@ func _finish(spell: Dictionary, target: Combatant) -> void:
 		QuestSpells.land(_unit, spell, _quest_target)
 		_quest_target = null
 		return
-	# Mighty Blow and Sweeping Cut wait for the next swing, paying then.
-	if _warrior.queue(spell):
+	# Abilities on the next swing wait for it, paying then.
+	if _melee.queue(spell):
 		return
 	spell_finished.emit(spell)
-	# Stillness is used up by the next spell that costs mana.
-	var stillness := _stillness()
-	var uses_stillness := not stillness.is_empty() and SpellDB.mana_cost(spell, 1) > 0
-	var extra_crit := _extra_crit()
-	# Unlike classic, Last Rite leaves your mana alone.
-	if int(spell.get("AttributesEx", 0)) & SpellDB.ATTR_EX_DRAIN_ALL_POWER and spell.SpellName != "Last Rite":
+	var extra_crit := 0.0
+	if int(spell.get("AttributesEx", 0)) & SpellDB.ATTR_EX_DRAIN_ALL_POWER:
 		me.spend_mana(int(me.mana))
 	else:
 		me.spend_mana(mana_cost(spell))
@@ -602,11 +543,11 @@ func _finish(spell: Dictionary, target: Combatant) -> void:
 	# Buffs this spell's own procs bring (Clear Mind from Steady Mind) are for
 	# the next spell, not this one.
 	var had_before := me.auras.map(func(aura: Dictionary) -> int: return int(aura.spell.Id))
-	# Spells that travel (a Speed in yards a second; the Ranger's shots fly by
-	# their own Projectile) reach an enemy after the flight, as in CMaNGOS,
-	# shown as a bolt; the rest land now.
+	# Spells that travel (a Speed in yards a second; shots fly by their own
+	# Projectile) reach an enemy after the flight, as in CMaNGOS, shown as a
+	# bolt; the rest land now.
 	var speed := float(spell.get("Speed", 0))
-	if speed > 0.0 and int(spell.get("SpellFamilyName", 0)) != RANGER_FAMILY and target and target != me \
+	if speed > 0.0 and not RangedAbilities.is_shot(spell) and target and target != me \
 			and SpellDB.target_type(spell) == SpellDB.TARGET_ENEMY:
 		var flight := _unit.global_position.distance_to(target.body.global_position) / speed
 		Vfx.bolt(_unit, target.body, int(spell.get("School", 0)), flight)
@@ -616,21 +557,20 @@ func _finish(spell: Dictionary, target: Combatant) -> void:
 	else:
 		_land(spell, target, extra_crit)
 	# Helpful spells that aren't heals (heals report their own) are events for
-	# procs too (Improved Last Rite, Improved Unbridled Rage).
-	# (Not area damage aimed at enemies round you: Arcane Nova, Hailstorm.)
+	# procs too.
+	# (Not area damage aimed at enemies round you.)
 	if SpellDB.target_type(spell) != SpellDB.TARGET_ENEMY and not SpellDB.has_effect(spell, SpellDB.EFFECT_HEAL) and target 			and not SpellDB.has_effect(spell, SpellDB.EFFECT_SCHOOL_DAMAGE) and not SpellDB.has_effect(spell, SpellDB.EFFECT_PERSISTENT_AREA_AURA):
 		me.proc_event.emit(Combatant.PROC_POSITIVE_SPELL, Combatant.PROC_EX_NORMAL, target, spell, 0)
 		if target != me:
 			target.proc_event.emit(Combatant.PROC_TAKEN_POSITIVE_SPELL, Combatant.PROC_EX_NORMAL, me, spell, 0)
-	if uses_stillness:
-		me.remove_aura(int(stillness.spell.Id))
 	_use_modifier_charges(spell, had_before)
 
 
-## A spell's effects reaching its target, by class.
+## A spell's effects reaching its target: a class's own, the building
+## blocks', else by what its effects do.
 func _land(spell: Dictionary, target: Combatant, extra_crit: float) -> void:
-	if not _spellsword.cast(spell, target) and not _ranger.cast(spell, target) and not _magus.cast(spell, target) 			and not _warrior.cast(spell, target):
-		_cleric_spell(spell, target, extra_crit)
+	if not _spellsword.cast(spell, target) and not _ranged.cast(spell, target) and not _melee.cast(spell, target):
+		_generic_spell(spell, target, extra_crit)
 
 
 ## Buffs that change your next few spells (Heaven's Favor: the next heal is
@@ -638,7 +578,7 @@ func _land(spell: Dictionary, target: Combatant, extra_crit: float) -> void:
 func _use_modifier_charges(spell: Dictionary, had_before: Array) -> void:
 	var me := _unit.combatant
 	for aura in me.auras.duplicate():
-		if aura.get("talent", false) or not aura.has("charges") or aura.spell.SpellName == "Stillness":
+		if aura.get("talent", false) or not aura.has("charges"):
 			continue
 		if not int(aura.spell.Id) in had_before:
 			continue
@@ -654,97 +594,35 @@ func _use_modifier_charges(spell: Dictionary, had_before: Array) -> void:
 				me.remove_aura(int(buff.Id))
 
 
-## Templar spells, then Cleric ones (spell_caster's second half).
-func _templar_spell(spell: Dictionary, target: Combatant) -> bool:
-	var me := _unit.combatant
-	match spell.SpellName:
-		"Mending Radiance", "Quick Radiance":
-			_holy_light(spell, target)
-		"Radiant Jolt":
-			_holy_shock(spell, target)
-		"Gavel of Reckoning", "Banishment":
-			_spell_damage(spell, target)
-		"Radiant Fury":
-			_holy_wrath(spell)
-		"Rebuke the Dead":
-			_turn_undead(spell, target)
-		"Hallowed Ground":
-			_procs.hallow_ground(spell, _unit.global_position)
-			Sfx.play_at("buff", _unit.global_position)
-		"Verdict":
-			_judgement(target, spell)
-		"Stunning Gavel":
-			_hammer_of_justice(spell, target)
-		"Last Rite":
-			target.heal(me.max_health, false, me)
-		"Homing Token":
-			_go_home(spell)
-		_:
-			if SpellDB.is_seal(spell):
-				_apply_seal(spell)
-			elif SpellDB.is_paladin_aura(spell):
-				_replace_own(spell, me, SpellDB.is_paladin_aura)
-			elif SpellDB.is_blessing(spell):
-				_replace_own(spell, target, SpellDB.is_blessing)
-			else:
-				return false
-	return true
-
-
-## Every other spell, by what its effects do: raising the dead, dispels,
-## heals, damage, and buffs and debuffs, with the Cleric's odd ones by name.
-func _cleric_spell(spell: Dictionary, target: Combatant, extra_crit: float) -> void:
-	if _templar_spell(spell, target):
+## Every other spell, by what its effects do: weapon strikes, raising the
+## dead, dispels, heals, damage, and buffs and debuffs (the Homing Token's
+## teleport by name).
+func _generic_spell(spell: Dictionary, target: Combatant, extra_crit: float) -> void:
+	if spell.SpellName == "Homing Token":
+		_go_home(spell)
 		return
 	if _weapon_strike(spell, target):
 		return
-	var me := _unit.combatant
-	match spell.SpellName:
-		"Blessed Burst":
-			_holy_nova(spell, extra_crit)
-		"Communal Mending":
-			for unit in _group_near(SpellDB.effect_radius(spell, 0, _unit.combatant)):
-				_direct_heal(spell, unit.combatant, extra_crit)
-		"Communal Spirit":
-			for unit in _group_near(SpellDB.effect_radius(spell, 0, _unit.combatant)):
-				_buff(spell, unit.combatant)
-		"Sanctified Ward":
+	if is_resurrection(spell):
+		var bot := target.body as Bot
+		if bot:
+			bot.resurrect(roundi(SpellDB.effect_value(spell, 0, _unit.profile.level, _unit.combatant)), int(spell.get("EffectMiscValue1", 0)))
+			Sfx.play_at("heal", _unit.global_position)
+	elif int(spell.Effect1) == SpellDB.EFFECT_DISPEL:
+		_dispel(spell, target)
+	elif int(spell.Effect1) == SpellDB.EFFECT_HEAL:
+		_direct_heal(spell, target, extra_crit)
+	elif int(spell.Effect1) == SpellDB.EFFECT_SCHOOL_DAMAGE:
+		# A burn rides on its hit.
+		if _spell_damage(spell, target, 1.0, true, extra_crit) and SpellDB.has_effect(spell, SpellDB.EFFECT_APPLY_AURA):
+			_replace_own(spell, target, func(other: Dictionary) -> bool: return other.SpellName == spell.SpellName, false)
+	elif int(spell.Effect1) == SpellDB.EFFECT_APPLY_AURA:
+		if SpellDB.target_type(spell) == SpellDB.TARGET_ENEMY:
+			if _debuff(spell, target) and SpellDB.is_channeled(spell):
+				_start_channel(spell, target)
+		else:
+			# Buffs.
 			_buff(spell, target)
-			target.add_aura(SpellDB.get_spell(SpellDB.WEAKENED_SOUL), me)
-		"Shroud of Shadow":
-			# Casting it again leaves the form.
-			if _in_shroud():
-				me.remove_aura(int(spell.Id))
-			else:
-				_buff(spell, me)
-		"Mana Scorch":
-			_mana_burn(spell, target, extra_crit)
-		"Dread Wail":
-			_fear_around(spell)
-		"Cleanse Sickness":
-			_buff(spell, target)
-			_dispel(spell, target)
-		_:
-			if is_resurrection(spell):
-				var bot := target.body as Bot
-				if bot:
-					bot.resurrect(roundi(SpellDB.effect_value(spell, 0, _unit.profile.level, _unit.combatant)), int(spell.get("EffectMiscValue1", 0)))
-					Sfx.play_at("heal", _unit.global_position)
-			elif int(spell.Effect1) == SpellDB.EFFECT_DISPEL:
-				_dispel(spell, target)
-			elif int(spell.Effect1) == SpellDB.EFFECT_HEAL:
-				_direct_heal(spell, target, extra_crit)
-			elif int(spell.Effect1) == SpellDB.EFFECT_SCHOOL_DAMAGE:
-				# Sacred Flame's burn rides on its hit.
-				if _spell_damage(spell, target, 1.0, true, extra_crit) and SpellDB.has_effect(spell, SpellDB.EFFECT_APPLY_AURA):
-					_replace_own(spell, target, func(other: Dictionary) -> bool: return other.SpellName == spell.SpellName, false)
-			elif int(spell.Effect1) == SpellDB.EFFECT_APPLY_AURA:
-				if SpellDB.target_type(spell) == SpellDB.TARGET_ENEMY:
-					if _debuff(spell, target) and SpellDB.is_channeled(spell):
-						_start_channel(spell, target)
-				else:
-					# Divine Protection, Litany of Fortitude and other buffs.
-					_buff(spell, target)
 
 
 ## A buff replaces the same spell's other ranks from anyone (two Litanies
@@ -820,58 +698,6 @@ func _direct_heal(spell: Dictionary, target: Combatant, extra_crit := 0.0) -> vo
 	Sfx.play_at("heal", target.body.global_position)
 
 
-## Blessed Burst: damage to enemies around the caster and its rank's heal on
-## the group around them, neither drawing threat (as classic's Holy Nova).
-func _holy_nova(spell: Dictionary, extra_crit: float) -> void:
-	var me := _unit.combatant
-	var radius := SpellDB.effect_radius(spell, 0, _unit.combatant)
-	for node in get_tree().get_nodes_in_group("enemies"):
-		var enemy := node as Enemy
-		if enemy.combatant.is_alive() and _unit.global_position.distance_to(enemy.global_position) <= radius:
-			var before := enemy.combatant.health
-			_spell_damage(spell, enemy.combatant, 1.0, true, extra_crit)
-			if enemy.threat.has(me):
-				enemy.threat[me] = maxf(enemy.threat[me] - (before - enemy.combatant.health), 0.0)
-	var heal := SpellDB.get_spell(SpellDB.linked_spell(int(spell.Id)))
-	if heal.is_empty():
-		return
-	for unit in _group_near(radius):
-		var crit := CombatRules.roll_heal(me, extra_crit) == CombatRules.Outcome.CRIT
-		var amount := SpellDB.effect_value(heal, 0, _unit.profile.level, _unit.combatant) * (CombatRules.SPELL_CRIT_MULTIPLIER if crit else 1.0)
-		unit.combatant.heal(roundi(amount * (1.0 + me.aura_total(SpellDB.AURA_MOD_HEALING_DONE_PERCENT) / 100.0)), crit)
-	Sfx.play_at("heal", _unit.global_position)
-
-
-## Mana Scorch: burns the target's mana, and it takes half the burned amount
-## as damage (EffectMultipleValue, Spell::EffectPowerBurn).
-func _mana_burn(spell: Dictionary, target: Combatant, extra_crit: float) -> void:
-	var me := _unit.combatant
-	me.enter_combat()
-	if CombatRules.roll_spell(me, target) == CombatRules.Outcome.RESIST:
-		target.avoid("Resist", me)
-		return
-	var burned := minf(SpellDB.effect_value(spell, 0, _unit.profile.level, _unit.combatant), target.mana)
-	target.mana -= burned
-	var crit := CombatRules.roll_heal(me, extra_crit) == CombatRules.Outcome.CRIT
-	var damage := burned * float(spell.get("EffectMultipleValue1", 0.5)) * (CombatRules.SPELL_CRIT_MULTIPLIER if crit else 1.0)
-	Sfx.play_at("bolt_hit", target.body.global_position)
-	target.take_damage(roundi(damage), me, crit, int(spell.get("School", 0)))
-
-
-## Dread Wail: up to five enemies around the caster flee for its duration.
-func _fear_around(spell: Dictionary) -> void:
-	var radius := SpellDB.effect_radius(spell, 0, _unit.combatant)
-	var near: Array[Enemy] = []
-	for node in get_tree().get_nodes_in_group("enemies"):
-		var enemy := node as Enemy
-		if enemy.combatant.is_alive() and _unit.global_position.distance_to(enemy.global_position) <= radius:
-			near.append(enemy)
-	near.sort_custom(func(a: Enemy, b: Enemy) -> bool:
-		return _unit.global_position.distance_to(a.global_position) < _unit.global_position.distance_to(b.global_position))
-	for enemy in near.slice(0, MAX_FEAR_TARGETS):
-		_debuff(spell, enemy.combatant)
-
-
 ## Puts an aura on the target, replacing any of the same kind from this caster.
 func _replace_own(spell: Dictionary, target: Combatant, same_kind: Callable, sound := true) -> void:
 	var me := _unit.combatant
@@ -881,43 +707,6 @@ func _replace_own(spell: Dictionary, target: Combatant, same_kind: Callable, sou
 	target.add_aura(spell, me)
 	if sound:
 		Sfx.play_at("buff", _unit.global_position)
-
-
-## The active seal that has a judgement, or {}. (The first rank of Oath of
-## Valor that Paladins start with has none, as in classic.)
-func _judgeable_seal() -> Dictionary:
-	return _unit.combatant.find_aura(func(spell: Dictionary) -> bool: return SpellDB.seal_judgement(spell) != 0)
-
-
-## Unleashes the active seal's judgement on the target. Unlike classic, the
-## seal stays up afterwards, and Verdict can't be cast without one.
-## Judgements ignore the hit roll (TRIGGERED_IGNORE_HIT_CALCULATION).
-func _judgement(target: Combatant, verdict: Dictionary) -> void:
-	var me := _unit.combatant
-	var seal := _judgeable_seal()
-	if seal.is_empty():
-		return
-	var judgement := SpellDB.get_spell(SpellDB.seal_judgement(seal.spell))
-	if judgement.is_empty():
-		return
-	Sfx.play_at("bolt_hit", _unit.global_position)
-	if int(judgement.Effect1) == SpellDB.EFFECT_DUMMY:
-		# Verdict of Dominion: Holy damage, doubled on a stunned target
-		# (Judgement of Command's dummy effect in CMaNGOS).
-		var strike := SpellDB.get_spell(int(judgement.EffectBasePoints1) + 1)
-		_spell_damage(strike, target, 2.0 if target.is_stunned() else 1.0, false)
-	elif int(judgement.Effect1) == SpellDB.EFFECT_SCHOOL_DAMAGE:
-		# Judgement of Righteousness.
-		var amount := SpellDB.effect_value(judgement, 0, _unit.profile.level, _unit.combatant)
-		amount += _spell_power() * SpellDB.direct_coefficient(int(judgement.Id))
-		var crit := CombatRules.roll_heal(me) == CombatRules.Outcome.CRIT
-		_holy_damage(target, roundi(amount * (CombatRules.SPELL_CRIT_MULTIPLIER if crit else 1.0)), crit)
-	else:
-		# Judgement of the Crusader and other judgement debuffs: one per Paladin.
-		_replace_own(judgement, target, func(spell: Dictionary) -> bool: return str(spell.SpellName).begins_with("Verdict of"))
-	# Verdict landing is a harmful spell done, for talents that proc on it
-	# (CMaNGOS: the Judgement spell's hit).
-	me.proc_event.emit(Combatant.PROC_NEGATIVE_SPELL, Combatant.PROC_EX_NORMAL, target, verdict, 0)
 
 
 ## Any class's melee spell with weapon damage effects (a design's
@@ -955,22 +744,10 @@ func _weapon_strike(spell: Dictionary, target: Combatant) -> bool:
 	return true
 
 
-## A magic stun: resisted on a failed spell hit roll.
-func _hammer_of_justice(spell: Dictionary, target: Combatant) -> void:
-	var me := _unit.combatant
-	me.enter_combat()
-	if CombatRules.roll_spell(me, target) == CombatRules.Outcome.RESIST:
-		target.avoid("Resist", me)
-		return
-	target.add_aura(spell, me)
-	target.stun(SpellDB.duration(spell, _unit.combatant))
-
-
 func _holy_damage(target: Combatant, amount: int, crit: bool, school := SpellDB.School.HOLY) -> void:
 	target.take_damage(amount, _unit.combatant, crit, school)
 
 
-## Holy Light's script effect heals through spell 19968 (SpellEffects.cpp).
 ## Learns spells from a trainer. A new spell with the same name and rank text
 ## as a known one replaces it (Judgement teaches a second Rank 1 Seal of
 ## Righteousness that can be judged). Other new ranks sit alongside the old
@@ -1049,7 +826,7 @@ func _use_quest_item(ref: Dictionary, item: Dictionary, spell: Dictionary) -> St
 	_quest_spell = int(spell.Id)
 	_quest_target = QuestSpells.find_target(_unit, spell)
 	_item_ref = ref if int(item.spellcharges_1) < 0 else {}
-	# Channelled ones (the taming rods) take their channel's time.
+	# Channelled ones take their channel's time.
 	var time := SpellDB.cast_time(spell)
 	if time <= 0.0 and SpellDB.is_channeled(spell):
 		time = SpellDB.duration(spell)
@@ -1059,7 +836,7 @@ func _use_quest_item(ref: Dictionary, item: Dictionary, spell: Dictionary) -> St
 			_item_ref = {}
 			_quest_spell = 0
 		elif _quest_target is Enemy:
-			# The beast turns on whoever is taming it.
+			# A creature turns on whoever uses it on it.
 			(_quest_target as Enemy).provoke(_unit.combatant)
 		return err
 	_finish(spell, _unit.combatant)
@@ -1093,7 +870,7 @@ func _cast_item_spell(spell: Dictionary, target: Combatant = null, time := -1.0)
 
 
 ## Starts the cooldown every known spell of a spell's category shares (the
-## Ranger's traps), as Player::AddSpellAndCategoryCooldowns.
+## traps), as Player::AddSpellAndCategoryCooldowns.
 func start_category_cooldown(spell: Dictionary) -> void:
 	var category := int(spell.get("Category", 0))
 	var time := SpellDB.cooldown(spell, _unit.combatant)
@@ -1104,23 +881,19 @@ func start_category_cooldown(spell: Dictionary) -> void:
 			_cooldowns[id] = time
 
 
-## The Ranger's: their pet's record, and opening Beast Training.
-func magus() -> MagusAbilities:
-	return _magus
+## The ranged and pet building blocks: the pet's record, Beast Training.
+func ranged() -> RangedAbilities:
+	return _ranged
 
 
-func ranger() -> RangerAbilities:
-	return _ranger
-
-
-## The Ranger's tracked creature type (Track Beasts...), or 0: the minimap shows them.
+## The tracked creature type (Track Beasts...), or 0: the minimap shows them.
 func tracked_type() -> int:
-	return _ranger.tracked_type()
+	return _ranged.tracked_type()
 
 
 ## The resources Find Herbs (2) and Find Minerals (3) show on the minimap.
 func tracked_resources() -> Array[int]:
-	return _ranger.tracked_resources()
+	return _ranged.tracked_resources()
 
 
 ## A cast that isn't a spell's effects: gathering a herb or ore, smelting.
@@ -1245,23 +1018,12 @@ static func learn(ids: Array) -> Array[String]:
 				and Professions.profession_of_spell(id).is_empty() and not SpellDB.is_hidden(spell):
 			GameState.action_bar[empty] = id
 		learned.append(SpellDB.full_name(spell))
-		# Plate Mail teaches wearing plate, Two-Handed Swords wielding them.
-		for proficiency in SpellDB.proficiencies_of(spell) + ([PROFICIENCY_SPELLS[spell.SpellName]] if PROFICIENCY_SPELLS.has(spell.SpellName) else []):
+		# Mail teaches wearing mail, Two-Handed Swords wielding them.
+		for proficiency in SpellDB.proficiencies_of(spell):
 			if not proficiency in GameState.proficiencies:
 				GameState.proficiencies.append(proficiency)
 	GameState.spells_changed.emit()
 	return learned
-
-
-## Mending Radiance and Quick Radiance. Boon of Radiance on the target adds
-## its bonus: the first amount to Mending Radiance, the second to Quick.
-func _holy_light(spell: Dictionary, target: Combatant) -> void:
-	var amount := SpellDB.effect_value(spell, 0, _unit.profile.level, _unit.combatant)
-	amount += _spell_power() * SpellDB.direct_coefficient(SpellDB.HOLY_LIGHT_HEAL)
-	var boon := target.find_aura(func(other: Dictionary) -> bool: return str(other.SpellName).ends_with("Boon of Radiance"))
-	if not boon.is_empty():
-		amount += boon.amounts[0 if spell.SpellName == "Mending Radiance" else 1]
-	target.heal_with_spell(amount, _unit.combatant, _talent_crit(spell), spell)
 
 
 ## Damage of the spell's school from its first effect: a spell hit roll
@@ -1284,7 +1046,6 @@ func _spell_damage(spell: Dictionary, target: Combatant, multiplier := 1.0, can_
 	var amount := SpellDB.effect_value(spell, index, _unit.profile.level, _unit.combatant) + _spell_power() * SpellDB.direct_coefficient(int(spell.Id))
 	# Damage talents for the spell (Scorching Light, Deepening Gloom).
 	amount = SpellMods.apply(me, spell, SpellMods.DAMAGE, amount)
-	extra_crit += _magus.extra_crit(spell, target)
 	var crit := not SpellDB.has_attribute_ex2(spell, SpellDB.ATTR_EX2_CANT_CRIT) and CombatRules.roll_heal(me, extra_crit + _talent_crit(spell)) == CombatRules.Outcome.CRIT
 	Sfx.play_at("bolt_hit", _unit.global_position)
 	var dealt := roundi(amount * multiplier * (CombatRules.SPELL_CRIT_MULTIPLIER if crit else 1.0))
@@ -1293,34 +1054,6 @@ func _spell_damage(spell: Dictionary, target: Combatant, multiplier := 1.0, can_
 	me.proc_event.emit(Combatant.PROC_NEGATIVE_SPELL, ex, target, spell, dealt)
 	target.proc_event.emit(Combatant.PROC_TAKEN_NEGATIVE_SPELL, ex, me, spell, dealt)
 	return true
-
-
-## Radiant Jolt: its rank's damage spell on an enemy, or its heal on a friend.
-func _holy_shock(spell: Dictionary, target: Combatant) -> void:
-	var pair := SpellDB.holy_shock_spells(int(spell.Id))
-	if pair.size() < 2:
-		return
-	if target.is_player:
-		var heal := SpellDB.get_spell(int(pair[1]))
-		target.heal_with_spell(SpellDB.effect_value(heal, 0, _unit.profile.level, _unit.combatant), _unit.combatant)
-	else:
-		_spell_damage(SpellDB.get_spell(int(pair[0])), target)
-
-
-## Radiant Fury: Holy damage to every undead and demon within its radius.
-func _holy_wrath(spell: Dictionary) -> void:
-	var radius := SpellDB.effect_radius(spell, 0, _unit.combatant)
-	for node in get_tree().get_nodes_in_group("enemies"):
-		var enemy := node as Enemy
-		var kind := _creature_type(enemy.combatant)
-		if enemy.combatant.is_alive() and kind in [SpellDB.CREATURE_UNDEAD, SpellDB.CREATURE_DEMON] \
-				and _unit.global_position.distance_to(enemy.global_position) <= radius:
-			_spell_damage(spell, enemy.combatant)
-
-
-## Rebuke the Dead: the undead flee in fear for the duration.
-func _turn_undead(spell: Dictionary, target: Combatant) -> void:
-	_debuff(spell, target)
 
 
 ## Cleansing: removes one harmful effect of each dispel type the spell names
@@ -1337,46 +1070,6 @@ func _dispel(spell: Dictionary, target: Combatant) -> void:
 	if not target.is_player and target.body is Enemy:
 		(target.body as Enemy).provoke(_unit.combatant)
 	Sfx.play_at("heal", _unit.global_position)
-
-
-## Only one seal at a time.
-func _apply_seal(spell: Dictionary) -> void:
-	var me := _unit.combatant
-	for aura in me.auras.duplicate():
-		if SpellDB.is_seal(aura.spell):
-			me.remove_aura(int(aura.spell.Id))
-	me.add_aura(spell, me)
-	Sfx.play_at("buff", _unit.global_position)
-
-
-## Seal of Righteousness adds Holy damage to each white melee hit. The proc
-## always hits and can't crit (its spell has ALWAYS_HIT and CANT_CRIT).
-## Formula from Unit::HandleDummyAuraProc in CMaNGOS classic.
-func _on_auto_attack_landed(target: Combatant) -> void:
-	var seal := _unit.combatant.find_aura(func(spell: Dictionary) -> bool:
-		return SpellDB.seal_of_righteousness_proc(int(spell.Id)) != 0
-	)
-	if seal.is_empty() or not target.is_alive():
-		return
-	_holy_damage(target, seal_of_righteousness_damage(seal.spell), false)
-
-
-## Holy damage per hit for the equipped weapon.
-func seal_of_righteousness_damage(seal: Dictionary) -> int:
-	var amount := SpellDB.effect_value(seal, 0, _unit.profile.level, _unit.combatant)
-	var weapon: Dictionary = _unit.profile.equipment.get(Inventory.Slot.MAIN_HAND, {})
-	var item := {} if weapon.is_empty() else ItemDB.get_item(weapon.id)
-	var speed := 2.0 if item.is_empty() else int(item.delay) / 1000.0
-	var base: float
-	if not item.is_empty() and int(item.InventoryType) == Inventory.INVTYPE_TWO_HAND:
-		base = 1.20 * amount * 1.2 * 1.03 * speed / 100.0 + 1.0
-	else:
-		base = 0.85 * ceilf(amount * 1.2 * 1.03 * speed / 100.0) - 1.0
-	var unarmed := Inventory.UNARMED_WEAPON
-	var weapon_average: float = (unarmed.min + unarmed.max) / 2.0
-	if not item.is_empty():
-		weapon_average = (float(item.dmg_min1) + float(item.dmg_max1)) / 2.0
-	return int(base + 0.03 * weapon_average) + 1
 
 
 ## Bonus spell damage and healing from gear. Nothing grants it yet.

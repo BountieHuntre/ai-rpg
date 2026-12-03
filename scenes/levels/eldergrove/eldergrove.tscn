@@ -112,28 +112,6 @@ appearance = {
 }
 race = "wood_elf"
 
-[node name="KyrelWindedge" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-2066, 6, -4379)
-rotation = Vector3(0, 1.57080, 0)
-npc_name = "Kyrel Windedge"
-subname = "Man-at-Arms Trainer"
-trainer = "warrior"
-appearance = {
-"body": 0
-}
-race = "wood_elf"
-
-[node name="LaurelMorningsong" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-2094, 6, -4385)
-rotation = Vector3(0, -1.57080, 0)
-npc_name = "Laurel Morningsong"
-subname = "Cleric Trainer"
-trainer = "priest"
-appearance = {
-"body": 1
-}
-race = "wood_elf"
-
 [node name="SaelisDawnblade" parent="." instance=ExtResource("2_npc")]
 position = Vector3(-2070, 6, -4360)
 rotation = Vector3(0, 1.57080, 0)
@@ -225,39 +203,6 @@ beast = "tiger"
 beast_color = Color(0.3, 0.3, 0.38, 1)
 beast_size = 0.55
 escort = 938
-race = "wood_elf"
-
-[node name="DarianThornshot" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-2064, 6, -4352)
-rotation = Vector3(0, 1.57080, 0)
-npc_name = "Darian Thornshot"
-subname = "Ranger Trainer"
-trainer = "hunter"
-appearance = {
-"body": 0
-}
-race = "wood_elf"
-
-[node name="LyssaFawnheart" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-2058, 6, -4346)
-rotation = Vector3(0, 1.57080, 0)
-npc_name = "Lyssa Fawnheart"
-subname = "Pet Trainer"
-trainer = "pet"
-appearance = {
-"body": 1
-}
-race = "wood_elf"
-
-[node name="SerenStarglade" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-2072, 6, -4344)
-rotation = Vector3(0, 1.57080, 0)
-npc_name = "Seren Starglade"
-subname = "Stable Master"
-stable = true
-appearance = {
-"body": 0
-}
 race = "wood_elf"
 
 [node name="MiningTrainer" parent="." instance=ExtResource("2_npc")]

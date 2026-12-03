@@ -162,7 +162,7 @@ func refresh() -> void:
 	c.melee_crit = agility / _agility_rate(char_class, level, true) + c.aura_total(SpellDB.AURA_MOD_CRIT_PERCENT) - ranged_only_crit
 	c.ranged_crit = c.melee_crit + ranged_only_crit
 	# Moon's Grace adds dodge.
-	c.dodge = BASE_DODGE.get(ClassicData.rules_class(char_class), 0.0) + agility / _agility_rate(char_class, level, false) + c.aura_total(SpellDB.AURA_MOD_DODGE_PERCENT)
+	c.dodge = BASE_DODGE + agility / _agility_rate(char_class, level, false) + c.aura_total(SpellDB.AURA_MOD_DODGE_PERCENT)
 	# Parry has to be trained, and players need a melee weapon to parry.
 	var armed: bool = gear.weapon != Inventory.UNARMED_WEAPON
 	# Deflection adds to it (SPELL_AURA_MOD_PARRY_PERCENT).
@@ -257,114 +257,48 @@ static func mana_from_intellect(intellect: int) -> int:
 	return low + (intellect - low) * 15
 
 
-static func ranged_attack_power(c: ClassicData.CharClass, level: int, agility: int) -> int:
-	c = ClassicData.rules_class(c) as ClassicData.CharClass
-	match c:
-		ClassicData.CharClass.WARRIOR, ClassicData.CharClass.ROGUE, ClassicData.CharClass.SPELLSWORD:
-			return level + agility - 10
-		ClassicData.CharClass.HUNTER:
-			return level * 2 + agility * 2 - 10
-		_:
-			return agility - 10
+## The class formulas below are the Spellsword's, the only class (and every
+## mod class follows it): classic's Man-at-Arms' attack power and the
+## Templar's dodge, crit, regen and spell crit (CMaNGOS Player::UpdateAttackPowerAndDamage,
+## GetDodgeFromAgility, OCTRegenMPPerSpirit, OCTRegenHPPerSpirit). A new class
+## of the game's own gets its own arm in each.
+static func ranged_attack_power(_c: ClassicData.CharClass, level: int, agility: int) -> int:
+	return level + agility - 10
 
 
-static func melee_attack_power(c: ClassicData.CharClass, level: int, strength: int, agility: int) -> int:
-	c = ClassicData.rules_class(c) as ClassicData.CharClass
-	match c:
-		ClassicData.CharClass.WARRIOR, ClassicData.CharClass.PALADIN, ClassicData.CharClass.SPELLSWORD:
-			return level * 3 + strength * 2 - 20
-		ClassicData.CharClass.ROGUE, ClassicData.CharClass.HUNTER:
-			return level * 2 + strength + agility - 20
-		ClassicData.CharClass.SHAMAN:
-			return level * 2 + strength * 2 - 20
-		ClassicData.CharClass.DRUID:
-			return strength * 2 - 20
-		_:
-			return strength - 10
+static func melee_attack_power(_c: ClassicData.CharClass, level: int, strength: int, _agility: int) -> int:
+	return level * 3 + strength * 2 - 20
 
 
-const BASE_DODGE := {
-	ClassicData.CharClass.PALADIN: 0.75, ClassicData.CharClass.HUNTER: 0.64,
-	ClassicData.CharClass.PRIEST: 3.0, ClassicData.CharClass.SHAMAN: 1.75,
-	ClassicData.CharClass.MAGE: 3.25, ClassicData.CharClass.WARLOCK: 2.0,
-	ClassicData.CharClass.DRUID: 0.75, ClassicData.CharClass.SPELLSWORD: 0.75,
-}
+## Dodge chance in % before Agility.
+static var BASE_DODGE := 0.75
 
-## Agility per 1% crit (or dodge), from level 1 and level 60 values with
-## linear interpolation between them.
-const AGILITY_RATES := {
-	ClassicData.CharClass.PALADIN: [4.6, 20.0, 4.6, 20.0],
-	ClassicData.CharClass.SHAMAN: [4.6, 20.0, 4.6, 20.0],
-	ClassicData.CharClass.DRUID: [4.6, 20.0, 4.6, 20.0],
-	ClassicData.CharClass.MAGE: [12.9, 20.0, 12.9, 20.0],
-	ClassicData.CharClass.ROGUE: [2.2, 29.0, 1.1, 14.5],
-	ClassicData.CharClass.HUNTER: [3.5, 53.0, 1.8, 26.5],
-	ClassicData.CharClass.PRIEST: [11.0, 20.0, 11.0, 20.0],
-	ClassicData.CharClass.WARLOCK: [8.4, 20.0, 8.4, 20.0],
-	ClassicData.CharClass.WARRIOR: [3.9, 20.0, 3.9, 20.0],
-	ClassicData.CharClass.SPELLSWORD: [4.6, 20.0, 4.6, 20.0],
-}
+## Agility per 1% crit and dodge at level 1 and level 60 (crit, crit, dodge,
+## dodge), with linear interpolation between them.
+static var AGILITY_RATES := [4.6, 20.0, 4.6, 20.0]
 
 
-static func _agility_rate(c: ClassicData.CharClass, level: int, crit: bool) -> float:
-	c = ClassicData.rules_class(c) as ClassicData.CharClass
-	var rates: Array = AGILITY_RATES.get(c, [4.6, 20.0, 4.6, 20.0])
+static func _agility_rate(_c: ClassicData.CharClass, level: int, crit: bool) -> float:
+	var rates: Array = AGILITY_RATES
 	var at_1: float = rates[0] if crit else rates[2]
 	var at_60: float = rates[1] if crit else rates[3]
 	return at_1 * (60.0 - level) / 59.0 + at_60 * (level - 1.0) / 59.0
 
 
 ## Base spell crit plus Intellect / (rate0 + rate1 * level).
-const SPELL_CRIT_DATA := {
-	ClassicData.CharClass.PALADIN: [3.70, 14.77, 0.65],
-	ClassicData.CharClass.PRIEST: [2.97, 10.03, 0.82],
-	ClassicData.CharClass.SHAMAN: [3.54, 11.51, 0.80],
-	ClassicData.CharClass.MAGE: [3.70, 14.77, 0.65],
-	ClassicData.CharClass.WARLOCK: [3.18, 11.30, 0.82],
-	ClassicData.CharClass.DRUID: [3.33, 12.41, 0.79],
-	ClassicData.CharClass.SPELLSWORD: [3.70, 14.77, 0.65],
-}
+static var SPELL_CRIT_DATA := [3.70, 14.77, 0.65]
 
 
-static func spell_crit_from_intellect(c: ClassicData.CharClass, level: int, intellect: int) -> float:
-	c = ClassicData.rules_class(c) as ClassicData.CharClass
-	var data: Array = SPELL_CRIT_DATA.get(c, [0.0, 0.0, 10.0])
+static func spell_crit_from_intellect(_c: ClassicData.CharClass, level: int, intellect: int) -> float:
+	var data: Array = SPELL_CRIT_DATA
 	return data[0] + intellect / (data[1] + data[2] * level)
 
 
 ## Mana per 2-second tick from Spirit, outside the five-second rule.
-static func mana_regen_per_tick(c: ClassicData.CharClass, spirit: int) -> float:
-	c = ClassicData.rules_class(c) as ClassicData.CharClass
-	match c:
-		ClassicData.CharClass.MAGE, ClassicData.CharClass.PRIEST:
-			return spirit / 4.0 + 12.5
-		ClassicData.CharClass.SHAMAN:
-			return spirit / 5.0 + 17.0
-		ClassicData.CharClass.PALADIN, ClassicData.CharClass.HUNTER, ClassicData.CharClass.WARLOCK, ClassicData.CharClass.DRUID, ClassicData.CharClass.SPELLSWORD:
-			return spirit / 5.0 + 15.0
-		_:
-			return 0.0
+static func mana_regen_per_tick(_c: ClassicData.CharClass, spirit: int) -> float:
+	return spirit / 5.0 + 15.0
 
 
 ## Health per 2-second tick from Spirit, out of combat only.
-static func health_regen_per_tick(c: ClassicData.CharClass, spirit: int) -> float:
-	c = ClassicData.rules_class(c) as ClassicData.CharClass
-	var value := 0.0
-	match c:
-		ClassicData.CharClass.DRUID, ClassicData.CharClass.MAGE:
-			value = spirit * 0.11 + 1.0
-		ClassicData.CharClass.HUNTER:
-			value = spirit * 0.43 - 5.5
-		ClassicData.CharClass.PALADIN, ClassicData.CharClass.SPELLSWORD:
-			value = spirit * 0.25
-		ClassicData.CharClass.PRIEST:
-			value = spirit * 0.15 + 1.4
-		ClassicData.CharClass.ROGUE:
-			value = spirit * 0.84 - 13.0
-		ClassicData.CharClass.SHAMAN:
-			value = spirit * 0.28 - 3.6
-		ClassicData.CharClass.WARLOCK:
-			value = spirit * 0.12 + 1.5
-		ClassicData.CharClass.WARRIOR:
-			value = spirit * 1.26 - 22.6
-	return maxf(value, 0.0)
+static func health_regen_per_tick(_c: ClassicData.CharClass, spirit: int) -> float:
+	return maxf(spirit * 0.25, 0.0)

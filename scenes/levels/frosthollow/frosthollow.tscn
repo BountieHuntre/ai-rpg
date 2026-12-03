@@ -56,39 +56,6 @@ appearance = {
 }
 race = "dwarf"
 
-[node name="ThrainHammerfall" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-899, 6.1, -1030)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Thrain Hammerfall"
-subname = "Man-at-Arms Trainer"
-trainer = "warrior"
-appearance = {
-"body": 0
-}
-race = "dwarf"
-
-[node name="BrotherBromm" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-894, 6.1, -1030)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Brother Bromm Stonevow"
-subname = "Templar Trainer"
-trainer = "paladin"
-appearance = {
-"body": 0
-}
-race = "dwarf"
-
-[node name="BranokKettleby" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-886, 6.1, -1030)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Branok Kettleby"
-subname = "Cleric Trainer"
-trainer = "priest"
-appearance = {
-"body": 0
-}
-race = "dwarf"
-
 [node name="FizzwinGlimmerspark" parent="." instance=ExtResource("2_npc")]
 position = Vector3(-881, 6.1, -1030)
 rotation = Vector3(0, 3.14159, 0)
@@ -183,24 +150,3 @@ appearance = {
 }
 race = "dwarf"
 
-[node name="GrimmLongshot" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-902.5, 6.1, -1026)
-rotation = Vector3(0, -1.5708, 0)
-npc_name = "Grimm Longshot"
-subname = "Ranger Trainer"
-trainer = "hunter"
-appearance = {
-"body": 0
-}
-race = "dwarf"
-
-[node name="NibbinSparkwhistle" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-882.60, 6.1, -1030.00)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Nibbin Sparkwhistle"
-subname = "Magus Trainer"
-trainer = "mage"
-appearance = {
-"body": 0
-}
-race = "gnome"

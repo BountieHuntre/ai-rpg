@@ -3,7 +3,7 @@ extends Node
 ## The Spellsword's abilities, for the SpellCaster (the game's own class, not
 ## classic's; its data is data/classes/spellsword.json, built from its design
 ## by tools/class_designs/build_class_data.py). Child of the SpellCaster, as
-## WarriorAbilities is:
+## MeleeAbilities is:
 ##   Forms: Bladesong (20) and Wardweave (21), shapeshift auras with their
 ##   passives (SpellDB.linked_spell); Wardweave's armor from Intellect is
 ##   read in CharacterStats.
@@ -234,7 +234,7 @@ func cast(spell: Dictionary, target: Combatant) -> bool:
 		"Phase Step":
 			_phase_step(spell, target)
 		"Severing Sigil":
-			if caster._warrior._melee_roll(target):
+			if caster._melee._melee_roll(target):
 				target.interrupt_cast(SpellDB.duration(spell, me))
 				var silence := _talent("Silencing Sigil")
 				if silence > 0.0:
@@ -277,7 +277,7 @@ func cast(spell: Dictionary, target: Combatant) -> bool:
 				enemy.add_aura(spell, me)
 				(enemy.body as Enemy).taunt(me)
 		"Spell Shatter":
-			if caster._warrior._melee_roll(target):
+			if caster._melee._melee_roll(target):
 				caster._dispel(spell, target)
 			_provoke(target)
 		"Glyph Storm":
@@ -691,7 +691,7 @@ func _provoke(target: Combatant) -> void:
 
 
 func _enemies_near(point: Vector3, radius: float, count: int, except: Combatant = null) -> Array[Combatant]:
-	return caster._warrior._enemies_near(point, radius, count, except)
+	return caster._melee._enemies_near(point, radius, count, except)
 
 
 ## Enemies in a cone in front of the caster, nearest first.

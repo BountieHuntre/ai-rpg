@@ -5,7 +5,7 @@ extends PlayerUnit
 ## does them and turns them in (BotQuests), hunts creatures near its level,
 ## sits down to eat and drink when low, and gets back up after dying. In the
 ## player's party it follows, fights what the group fights (by the Playerbots
-## options), and Templars heal, buff and raise the party. BotManager makes
+## options), and keeps its buffs on the party. BotManager makes
 ## bots from saved profiles.
 
 enum Command { FOLLOW, STAY }
@@ -58,70 +58,25 @@ static var SIDESTEP_TIME := 0.8
 ## Yards from a quest giver to talk to them, and seconds spent talking.
 static var NPC_REACH := 3.0
 static var TALK_TIME := 1.5
-## Templars renew their Boons with this many seconds left.
-static var BOON_REFRESH := 30.0
-## Spellcasters get Boon of Clarity (mana), everyone else Boon of Strength.
-const CASTER_CLASSES := [ClassicData.CharClass.PRIEST, ClassicData.CharClass.MAGE, ClassicData.CharClass.WARLOCK]
-## Buff categories per class for the party window, and the spells in each.
+## Buffs are renewed with this many seconds left (or a quarter of their time).
+static var BUFF_REFRESH := 30.0
+## Buff categories per class for the party bar, and the spells in each.
 ## Auto leaves the choice to the bot (as below); a spell keeps that one up;
 ## None keeps none.
 const BUFF_CATEGORIES := {
-	ClassicData.CharClass.PALADIN: ["Presence", "Oath", "Boon"],
-	ClassicData.CharClass.PRIEST: ["Fortitude", "Spirit", "Warding", "Self"],
-	ClassicData.CharClass.WARRIOR: ["Stance", "Shout"],
 	ClassicData.CharClass.SPELLSWORD: ["Edge", "Form"],
-	ClassicData.CharClass.HUNTER: ["Spirits"],
-	ClassicData.CharClass.MAGE: ["Armor", "Intellect"],
 }
 const CATEGORY_SPELLS := {
-	"Presence": ["Bulwark Presence", "Thorned Presence", "Focused Presence", "Hallowed Presence",
-		"Gloomward Presence", "Frostward Presence", "Emberward Presence"],
-	"Oath": ["Oath of Dominion", "Oath of Valor", "Oath of the Vanguard", "Oath of Insight", "Oath of Mending", "Oath of Binding"],
-	"Boon": ["Boon of Strength", "Boon of Clarity", "Boon of Sovereigns", "Boon of Quietude", "Boon of Radiance", "Boon of Refuge",
-		"Greater Boon of Strength", "Greater Boon of Clarity", "Greater Boon of Sovereigns", "Greater Boon of Quietude",
-		"Greater Boon of Radiance", "Greater Boon of Refuge"],
-	"Fortitude": ["Litany of Fortitude"],
-	"Spirit": ["Uplifted Spirit"],
-	"Warding": ["Shadow Warding"],
-	"Self": ["Inner Flame", "Umbral Guard", "Withering Touch"],
-	"Stance": ["Vanguard Stance", "Bastion Stance", "Fury Stance"],
-	"Shout": ["Rallying Cry"],
 	"Edge": ["Flame Edge", "Frost Edge", "Storm Edge", "Warding Edge"],
 	"Form": ["Bladesong Form", "Wardweave Form"],
-	"Spirits": ["Hawk Spirit", "Monkey Spirit", "Cheetah Spirit", "Pack Spirit", "Beast Spirit", "Wild Spirit"],
-	"Armor": ["Hoarfrost Shroud", "Rime Shroud", "Magus Armor"],
-	"Intellect": ["Arcane Wisdom"],
 }
-## The Ranger's pet spells, from the taming quests, which bots skip: they
-## know them from level 10 (unlike classic).
-const RANGER_PET_SPELLS := [1515, 883, 2641, 982, 5149]
-static var RANGER_PET_LEVEL := 10
-## A Ranger bot shoots from this far; nearer than the dead zone it fights in
-## melee.
-static var RANGER_RANGE := 25.0
-## How far a Ranger bot looks for a beast to tame, and how often.
+## A bot that shoots stands this far from its enemy.
+static var SHOOT_RANGE := 25.0
+## How far a bot with Tame Beast and no pet looks for a beast, and how often.
 static var TAME_SEARCH := 100.0
 static var TAME_EVERY := 5.0
-## Presences a Templar bot keeps up, best first.
-const PRESENCES := ["Bulwark Presence", "Thorned Presence", "Focused Presence"]
-## Oaths a Templar bot fights with, best first.
-const OATHS := ["Oath of Dominion", "Oath of Valor"]
-## A Magus bot's main spell by its main talent tree (Arcana, Pyromancy,
-## Rime), and what it falls back on.
-const MAGUS_NUKES := [["Arcane Darts", "Rime Bolt"], ["Flame Bolt", "Rime Bolt"], ["Rime Bolt", "Flame Bolt"]]
-## A Magus bot freezes and backs off from a creature this close, walking away
-## for this long before it turns to cast.
-static var MAGUS_TOO_CLOSE := 6.0
-static var MAGUS_BACK_OFF_TIME := 2.5
-## How far from its enemy a Cleric bot with mana stands to cast.
+## A bot with a wand stands this far back to shoot it.
 static var CASTER_RANGE := 25.0
-## A Cleric bot fights from range while it has this share of its mana.
-static var CASTER_MANA := 0.15
-## Buffs a Cleric bot keeps on its group, and the ones on itself.
-const CLERIC_GROUP_BUFFS := ["Litany of Fortitude", "Uplifted Spirit"]
-const CLERIC_SELF_BUFFS := ["Inner Flame", "Umbral Guard", "Withering Touch"]
-## Cleric heals, biggest last: the bot casts the first it can.
-const CLERIC_HEALS := ["Greater Mending", "Mending", "Lesser Mending"]
 
 ## Set by BotManager: where bots on their own go hunting.
 ## Far from the player, the BotManager ticks the bot itself, a slice of the
@@ -166,8 +121,6 @@ var manager: BotManager
 ## last death, { "title", "time" } of the last quest it handed in, and the
 ## creature entry it last killed.
 var last_death := {}
-## A Magus walking away from what it froze: until when (_back_off_from).
-var _backing_off_until := 0.0
 var last_quest_done := {}
 var last_kill := 0
 ## Kills of its own so far (BotProfessions looks for a corpse to skin after each).
@@ -196,9 +149,6 @@ const BEHAVIORS := ["Assist", "Defend", "Passive"]
 ## "" for its class's usual one (current_role). Its talents follow it.
 var role := ""
 const CLASS_ROLES := {
-	ClassicData.CharClass.WARRIOR: ["Tank", "Damage"],
-	ClassicData.CharClass.PALADIN: ["Tank", "Healer", "Damage"],
-	ClassicData.CharClass.PRIEST: ["Healer", "Damage"],
 	ClassicData.CharClass.SPELLSWORD: ["Tank", "Damage"],
 }
 ## Below this share of health, a bot that isn't the healer still heals.
@@ -260,10 +210,10 @@ var _chest: GameObject
 var _far := false
 ## When the BotManager last ticked it while far (BotManager.far_schedule).
 var far_clock := 0.0
-## A Ranger's pet record while it isn't out (RangerAbilities keeps it here;
+## Its pet's record while it isn't out (RangedAbilities keeps it here;
 ## out, the pet holds it), saved in its roster entry.
 var pet_record: Dictionary = {}
-## A beast a Ranger bot is going to tame, and when it next looks for one.
+## A beast it is going to tame, and when it next looks for one.
 var _tame_target: Enemy
 var _tame_search_left := 0.0
 
@@ -327,10 +277,6 @@ func learn_spells() -> void:
 		for id in entry.spells:
 			if not int(id) in known:
 				known.append(int(id))
-	if profile.char_class == ClassicData.CharClass.HUNTER and up_to >= RANGER_PET_LEVEL:
-		for id: int in RANGER_PET_SPELLS:
-			if not id in known:
-				known.append(id)
 	profile.known_spells = known
 	# Weapon skills its class may learn, as from the Weapon Master.
 	for entry: Dictionary in SpellDB.trainer_list(SpellDB.WEAPON_TRAINER, profile.race, profile.char_class):
@@ -398,7 +344,7 @@ func restore_state(state: Dictionary) -> void:
 	if saved_pet is Dictionary and not (saved_pet as Dictionary).is_empty():
 		pet_record = saved_pet
 		if combatant.is_alive():
-			spells.ranger()._summon_saved()
+			spells.ranged()._summon_saved()
 
 
 ## On its own it trains as it goes; in a party it waits for the player to
@@ -424,7 +370,7 @@ func joined_party(fresh := true) -> void:
 	combatant.attack_target = null
 	_has_destination = false
 	progression.level_cap = ClassicData.MAX_LEVEL
-	# Its usual role may differ in a party (a Man-at-Arms with a shield tanks):
+	# Its usual role may differ in a party (a Spellsword with a shield tanks):
 	# talents to match.
 	learn_spells()
 	stats.refresh()
@@ -531,7 +477,7 @@ func _think() -> void:
 	if not _explore.is_empty():
 		_check_explored()
 	_enemy = _choose_enemy()
-	# A Ranger without a pet tames one before hunting on.
+	# A bot with Tame Beast and no pet tames one before hunting on.
 	if _tame_step():
 		return
 	if spells.casting.is_empty():
@@ -542,22 +488,19 @@ func _think() -> void:
 	if _enemy:
 		_resting = false
 		sitting = false
-		# A caster with a wand stays back and shoots it once its mana runs
-		# low, as classic's priests do.
+		# A bot with a wand stays back and shoots it; one that shoots fights
+		# in melee only in the dead zone.
 		var wanding := _shoots_wand()
-		# A Ranger shoots from range, and fights in melee only in the dead zone.
-		var shooting := _ranger_shoots()
+		var shooting := _shoots_ranged()
 		if wanding or shooting:
 			combatant.attack_target = null
-			if not _casts_from_range() and combatant.shoot_target != _enemy and combatant.shot_problem(_enemy).is_empty():
+			if combatant.shoot_target != _enemy and combatant.shot_problem(_enemy).is_empty():
 				combatant.start_shooting(_enemy)
 		else:
 			combatant.stop_shooting()
 			combatant.attack_target = _enemy
-		var reach := CASTER_RANGE if wanding or _casts_from_range() else RANGER_RANGE if shooting else combatant.melee_range * 0.8
-		if Time.get_ticks_msec() / 1000.0 < _backing_off_until:
-			pass
-		elif combatant.distance_to(_enemy) > reach:
+		var reach := CASTER_RANGE if wanding else SHOOT_RANGE if shooting else combatant.melee_range * 0.8
+		if combatant.distance_to(_enemy) > reach:
 			_go_to(_enemy.body.global_position)
 		else:
 			_has_destination = false
@@ -618,19 +561,16 @@ func roles() -> Array:
 	return CLASS_ROLES.get(profile.char_class, ["Damage"])
 
 
-## The role it plays: the one set, or its class's usual one (Men-at-Arms and
-## Spellswords tank with a shield in a party, Templars and Clerics heal).
+## The role it plays: the one set, or its class's usual one (Spellswords
+## tank with a shield in a party).
 func current_role() -> String:
 	if role in roles():
 		return role
 	# A mod's class: the first role its file lists.
 	if ClassicData.mod_classes.has(profile.char_class):
 		return str(roles()[0]) if not roles().is_empty() else "Damage"
-	match profile.char_class:
-		ClassicData.CharClass.WARRIOR, ClassicData.CharClass.SPELLSWORD:
-			return "Tank" if in_party and _has_shield_on() else "Damage"
-		ClassicData.CharClass.PALADIN, ClassicData.CharClass.PRIEST:
-			return "Healer"
+	if profile.char_class == ClassicData.CharClass.SPELLSWORD:
+		return "Tank" if in_party and _has_shield_on() else "Damage"
 	return "Damage"
 
 
@@ -1198,40 +1138,38 @@ func _rest(delta: float) -> void:
 		_resting = false
 
 
-## Clerics with mana stand back and cast; out of mana they close in and swing.
-## A Cleric holding a wand: it fights with the wand, not in melee.
+## A bot holding a wand fights with it, not in melee.
 func _shoots_wand() -> bool:
-	return profile.char_class in [ClassicData.CharClass.PRIEST, ClassicData.CharClass.MAGE] \
-		and int(combatant.ranged_weapon.get("kind", 0)) == Inventory.WEAPON_SUBCLASS_WAND
-
-
-func _casts_from_range() -> bool:
-	var c := combatant
-	# A damage Cleric casts down to its last few drops.
-	var keep := 0.05 if current_role() == "Damage" else CASTER_MANA
-	# A Magus casts to its last drops too.
-	if profile.char_class == ClassicData.CharClass.MAGE:
-		return c.max_mana > 0 and c.mana >= c.max_mana * 0.05
-	return profile.char_class == ClassicData.CharClass.PRIEST and c.max_mana > 0 and c.mana >= c.max_mana * keep \
-		and profile.best_rank("Chastise") != 0
+	return int(combatant.ranged_weapon.get("kind", 0)) == Inventory.WEAPON_SUBCLASS_WAND
 
 
 func _use_spells() -> void:
-	match profile.char_class:
-		ClassicData.CharClass.PALADIN:
-			_use_templar_spells()
-		ClassicData.CharClass.PRIEST:
-			_use_cleric_spells()
-		ClassicData.CharClass.WARRIOR:
-			_use_man_at_arms_spells()
-		ClassicData.CharClass.SPELLSWORD:
-			_use_spellsword_spells()
-		ClassicData.CharClass.HUNTER:
-			_use_ranger_spells()
-		ClassicData.CharClass.MAGE:
-			_use_magus_spells()
-		_:
-			_use_generic_spells()
+	if _use_pet_spells():
+		return
+	if profile.char_class == ClassicData.CharClass.SPELLSWORD:
+		_use_spellsword_spells()
+	else:
+		_use_generic_spells()
+
+
+## A bot with a pet: calls it, revives it out of a fight, and sends it at
+## its enemy. Returns whether it cast something.
+func _use_pet_spells() -> bool:
+	var record := spells.ranged().pet_record()
+	if record.is_empty():
+		return false
+	var me := combatant
+	var fighting := me.is_in_combat()
+	var out := pet != null and is_instance_valid(pet)
+	if not out:
+		if record.get("dead", false):
+			return not fighting and _try("Revive Pet", me)
+		return _try("Call Pet", me)
+	if not pet.combatant.is_alive():
+		return not fighting and _try("Revive Pet", me)
+	if _enemy and pet.target != _enemy:
+		pet.order_attack(_enemy)
+	return false
 
 
 # Any other class (a mod's): its spells sorted by what they do. Out of a
@@ -1294,168 +1232,21 @@ func _use_generic_spells() -> void:
 			return
 
 
-# Magus spells: its armor and Arcane Insight on the group out of a fight;
-# in one, Frozen Vigil, Ice Bulwark and Mana Barrier when hurt, Spellbreak on
-# casters, Rime Burst on what reaches it (then it steps back to cast),
-# Arcane Nova when crowded, Arcane Renewal when out of mana, its talents'
-# cooldowns, and then its main spell from range: Arcane Darts, Flame Bolt or
-# Rime Bolt by its talents, Flame Jet between them.
-
-func _use_magus_spells() -> void:
-	var me := combatant
-	var fighting := me.is_in_combat()
-	if not fighting and not _resting:
-		var armor := buff_choice("Armor")
-		var armors: Array = CATEGORY_SPELLS["Armor"] if armor == "Auto" else [] if armor == "None" else [armor]
-		for name: String in armors:
-			if profile.best_rank(name) != 0:
-				if _lacks(me, name) and _try(name, me):
-					return
-				break
-		if buff_choice("Intellect") != "None":
-			for unit in _group_units():
-				var target := unit.combatant
-				if target.is_alive() and me.distance_to(target) <= 30.0 and target.max_mana > 0 \
-						and _lacks(target, "Arcane Wisdom") and _try("Arcane Wisdom", target):
-					return
-	if _enemy == null:
-		return
-	if fighting and me.health < me.max_health * 0.2 and _try("Frozen Vigil", me):
-		return
-	if fighting and me.health < me.max_health * 0.5:
-		if _lacks(me, "Ice Bulwark") and _try("Ice Bulwark", me):
-			return
-		if _lacks(me, "Mana Barrier") and me.mana > me.max_mana * 0.3 and _try("Mana Barrier", me):
-			return
-	if _enemy.is_casting and _try("Spellbreak", _enemy):
-		return
-	var distance := me.distance_to(_enemy)
-	if fighting and distance <= MAGUS_TOO_CLOSE:
-		if not _enemy.is_rooted() and _try("Rime Burst", me):
-			_back_off_from(_enemy)
-			return
-		# Already frozen: walk away from it before casting again.
-		if _enemy.is_rooted() and Time.get_ticks_msec() / 1000.0 >= _backing_off_until:
-			_back_off_from(_enemy)
-			return
-	var crowd := 0
-	for node in _creatures_near(10.0):
-		var enemy := node as Enemy
-		if enemy.combatant.is_alive() and enemy.state == Enemy.State.CHASE and global_position.distance_to(enemy.global_position) <= 10.0:
-			crowd += 1
-	if crowd >= 3 and _try("Arcane Nova", me):
-		return
-	if fighting and me.mana < me.max_mana * 0.12 and distance > MAGUS_TOO_CLOSE * 2.0 and _try("Arcane Renewal", me):
-		return
-	if fighting and _enemy.health > _enemy.max_health * 0.5:
-		for name in ["Arcane Ascendance", "Kindling", "Swift Mind"]:
-			if _lacks(me, name) and _try(name, me):
-				return
-	var main_tree: int = Talents.bot_trees(profile.char_class, current_role())[0]
-	var nukes: Array = MAGUS_NUKES[clampi(main_tree, 0, MAGUS_NUKES.size() - 1)]
-	if not fighting and _try("Blazing Orb", _enemy):
-		return
-	if _try("Flame Jet", _enemy):
-		return
-	for name: String in nukes:
-		if _try(name, _enemy):
-			return
-
-
-## Steps back from a creature it has just frozen, to cast from range.
-func _back_off_from(target: Combatant) -> void:
-	var away := global_position - target.body.global_position
-	away.y = 0.0
-	if away.length() < 0.1:
-		return
-	_go_to(global_position + away.normalized() * (CASTER_RANGE - MAGUS_TOO_CLOSE))
-	_backing_off_until = Time.get_ticks_msec() / 1000.0 + MAGUS_BACK_OFF_TIME
-
-
-# Ranger abilities: a Spirit kept up (Hawk, else Monkey), its pet called,
-# revived, mended and sent in first; from range Quarry's Mark, Adder Sting,
-# Glimmer Shot and Spread Shot when crowded; in the dead zone Talon Strike,
-# Crippling Cut on what chases it, and the reactive strikes; Still as Death
-# when it's losing.
-
-## Whether a Ranger bot fights its enemy with its ranged weapon: it has one,
-## and the enemy is past the dead zone.
-func _ranger_shoots() -> bool:
-	if profile.char_class != ClassicData.CharClass.HUNTER or combatant.ranged_weapon.is_empty() or _enemy == null:
+## Whether it fights its enemy with its ranged weapon: it knows Auto Shot,
+## holds one, and the enemy is past the dead zone.
+func _shoots_ranged() -> bool:
+	if not RangedAbilities.AUTO_SHOT in profile.known_spells or combatant.ranged_weapon.is_empty() or _enemy == null:
 		return false
 	return combatant.distance_to(_enemy) >= float(combatant.ranged_weapon.get("min_range", 8.0))
 
 
-func _use_ranger_spells() -> void:
-	var me := combatant
-	var fighting := me.is_in_combat()
-	var ranger := spells.ranger()
-	var record := ranger.pet_record()
-	var out := pet != null and is_instance_valid(pet)
-	# The pet: called, or revived out of combat; mended when hurt.
-	if not record.is_empty() and not out:
-		if record.get("dead", false):
-			if not fighting and _try("Revive Pet", me):
-				return
-		elif _try("Call Pet", me):
-			return
-	if out and not pet.combatant.is_alive() and not fighting and _try("Revive Pet", me):
-		return
-	if out and pet.combatant.is_alive() and pet.combatant.health < pet.combatant.max_health * 0.4 \
-			and me.distance_to(pet.combatant) <= 20.0 and _lacks(pet.combatant, "Mend Companion") and _try("Mend Companion", me):
-		return
-	# The Spirit: the one chosen, or Hawk (Monkey before Hawk is known).
-	var choice := buff_choice("Spirits")
-	var spirit := choice
-	if choice == "Auto":
-		spirit = "Hawk Spirit" if profile.best_rank("Hawk Spirit") != 0 else "Monkey Spirit"
-	if choice != "None" and profile.best_rank(spirit) != 0 and _lacks(me, spirit) and _try(spirit, me):
-		return
-	if _enemy == null:
-		return
-	if out and pet.combatant.is_alive() and pet.target != _enemy:
-		pet.order_attack(_enemy)
-	# Losing: lie still and let the pet (or the group) hold it.
-	if fighting and me.health < me.max_health * 0.2 and (_enemy.body as Enemy) != null \
-			and (_enemy.body as Enemy).current_victim() == me and (out or in_party) and _try("Still as Death", me):
-		return
-	var distance := me.distance_to(_enemy)
-	if _ranger_shoots():
-		if _lacks(_enemy, "Quarry's Mark") and _try("Quarry's Mark", _enemy):
-			return
-		if _crowd_near_point(_enemy.body.global_position, 8.0) >= 2 and _try("Spread Shot", _enemy):
-			return
-		if _enemy.health > _enemy.max_health * 0.3 and _lacks(_enemy, "Adder Sting", false) and _try("Adder Sting", _enemy):
-			return
-		_try("Glimmer Shot", _enemy)
-		return
-	if distance > me.melee_range + 1.0:
-		return
-	if _try("Weasel Bite", _enemy) or _try("Counterattack", _enemy):
-		return
-	var chasing := _enemy.body is Enemy and (_enemy.body as Enemy).current_victim() == me
-	if chasing and _lacks(_enemy, "Crippling Cut", false) and _try("Crippling Cut", _enemy):
-		return
-	_try("Talon Strike", _enemy)
-
-
-## Living enemies fighting within a radius of a point.
-func _crowd_near_point(point: Vector3, radius: float) -> int:
-	var count := 0
-	for node in _creatures_near(radius + 30.0):
-		var enemy := node as Enemy
-		if enemy.combatant.is_alive() and enemy.state == Enemy.State.CHASE and enemy.global_position.distance_to(point) <= radius:
-			count += 1
-	return count
-
-
-## A Ranger bot with no pet, from level 10, tames the nearest beast it can
+## A bot that knows Tame Beast and has no pet tames the nearest beast it can
 ## (one of its level or below, not fighting): it walks up and holds Tame
 ## Beast. Returns true while it's busy with that.
 func _tame_step() -> bool:
-	if profile.char_class != ClassicData.CharClass.HUNTER or profile.level < RANGER_PET_LEVEL or profile.best_rank("Tame Beast") == 0:
+	if profile.best_rank("Tame Beast") == 0:
 		return false
-	if not spells.ranger().pet_record().is_empty() or combatant.is_in_combat() or (in_party and command == Command.STAY):
+	if not spells.ranged().pet_record().is_empty() or combatant.is_in_combat() or (in_party and command == Command.STAY):
 		return false
 	if _tame_target == null or not is_instance_valid(_tame_target) or not _tame_target.combatant.is_alive() \
 			or not _tame_target.visible or _tame_target.state == Enemy.State.RETURN:
@@ -1586,138 +1377,13 @@ func _loose_enemies() -> int:
 	return count
 
 
-# Cleric spells: heal the group (a Ward first when someone is in trouble),
-# raise the fallen, keep buffs up, and fight with shadow and holy spells.
-
-func _use_cleric_spells() -> void:
-	var me := combatant
-	var fighting := me.is_in_combat()
-	var group := _group_units()
-	var hurt := _most_hurt(group)
-	if fighting and me.health < me.max_health * 0.3 and _try("Desperate Plea", me):
-		return
-	if hurt and fighting and hurt.health < hurt.max_health * 0.5 and _try("Sanctified Ward", hurt):
-		return
-	if hurt and hurt.health < hurt.max_health * _heal_below():
-		var hurting := group.filter(func(unit: PlayerUnit) -> bool:
-			var c := unit.combatant
-			return c.is_alive() and c.health < c.max_health * _heal_below() and me.distance_to(c) <= 30.0)
-		if hurting.size() >= 3 and _try("Communal Mending", me):
-			return
-		if hurt.health < hurt.max_health * 0.35 and _try("Swift Mending", hurt):
-			return
-		if hurt.health >= hurt.max_health * 0.5 and _lacks(hurt, "Lingering Grace") and _try("Lingering Grace", hurt):
-			return
-		for name in CLERIC_HEALS:
-			if _try(name, hurt):
-				return
-	for unit in group:
-		if unit.combatant.is_alive() and me.distance_to(unit.combatant) <= 30.0 and _try("Purge Sickness", unit.combatant):
-			return
-	if not fighting:
-		for unit in group:
-			if unit != self and not unit.combatant.is_alive() and _try("Rite of Return", unit.combatant):
-				return
-	if _enemy:
-		# Hush stops a creature's spell and keeps it from casting.
-		if _enemy.is_casting and _try("Hush", _enemy):
-			return
-		if _casts_from_range():
-			if _lacks(_enemy, "Gnawing Shadow", false) and _try("Gnawing Shadow", _enemy):
-				return
-			if _try("Mind Lash", _enemy):
-				return
-			if _try("Chastise", _enemy):
-				return
-		return
-	if fighting or _resting:
-		return
-	var self_choice := buff_choice("Self")
-	var self_buffs: Array = CLERIC_SELF_BUFFS if self_choice == "Auto" else [] if self_choice == "None" else [self_choice]
-	for name: String in self_buffs:
-		if _lacks(me, name) and _try(name, me):
-			return
-	# Fortitude and Spirit unless told otherwise; Shadow Warding when chosen.
-	var group_buffs: Array[String] = []
-	for category: String in ["Fortitude", "Spirit", "Warding"]:
-		var choice := buff_choice(category)
-		if choice == "Auto" and category != "Warding":
-			group_buffs.append(CATEGORY_SPELLS[category][0])
-		elif choice != "Auto" and choice != "None":
-			group_buffs.append(choice)
-	for unit in group:
-		var target := unit.combatant
-		if not target.is_alive() or me.distance_to(target) > 30.0:
-			continue
-		for name in group_buffs:
-			if _lacks(target, name) and _try(name, target):
-				return
-
-
 ## Whether a target lacks a spell's aura (from anyone, or only from this bot),
-## or has it with under BOON_REFRESH seconds left.
+## or has it with under BUFF_REFRESH seconds left.
 func _lacks(target: Combatant, spell_name: String, anyone := true) -> bool:
 	for aura in target.auras:
 		if aura.spell.SpellName == spell_name and (anyone or aura.caster == combatant):
-			return aura.remaining >= 0.0 and aura.remaining < minf(BOON_REFRESH, aura.duration * 0.25)
+			return aura.remaining >= 0.0 and aura.remaining < minf(BUFF_REFRESH, aura.duration * 0.25)
 	return true
-
-
-# Man-at-Arms abilities: a stance (Bastion with a shield in a party, else
-# Vanguard), Rallying Cry in a fight, Rush in, interrupts, then finishers, reactive
-# strikes, Gash, area attacks when crowded, and Mighty Blow with spare rage.
-
-func _use_man_at_arms_spells() -> void:
-	var me := combatant
-	var fighting := me.is_in_combat()
-	var form := spells.current_form()
-	var tank := current_role() == "Tank"
-	var stance := "Bastion Stance" if tank and profile.best_rank("Bastion Stance") != 0 else "Vanguard Stance"
-	var stance_choice := buff_choice("Stance")
-	if stance_choice != "Auto" and stance_choice != "None" and profile.best_rank(stance_choice) != 0:
-		stance = stance_choice
-	if stance_choice != "None" and (form == 0 or (not fighting and SpellDB.stance_form(SpellDB.get_spell(profile.best_rank(stance))) != form)):
-		if _try(stance, me):
-			return
-	if fighting and me.health < me.max_health * 0.25 and _try("Final Stand", me):
-		return
-	# Rage only comes in a fight, so the shout does too.
-	if fighting and buff_choice("Shout") != "None" and _lacks(me, "Rallying Cry") and _try("Rallying Cry", me):
-		return
-	if _enemy == null:
-		return
-	var distance := me.distance_to(_enemy)
-	if not fighting and distance >= 8.0 and _try("Rush", _enemy):
-		return
-	if distance > me.melee_range + 1.0:
-		return
-	if fighting and me.mana < 10.0 and me.health > me.max_health * 0.5 and _try("Blood Fury", me):
-		return
-	# Cut a caster's spell short.
-	if _enemy.is_casting:
-		for name in ["Hilt Strike", "Shield Smash"]:
-			if _try(name, _enemy):
-				return
-	for name in ["Finishing Blow", "Riposte Strike", "Retort", "Grievous Strike", "Bloodlust Strike", "Shield Crush"]:
-		if _try(name, _enemy):
-			return
-	# Taunt back a creature attacking someone else in the party.
-	if in_party and tank and _enemy.body is Enemy and (_enemy.body as Enemy).current_victim() not in [null, me] and _try("Goad", _enemy):
-		return
-	var crowd := 0
-	for node in _creatures_near(8.0):
-		var enemy := node as Enemy
-		if enemy.combatant.is_alive() and enemy.state == Enemy.State.CHASE and global_position.distance_to(enemy.global_position) <= 8.0:
-			crowd += 1
-	if crowd >= 2:
-		for name in ["Cyclone Strike", "Ground Slam", "Daunting Roar"]:
-			# Area attacks and shouts center on the bot itself.
-			if (name != "Daunting Roar" or _lacks(_enemy, name, false)) and _try(name, me):
-				return
-	if _enemy.health > _enemy.max_health * 0.5 and _lacks(_enemy, "Gash", false) and _try("Gash", _enemy):
-		return
-	if me.mana >= 30.0 and spells.queued_swing().is_empty():
-		_try("Mighty Blow", _enemy)
 
 
 func _has_shield_on() -> bool:
@@ -1726,68 +1392,6 @@ func _has_shield_on() -> bool:
 		return false
 	var item := ItemDB.get_item(off.id)
 	return int(item["class"]) == ItemDB.ITEM_CLASS_ARMOR and int(item.subclass) == Inventory.ARMOR_SUBCLASS_SHIELD
-
-
-# Templar spells.
-
-func _use_templar_spells() -> void:
-	var me := combatant
-	var fighting := me.is_in_combat()
-	var group := _group_units()
-	var hurt := _most_hurt(group)
-	if hurt and hurt.health < hurt.max_health * 0.15 and fighting and _try("Last Rite", hurt):
-		return
-	if fighting and me.health < me.max_health * 0.2 and _try("Hallowed Aegis", me):
-		return
-	if hurt and hurt.health < hurt.max_health * _heal_below():
-		var quick := hurt.health < hurt.max_health * 0.35
-		if (quick and _try("Quick Radiance", hurt)) or _try("Mending Radiance", hurt):
-			return
-	# A tank Templar holds threat with holy power.
-	if current_role() == "Tank":
-		if _lacks(me, "Zealous Fervor") and _try("Zealous Fervor", me):
-			return
-		if fighting and _enemy and _crowd_near(8.0) >= 2 and _try("Hallowed Ground", me):
-			return
-	if not fighting:
-		for unit in group:
-			if unit != self and not unit.combatant.is_alive() and _try("Revival", unit.combatant):
-				return
-	var presence := buff_choice("Presence")
-	if presence == "Auto":
-		if not _has_own(me, SpellDB.is_paladin_aura):
-			for name in PRESENCES:
-				if _try(name, me):
-					return
-	elif presence != "None" and not _wears(me, presence, true) and _try(presence, me):
-		return
-	if _enemy:
-		var oath_choice := buff_choice("Oath")
-		var oath := me.find_aura(func(spell: Dictionary) -> bool: return SpellDB.is_seal(spell))
-		if oath_choice == "None":
-			pass
-		elif oath.is_empty() or (oath_choice != "Auto" and not _wears(me, oath_choice, true)):
-			for name: String in (OATHS if oath_choice == "Auto" else [oath_choice]):
-				if _try(name, me):
-					return
-		elif me.distance_to(_enemy) <= 10.0 and _try("Verdict", _enemy):
-			return
-		return
-	if fighting or _resting:
-		return
-	for unit in group:
-		var target := unit.combatant
-		if not target.is_alive() or me.distance_to(target) > 30.0:
-			continue
-		var choice := buff_choice("Boon")
-		if choice == "None":
-			break
-		var name := choice if choice != "Auto" else "Boon of Clarity" if unit.profile.char_class in CASTER_CLASSES else "Boon of Strength"
-		var boon := target.find_aura(func(spell: Dictionary) -> bool: return SpellDB.is_blessing(spell))
-		var other_boon: bool = not boon.is_empty() and boon.caster == me and str(boon.spell.SpellName) != name
-		if boon.is_empty() or other_boon or (boon.caster == me and boon.remaining < BOON_REFRESH and boon.remaining >= 0.0):
-			if _try(name, target):
-				return
 
 
 ## The share of health below which a bot heals someone: the "Bots Heal
@@ -1814,13 +1418,6 @@ func _most_hurt(group: Array[PlayerUnit]) -> Combatant:
 		if worst == null or float(c.health) / c.max_health < float(worst.health) / worst.max_health:
 			worst = c
 	return worst
-
-
-func _has_own(target: Combatant, kind: Callable) -> bool:
-	for aura in target.auras:
-		if aura.caster == combatant and kind.call(aura.spell):
-			return true
-	return false
 
 
 ## Casts the best known rank of a spell at a target, if nothing stops it.

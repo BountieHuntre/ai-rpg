@@ -6,7 +6,7 @@ extends Node
 
 var char_name := ""
 var race := ClassicData.Race.HUMAN
-var char_class := ClassicData.CharClass.PALADIN
+var char_class := ClassicData.CharClass.SPELLSWORD
 var level := 1
 var xp := 0
 ## Weapon and armor types the character can use, as "class:subclass" keys.

@@ -196,7 +196,7 @@ func _on_joined(bot: Bot) -> void:
 		_later(bot, "party", JOIN)
 
 
-## Party Templars and spellcasters short on mana in a fight say so.
+## Party members short on mana in a fight say so.
 func _check_mana() -> void:
 	var now := Time.get_ticks_msec() / 1000.0
 	for bot in Party.members:

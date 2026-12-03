@@ -101,39 +101,6 @@ appearance = {
 }
 race = "dwarf"
 
-[node name="GrunaSteelaxe" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-123.5, 7.1, -791.5)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Gruna Steelaxe"
-subname = "Man-at-Arms Trainer"
-trainer = "warrior"
-appearance = {
-"body": 1
-}
-race = "dwarf"
-
-[node name="AzgarStrongmantle" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-180, 7.1, -790.5)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Azgar Strongmantle"
-subname = "Templar Trainer"
-trainer = "paladin"
-appearance = {
-"body": 0
-}
-race = "dwarf"
-
-[node name="MattanAnvell" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-176, 7.1, -790.5)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Mattan Anvell"
-subname = "Cleric Trainer"
-trainer = "priest"
-appearance = {
-"body": 0
-}
-race = "dwarf"
-
 [node name="PipGlimmerwick" parent="." instance=ExtResource("2_npc")]
 position = Vector3(-120.5, 7.1, -791.5)
 rotation = Vector3(0, 3.14159, 0)
@@ -296,38 +263,6 @@ appearance = {
 }
 race = "dwarf"
 
-[node name="HildaIronsight" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-177, 7.1, -761)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Hilda Ironsight"
-subname = "Ranger Trainer"
-trainer = "hunter"
-appearance = {
-"body": 1
-}
-race = "dwarf"
-
-[node name="BrandtFurmantle" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-174, 7.1, -755)
-rotation = Vector3(0, 0, 0)
-npc_name = "Brandt Furmantle"
-subname = "Pet Trainer"
-trainer = "pet"
-appearance = {
-"body": 0
-}
-race = "dwarf"
-
-[node name="UllaRamsfield" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-160, 7, -760)
-npc_name = "Ulla Ramsfield"
-subname = "Stable Master"
-stable = true
-appearance = {
-"body": 1
-}
-race = "dwarf"
-
 [node name="MiningTrainer" parent="." instance=ExtResource("2_npc")]
 position = Vector3(-123.5, 7.05, -768.8)
 rotation = Vector3(0, 1.4231, 0)
@@ -376,13 +311,3 @@ subname = "Enchanting Supplies"
 vendor = 15419
 race = "gnome"
 
-[node name="WizzleCoppertop" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-122.10, 7.1, -789.70)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Wizzle Coppertop"
-subname = "Magus Trainer"
-trainer = "mage"
-appearance = {
-"body": 1
-}
-race = "gnome"

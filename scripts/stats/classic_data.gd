@@ -16,25 +16,22 @@ const CHARACTERS_PATH := "res://data/classic/characters.json"
 ## and ClassicData merge it over the classic data.
 const CLASS_FILES := ["res://data/classes/spellsword.json"]
 
-## The game's own class names; the enum keeps classic's. Mods' classes are
-## added at load (static vars for that).
+## The game's own classes (the enum keeps classic's numbers, which the data,
+## saves and mods use; classic's classes were scrapped, so only the game's
+## own are named). Mods' classes are added at load (static vars for that).
 static var CLASS_NAMES := {
-	CharClass.WARRIOR: "Man-at-Arms", CharClass.PALADIN: "Templar", CharClass.HUNTER: "Ranger",
-	CharClass.ROGUE: "Cutpurse", CharClass.PRIEST: "Cleric", CharClass.SHAMAN: "Seer",
-	CharClass.MAGE: "Magus", CharClass.WARLOCK: "Hexer", CharClass.DRUID: "Wildwarden",
 	CharClass.SPELLSWORD: "Spellsword",
 }
+## Classic's classes, scrapped: characters and bots of them are deleted
+## (GameState.list_characters, BotManager).
+const REMOVED_CLASSES := [CharClass.WARRIOR, CharClass.PALADIN, CharClass.HUNTER, CharClass.ROGUE,
+	CharClass.PRIEST, CharClass.SHAMAN, CharClass.MAGE, CharClass.WARLOCK, CharClass.DRUID]
 
 
-## A class's name for many of them: Men-at-Arms, Magi, Templars.
+## A class's name for many of them: Spellswords.
 static func class_plural(char_class: int) -> String:
 	if mod_classes.has(char_class):
 		return str(mod_classes[char_class].plural)
-	match char_class:
-		CharClass.WARRIOR:
-			return "Men-at-Arms"
-		CharClass.MAGE:
-			return "Magi"
 	return CLASS_NAMES.get(char_class, "") + "s"
 static var RACE_NAMES := {
 	Race.HUMAN: "Human", Race.ORC: "Orc", Race.DWARF: "Dwarf", Race.NIGHT_ELF: "Wood Elf",
@@ -64,8 +61,8 @@ static func _read_mod_definitions() -> bool:
 		if not def is Dictionary or int(def.get("id", 0)) <= 0:
 			Mods.warnings.append("%s: a class needs an \"id\" (a name such as \"@knight\")" % what)
 			continue
-		var like := _class_number(def.get("like", "warrior"))
-		if like <= 0 or mod_classes.has(like):
+		var like := _class_number(def.get("like", "spellsword"))
+		if like <= 0 or mod_classes.has(like) or not CLASS_NAMES.has(like):
 			Mods.warnings.append("%s: \"like\" must be one of the game's classes (%s)" % [what, ", ".join(CLASS_NAMES.values())])
 			continue
 		var id := int(def.id)
@@ -110,8 +107,8 @@ static func _five(values: Variant) -> Array:
 	return out
 
 
-## A class by its number, the game's name ("Templar"), classic's ("paladin")
-## or the enum's ("PALADIN"); 0 when there's none.
+## A class by its number, the game's name ("Spellsword") or the enum's
+## ("SPELLSWORD"); 0 when there's none.
 static func _class_number(value: Variant) -> int:
 	if value is float or value is int:
 		return int(value)
@@ -150,11 +147,10 @@ static func rules_race(race: int) -> int:
 	return int(mod_races[race].like) if mod_races.has(race) else race
 
 
-## Whether a class fights on rage (the Man-at-Arms, and mod classes saying so).
+## Whether a class fights on rage (mod classes whose `power` is "rage"; the
+## Spellsword uses mana).
 static func uses_rage(char_class: int) -> bool:
-	if mod_classes.has(char_class) and mod_classes[char_class].power != "":
-		return mod_classes[char_class].power == "rage"
-	return rules_class(char_class) == CharClass.WARRIOR
+	return mod_classes.has(char_class) and mod_classes[char_class].power == "rage"
 
 
 ## The mod a class or race comes from, or "" for the game's own.
@@ -207,9 +203,9 @@ static func base_health(char_class: CharClass, level: int) -> int:
 
 static func base_mana(char_class: CharClass, level: int) -> int:
 	var mana := int(_get_tables().class_stats[str(rules_class(char_class))][_index(level)][1])
-	# A mod class on mana following one without (a Man-at-Arms): the Templar's.
+	# A mod class on mana following one without: the Spellsword's.
 	if mana == 0 and mod_classes.has(char_class) and mod_classes[char_class].power == "mana":
-		mana = int(_get_tables().class_stats[str(CharClass.PALADIN)][_index(level)][1])
+		mana = int(_get_tables().class_stats[str(CharClass.SPELLSWORD)][_index(level)][1])
 	return mana
 
 

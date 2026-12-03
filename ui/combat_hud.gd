@@ -41,7 +41,7 @@ static var NAMEPLATE_RANGE := 40.0
 ## Party frames fade for members further away than this, as in classic.
 static var PARTY_RANGE := 40.0
 const PARTY_FRAME_SIZE := Vector2(80, 25)
-## A party Ranger's pet strip under its frame: its height and text size.
+## A party member's pet strip under its frame: its height and text size.
 static var PARTY_PET_STRIP := 10.0
 static var PET_STRIP_FONT := 5
 ## The player and target frames' bar width, and the least gap between a
@@ -131,7 +131,7 @@ var _spells: SpellUI
 var _talents: TalentWindow
 var _trainer: TrainerWindow
 var _trade_skill: TradeSkillWindow
-## The Ranger's Beast Training and a stable master's stable.
+## Beast Training and a stable master's stable.
 var _beast_training: BeastTrainingWindow
 var _stable: StableWindow
 var _mod_items: ModItemsWindow
@@ -172,7 +172,7 @@ var _fps: Label
 ## Recent loot messages as [text, seconds left].
 ## Party frames: { "bot", "frame", "name", "level", "health", "mana" }.
 var _party_frames: Array[Dictionary] = []
-## A Ranger's pet frame, under the player frame: { "frame", "name", "level",
+## The pet frame, under the player frame: { "frame", "name", "level",
 ## "health", "focus", "xp", "xp_back" }, or {} for other classes.
 var _pet_frame: Dictionary = {}
 var _pet_menu: PopupMenu
@@ -563,7 +563,7 @@ func _build() -> void:
 	_beast_training.visible = false
 	add_child(_beast_training)
 	_beast_training.message.connect(_on_loot_message)
-	_player.spells.ranger().beast_training_requested.connect(func() -> void: _beast_training.open(_player, _ui_scale))
+	_player.spells.ranged().beast_training_requested.connect(func() -> void: _beast_training.open(_player, _ui_scale))
 	_mod_items = ModItemsWindow.new()
 	_mod_items.position = Vector2(130, 50) * _ui_scale
 	_mod_items.visible = false
@@ -1119,10 +1119,10 @@ func _build_party_frames() -> void:
 	# Each with a small portrait on the left, like the player's frame.
 	var x0 := PARTY_PORTRAIT + 4.0
 	var frame_size := Vector2(x0 + inner + 3, PARTY_FRAME_SIZE.y)
-	# A Ranger's pet frame comes first, right under the player's.
+	# The pet frame (for a class with pets) comes first, right under the player's.
 	var top := 43.0
 	_pet_frame = {}
-	if GameState.char_class == ClassicData.CharClass.HUNTER:
+	if RangedAbilities.has_pets(GameState) or not GameState.pet.is_empty():
 		_build_pet_frame(Vector2(4, top), Vector2(frame_size.x, PET_FRAME_SIZE.y), x0, inner)
 		top += PET_FRAME_SIZE.y + 3
 	var y := top
@@ -1143,8 +1143,8 @@ func _build_party_frames() -> void:
 		var xp := _bar(frame, Vector2(x0, 21), Vector2(inner, 2), PARTY_XP)
 		var entry := { "bot": bot, "frame": frame, "name": name_label, "level": level, "health": health, "mana": mana, "xp": xp, "xp_back": xp_back }
 		y += PARTY_FRAME_SIZE.y + 3
-		# A Ranger's pet: a strip under its frame, its name and health.
-		if bot.profile.char_class == ClassicData.CharClass.HUNTER:
+		# A member's pet: a strip under its frame, its name and health.
+		if RangedAbilities.has_pets(bot.profile):
 			var strip := _frame(Vector2(4 + x0, y - 2), Vector2(inner + 3, PARTY_PET_STRIP))
 			strip.mouse_filter = Control.MOUSE_FILTER_STOP
 			strip.gui_input.connect(_on_party_pet_input.bind(bot))
@@ -1232,7 +1232,7 @@ func _on_pet_menu(id: int) -> void:
 			_pet_menu.reset_size()
 			_pet_menu.popup(Rect2i(Vector2i(get_viewport().get_mouse_position()), Vector2i.ZERO))
 		1:
-			_player.spells.ranger().abandon_pet()
+			_player.spells.ranged().abandon_pet()
 
 
 func _update_party_frames() -> void:
@@ -1269,7 +1269,7 @@ func _update_party_frames() -> void:
 			(entry.pet_strip as Control).modulate.a = entry.frame.modulate.a
 
 
-## Clicking a party Ranger's pet strip targets the pet.
+## Clicking a party member's pet strip targets the pet.
 func _on_party_pet_input(event: InputEvent, bot: Bot) -> void:
 	var click := event as InputEventMouseButton
 	if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT and is_instance_valid(bot) and bot.pet and is_instance_valid(bot.pet):

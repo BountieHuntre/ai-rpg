@@ -35,7 +35,7 @@ func _enter_tree() -> void:
 		return
 	var characters := GameState.list_characters().filter(func(c: Dictionary) -> bool: return c.needs == "")
 	if characters.is_empty():
-		GameState.create_character("Hero", ClassicData.Race.HUMAN, ClassicData.CharClass.PALADIN)
+		GameState.create_character("Hero", ClassicData.Race.HUMAN, ClassicData.CharClass.SPELLSWORD)
 	else:
 		GameState.select_character(characters[0].path)
 

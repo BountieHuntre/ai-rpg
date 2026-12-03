@@ -7,10 +7,9 @@ extends Node
 ## way its procEx asks (a crit, a block; a landed hit by default), and come
 ## from the spells its family mask names; then its chance is rolled (procs per
 ## minute for weapon procs). Most trigger spells are buffs, debuffs, stuns or
-## rage, applied generically; Lingering Wounds, Inner Light and Hallowed
-## Recovery have their own code (UnitAuraProcHandler.cpp). Buffs from talents
-## that last a number of hits (Battle Frenzy, Rising Wrath, Steadfast Guard)
-## use up their charges here. Also Tooth for a Tooth and Gloomweave.
+## rage, applied generically. Buffs from talents that last a number of hits
+## use up their charges here. Talents of SPELL_AURA_ADD_TARGET_TRIGGER put
+## their trigger on the target of a landed spell of their school.
 ## Child of the SpellCaster.
 
 static var AURA_DUMMY := 4
@@ -20,13 +19,6 @@ const EFFECT_ADD_EXTRA_ATTACKS := 19
 ## procEx bits that say what to require (above them are server-internal flags).
 const EX_OUTCOMES := 0xFFFF
 const LANDED := Combatant.PROC_EX_NORMAL | Combatant.PROC_EX_CRIT
-## Lingering Wounds: a share of the average weapon hit per rank, over 4 ticks.
-static var DEEP_WOUNDS_SHARE := 0.2
-static var DEEP_WOUNDS_TICKS := 4.0
-## Hallowed Recovery heals this share of the hit per rank (8, 16, 25%).
-const BLESSED_RECOVERY_SHARE := [0.08, 0.16, 0.25]
-## Tooth for a Tooth: a share of a spell crit taken per rank, back at the caster.
-static var EYE_FOR_AN_EYE_SHARE := 0.15
 
 var _unit: PlayerUnit
 var _combatant: Combatant
@@ -49,10 +41,12 @@ func _on_proc_event(flags: int, ex: int, other: Combatant, spell: Dictionary, am
 		for i in 3:
 			var kind := int(talent.get("EffectApplyAuraName%d" % (i + 1), 0))
 			if kind == AURA_ADD_TARGET_TRIGGER:
-				# Gloomweave: landed Shadow spells, at the talent's chance.
-				var shadow := int(spell.get("School", 0)) == SpellDB.School.SHADOW
-				# Its chance is the effect's amount (ProcChance is 101 on these).
-				if flags & Combatant.PROC_NEGATIVE_SPELL and shadow and ex & LANDED and randf() * 100.0 < aura.amounts[i]:
+				# Landed harmful spells of the talent's school (its trigger's, else
+				# any), at the talent's chance: the effect's amount (ProcChance
+				# is 101 on these).
+				var trigger_school := int(SpellDB.get_spell(int(talent.get("EffectTriggerSpell%d" % (i + 1), 0))).get("School", 0))
+				var school_fits := trigger_school == 0 or int(spell.get("School", 0)) == trigger_school
+				if flags & Combatant.PROC_NEGATIVE_SPELL and school_fits and ex & LANDED and randf() * 100.0 < aura.amounts[i]:
 					_fire(talent, i, kind, other, spell, amount)
 				break
 			if kind == SpellDB.AURA_PROC_TRIGGER_SPELL or kind == AURA_DUMMY:
@@ -61,9 +55,10 @@ func _on_proc_event(flags: int, ex: int, other: Combatant, spell: Dictionary, am
 				break
 
 
-## Spirit Harvest only counts kills that give experience.
+## Kill procs count only kills that give experience (as CMaNGOS's
+## PROC_FLAG_KILL).
 func _worth_it(talent: Dictionary, other: Combatant) -> bool:
-	if talent.SpellName != "Spirit Harvest":
+	if int(_proc_info(talent).get("flags", talent.get("ProcFlags", 0))) & Combatant.PROC_KILL == 0:
 		return true
 	var enemy := other.body as Enemy if other else null
 	return enemy != null and CombatRules.kill_xp(_unit.profile.level, enemy.level, enemy.elite) > 0
@@ -114,34 +109,19 @@ func _roll(talent: Dictionary) -> bool:
 	return true
 
 
-func _fire(talent: Dictionary, effect: int, kind: int, other: Combatant, spell: Dictionary, amount: int) -> void:
+func _fire(talent: Dictionary, effect: int, kind: int, other: Combatant, spell: Dictionary, _amount: int) -> void:
 	var me := _combatant
 	var level := _unit.profile.level
-	match talent.SpellName:
-		"Tooth for a Tooth":
-			var rank := Talents.rank_of_spell(int(talent.Id))
-			if other and other.is_alive() and amount > 0:
-				other.take_damage(roundi(amount * EYE_FOR_AN_EYE_SHARE * maxi(rank, 1)), me, false, SpellDB.School.HOLY)
-			return
 	var trigger := SpellDB.get_spell(int(talent.get("EffectTriggerSpell%d" % (effect + 1), 0)))
 	if trigger.is_empty():
 		return
-	# Gloomweave: shadow spells leave the target more open to shadow.
+	# A trigger put on the spell's target.
 	if kind == AURA_ADD_TARGET_TRIGGER:
 		if other and other.is_alive():
 			other.add_aura(trigger, me)
 		return
-	match trigger.SpellName:
-		"Lingering Wounds":
-			_deep_wounds(talent, other)
-			return
-		"Dummy Trigger":
-			if talent.SpellName == "Inner Light":
-				# The spell that crit costs nothing after all.
-				me.mana = minf(me.mana + _caster().mana_cost(spell), me.max_mana)
-			elif talent.SpellName == "Hallowed Recovery":
-				_blessed_recovery(talent, amount)
-			return
+	if trigger.SpellName == "Dummy Trigger":
+		return
 	# Most triggers: on yourself (buffs, rage) or on the other unit.
 	var target := me if int(trigger.get("EffectImplicitTargetA1", 1)) == SpellDB.TARGET_SELF else other
 	if target == null or not is_instance_valid(target) or not target.is_alive():
@@ -151,15 +131,10 @@ func _fire(talent: Dictionary, effect: int, kind: int, other: Combatant, spell: 
 			SpellDB.EFFECT_ENERGIZE:
 				var gain := SpellDB.effect_value(trigger, i, level)
 				# The game's own: a share (%) of the mana the spell that set it
-				# off cost, or with `cost_of` "oath" the Oath you have up
-				# (a design effect's `cost_share` and `cost_of`).
+				# off cost (a design effect's `cost_share`).
 				var share := float(trigger.get("EffectCostShare%d" % (i + 1), 0))
 				if share > 0.0:
-					var paid_for := spell
-					if str(trigger.get("EffectCostOf%d" % (i + 1), "")) == "oath":
-						var oath: Dictionary = _caster()._judgeable_seal()
-						paid_for = oath.spell if not oath.is_empty() else {}
-					gain = _caster().mana_cost(paid_for) * share / 100.0 if not paid_for.is_empty() else 0.0
+					gain = _caster().mana_cost(spell) * share / 100.0 if not spell.is_empty() else 0.0
 				var before := me.mana
 				var rage := int(trigger.get("EffectMiscValue%d" % (i + 1), 0)) == SpellDB.POWER_RAGE
 				if rage:
@@ -186,41 +161,8 @@ func _fire(talent: Dictionary, effect: int, kind: int, other: Combatant, spell: 
 			(target.body as Enemy).provoke(me)
 
 
-## Lingering Wounds: a crit makes the target bleed for 20% of your average
-## weapon hit per rank over 12 s (the Deep Wound spell's 4 ticks).
-func _deep_wounds(talent: Dictionary, target: Combatant) -> void:
-	if target == null or not target.is_alive():
-		return
-	# Each rank has its own dummy spell; the bleed is linked from rank 1's.
-	var first := SpellDB.get_spell(Talents.first_rank_spell(int(talent.Id)))
-	var bleed := SpellDB.get_spell(SpellDB.linked_spell(int(first.get("EffectTriggerSpell1", 0))))
-	if bleed.is_empty():
-		return
-	var rank := maxi(Talents.rank_of_spell(int(talent.Id)), 1)
-	var average := (_combatant.min_damage + _combatant.max_damage) / 2.0 + _combatant.attack_power / 14.0 * _combatant.swing_interval
-	target.add_aura(bleed, _combatant)
-	var aura := target.find_aura(func(spell: Dictionary) -> bool: return int(spell.Id) == int(bleed.Id))
-	if not aura.is_empty():
-		aura.amounts[0] = average * DEEP_WOUNDS_SHARE * rank / DEEP_WOUNDS_TICKS
-
-
-## Hallowed Recovery: a crit taken heals part of it back over 6 s.
-func _blessed_recovery(talent: Dictionary, amount: int) -> void:
-	var heal := SpellDB.get_spell(SpellDB.linked_spell(int(talent.Id)))
-	if heal.is_empty() or amount <= 0:
-		return
-	var rank := clampi(Talents.rank_of_spell(int(talent.Id)), 1, BLESSED_RECOVERY_SHARE.size())
-	var period := maxf(int(heal.get("EffectAmplitude1", 2000)) / 1000.0, 0.1)
-	var ticks := maxf(SpellDB.duration(heal) / period, 1.0)
-	_combatant.add_aura(heal, _combatant)
-	var aura := _combatant.find_aura(func(spell: Dictionary) -> bool: return int(spell.Id) == int(heal.Id))
-	if not aura.is_empty():
-		aura.amounts[0] = amount * BLESSED_RECOVERY_SHARE[rank - 1] / ticks
-
-
 ## Buffs from talents that last a number of hits lose one when an event they
-## count happens (Battle Frenzy's swings, Rising Wrath's hits, Steadfast
-## Guard's blocks).
+## count happens (swings, hits, blocks).
 func _use_charges(flags: int, ex: int, spell: Dictionary) -> void:
 	for aura in _combatant.auras.duplicate():
 		if not aura.get("from_talent", false) or not aura.has("charges"):

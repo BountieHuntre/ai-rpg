@@ -25,7 +25,16 @@ TRAINER = "spellsword"
 # in its own id range; ItemDB merges the class file's items.
 STARTING_SWORD = 900500
 STARTING_SWORD_BASE = 8177
-RACES = [1, 4, 5, 7, 8]  # Human, Night Elf, Undead, Gnome, Troll
+# Every playable race (Human, Orc, Dwarf, Wood Elf, Undead, Hornkin, Gnome,
+# Troll): the Spellsword is the game's only class.
+RACES = [1, 2, 3, 4, 5, 6, 7, 8]
+# What a spell costs at the trainer by the level it's learned at: classic's
+# class trainers' (the Templar's list), written here since the classic
+# classes are gone.
+TRAINER_COSTS = {1: 10, 4: 100, 6: 100, 8: 100, 10: 300, 12: 1000, 14: 2000, 16: 3000, 18: 3500, 20: 4000,
+                 22: 4000, 24: 5000, 26: 6000, 28: 9000, 30: 11000, 32: 12000, 34: 13000, 36: 14000, 38: 16000,
+                 40: 20000, 42: 21000, 44: 22000, 46: 24000, 48: 26000, 50: 28000, 52: 46000, 54: 40000,
+                 56: 42000, 58: 44000, 60: 46000}
 
 # spell_template values used here (as SpellDB names them).
 SCHOOL = {"physical": 0, "holy": 1, "fire": 2, "nature": 3, "frost": 4, "shadow": 5, "arcane": 6}
@@ -439,13 +448,8 @@ def build():
             entries.append({"id": talent_id, "tier": talent["row"] - 1, "column": talent["col"], "ranks": ranks, "prereq": prereq})
         trees.append({"id": 9100 + order, "name": tree["name"], "order": order, "talents": entries})
 
-    # Trainer costs: the Templar's at each level (classic's class trainers
-    # charge the same by level).
-    classic = json.load(open(os.path.join(ROOT, "data", "classic", "spells.json"), encoding="utf8"))
-    paid = {}
-    for entry in classic["trainers"]["paladin"]:
-        if entry["cost"] > 0:
-            paid[entry["level"]] = max(paid.get(entry["level"], 0), entry["cost"])
+    # Trainer costs by level (TRAINER_COSTS).
+    paid = TRAINER_COSTS
     def cost_at(level):
         known = sorted(paid)
         below = [l for l in known if l <= level]
@@ -467,17 +471,21 @@ def build():
         rows = tables["level_stats"]["%d-1" % race]
         level_stats["%d-%d" % (race, CLASS_ID)] = [[rows[l][s] + paladin[l][s] - warrior[l][s] for s in range(5)] for l in range(60)]
     class_stats = {str(CLASS_ID): tables["class_stats"]["2"]}
-    # Starting kits: the race's Man-at-Arms kit with a two-handed sword (the
-    # Initiate's Greatsword, below) in place of its weapon and shield
-    # (shields come with Wardweave), and the class's proficiencies.
+    # Starting kits: the race's classic warrior kit (its clothes, food and
+    # Homing Token) with a two-handed sword (the Initiate's Greatsword, below)
+    # in place of its weapons and shield (shields come with Wardweave), and
+    # the class's proficiencies.
     kits = json.load(open(os.path.join(ROOT, "data", "classic", "characters.json"), encoding="utf8"))
+    classic_items = json.load(open(os.path.join(ROOT, "data", "classic", "items.json"), encoding="utf8"))
+    def is_weapon(item_id):
+        item = classic_items.get(str(item_id), {})
+        return item.get("class") == 2 or (item.get("class") == 4 and item.get("subclass") == 6)
     characters = {}
     for race in RACES:
-        items = [i for i in kits["%d-1" % race]["items"] if i[0] not in (25, 37, 2362, 3111)]
+        items = [i for i in kits["%d-1" % race]["items"] if not is_weapon(i[0])]
         items.insert(0, [STARTING_SWORD, 1])
         characters["%d-%d" % (race, CLASS_ID)] = {"items": items, "proficiencies": ["2:7", "2:8", "2:15", "4:0", "4:1", "4:2", "4:6"]}
 
-    classic_items = json.load(open(os.path.join(ROOT, "data", "classic", "items.json"), encoding="utf8"))
     sword = dict(classic_items[str(STARTING_SWORD_BASE)])
     sword.update({"entry": STARTING_SWORD, "name": "Initiate's Greatsword", "description": "", "RequiredLevel": 1,
                   "ItemLevel": 1, "Quality": 1, "dmg_min1": 5, "dmg_max1": 9, "delay": 3400, "BuyPrice": 0, "SellPrice": 1})

@@ -6,31 +6,12 @@
 [node name="AshfordVale" type="Node3D"]
 script = ExtResource("1_script")
 
-[node name="AldricFenn" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-7.5, 4.5, -10.0)
-rotation = Vector3(0, -1.5708, 0)
-trainer = "paladin"
-
-[node name="SisterMaud" parent="." instance=ExtResource("2_npc")]
-position = Vector3(7.5, 4.5, -10.0)
-rotation = Vector3(0, 1.5708, 0)
-npc_name = "Sister Maud Ellery"
-subname = "Cleric Trainer"
-trainer = "priest"
-
 [node name="IlsabetRhee" parent="." instance=ExtResource("2_npc")]
 position = Vector3(-7.5, 4.5, -14.5)
 rotation = Vector3(0, -1.5708, 0)
 npc_name = "Magister Ilsabet Rhee"
 subname = "Spellsword Trainer"
 trainer = "spellsword"
-
-[node name="SergeantHolloway" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-11.5, 4.5, -1)
-rotation = Vector3(0, -1.5708, 0)
-npc_name = "Sergeant Bram Holloway"
-subname = "Man-at-Arms Trainer"
-trainer = "warrior"
 
 [node name="GodricVane" parent="." instance=ExtResource("2_npc")]
 position = Vector3(-11.5, 4.5, 2.5)
@@ -70,12 +51,3 @@ rotation = Vector3(0, 1.5708, 0)
 npc_name = "Wat Cobbe"
 subname = "Huntsman"
 
-[node name="AldwinCrane" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-7.50, 4.5, -12.90)
-rotation = Vector3(0, -1.5708, 0)
-npc_name = "Magus Aldwin Crane"
-subname = "Magus Trainer"
-trainer = "mage"
-appearance = {
-"body": 0
-}

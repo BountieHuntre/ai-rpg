@@ -1,7 +1,7 @@
 # Spell design fields
 
 Every class's spells and talents are in a design file, `data/designs/<class>.json`
-(`man_at_arms`, `templar`, `ranger`, `cleric`, `spellsword`). The game reads them when it
+(`spellsword`, the game's one class for now). The game reads them when it
 starts (`SpellDesigns`, over classic's data), so an edit to a file takes effect on the next
 start or on the dev console's `reload`. The Developer tab's **Edit Spells...** edits them in
 the game: Apply Live takes effect at once, Save writes the file.
@@ -33,21 +33,21 @@ changing nothing else. Groups whose name one of your groups already has are mark
 
 ```json
 {
-	"class": 1,
-	"trainer": "warrior",
+	"class": 10,
+	"trainer": "spellsword",
 	"spells": [ ...spell groups... ],
 	"talents": [ ...talent trees... ],
-	"start_spells": { "1-1": [78, 2457] }
+	"start_spells": { "1-10": [900001, 900027] }
 }
 ```
 
 | Field | What it does |
 |---|---|
-| `class` | Which class the file is for (1 Man-at-Arms, 2 Templar, 3 Ranger, 5 Cleric, 10 Spellsword). Its talent trees, spellbook tabs and start spells are filed under this number. |
-| `trainer` | The name of the class trainer's list (`warrior`, `paladin`, `hunter`, `priest`, `spellsword`). Every rank with a `trainer` entry is sold from this list by the class's trainers. |
+| `class` | Which class the file is for (10 Spellsword; mods' classes take numbers of their own). Its talent trees, spellbook tabs and start spells are filed under this number. |
+| `trainer` | The name of the class trainer's list (`spellsword`). Every rank with a `trainer` entry is sold from this list by the class's trainers. |
 | `spells` | The class's spells, each a group of ranks (below). Talent ranks are spells too, and go here. |
 | `talents` | The talent trees shown in the talent window (N), left to right (below). |
-| `start_spells` | What a new character knows, by `"<race>-<class>"` (race and class numbers): a list of spell ids. `"1-1"` is a Human Man-at-Arms. |
+| `start_spells` | What a new character knows, by `"<race>-<class>"` (race and class numbers): a list of spell ids. `"1-10"` is a Human Spellsword. |
 | `trainer_extra` | Trainer entries teaching something that isn't one of the file's spells (a spell kept in classic's data), sold as they are. |
 | `book_tabs_extra` | Spellbook tabs for spells not in the file: spell id to tab. |
 
@@ -64,7 +64,7 @@ A spell and its ranks, lowest first.
 | `name` | The spell's name, for reading the file and the spell editor's list. Each rank has its own `name`, which is what the game shows. |
 | `ranks` | Each rank's spell, lowest first. They form a chain: learning a rank replaces the one before it on the action bar, and "Hide old ranks" in the spellbook hides the lower ones. |
 | `tags` | Names for the spell that talents can use, given to every rank (see Tags below). | `"tags": ["radiant_strike"]` |
-| `chain` | `false` when the ranks aren't a chain: each is a spell of its own, none replacing another. Classic's Man-at-Arms spells are like that. [true] |
+| `chain` | `false` when the ranks aren't a chain: each is a spell of its own, none replacing another. [true] |
 
 ## A spell (one rank)
 
@@ -139,12 +139,11 @@ Only `id` and `name` are needed. Everything else has a default, shown in bracket
 | `charges` | How many times its aura can be used up before it ends (Inner Flame, talent buffs). [0, no limit] | `"charges": 3` |
 | `proc_chance` | The chance, in %, that its proc aura fires when its `proc_on` happens. [101, always] | `"proc_chance": 20` |
 | `proc_on` | The events that fire its proc aura, as a list. | `"proc_on": ["melee_hit_done"]` |
-| `proc` | Proc rules from classic's spell_proc_event. `chance`: in % per hit, the same at any weapon speed, replaces `proc_chance` (the game's own: there are no rates per minute; classic's became the chance at a 3 s weapon, Oath of Valor's 7 a minute 35%). `cooldown`: seconds between procs. `school`: only spells of these schools. `family`/`family_mask`: only these spells (`family_mask` a number, or a list of tags and spell names). `flags`/`ex`: classic's proc masks. | `"proc": { "chance": 15 }` |
+| `proc` | Proc rules from classic's spell_proc_event. `chance`: in % per hit, the same at any weapon speed, replaces `proc_chance` (the game's own: there are no rates per minute; classic's became the chance at a 3 s weapon, 7 a minute 35%). `cooldown`: seconds between procs. `school`: only spells of these schools. `family`/`family_mask`: only these spells (`family_mask` a number, or a list of tags and spell names). `flags`/`ex`: classic's proc masks. | `"proc": { "chance": 15 }` |
 | `coefficients` | How much spell power or attack power adds. `direct`: for its hit or heal. `dot`: for each tick. Otherwise worked out from the cast time. | `"coefficients": { "direct": 0.857 }` |
 | `tags` | Tags of this rank only, on top of its group's (see Tags below). | `"tags": ["heavy_strikes"]` |
 | `family` / `family_flags` | Its class family and flag bits. Talents (spell modifiers) and proc rules pick the spells they change by these (`affects`, `family_mask`). Give a new spell the bit of the spells it should be treated as. | `"family": 4, "family_flags": 64` |
 | `link` | Another spell cast along with it, or kept on with it (a stance's passive). | `"link": 23455` |
-| `extra` | Templar side tables, by name: `judgement_procs` (the Verdict an Oath gives), `holy_shock` (its damage and heal spells), `seal_of_righteousness_procs` (the hit an Oath's proc deals). | `"extra": { "judgement_procs": 20187 }` |
 | `extra_value` | An extra amount that a spell's own code reads: Warding Edge's shield per Resonance. | `"extra_value": 20` |
 | `chain_link` | Its place in its chain when that isn't its place in the group (classic's branching chains): `{ "prev": id, "first": id, "rank": n }`. | |
 | `chain_entry` | `false` for a chain's first rank that classic gives no chain entry of its own. | |
@@ -180,7 +179,7 @@ Only `id` and `name` are needed. Everything else has a default, shown in bracket
 | `mechanic` | This effect's own mechanic. **Not read.** | `"mechanic": "snare"` |
 | `multiplier` | Classic's damage multiplier for chain targets (DmgMultiplier). The game reads it only for a few abilities by name: on the first effect, Execute's damage per point of rage, and Arcane Lance's and Arc of Ruin's damage per level. [1] | `"multiplier": 0.3` |
 | `cost_share` | The game's own, for an `energize` effect of a spell a talent's proc casts: gives back this % of a mana cost, in place of `value`. Whose cost is set by `cost_of`. | `"cost_share": 20` |
-| `cost_of` | With `cost_share`: `"spell"`, the spell that set the proc off [the default], or `"oath"`, the Oath you have up (for talents that proc on Verdict). | `"cost_of": "oath"` |
+| `cost_of` | With `cost_share`: `"spell"`, the spell that set the proc off [the default]. | `"cost_of": "spell"` |
 | `multiple_value` | For `periodic_leech`: health the caster gains per point drained [1]. For `power_burn`: damage dealt per point of mana burned [0.5]. | `"multiple_value": 0.5` |
 | `stat` | Stat auras (`stat`, `stat_percent`, `total_stat_percent`): which stat changes. | `"stat": "stamina"` |
 | `modifies` | Spell modifiers (`flat_modifier`, `percent_modifier`): what they change in other spells (damage, cost, cast time...). | `"modifies": "cost"` |
@@ -220,7 +219,7 @@ that text, with these placeholders filled in (`n` is the effect, 1 to 3):
 | `{trigger1:...}` | Any placeholder above, read from the spell that effect 1 triggers (`trigger`): `{trigger1:cost_share1}`, `{trigger1:amount1}`. A proc talent's tooltip uses it to show what its triggered spell does. |
 
 Numbers count your talents, as the tooltip's cost, range, cast and cooldown lines do: with
-Improved Verdict, `{cooldown}` on Verdict says 8 sec, and an Improved Boon's extra shows in `{amount1}`
+a talent taking 2 sec off Phase Step's cooldown, `{cooldown}` on Phase Step says so, and a talent's extra shows in `{amount1}`
 (talents that change cast time, duration, range, radius, cost, effect amounts, and damage:
 Radiant Arbiter's +20% shows in Radiant Strike's `{amount1}` and `{amount2}`). Anything else in braces is left as it is. Write `%` plainly ("raises your crit by
 {amount1}%").
@@ -415,8 +414,8 @@ Talents pick the spells they change (`affects`) or fire on (a proc's `family_mas
 - **Your own tags.** `"tags"` on a spell group, beside its name and before its ranks, gives
   every rank the same bit of its own; `"tags"` on a rank adds tags for that rank only. Each tag
   gets a free bit of the class's family when the game loads (and `family` is set for you).
-- **Spell names.** Any spell of the class with `family_flags` can be named: `"Verdict"`,
-  `"Oath of Valor"` (the bits its ranks carry, every rank).
+- **Spell names.** Any spell of the class with `family_flags` can be named: `"Spark"`,
+  `"Flame Edge"` (the bits its ranks carry, every rank).
 
 ```json
 { "name": "Radiant Strike", "tags": ["radiant_strike"], "ranks": [ { "id": 950050, ... }, { "id": 950051, ... } ] }
@@ -424,7 +423,7 @@ Talents pick the spells they change (`affects`) or fire on (a proc's `family_mas
 
 ```json
 { "type": "apply_aura", "aura": "percent_modifier", "value": -50, "modifies": "cost",
-	"affects": ["radiant_strike", "Verdict"], "target": "self" }
+	"affects": ["radiant_strike", "Spark"], "target": "self" }
 ```
 
 ```json
@@ -452,7 +451,7 @@ Radiant Strike, a quarter of a weapon hit:
 ```json
 { "name": "Radiant Strike", "ranks": [
 	{ "id": 950050, "name": "Radiant Strike", "rank": 1, "level": 1, "damage_class": "melee", "range": 5,
-		"cost": 10, "gcd": 1.5, "family": 10, "book_tab": 0, "trainer": { "level": 1, "price": 0 },
+		"cost": 10, "gcd": 1.5, "family": 12, "book_tab": 0, "trainer": { "level": 1, "price": 0 },
 		"effects": [ { "type": "weapon_percent_damage", "value": 25, "target": "enemy" } ] }
 ] }
 ```
@@ -464,7 +463,7 @@ spell power (`coefficients`) and its own crit. Radiant Strike as a quarter of a 
 
 ```json
 { "id": 950050, "name": "Radiant Strike", "rank": 1, "level": 1, "school": "holy", "damage_class": "melee",
-	"range": 5, "cost": 10, "gcd": 1.5, "family": 10, "book_tab": 0, "trainer": { "level": 1, "price": 0 },
+	"range": 5, "cost": 10, "gcd": 1.5, "family": 12, "book_tab": 0, "trainer": { "level": 1, "price": 0 },
 	"text": "Strikes an enemy for {amount1}% of your weapon damage plus {amount2} Holy damage.",
 	"effects": [
 		{ "type": "weapon_percent_damage", "value": 25, "target": "enemy" },
@@ -476,7 +475,7 @@ The weapon part stays physical whatever the `school`.
 
 Combine them for "weapon damage plus 20, at 125%": a `weapon_damage` of 20 and a
 `weapon_percent_damage` of 125 make (weapon hit + 20) x 1.25. An `apply_aura` effect beside
-them puts its aura (a stun, a snare) on the target when the strike lands. Ranger shots
+them puts its aura (a stun, a snare) on the target when the strike lands. Shots
 (`damage_class` `ranged`) use the same effects with the ranged weapon.
 
 ## A talent for all instant spells
@@ -486,14 +485,14 @@ class. Swift Devotion, 20% off the cost of your instant spells and abilities:
 
 ```json
 { "name": "Swift Devotion", "ranks": [
-	{ "id": 950040, "name": "Swift Devotion", "rank": 1, "family": 10, "duration": "until_cancelled",
+	{ "id": 950060, "name": "Swift Devotion", "rank": 1, "family": 12, "duration": "until_cancelled",
 		"attributes": ["passive", "hidden"], "book_tab": 1,
 		"effects": [ { "type": "apply_aura", "aura": "percent_modifier", "value": -20, "modifies": "cost",
 			"affects": "instant", "target": "self" } ] }
 ] }
 ```
 
-Its `family` must be the class's (10 Templar, 4 Man-at-Arms, 6 Cleric, 9 Ranger, 12
+Its `family` must be the class's (12 for the
 Spellsword). Its tooltip writes itself ("Reduces the cost of your instant spells and abilities
 by 20%."). Any `modifies` works with it except `cast_time`.
 
@@ -505,41 +504,41 @@ casts its `trigger` spell. `proc` on the first rank narrows the events to some s
 (`family` and `family_mask`: the `family_flags` bits of the spells that count), for every
 rank. Leave `chance` out of `proc` so each rank's own `proc_chance` counts.
 
-Replenishing Verdict: Verdict has an 11%, 22% or 33% chance to return 20% of the mana cost
-of your active Oath. Landing Verdict is a `harmful_spell_done` event, and Verdict's family
-bit is 8388608 (0x800000). Three ranks, then the spell they cast:
+Arcane Echo: Spark has a 10%, 20% or 30% chance to restore 20 mana. Landing Spark is a
+`harmful_spell_done` event, and Spark's family bit is 4. Three ranks, then the spell they
+cast:
 
 ```json
-{ "name": "Replenishing Verdict", "chain": false, "ranks": [
-	{ "id": 20335, "name": "Replenishing Verdict", "rank": 1, "family": 10, "duration": "until_cancelled",
+{ "name": "Arcane Echo", "chain": false, "ranks": [
+	{ "id": 950030, "name": "Arcane Echo", "rank": 1, "family": 12, "duration": "until_cancelled",
 		"attributes": ["passive", "hidden"], "book_tab": 2,
-		"proc_on": ["harmful_spell_done"], "proc_chance": 11,
-		"proc": { "family": 10, "family_mask": 8388608 },
-		"text": "Your Verdict has a {chance}% chance to return {trigger1:cost_share1}% of the mana cost of your active Oath.",
-		"effects": [ { "type": "apply_aura", "aura": "proc_trigger_spell", "trigger": 950030, "target": "self" } ] },
-	{ "id": 20336, "name": "Replenishing Verdict", "rank": 2, "family": 10, "duration": "until_cancelled",
+		"proc_on": ["harmful_spell_done"], "proc_chance": 10,
+		"proc": { "family": 12, "family_mask": 4 },
+		"text": "Your Spark has a {chance}% chance to restore {trigger1:amount1} mana.",
+		"effects": [ { "type": "apply_aura", "aura": "proc_trigger_spell", "trigger": 950040, "target": "self" } ] },
+	{ "id": 950031, "name": "Arcane Echo", "rank": 2, "family": 12, "duration": "until_cancelled",
 		"attributes": ["passive", "hidden"], "book_tab": 2,
-		"proc_on": ["harmful_spell_done"], "proc_chance": 22,
-		"text": "Your Verdict has a {chance}% chance to return {trigger1:cost_share1}% of the mana cost of your active Oath.",
-		"effects": [ { "type": "apply_aura", "aura": "proc_trigger_spell", "trigger": 950030, "target": "self" } ] },
-	{ "id": 20337, "name": "Replenishing Verdict", "rank": 3, "family": 10, "duration": "until_cancelled",
+		"proc_on": ["harmful_spell_done"], "proc_chance": 20,
+		"text": "Your Spark has a {chance}% chance to restore {trigger1:amount1} mana.",
+		"effects": [ { "type": "apply_aura", "aura": "proc_trigger_spell", "trigger": 950040, "target": "self" } ] },
+	{ "id": 950032, "name": "Arcane Echo", "rank": 3, "family": 12, "duration": "until_cancelled",
 		"attributes": ["passive", "hidden"], "book_tab": 2,
-		"proc_on": ["harmful_spell_done"], "proc_chance": 33,
-		"text": "Your Verdict has a {chance}% chance to return {trigger1:cost_share1}% of the mana cost of your active Oath.",
-		"effects": [ { "type": "apply_aura", "aura": "proc_trigger_spell", "trigger": 950030, "target": "self" } ] }
+		"proc_on": ["harmful_spell_done"], "proc_chance": 30,
+		"text": "Your Spark has a {chance}% chance to restore {trigger1:amount1} mana.",
+		"effects": [ { "type": "apply_aura", "aura": "proc_trigger_spell", "trigger": 950040, "target": "self" } ] }
 ] }
 ```
 
 ```json
-{ "name": "Replenishing Verdict (mana)", "ranks": [
-	{ "id": 950030, "name": "Replenishing Verdict", "attributes": ["hidden"],
-		"effects": [ { "type": "energize", "power": "mana", "value": 0, "cost_share": 20, "cost_of": "oath", "target": "self" } ] }
+{ "name": "Arcane Echo (mana)", "ranks": [
+	{ "id": 950040, "name": "Arcane Echo", "attributes": ["hidden"],
+		"effects": [ { "type": "energize", "power": "mana", "value": 20, "target": "self" } ] }
 ] }
 ```
 
-For a different share per rank, give each rank its own trigger spell (950030, 950031, 950032,
-each with its own `cost_share`, in a group with `"chain": false`); `{trigger1:cost_share1}` in each
-rank's text then shows that rank's share.
+For a different amount per rank, give each rank its own trigger spell (950040, 950041,
+950042, each with its own `value`, in a group with `"chain": false`); `{trigger1:amount1}` in
+each rank's text then shows that rank's amount.
 
 Events that the game raises are listed in NAMES.md under `proc_on`. Melee, ranged and
-spell hits, heals, helpful spells cast, kills, and Verdict landing all raise them.
+spell hits, heals, helpful spells cast and kills all raise them.

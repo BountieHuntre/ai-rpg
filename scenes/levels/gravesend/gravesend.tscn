@@ -56,28 +56,6 @@ appearance = {
 }
 race = "undead"
 
-[node name="GrimwardTeague" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-2516, 5.1, -4210.6)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Grimward Teague"
-subname = "Man-at-Arms Trainer"
-trainer = "warrior"
-appearance = {
-"body": 0
-}
-race = "undead"
-
-[node name="DarkClericAmsel" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-2516, 5.1, -4221.4)
-rotation = Vector3(0, 0, 0)
-npc_name = "Dark Cleric Amsel"
-subname = "Cleric Trainer"
-trainer = "priest"
-appearance = {
-"body": 1
-}
-race = "undead"
-
 [node name="MaraSable" parent="." instance=ExtResource("2_npc")]
 position = Vector3(-2512.5, 5.1, -4210.6)
 rotation = Vector3(0, 3.14159, 0)
@@ -111,13 +89,3 @@ appearance = {
 }
 race = "undead"
 
-[node name="OrrinVale" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-2514.10, 5.1, -4210.60)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Magus Orrin Vale"
-subname = "Magus Trainer"
-trainer = "mage"
-appearance = {
-"body": 0
-}
-race = "undead"

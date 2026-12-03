@@ -12,22 +12,17 @@ static var ATTACK := 6603
 ## wand), toggled like Attack and known by everyone (classic's wand Shoot id;
 ## classic's Shoot spells aren't in the data).
 static var SHOOT := 5019
-## Menus of spells on one button (see is_flyout).
-const BOONS := 1000001
-const GREATER_BOONS := 1000002
-const FLYOUTS := {
-	BOONS: { "name": "Boons", "prefix": "Boon of" },
-	GREATER_BOONS: { "name": "Greater Boons", "prefix": "Greater Boon of" },
-}
+## Menus of spells on one button (see is_flyout): an id no classic spell
+## uses (from 1000001) to { "name": the button's, "prefix": what the names of
+## the spells it holds begin with }. None yet; a new class's buff families
+## would go here.
+const FLYOUTS := {}
 ## SpellFamilyName of the classes' own spells (mage to paladin and shaman).
 ## 12 is the Spellsword's, the game's own class (ClassicData.CLASS_FILES).
 const CLASS_SPELL_FAMILIES := [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 static var LONG_BUFF_FROM := 300.0
 static var LONG_BUFF := 3600.0
 static var LONG_BUFF_DURATION_INDEX := 42
-static var HOLY_LIGHT_HEAL := 19968
-## Spent Soul, which Sanctified Ward leaves on its target.
-static var WEAKENED_SOUL := 6788
 
 enum School { PHYSICAL, HOLY, FIRE, NATURE, FROST, SHADOW, ARCANE }
 const SCHOOL_NAMES := ["Physical", "Holy", "Fire", "Nature", "Frost", "Shadow", "Arcane"]
@@ -320,8 +315,8 @@ static func uses_rage(spell: Dictionary) -> bool:
 	return int(spell.get("PowerType", POWER_MANA)) == POWER_RAGE
 
 
-## The stance (shapeshift form) a spell puts you in, or 0: 17 Vanguard, 18
-## Bastion, 19 Fury, 28 Shroud of Shadow.
+## The stance (shapeshift form) a spell puts you in, or 0: the Spellsword's
+## 20 Bladesong and 21 Wardweave.
 static func stance_form(spell: Dictionary) -> int:
 	for i in 3:
 		if int(spell.get("EffectApplyAuraName%d" % (i + 1), 0)) == AURA_MOD_SHAPESHIFT:
@@ -329,17 +324,22 @@ static func stance_form(spell: Dictionary) -> int:
 	return 0
 
 
-## Spells on the stance bar: Presences, Spirits, stances and forms.
+## Spells on the stance bar: stances and forms.
 static func is_stance_bar_spell(spell: Dictionary) -> bool:
-	return is_paladin_aura(spell) or is_aspect(spell) or stance_form(spell) != 0
+	return stance_form(spell) != 0
 
 
-## The Ranger's Spirits (classic's Aspects): one at a time.
-const ASPECTS := ["Hawk Spirit", "Monkey Spirit", "Cheetah Spirit", "Pack Spirit", "Beast Spirit", "Wild Spirit"]
-
-
-static func is_aspect(spell: Dictionary) -> bool:
-	return str(spell.get("SpellName", "")) in ASPECTS
+## A form's or stance's passive: a spell that a form spell links to
+## (linked_spell), on while the form is.
+static func is_form_passive(spell: Dictionary) -> bool:
+	var data := _get_data()
+	if not data.has("_form_passives"):
+		var passives := {}
+		for id: String in data.get("links", {}):
+			if stance_form(get_spell(int(id))) != 0:
+				passives[int(data.links[id])] = true
+		data["_form_passives"] = passives
+	return data._form_passives.has(int(spell.get("Id", 0)))
 
 
 ## A trap object's spell and radius (spells.json "traps", from
@@ -402,26 +402,6 @@ static func target_type(spell: Dictionary) -> int:
 	return first
 
 
-static func is_seal(spell: Dictionary) -> bool:
-	return str(spell.SpellName).begins_with("Oath of") and int(spell.Effect1) == EFFECT_APPLY_AURA
-
-
-## The judgement a seal unleashes: effect 3's base points plus one, or 0.
-static func seal_judgement(seal: Dictionary) -> int:
-	if int(seal.get("Effect3", 0)) == EFFECT_APPLY_AURA and int(seal.EffectApplyAuraName3) == AURA_DUMMY:
-		return int(seal.EffectBasePoints3) + 1
-	return 0
-
-
-## Paladin auras (one at a time) and blessings (one per Paladin per target).
-static func is_paladin_aura(spell: Dictionary) -> bool:
-	return str(spell.SpellName).ends_with(" Presence") and int(spell.Effect1) == EFFECT_APPLY_AREA_AURA
-
-
-static func is_blessing(spell: Dictionary) -> bool:
-	return str(spell.SpellName).begins_with("Boon of") or str(spell.SpellName).begins_with("Greater Boon of")
-
-
 ## A proc's rate from spell_proc_event, for a spell or its first rank:
 ## { "chance": percent per hit, "cooldown": seconds, ... }, or {}.
 static func proc_info(spell: Dictionary) -> Dictionary:
@@ -437,16 +417,6 @@ static func proc_chance(spell: Dictionary) -> float:
 	if float(info.get("chance", 0.0)) > 0.0:
 		return float(info.chance)
 	return minf(float(spell.get("ProcChance", 100)), 100.0)
-
-
-## The heal or mana spell a Judgement of Light or Wisdom rank procs, or 0.
-static func judgement_proc_spell(judgement_id: int) -> int:
-	return int(_get_data().get("judgement_procs", {}).get(str(judgement_id), 0))
-
-
-## Holy Shock's [damage spell, heal spell] for a rank.
-static func holy_shock_spells(id: int) -> Array:
-	return _get_data().get("holy_shock", {}).get(str(id), [])
 
 
 ## The radius of a spell's effect in yards.
@@ -493,15 +463,14 @@ static func has_attribute_ex2(spell: Dictionary, flag: int) -> bool:
 
 
 ## Auras kept through death. Classic keeps only SPELL_ATTR_EX3_DEATH_PERSISTENT
-## ones (Unit::RemoveAllAurasOnDeath); here paladin auras and stances stay up
-## too, so they needn't be recast after every death.
+## ones (Unit::RemoveAllAurasOnDeath); here stances and forms stay up too,
+## so they needn't be recast after every death.
 static func persists_through_death(spell: Dictionary) -> bool:
 	return (
-		is_paladin_aura(spell)
-		or has_attribute_ex3(spell, ATTR_EX3_DEATH_PERSISTENT)
+		has_attribute_ex3(spell, ATTR_EX3_DEATH_PERSISTENT)
 		or int(spell.get("EffectApplyAuraName1", 0)) == AURA_MOD_SHAPESHIFT
-		# A stance's passive stays with it.
-		or str(spell.get("SpellName", "")).ends_with("Stance Passive")
+		# A form's passive stays with it.
+		or is_form_passive(spell)
 	)
 
 
@@ -514,10 +483,6 @@ static func direct_coefficient(id: int) -> float:
 	return float(_get_data().bonus.get(str(id), {}).get("direct", 0.0))
 
 
-static func seal_of_righteousness_proc(seal_id: int) -> int:
-	return int(_get_data().seal_of_righteousness_procs.get(str(seal_id), 0))
-
-
 static func start_spells(race: int, char_class: int) -> Array:
 	return _get_data().start_spells.get("%d-%d" % [race, char_class], [])
 
@@ -525,11 +490,6 @@ static func start_spells(race: int, char_class: int) -> Array:
 ## The class each trainer list teaches (code keeps classic's class names),
 ## and mods' classes' (their `trainer`, else "mod_<number>").
 static var TRAINER_CLASSES := _with_mod_trainers({
-	"warrior": ClassicData.CharClass.WARRIOR,
-	"paladin": ClassicData.CharClass.PALADIN,
-	"priest": ClassicData.CharClass.PRIEST,
-	"hunter": ClassicData.CharClass.HUNTER,
-	"mage": ClassicData.CharClass.MAGE,
 	"spellsword": ClassicData.CharClass.SPELLSWORD,
 })
 
@@ -541,7 +501,7 @@ static func _with_mod_trainers(trainers: Dictionary) -> Dictionary:
 
 
 ## A trainer's whole list. Pass a race to leave out other races' spells
-## (entries with a "races" list, such as the Cleric's racial spells), and a
+## (entries with a "races" list: racial spells), and a
 ## class to leave out what it can't learn (entries with a "classes" mask: the
 ## Weapon Master's skills).
 static func trainer_list(trainer: String, race := 0, char_class := 0) -> Array:
@@ -557,7 +517,7 @@ static func trainer_list(trainer: String, race := 0, char_class := 0) -> Array:
 ## The Weapon Master's trainer, which teaches every class the weapon skills
 ## it may learn (classic's weapon masters joined).
 const WEAPON_TRAINER := "weapons"
-## The pet trainer's list: abilities a Ranger learns to teach their pet.
+## The pet trainer's list: abilities a pet class learns to teach its pet.
 const PET_TRAINER := "pet"
 
 
@@ -598,7 +558,6 @@ static func classes_with_spells() -> Array:
 	return TRAINER_CLASSES.values()
 
 
-## Linked spell another spell casts (Holy Nova's heal, Touch of Weakness's damage...), or 0.
 ## The hidden passives every tamed pet has (spells.json "pet_passives").
 static func pet_passives() -> Array[int]:
 	var ids: Array[int] = []
@@ -607,6 +566,7 @@ static func pet_passives() -> Array[int]:
 	return ids
 
 
+## Linked spell another spell casts (a form's passive...), or 0.
 static func linked_spell(id: int) -> int:
 	return int(_get_data().get("links", {}).get(str(id), 0))
 
@@ -660,8 +620,7 @@ static func reload_designs() -> Array[String]:
 
 
 ## The game's own rule (unlike classic): class buffs that last 5 minutes or
-## more (Boons, Greater Boons, Litany of Fortitude, Uplifted Spirit, Inner
-## Flame...) last an hour. Short ones (Boon of Shelter, shouts) are left be.
+## more last an hour. Short ones are left be.
 ## The classic duration stays as ClassicDurationIndex.
 static func _lengthen_buffs() -> void:
 	for spell: Dictionary in _data.spells.values():
@@ -674,9 +633,8 @@ static func _lengthen_buffs() -> void:
 				spell.DurationIndex = LONG_BUFF_DURATION_INDEX
 
 
-## Spells that open a menu of others instead of casting (the action bar's
-## and spellbook's "Boons" and "Greater Boons"): their own ids, which no
-## classic spell uses, and the name each holds spells beginning with.
+## Spells that open a menu of others instead of casting (FLYOUTS): their own
+## ids, which no classic spell uses, and the name each holds spells beginning with.
 static func is_flyout(id: int) -> bool:
 	return FLYOUTS.has(id)
 

@@ -14,8 +14,8 @@ extends RefCounted
 const DESIGN_DIR := "res://data/designs/"
 const NAMES_PATH := "res://data/designs/names.json"
 ## Each design file's class: [class id, its trainer list's key, file name].
-const CLASSES := [[1, "warrior", "man_at_arms"], [2, "paladin", "templar"], [3, "hunter", "ranger"],
-	[5, "priest", "cleric"], [8, "mage", "magus"], [10, "spellsword", "spellsword"]]
+## The game's own classes only (classic's were scrapped).
+const CLASSES := [[10, "spellsword", "spellsword"]]
 ## New spells and talents a design adds take ids from here up (no classic
 ## spell or the Spellsword's uses them).
 static var NEW_SPELL_IDS := 950000
@@ -23,8 +23,9 @@ static var NEW_TALENT_IDS := 9500
 ## Mods' classes' spell families: this plus the class's number (classic's
 ## run to 15, the Spellsword's is 12).
 static var MOD_FAMILY_FROM := 100
-## Side tables of spells.json keyed by spell id, kept in a spell's design.
-const SIDE_TABLES := ["judgement_procs", "holy_shock", "seal_of_righteousness_procs"]
+## Side tables of spells.json keyed by spell id, kept in a spell's design
+## (none now: classic's Templar had three).
+const SIDE_TABLES: Array[String] = []
 
 static var _names: Dictionary
 ## Readable name -> number, per table.
@@ -718,7 +719,7 @@ static func encode_class(data: Dictionary, class_id: int, trainer: String, owned
 ## trainer (its list), talents, start_spells, book_tabs, links, procs, bonus,
 ## and the side tables }.
 ## Each class's spell family (SpellFamilyName), by its trainer list.
-const CLASS_FAMILIES := { "warrior": 4, "paladin": 10, "hunter": 9, "priest": 6, "spellsword": 12 }
+const CLASS_FAMILIES := { "spellsword": 12 }
 
 
 ## Tags: a rank's `"tags": ["radiant_strike"]` gives it a bit of the class's
@@ -986,7 +987,7 @@ static func _scrub_copied_ranks(design: Dictionary) -> void:
 
 
 ## Designs changed in the game (the Developer tab's spell editor) and not
-## yet read from their files again: file name ("templar") to design. `apply`
+## yet read from their files again: file name ("spellsword") to design. `apply`
 ## reads these in place of the files.
 static var edited: Dictionary = {}
 

@@ -257,7 +257,7 @@ func _compare(data: Dictionary, built: Dictionary, class_id: int, trainer: Strin
 				for key: String in b:
 					if not a.has(key):
 						print("    %s: (none) -> %s" % [key, b[key]])
-		for table: String in ["chains", "links", "procs", "bonus", "judgement_procs", "holy_shock", "seal_of_righteousness_procs"]:
+		for table: String in ["chains", "links", "procs", "bonus"] + SpellDesigns.SIDE_TABLES:
 			var x: Variant = _whole.call(data.get(table, {}).get(str(id), null))
 			var y: Variant = _whole.call(built.get(table, {}).get(str(id), null))
 			if str(x) != str(y) and not (x == null and y == null):

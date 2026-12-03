@@ -26,15 +26,6 @@ const RACE_TEXT := {
 	ClassicData.Race.TROLL: "Lanky jungle hunters who heal fast and strike faster.",
 }
 const CLASS_TEXT := {
-	ClassicData.CharClass.WARRIOR: "Fights up close in heavy armor, with weapon and shield.",
-	ClassicData.CharClass.PALADIN: "A holy knight who heals, protects and smites.",
-	ClassicData.CharClass.HUNTER: "Fights from range with bow or gun.",
-	ClassicData.CharClass.ROGUE: "Strikes from the shadows with quick blades.",
-	ClassicData.CharClass.PRIEST: "Heals allies with holy magic, or harms with shadow.",
-	ClassicData.CharClass.SHAMAN: "Calls on earth, fire, water and air to heal and harm.",
-	ClassicData.CharClass.MAGE: "Wields fire, frost and arcane power from afar.",
-	ClassicData.CharClass.WARLOCK: "Bargains with dark powers for curses and flame.",
-	ClassicData.CharClass.DRUID: "Changes shape and draws on nature to heal and fight.",
 	ClassicData.CharClass.SPELLSWORD: "Writes spells into the blade: holds the line with wards, or cuts with fire, frost and storm.",
 }
 const NAME_STARTS := ["Al", "Bran", "Cor", "Dun", "El", "Fen", "Gar", "Hal", "Is", "Jor", "Kel", "Lor",
@@ -55,7 +46,7 @@ var _settings := ConfigFile.new()
 var _characters: Array[Dictionary] = []
 var _selected := 0
 var _race := ClassicData.Race.HUMAN
-var _class := ClassicData.CharClass.PALADIN
+var _class := ClassicData.CharClass.SPELLSWORD
 ## The new character's look (HumanoidModel), for races with a model.
 var _look: Dictionary = {}
 var _new_name := ""
@@ -318,7 +309,7 @@ func _confirm_delete() -> void:
 
 func _start_create() -> void:
 	_race = ClassicData.Race.HUMAN
-	_class = ClassicData.CharClass.PALADIN
+	_class = ClassicData.CharClass.SPELLSWORD
 	_new_name = ""
 	_look = HumanoidModel.random_appearance(randi())
 	_show_screen(Screen.CREATE)
@@ -526,7 +517,7 @@ func _first_allowed_class() -> ClassicData.CharClass:
 	for char_class: ClassicData.CharClass in ClassicData.CLASS_NAMES:
 		if ClassicData.is_playable(_race, char_class):
 			return char_class
-	return ClassicData.CharClass.WARRIOR
+	return ClassicData.CharClass.SPELLSWORD
 
 
 func _random_name() -> String:

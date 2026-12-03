@@ -1,6 +1,6 @@
 class_name StableWindow
 extends Control
-## A stable master's stable (classic's): the Ranger's pet goes into a stable
+## A stable master's stable (classic's): your pet goes into a stable
 ## slot and comes back out. Two slots, bought one at a time; a pet in the
 ## stable keeps its level, abilities and training points. The slot prices are
 ## close to classic's, not its own (the data sources don't have them).
@@ -46,8 +46,8 @@ func _build() -> void:
 	UiStyle.panel(self, size / _ui_scale, _ui_scale)
 	UiStyle.title(self, Vector2(5, 1.5), "Stable", _ui_scale)
 	UiStyle.close_button(self, Vector2(WIDTH - 10, 2), _ui_scale, close)
-	if GameState.char_class != ClassicData.CharClass.HUNTER:
-		_text(Vector2(6, 18), "Only Rangers keep pets here.", Color.WHITE)
+	if not RangedAbilities.has_pets(GameState) and GameState.pet.is_empty() and GameState.stable.all(func(r: Dictionary) -> bool: return r.is_empty()):
+		_text(Vector2(6, 18), "You have no pets to keep here.", Color.WHITE)
 		return
 	var y := 16.0
 	var active := GameState.pet
@@ -86,21 +86,21 @@ func _stable_pet() -> void:
 	if free < 0:
 		message.emit("You have no empty stable slot.", true)
 		return
-	var ranger := _player.spells.ranger()
+	var ranged := _player.spells.ranged()
 	if _player.pet and is_instance_valid(_player.pet):
-		ranger._unsummon(false)
+		ranged._unsummon(false)
 	var record: Dictionary = GameState.pet
 	record.out = false
 	while GameState.stable.size() <= free:
 		GameState.stable.append({})
 	GameState.stable[free] = record
 	GameState.pet = {}
-	ranger.pet_changed.emit()
+	ranged.pet_changed.emit()
 	message.emit("%s is in the stable." % record.get("name", "Your pet"), false)
 	_build.call_deferred()
 
 
-## A stabled pet becomes the Ranger's pet again (with none out).
+## A stabled pet becomes your pet again (with none out).
 func _take_out(slot: int) -> void:
 	if not GameState.pet.is_empty():
 		message.emit("Stable your current pet first.", true)
@@ -108,7 +108,7 @@ func _take_out(slot: int) -> void:
 	var record: Dictionary = GameState.stable[slot]
 	GameState.stable[slot] = {}
 	GameState.pet = record
-	_player.spells.ranger()._summon(record)
+	_player.spells.ranged()._summon(record)
 	message.emit("%s is with you again." % record.get("name", "Your pet"), false)
 	_build.call_deferred()
 

@@ -11,11 +11,8 @@ extends RefCounted
 ## and only while their weapon or stance requirement is met.
 
 static var FIRST_LEVEL := 10
-## Talents bots leave alone: not in the game yet, or no use yet (no wands).
-const BOT_SKIPS := ["Lingering Spirit", "Font of Light", "Wandwork",
-	# The Ranger's: Beast's Eyes isn't in the game, creatures have no
-	# Stamina, and Still as Death is never resisted yet.
-	"Improved Beast's Eyes", "Improved Stinger Venom", "Improved Still as Death"]
+## Talents bots leave alone, by name: ones that do nothing yet (none now).
+const BOT_SKIPS: Array[String] = []
 ## Unlearning costs 1 gold, then 5, then 10, rising 5 gold each time to 50
 ## (Player::resetTalentsCost in CMaNGOS; the cost there also falls back by
 ## 5 gold a month, which isn't kept here).
@@ -272,30 +269,16 @@ static func _requirement_met(spell: Dictionary, equipment: Dictionary, form: int
 
 
 ## The trees a playerbot spends in for its role (Bot.current_role: "Tank",
-## "Healer" or "Damage"), main tree first: Men-at-Arms tank in Bulwark and
-## fight in Blademastery; Templars heal in Grace, tank in Aegis, fight in
-## Zeal; Clerics heal in Mercy, fight in Umbra; Spellswords tank in
-## Wardweave, fight in Bladesong; Rangers go down Beastcraft (their pet),
-## then Sharpshooting.
+## "Healer" or "Damage"), main tree first: Spellswords tank in Wardweave
+## and fight in Bladesong; a mod's class as its file says.
 static func bot_trees(char_class: int, role: String) -> Array[int]:
 	var order: Array[int] = [0, 1, 2]
 	# A mod's class: its file's bot_trees.
 	if ClassicData.mod_classes.has(char_class):
 		order.assign(ClassicData.mod_classes[char_class].bot_trees)
 		return order
-	match char_class:
-		ClassicData.CharClass.WARRIOR:
-			if role == "Tank":
-				order.assign([2, 0, 1])
-		ClassicData.CharClass.PALADIN:
-			order.assign({ "Tank": [1, 0, 2], "Damage": [2, 0, 1] }.get(role, [0, 1, 2]))
-		ClassicData.CharClass.PRIEST:
-			order.assign([2, 0, 1] if role == "Damage" else [1, 0, 2])
-		ClassicData.CharClass.SPELLSWORD:
-			order.assign([1, 2, 0] if role == "Tank" else [0, 2, 1])
-		# A Magus bot goes Rime first (it freezes and kites), then Pyromancy.
-		ClassicData.CharClass.MAGE:
-			order.assign([2, 1, 0])
+	if char_class == ClassicData.CharClass.SPELLSWORD:
+		order.assign([1, 2, 0] if role == "Tank" else [0, 2, 1])
 	return order
 
 

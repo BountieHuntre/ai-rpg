@@ -3,7 +3,7 @@
 	"name": "Ember Knight",
 	"plural": "Ember Knights",
 	"description": "Knights of the old forge-orders, who carry the fire of the forge into battle: a strike that burns, a mending warmth for their companions and a boon that kindles the arm.",
-	"like": "Templar",
+	"like": "Spellsword",
 	"trainer": "ember_knight",
 	"stats": [1, 0, 0, -1, 0],
 	"races": ["Human", "Dwarf", "@emberkin"],

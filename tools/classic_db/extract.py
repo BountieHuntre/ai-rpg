@@ -254,13 +254,9 @@ QUESTS = [783, 5261, 33, 18, 7, 15, 21, 60, 47,
           # quest, 934, and the one to Darnassus left out); Druid of the Claw,
           # Mist, The Moss-twined Heart and Planting the Heart (Eldergrove).
           5441, 6394, 786, 6395, 754, 756, 758, 759, 760, 308, 310, 311,
-          920, 921, 928, 929, 933, 7383, 2561, 938, 927, 941,
-          # The Ranger's taming quests at level 10, each race's own: three
-          # Taming the Beast (a taming rod used on a beast of its second
-          # zone) and Training the Beast. Dwarves (Highpeak), Wood Elves
-          # (Eldergrove Isle), Orcs and Trolls (the Redsand Coast), Hornkin
-          # (the Tallgrass).
-          6064, 6084, 6085, 6086, 6063, 6101, 6102, 6103, 6062, 6083, 6082, 6081, 6061, 6087, 6088, 6089]
+          920, 921, 928, 929, 933, 7383, 2561, 938, 927, 941]
+# (The Ranger's taming quests, 6061-6064, 6081-6089 and 6101-6103, went with
+# the classic classes.)
 # Game objects exported to gameobjects.json (gameobject_template): quest
 # givers and enders (type 2: A half-eaten body, Rolf's corpse) and chests to
 # loot (type 3: Bundle of Wood), with their loot and usual respawn time.
@@ -295,7 +291,12 @@ GO_TYPE_SPELL_FOCUS = 8
 GO_TYPE_TRAP = 6
 SPELL_EFFECT_SUMMON_OBJECT = 104
 
-# Class trainers whose spell lists are exported. 927 is Brother Wilhelm, Paladin
+# The game's classes are its own (the Spellsword, tools/class_designs/), so no
+# classic class is exported: no class trainer lists, start spells, talent
+# trees or spellbook tabs. The classic class trainers' spells (and their
+# talents') are still exported as spell rows, as creatures cast many of them
+# and mods copy them by `like` (docs/MODDING.md); their lists are below.
+# 927 is Brother Wilhelm, Paladin
 # Trainer. Priests have racial spells, so their list merges one trainer per race
 # (race id: trainer): Brother Joshua (Human), Maxan Anvol (Dwarf), Astarii
 # Starseeker (Night Elf), Father Cobb (Undead) and Tai'jin (Troll). Entries that
@@ -744,6 +745,8 @@ def main(path):
     items = {r["entry"]: pick(r, ITEM_FIELDS) for r in db["item_template"]
              if int(r["entry"]) in item_ids and int(r["entry"]) not in ammo}
     for item in items.values():
+        # Classic's class masks name classes the game doesn't have.
+        item["AllowableClass"] = -1
         item["stats"] = [[item.pop(f"stat_type{i}"), item.pop(f"stat_value{i}")] for i in range(1, 11)]
         item["stats"] = [s for s in item["stats"] if s[1] != 0]
         # A weapon's "Chance on hit:" spell gets a flat chance per hit (the
@@ -1032,7 +1035,8 @@ def export_quests(db):
             # it, 0 for all (QuestLog.race_allowed); RequiredClasses the
             # same for classes (the Ranger's taming quests).
             "races": int(r["RequiredRaces"]),
-            "classes": int(r["RequiredClasses"]),
+            # Classic's class masks name classes the game doesn't have.
+            "classes": 0,
             # Spells handing it in teaches (RewSpellCast's Learn Spell
             # effects: Tame Beast, Call Pet...), less Feed Pet (no happiness).
             "learns": [int(spells[r["RewSpellCast"]][f"EffectTriggerSpell{i}"]) for i in (1, 2, 3)
@@ -1133,7 +1137,7 @@ def export_spells(db, item_spells, profession_trainers=None):
             level = int(spells[str(spell_id)]["SpellLevel"])
             entries.append({"teach": spell_id, "spells": [spell_id], "cost": 0, "level": level, "races": races})
             wanted.add(spell_id)
-        trainers[name] = sorted(entries, key=lambda e: (e["level"], e["spells"][0]))
+        # Not exported: the game has no classic classes (above).
 
     with open(os.path.join(OUT_DIR, "weapon_skills.json"), encoding="utf8") as f:
         weapon_classes = json.load(f)
@@ -1265,14 +1269,14 @@ def export_spells(db, item_spells, profession_trainers=None):
                           "family": int(r["SpellFamilyName"]), "family_mask": int(r["SpellFamilyMask0"]),
                           "school": int(r["SchoolMask"]), "flags": int(r["procFlags"]), "ex": int(r["procEx"])}
              for r in db["spell_proc_event"] if int(r["entry"]) in wanted}
+    # Start spells, talent trees and spellbook tabs are the classic classes'
+    # only, and the game has none of them (CLASS_TRAINERS above): left out,
+    # like the Templar's seal and judgement tables.
     write("spells.json", {"spells": out, "chains": chains, "bonus": bonus, "trainers": trainers,
-                          "start_spells": start, "procs": procs, "talents": talents, "book_tabs": book_tabs,
-                          "judgement_procs": {str(k): v for k, v in JUDGEMENT_PROC_SPELLS.items()},
-                          "holy_shock": {str(k): v for k, v in HOLY_SHOCK_SPELLS.items()},
+                          "start_spells": {}, "procs": procs, "talents": {}, "book_tabs": {},
                           "links": {str(k): v for k, v in SPELL_LINKS.items()},
                           "traps": traps,
-                          "pet_passives": HUNTER_PET_PASSIVES,
-                          "seal_of_righteousness_procs": {str(k): v for k, v in SEAL_OF_RIGHTEOUSNESS_PROCS.items()}})
+                          "pet_passives": HUNTER_PET_PASSIVES})
     print(f"{len(out)} spells, {sum(len(t) for t in trainers.values())} trainer entries, start spells {start}")
 
 

@@ -74,7 +74,7 @@ func setup(player: Player, ui_scale: float, screen: Vector2, tooltip: ItemToolti
 	_build_bar()
 	_build_stance_bar()
 	_build_pet_bar()
-	_player.spells.ranger().pet_changed.connect(_on_pet_changed)
+	_player.spells.ranged().pet_changed.connect(_on_pet_changed)
 	_build_book()
 	_book.visible = book_open
 	_buffs = Control.new()
@@ -436,7 +436,7 @@ func _build_stance_bar() -> void:
 
 # Pet bar.
 
-## Classic's pet action bar, right of the stance bar while a Ranger's pet is
+## Classic's pet action bar, right of the stance bar while a pet is
 ## out: Attack, Follow and Stay; its abilities (right-click one to turn its
 ## autocast on or off, shown by a gold frame); Aggressive, Defensive and
 ## Passive.
@@ -613,8 +613,8 @@ func _book_spells() -> Array[int]:
 		if int(sa.get("SpellLevel", 0)) != int(sb.get("SpellLevel", 0)):
 			return int(sa.get("SpellLevel", 0)) < int(sb.get("SpellLevel", 0))
 		return str(sa.get("SpellName", "")) < str(sb.get("SpellName", "")))
-	# Flyouts (Boons, Greater Boons) lead the tab their spells are in.
-	for flyout: int in [SpellDB.GREATER_BOONS, SpellDB.BOONS]:
+	# Flyouts (SpellDB.FLYOUTS) lead the tab their spells are in.
+	for flyout: int in SpellDB.FLYOUTS:
 		var inside := SpellDB.flyout_spells(flyout, GameState)
 		if not inside.is_empty() and SpellDB.book_tab(GameState.char_class, inside[0]) + 1 == _book_tab:
 			spells.push_front(flyout)

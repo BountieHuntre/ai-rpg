@@ -201,6 +201,12 @@ func list_characters() -> Array[Dictionary]:
 			continue
 		var path := characters_dir.path_join(file)
 		var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+		# Characters of classic's scrapped classes go to the Recycle Bin
+		# (ClassicData.REMOVED_CLASSES), so they can still be got back.
+		if data is Dictionary and _of_removed_class(data):
+			var trashed := OS.move_to_trash(ProjectSettings.globalize_path(path))
+			print("%s, a scrapped class's character, %s" % [data.get("name", file), "moved to the Recycle Bin" if trashed == OK else "couldn't be moved to the Recycle Bin"])
+			continue
 		if data is Dictionary and data.has("name"):
 			characters.append({
 				"name": str(data.name), "race": Mods.read_race(data.race), "class": Mods.read_class(data["class"]),
@@ -211,6 +217,12 @@ func list_characters() -> Array[Dictionary]:
 			})
 	characters.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.created < b.created)
 	return characters
+
+
+## Whether a saved character is of one of classic's scrapped classes.
+static func _of_removed_class(data: Dictionary) -> bool:
+	var saved_class: Variant = data.get("class")
+	return (saved_class is float or saved_class is int) and int(saved_class) in ClassicData.REMOVED_CLASSES
 
 
 ## The mod a saved character's class or race comes from when that mod isn't
@@ -470,6 +482,10 @@ func load_from_disk() -> bool:
 		return false
 	if _needed_mod(data) != "":
 		push_error("%s needs the %s mod, which isn't on" % [save_path, Mods.title_of(_needed_mod(data))])
+		return false
+	# A scrapped class's character isn't played (character select trashes it).
+	if _of_removed_class(data):
+		push_error("%s is of a class that was removed" % save_path)
 		return false
 	_apply_save(data)
 	return true

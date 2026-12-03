@@ -68,7 +68,7 @@ files can be changed:
 | `data/classic/quests.json` | Quests' rules: what to kill or bring, rewards, levels. |
 | `data/quests.json` | Quests' title, text, giver and ender. |
 | `data/classic/gameobjects.json` | Chests and things to use. |
-| `data/designs/<class>.json` | A class's spells, talents and trainer: `templar`, `cleric`, `man_at_arms`, `ranger`, `magus`, `spellsword`. See `docs/spells/FIELDS.md` in the game's source, or read the files in an install's data. |
+| `data/designs/<class>.json` | A class's spells, talents and trainer: `spellsword` (the game's one class for now). See `docs/spells/FIELDS.md` in the game's source, or read the files in an install's data. |
 | `data/designs/professions/<name>.json` | A profession's recipes, nodes and enchants. |
 | `data/classic/characters.json` | Starting gear by race and class. |
 | `data/classic/player_tables.json` | Stats by race, class and level. |
@@ -83,12 +83,12 @@ How a change is laid over the game's file:
   design's spell groups. Objects with ids or names the list doesn't have are added.
 - **Anything else** is replaced: numbers, text, and lists of plain values.
 
-Making Flame Bolt's first rank cost 20 mana and hit harder is
-`data/designs/magus.json`:
+Making Spark's first rank cost less mana and hit harder is
+`data/designs/spellsword.json`:
 
 ```json
-{ "spells": [ { "name": "Flame Bolt", "ranks": [
-	{ "id": 133, "cost": 20, "effects": [ { "type": "school_damage", "value": [18, 24], "target": "enemy" } ] }
+{ "spells": [ { "name": "Spark", "ranks": [
+	{ "id": 900015, "cost_percent": 8, "effects": [ { "type": "school_damage", "value": [16, 20], "target": "enemy" } ] }
 ] } ] }
 ```
 
@@ -129,7 +129,8 @@ Saves keep your things by name, so they always come back right.
 
 - In a data file, `like` names a key in the same file (`"like": 25` copies item 25), or an
   entry with that `id`.
-- In a class's spells, `like` can name any spell rank of the game's classes (`"like": 879`), or
+- In a class's spells, `like` can name any spell rank of the game's classes or any spell of the
+  game's data, creatures' included (`"like": 879`), or
   another rank of yours (`"like": "@ember_strike_1"`).
 
 A copy's `id` becomes the new one's. `null` removes a copied field, such as
@@ -145,7 +146,7 @@ A copy's `id` becomes the new one's. `null` removes a copied field, such as
 	"name": "Ember Knight",
 	"plural": "Ember Knights",
 	"description": "Shown at character creation.",
-	"like": "Templar",
+	"like": "Spellsword",
 	"trainer": "ember_knight",
 	"stats": [1, 0, 0, -1, 0],
 	"races": ["Human", "Dwarf", "@emberkin"],
@@ -159,7 +160,7 @@ A copy's `id` becomes the new one's. `null` removes a copied field, such as
 
 | Field | What it does |
 |---|---|
-| `like` | The game class whose rules it follows: Man-at-Arms, Templar, Ranger, Cleric, Magus or Spellsword. Those rules are its stats by level, health, mana or rage, crit and dodge, the armour and weapons it may learn, and its gear's stat weights. |
+| `like` | The game class whose rules it follows: for now only the Spellsword (and the default). Those rules are its stats by level, health, mana or rage, crit and dodge, the armour and weapons it may learn, and its gear's stat weights. |
 | `stats` | Added to its `like` class's Strength, Agility, Stamina, Intellect and Spirit. |
 | `races` | The races that can be it, the game's by name and mods' by `@name`. Leave it out for those that can be its `like` class. |
 | `power` | `"mana"` or `"rage"`, if not its `like` class's. |
@@ -194,7 +195,7 @@ Bots of a mod class fight with what they know:
 	"scale": 1.04,
 	"start_zone": "Ashford Vale",
 	"stats": [1, 0, 1, -1, -1],
-	"classes": ["Man-at-Arms", "Templar", "@ember_knight"],
+	"classes": ["Spellsword", "@ember_knight"],
 	"look": {
 		"skins": ["#b98a6e", "#9c6f55"],
 		"hair_colors": ["#2b1a14", "#c25a22"],

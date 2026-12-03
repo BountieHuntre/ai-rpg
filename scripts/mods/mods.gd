@@ -256,6 +256,18 @@ static func _game_designs() -> Array:
 	return _parsed["game designs"]
 
 
+## A spell of the game's spell data (data/classic/spells.json, read once) as
+## a design rank, or null. Loaded by path, as this script is in the boot pack.
+static func _game_spell_design(id: int) -> Variant:
+	if not _parsed.has("game spells"):
+		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/classic/spells.json"))
+		_parsed["game spells"] = data.get("spells", {}) if data is Dictionary else {}
+	var row: Variant = (_parsed["game spells"] as Dictionary).get(str(id))
+	if not row is Dictionary:
+		return null
+	return load("res://scripts/spells/spell_designs.gd").encode(row)
+
+
 ## A mod file parsed as written (read once).
 static func _raw(mod: Dictionary, rel: String) -> Variant:
 	var key: String = "raw|" + mod.id + "|" + rel
@@ -323,6 +335,10 @@ static func _like(entry: Dictionary, source: Variant, root: Variant, mod_id: Str
 	var like := _key(entry.like)
 	if not source is Dictionary:
 		source = _find_id(root, like)
+	# A class's spell may copy any spell of the game's data (a creature's, or
+	# one of classic's spells no class teaches now), read as its design.
+	if not source is Dictionary and rel.get_base_dir() == "classes" and like.is_valid_int():
+		source = _game_spell_design(int(like))
 	if not source is Dictionary:
 		var who := own_key if own_key != "" else _key(entry.get("id", "an entry"))
 		if who.is_valid_int() and name_of(int(who)) != "":

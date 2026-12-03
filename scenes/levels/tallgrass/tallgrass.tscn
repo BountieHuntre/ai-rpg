@@ -46,17 +46,6 @@ appearance = {
 }
 race = "hornkin"
 
-[node name="KrangBullhide" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-786.6, 6.05, 632.5)
-rotation = Vector3(0, -1.5708, 0)
-npc_name = "Krang Bullhide"
-subname = "Man-at-Arms Trainer"
-trainer = "warrior"
-appearance = {
-"body": 0
-}
-race = "hornkin"
-
 [node name="MoroPlainsong" parent="." instance=ExtResource("2_npc")]
 position = Vector3(-746, 6, 654)
 npc_name = "Moro Plainsong"
@@ -107,39 +96,6 @@ appearance = {
 }
 race = "hornkin"
 
-[node name="TormLongstride" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-786.6, 6.05, 636)
-rotation = Vector3(0, -1.5708, 0)
-npc_name = "Torm Longstride"
-subname = "Ranger Trainer"
-trainer = "hunter"
-appearance = {
-"body": 0
-}
-race = "hornkin"
-
-[node name="HelaMossfoot" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-786.6, 6.05, 639.5)
-rotation = Vector3(0, -1.5708, 0)
-npc_name = "Hela Mossfoot"
-subname = "Pet Trainer"
-trainer = "pet"
-appearance = {
-"body": 1
-}
-race = "hornkin"
-
-[node name="BrannStridewell" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-772, 6, 648)
-rotation = Vector3(0, -1.57080, 0)
-npc_name = "Brann Stridewell"
-subname = "Stable Master"
-stable = true
-appearance = {
-"body": 0
-}
-race = "hornkin"
-
 [node name="MiningTrainer" parent="." instance=ExtResource("2_npc")]
 position = Vector3(-771.4, 6.05, 657.9)
 rotation = Vector3(0, -1.007, 0)
@@ -186,4 +142,15 @@ rotation = Vector3(0, -0.6545, 0)
 npc_name = "Nita Starsong"
 subname = "Enchanting Supplies"
 vendor = 15419
+race = "hornkin"
+
+[node name="OskaGlyphmane" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-786.6, 6.05, 632.5)
+rotation = Vector3(0, -1.5708, 0)
+npc_name = "Oska Glyphmane"
+subname = "Spellsword Trainer"
+trainer = "spellsword"
+appearance = {
+"body": 0
+}
 race = "hornkin"

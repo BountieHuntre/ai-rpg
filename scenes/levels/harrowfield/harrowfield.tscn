@@ -93,33 +93,12 @@ rotation = Vector3(0, -0.8, 0)
 npc_name = "Foreman Edda Harlow"
 subname = "Logging Foreman"
 
-[node name="TemplarTrainer" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-10.2, 5, 414.5)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Sir Rowan Ashdown"
-subname = "Templar Trainer"
-trainer = "paladin"
-
 [node name="SpellswordTrainer" parent="." instance=ExtResource("2_npc")]
 position = Vector3(-1.5, 5, 426.5)
 rotation = Vector3(0, 3.14159, 0)
 npc_name = "Tamsin Vey"
 subname = "Spellsword Trainer"
 trainer = "spellsword"
-
-[node name="ClericTrainer" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-15.8, 5, 414.5)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Sister Agnes Thorley"
-subname = "Cleric Trainer"
-trainer = "priest"
-
-[node name="ManAtArmsTrainer" parent="." instance=ExtResource("2_npc")]
-position = Vector3(18.5, 5, 453)
-rotation = Vector3(0, 1.5708, 0)
-npc_name = "Sergeant Wulf Barrett"
-subname = "Man-at-Arms Trainer"
-trainer = "warrior"
 
 [node name="HeskethSteele" parent="." instance=ExtResource("2_npc")]
 position = Vector3(20.5, 5, 444.5)
@@ -163,12 +142,3 @@ npc_name = "Ilse Varrow"
 subname = "Enchanting Supplies"
 vendor = 15419
 
-[node name="ElspethHollin" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-3.10, 5.0, 426.50)
-rotation = Vector3(0, 3.14159, 0)
-npc_name = "Elspeth Hollin"
-subname = "Magus Trainer"
-trainer = "mage"
-appearance = {
-"body": 1
-}

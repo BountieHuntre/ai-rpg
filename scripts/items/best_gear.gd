@@ -15,21 +15,8 @@ extends RefCounted
 ## weapon style the build plays with ("hands"): a two-hander, two weapons, a
 ## weapon and shield, a weapon and an off-hand item, or whatever scores best.
 ## By class, for each talent tree as the build's main one (the most points),
-## as classic players geared them: Blademastery and Zeal swing two-handers,
-## Ferocity fights with two weapons, Bulwark and Aegis tank with a shield,
-## Grace, Devotion and Mercy heal with an off-hand item or shield; Rangers
-## want Agility and a ranged weapon whatever the tree.
+## a ranged weapon's damage per second ("ranged_dps") for builds that shoot.
 const SPECS := {
-	ClassicData.CharClass.WARRIOR: [
-		{ "stats": [2.2, 1.6, 1.0, 0.0, 0.0], "armor": 0.03, "health": 0.1, "mana": 0.0, "dps": 14.0, "block": 0.0, "hands": "two_hand" },
-		{ "stats": [2.0, 1.8, 1.0, 0.0, 0.0], "armor": 0.03, "health": 0.1, "mana": 0.0, "dps": 12.0, "block": 0.0, "hands": "dual_wield" },
-		{ "stats": [1.0, 1.2, 2.2, 0.0, 0.0], "armor": 0.12, "health": 0.2, "mana": 0.0, "dps": 5.0, "block": 1.0, "hands": "shield" },
-	],
-	ClassicData.CharClass.PALADIN: [
-		{ "stats": [0.2, 0.0, 0.8, 2.2, 1.0], "armor": 0.03, "health": 0.08, "mana": 0.15, "dps": 1.0, "block": 0.1, "hands": "off_hand" },
-		{ "stats": [1.0, 0.8, 2.2, 0.8, 0.0], "armor": 0.12, "health": 0.2, "mana": 0.05, "dps": 5.0, "block": 1.0, "hands": "shield" },
-		{ "stats": [2.2, 1.4, 1.0, 0.4, 0.0], "armor": 0.03, "health": 0.1, "mana": 0.03, "dps": 14.0, "block": 0.0, "hands": "two_hand" },
-	],
 	# Spellsword: Bladesong swings a two-hander, Wardweave tanks with a shield
 	# (Intellect is armor there), Arcana fights with a one-hander and spells.
 	ClassicData.CharClass.SPELLSWORD: [
@@ -37,33 +24,10 @@ const SPECS := {
 		{ "stats": [1.0, 0.8, 2.2, 1.6, 0.0], "armor": 0.12, "health": 0.2, "mana": 0.06, "dps": 5.0, "block": 1.0, "hands": "shield" },
 		{ "stats": [1.2, 0.4, 1.0, 2.0, 0.6], "armor": 0.03, "health": 0.1, "mana": 0.1, "dps": 9.0, "block": 0.0, "hands": "any" },
 	],
-	# Ranger: Agility above all and the ranged weapon's damage ("ranged_dps");
-	# a two-hander for its stats. Woodcraft fights in melee more.
-	ClassicData.CharClass.HUNTER: [
-		{ "stats": [0.3, 2.2, 1.0, 0.6, 0.2], "armor": 0.02, "health": 0.1, "mana": 0.05, "dps": 3.0, "ranged_dps": 14.0, "block": 0.0, "hands": "two_hand" },
-		{ "stats": [0.2, 2.4, 0.8, 0.5, 0.1], "armor": 0.02, "health": 0.08, "mana": 0.05, "dps": 2.0, "ranged_dps": 16.0, "block": 0.0, "hands": "two_hand" },
-		{ "stats": [0.6, 2.4, 1.0, 0.4, 0.1], "armor": 0.03, "health": 0.1, "mana": 0.04, "dps": 5.0, "ranged_dps": 13.0, "block": 0.0, "hands": "two_hand" },
-	],
-	# Magus: Intellect for mana and crits, then Stamina and Spirit; a staff,
-	# or a one-hander with an off-hand item.
-	ClassicData.CharClass.MAGE: [
-		{ "stats": [0.0, 0.0, 1.1, 2.4, 1.0], "armor": 0.02, "health": 0.08, "mana": 0.14, "dps": 0.5, "block": 0.0, "hands": "any" },
-		{ "stats": [0.0, 0.0, 1.1, 2.4, 0.8], "armor": 0.02, "health": 0.08, "mana": 0.14, "dps": 0.5, "block": 0.0, "hands": "any" },
-		{ "stats": [0.0, 0.0, 1.2, 2.2, 0.9], "armor": 0.02, "health": 0.09, "mana": 0.13, "dps": 0.5, "block": 0.0, "hands": "any" },
-	],
-	ClassicData.CharClass.PRIEST: [
-		{ "stats": [0.0, 0.0, 1.0, 2.0, 1.6], "armor": 0.02, "health": 0.08, "mana": 0.13, "dps": 0.5, "block": 0.0, "hands": "off_hand" },
-		{ "stats": [0.0, 0.0, 0.8, 2.0, 2.0], "armor": 0.02, "health": 0.07, "mana": 0.15, "dps": 0.5, "block": 0.0, "hands": "off_hand" },
-		{ "stats": [0.0, 0.0, 1.3, 2.2, 1.0], "armor": 0.02, "health": 0.1, "mana": 0.12, "dps": 0.5, "block": 0.0, "hands": "any" },
-	],
 }
 ## With no talent points spent (or a tie): an all-round build per class.
 const WEIGHTS := {
-	ClassicData.CharClass.WARRIOR: { "stats": [2.0, 1.5, 1.3, 0.0, 0.0], "armor": 0.05, "health": 0.12, "mana": 0.0, "dps": 10.0, "block": 0.3, "hands": "any" },
-	ClassicData.CharClass.PALADIN: { "stats": [1.6, 0.8, 1.2, 1.2, 0.5], "armor": 0.05, "health": 0.1, "mana": 0.08, "dps": 7.0, "block": 0.3, "hands": "any" },
-	ClassicData.CharClass.PRIEST: { "stats": [0.0, 0.0, 1.0, 2.0, 1.6], "armor": 0.02, "health": 0.08, "mana": 0.13, "dps": 0.5, "block": 0.0, "hands": "any" },
 	ClassicData.CharClass.SPELLSWORD: { "stats": [1.6, 0.8, 1.2, 1.4, 0.3], "armor": 0.05, "health": 0.1, "mana": 0.07, "dps": 9.0, "block": 0.3, "hands": "any" },
-	ClassicData.CharClass.HUNTER: { "stats": [0.4, 2.0, 1.0, 0.6, 0.2], "armor": 0.03, "health": 0.1, "mana": 0.05, "dps": 4.0, "ranged_dps": 14.0, "block": 0.0, "hands": "any" },
 }
 const DEFAULT_WEIGHTS := { "stats": [1.0, 1.0, 1.0, 1.0, 1.0], "armor": 0.04, "health": 0.1, "mana": 0.07, "dps": 5.0, "block": 0.2, "hands": "any" }
 ## How much a build favours its own weapon style: a matching set's score is
