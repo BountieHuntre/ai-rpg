@@ -12,9 +12,12 @@
     "role_text": "Two forms make two roles from one kit. In Wardweave Form the Spellsword wears its Intellect as armor, builds threat with every spell and soaks damage in runic wards. In Bladesong Form the same Edges and Releases hit hard instead. The third tree, Arcana, leans further into spells for a damage dealer who fights at sword's length and a little beyond.",
     "races": [
       "Human",
-      "Night Elf",
-      "Gnome",
+      "Orc",
+      "Dwarf",
+      "Wood Elf",
       "Undead",
+      "Hornkin",
+      "Gnome",
       "Troll"
     ],
     "armor": [
@@ -256,7 +259,7 @@
       "name": "Spark",
       "icon": "bolt_blue",
       "category": "Spell",
-      "level": 4,
+      "level": 2,
       "cost": "10% of base mana",
       "range": "20 yd",
       "cast": "1.5 sec",
@@ -264,9 +267,9 @@
       "text": "A snapping bolt of arcane force for {0} damage. Usable to pull, or on an enemy that won't come to you.",
       "ranks": [
         [
-          4,
+          2,
           [
-            14
+            12
           ]
         ],
         [
@@ -455,7 +458,7 @@
       "name": "Runic Ward",
       "icon": "ward",
       "category": "Defence",
-      "level": 12,
+      "level": 4,
       "cost": "15% of base mana",
       "range": "Self",
       "cast": "Instant",
@@ -463,9 +466,9 @@
       "text": "A shield of runes absorbs the next {0} damage, for up to 30 seconds.",
       "ranks": [
         [
-          12,
+          4,
           [
-            90
+            45
           ]
         ],
         [

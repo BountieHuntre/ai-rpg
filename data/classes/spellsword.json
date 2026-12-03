@@ -1424,8 +1424,8 @@
 			"ProcChance": 101,
 			"ProcCharges": 0,
 			"MaxLevel": 0,
-			"BaseLevel": 4,
-			"SpellLevel": 4,
+			"BaseLevel": 2,
+			"SpellLevel": 2,
 			"DurationIndex": 0,
 			"PowerType": 0,
 			"ManaCost": 0,
@@ -1448,7 +1448,7 @@
 			"EffectBaseDice1": 1,
 			"EffectDicePerLevel1": 0,
 			"EffectRealPointsPerLevel1": 0,
-			"EffectBasePoints1": 13,
+			"EffectBasePoints1": 11,
 			"EffectMechanic1": 0,
 			"EffectImplicitTargetA1": 6,
 			"EffectImplicitTargetB1": 0,
@@ -1494,7 +1494,7 @@
 			"EffectMultipleValue3": 0,
 			"DmgMultiplier3": 1,
 			"EffectItemType3": 0,
-			"Description": "A snapping bolt of arcane force for 14 damage. Usable to pull, or on an enemy that won't come to you.",
+			"Description": "A snapping bolt of arcane force for 12 damage. Usable to pull, or on an enemy that won't come to you.",
 			"Icon": "bolt_blue"
 		},
 		"900016": {
@@ -3370,8 +3370,8 @@
 			"ProcChance": 101,
 			"ProcCharges": 0,
 			"MaxLevel": 0,
-			"BaseLevel": 12,
-			"SpellLevel": 12,
+			"BaseLevel": 4,
+			"SpellLevel": 4,
 			"DurationIndex": 9,
 			"PowerType": 0,
 			"ManaCost": 0,
@@ -3394,7 +3394,7 @@
 			"EffectBaseDice1": 1,
 			"EffectDicePerLevel1": 0,
 			"EffectRealPointsPerLevel1": 0,
-			"EffectBasePoints1": 89,
+			"EffectBasePoints1": 44,
 			"EffectMechanic1": 0,
 			"EffectImplicitTargetA1": 1,
 			"EffectImplicitTargetB1": 0,
@@ -3440,7 +3440,7 @@
 			"EffectMultipleValue3": 0,
 			"DmgMultiplier3": 1,
 			"EffectItemType3": 0,
-			"Description": "A shield of runes absorbs the next 90 damage, for up to 30 seconds.",
+			"Description": "A shield of runes absorbs the next 45 damage, for up to 30 seconds.",
 			"Icon": "ward"
 		},
 		"900036": {
@@ -22137,8 +22137,8 @@
 				"spells": [
 					900015
 				],
-				"cost": 100,
-				"level": 4
+				"cost": 10,
+				"level": 2
 			},
 			{
 				"teach": 900016,
@@ -22298,8 +22298,8 @@
 				"spells": [
 					900035
 				],
-				"cost": 1000,
-				"level": 12
+				"cost": 100,
+				"level": 4
 			},
 			{
 				"teach": 900036,

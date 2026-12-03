@@ -524,8 +524,8 @@
 					"rank": 1,
 					"school": "arcane",
 					"damage_class": "magic",
-					"level": 4,
-					"base_level": 4,
+					"level": 2,
+					"base_level": 2,
 					"proc_chance": 101,
 					"family": 12,
 					"family_flags": 4,
@@ -536,18 +536,18 @@
 					"cost_percent": 10,
 					"requires_item": "none",
 					"item_types": "all",
-					"text": "A snapping bolt of arcane force for 14 damage. Usable to pull, or on an enemy that won't come to you.",
+					"text": "A snapping bolt of arcane force for 12 damage. Usable to pull, or on an enemy that won't come to you.",
 					"icon": "bolt_blue",
 					"effects": [
 						{
 							"type": "school_damage",
-							"value": 14,
+							"value": 12,
 							"target": "enemy"
 						}
 					],
 					"trainer": {
-						"level": 4,
-						"price": 100
+						"level": 2,
+						"price": 10
 					},
 					"book_tab": 2
 				},
@@ -1264,8 +1264,8 @@
 					"rank": 1,
 					"school": "arcane",
 					"damage_class": "magic",
-					"level": 12,
-					"base_level": 12,
+					"level": 4,
+					"base_level": 4,
 					"proc_chance": 101,
 					"family": 12,
 					"family_flags": 128,
@@ -1276,13 +1276,13 @@
 					"cost_percent": 15,
 					"requires_item": "none",
 					"item_types": "all",
-					"text": "A shield of runes absorbs the next 90 damage, for up to 30 seconds.",
+					"text": "A shield of runes absorbs the next 45 damage, for up to 30 seconds.",
 					"icon": "ward",
 					"effects": [
 						{
 							"type": "apply_aura",
 							"aura": "school_absorb",
-							"value": 90,
+							"value": 45,
 							"schools": [
 								"physical",
 								"holy",
@@ -1296,8 +1296,8 @@
 						}
 					],
 					"trainer": {
-						"level": 12,
-						"price": 1000
+						"level": 4,
+						"price": 100
 					},
 					"book_tab": 1
 				},

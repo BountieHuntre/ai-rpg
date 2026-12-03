@@ -1,6 +1,8 @@
 """Checks a class design's data: every talent in its own grid slot,
 prerequisite lines over empty cells, icons that exist, and builds that follow
-the talent rules (5 points a row, prerequisites, 51 points).
+the talent rules (5 points a row, prerequisites, 51 points), and that there is
+something new to train every 2 levels (TRAIN_EVERY): an ability or a rank at
+each even level from 2 to MAX_LEVEL, as classic's trainers had.
 
     python tools/class_designs/check_design.py docs/class_designs/<class>.json
 """
@@ -8,7 +10,17 @@ import json
 import os
 import sys
 
+MAX_LEVEL = 60
+TRAIN_EVERY = 2
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def training_gaps(levels):
+    """The levels from TRAIN_EVERY to MAX_LEVEL, every TRAIN_EVERY, with nothing
+    to train, given the levels something is learned at."""
+    have = set(levels)
+    return [l for l in range(TRAIN_EVERY, MAX_LEVEL + 1, TRAIN_EVERY) if l not in have]
 
 
 def main(path):

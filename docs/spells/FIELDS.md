@@ -369,6 +369,10 @@ their own are `dummy` auras that the game's code reads by name.
 
 ## Adding a spell
 
+A class has something new to train every 2 levels (an ability or a rank at each even
+level from 2 to 60): moving a rank's `trainer` `level` must leave none empty, or the design
+warns (`nothing to train at level ...`).
+
 Give it an id from 950000 up and a trainer entry, and put it in a group of its own. The
 spell editor's **New Spell** starts one like this:
 

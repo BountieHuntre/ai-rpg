@@ -23,6 +23,13 @@ static var NEW_TALENT_IDS := 9500
 ## Mods' classes' spell families: this plus the class's number (classic's
 ## run to 15, the Spellsword's is 12).
 static var MOD_FAMILY_FROM := 100
+## A class has something new to train (an ability or a rank) at least every
+## this many levels: each multiple of it up to TRAIN_UP_TO needs a trainer
+## entry, or its design warns (`training_gaps`; tools/class_designs/
+## check_design.py holds the same rule for class designs).
+static var TRAIN_EVERY := 2
+## The last level the every-TRAIN_EVERY-levels rule covers.
+static var TRAIN_UP_TO := 60
 ## Side tables of spells.json keyed by spell id, kept in a spell's design
 ## (none now: classic's Templar had three).
 const SIDE_TABLES: Array[String] = []
@@ -855,6 +862,12 @@ static func decode_class(design: Dictionary, where: String) -> Dictionary:
 					out[table][str(id)] = d.extra[table]
 	for entry: Dictionary in design.get("trainer_extra", []):
 		out.trainer.append(entry)
+	# The game's classes (not professions, nor mods' classes) have something to
+	# train every TRAIN_EVERY levels.
+	if CLASSES.any(func(spec: Array) -> bool: return int(spec[0]) == int(design.get("class", 0))):
+		var gaps := training_gaps(out.trainer)
+		if not gaps.is_empty():
+			warnings.append("%s: nothing to train at level %s (every %d levels needs a new ability or rank)" % [where, ", ".join(gaps.map(func(l: int) -> String: return str(l))), TRAIN_EVERY])
 	for id: String in design.get("book_tabs_extra", {}):
 		out.book_tabs[id] = int(design.book_tabs_extra[id])
 	var trees := []
@@ -875,6 +888,19 @@ static func decode_class(design: Dictionary, where: String) -> Dictionary:
 	out.talents = trees
 	out.start_spells = design.get("start_spells", {})
 	return out
+
+
+## The levels, every TRAIN_EVERY up to TRAIN_UP_TO, at which a trainer list
+## teaches nothing new.
+static func training_gaps(trainer: Array) -> Array[int]:
+	var levels := {}
+	for entry: Dictionary in trainer:
+		levels[int(entry.get("level", 1))] = true
+	var gaps: Array[int] = []
+	for level in range(TRAIN_EVERY, TRAIN_UP_TO + 1, TRAIN_EVERY):
+		if not levels.has(level):
+			gaps.append(level)
+	return gaps
 
 
 ## Every class's design file read over the data (spells.json's shape, its

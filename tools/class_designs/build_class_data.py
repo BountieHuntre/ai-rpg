@@ -448,6 +448,15 @@ def build():
             entries.append({"id": talent_id, "tier": talent["row"] - 1, "column": talent["col"], "ranks": ranks, "prereq": prereq})
         trees.append({"id": 9100 + order, "name": tree["name"], "order": order, "talents": entries})
 
+    # Something new to train every 2 levels (check_design.py's rule): the
+    # build stops rather than write a class with an empty trainer level.
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from check_design import training_gaps, TRAIN_EVERY
+    gaps = training_gaps([entry["level"] for entry in trainer])
+    if gaps:
+        raise SystemExit("Nothing to train at level %s: every %d levels needs a new ability or rank." % (", ".join(map(str, gaps)), TRAIN_EVERY))
+
     # Trainer costs by level (TRAINER_COSTS).
     paid = TRAINER_COSTS
     def cost_at(level):

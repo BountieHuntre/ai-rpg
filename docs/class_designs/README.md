@@ -6,8 +6,14 @@ everything about the class: abilities by level, talent trees with a talent
 calculator, mechanics, items it needs, playerbot behaviour and what adding it
 would take.
 
+Every class has something new to train every 2 levels: at each even level
+from 2 to 60, at least one new ability or a new rank of one. The check below
+holds a design to it, the data generator refuses to build a class that breaks
+it, and the game warns about a design file that does (`SpellDesigns.TRAIN_EVERY`).
+
 Check a design (grid slots, prerequisite lines, icons, builds against the
-talent rules), then rebuild its page after editing its JSON:
+talent rules, something to train every 2 levels), then rebuild its page after
+editing its JSON:
 
     python tools/class_designs/check_design.py docs/class_designs/<class>.json
     python tools/class_designs/build_viewer.py docs/class_designs/<class>.json
