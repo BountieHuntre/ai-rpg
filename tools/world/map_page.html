@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>World map concept: Aldmark and Kareth</title>
+<!-- Written by tools/world/draw_map.py from tools/world/map_page.html; edit those, not docs/world/map.html. -->
+<style>
+@font-face { font-family: Cinzel; src: url("../../assets/fonts/cinzel/Cinzel-VariableFont_wght.ttf"); }
+:root { --gold: #c9a24a; --gold-dim: #7a5f28; --panel: #0e0c0a; --ink: #e8dcc0; }
+html, body { margin: 0; height: 100%; background: #081422; color: var(--ink); font-family: Georgia, serif; overflow: hidden; }
+#frame { position: absolute; inset: 0; }
+svg { width: 100%; height: 100%; display: block; cursor: grab; }
+svg.dragging { cursor: grabbing; }
+.zone-label { font-family: Cinzel, Georgia, serif; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: #000a; stroke-linejoin: round; pointer-events: none; }
+.levels { font-family: Georgia, serif; font-weight: 400; text-anchor: middle; paint-order: stroke; stroke: #000a; pointer-events: none; }
+.alliance { fill: #9cc8ff; }
+.horde { fill: #ff9c8a; }
+.contested { fill: #ffe7a6; }
+.neutral { fill: #c9f0c4; }
+.zone-hit { fill: transparent; stroke: transparent; }
+.zone-hit:hover, .zone-hit.picked { fill: #ffffff14; stroke: var(--gold); stroke-width: 24; }
+.planned .zone-label { font-style: italic; opacity: 0.86; }
+.continent { font-family: Cinzel, Georgia, serif; font-weight: 700; text-anchor: middle; fill: #f3e2b4; letter-spacing: 120px; paint-order: stroke; stroke: #0008; stroke-width: 40; pointer-events: none; }
+.sea { font-family: Cinzel, Georgia, serif; font-style: italic; text-anchor: middle; fill: #bcd8ea; opacity: 0.75; letter-spacing: 40px; pointer-events: none; }
+.road { fill: none; stroke: #f1deb0; stroke-width: 22; stroke-dasharray: 50 45; stroke-linecap: round; opacity: 0.75; pointer-events: none; }
+.route { fill: none; stroke-width: 26; stroke-linecap: round; }
+.route.ship { stroke: #f4f0e0; stroke-dasharray: 120 80; }
+.route.airship { stroke: #ffb46a; stroke-dasharray: 20 70; stroke-width: 34; }
+.route.tram { stroke: #c9a24a; stroke-dasharray: 10 40; stroke-width: 30; }
+.route-hit { fill: none; stroke: transparent; stroke-width: 160; }
+.icon { pointer-events: all; }
+#panel { position: absolute; top: 16px; right: 16px; width: 320px; max-height: calc(100% - 32px); overflow: auto; background: var(--panel); border: 1px solid var(--gold); outline: 1px solid #3a2c10; outline-offset: -5px; border-radius: 4px; padding: 14px 16px; box-shadow: 0 6px 30px #000a; }
+#panel h1 { font-family: Cinzel, Georgia, serif; font-size: 18px; margin: 0 0 4px; color: #f3d27a; }
+#panel h2 { font-family: Cinzel, Georgia, serif; font-size: 15px; margin: 12px 0 4px; color: #f3d27a; }
+#panel p { margin: 4px 0; font-size: 13px; line-height: 1.4; }
+#panel .muted { color: #a99d84; font-size: 12px; }
+#panel label { display: block; font-size: 13px; margin: 2px 0; }
+#legend { display: grid; grid-template-columns: 26px 1fr; gap: 3px 8px; align-items: center; font-size: 12px; margin-top: 6px; }
+#tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--gold); border-radius: 3px; padding: 6px 9px; font-size: 13px; max-width: 280px; display: none; box-shadow: 0 3px 14px #000c; }
+#tip b { font-family: Cinzel, Georgia, serif; color: #f3d27a; }
+.fac-alliance { color: #9cc8ff; } .fac-horde { color: #ff9c8a; } .fac-contested { color: #ffe7a6; } .fac-neutral { color: #c9f0c4; }
+button { font-family: Cinzel, Georgia, serif; background: #1d1810; color: var(--ink); border: 1px solid var(--gold-dim); border-radius: 3px; padding: 3px 9px; cursor: pointer; }
+button:hover { border-color: var(--gold); }
+</style>
+</head>
+<body>
+<div id="frame"><svg id="map" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div id="panel">
+	<h1>The World</h1>
+	<p class="muted">Concept from the world plan (<code>docs/world/</code>). Kareth to the west, Aldmark to the east. Hover a zone for its plan, drag to pan, wheel to zoom.</p>
+	<div id="detail"><p class="muted">Pick a zone.</p></div>
+	<h2>Show</h2>
+	<label><input type="checkbox" data-layer="levels" checked> Levels</label>
+	<label><input type="checkbox" data-layer="roads" checked> Roads and passes</label>
+	<label><input type="checkbox" data-layer="routes" checked> Ships, airships, tram</label>
+	<label><input type="checkbox" data-layer="dungeons" checked> Dungeons and raids</label>
+	<label><input type="checkbox" data-layer="seas" checked> Seas</label>
+	<p><button id="reset">Whole map</button></p>
+	<h2>Key</h2>
+	<div id="legend"></div>
+</div>
+<div id="tip"></div>
+<script>
+const DATA = /*DATA*/null;
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+const [bx, bz, bw, bh] = DATA.bounds;
+let view = [bx, bz, bw, bh];
+
+function el(name, attrs, parent) {
+	const e = document.createElementNS(NS, name);
+	for (const k in attrs) e.setAttribute(k, attrs[k]);
+	if (parent) parent.appendChild(e);
+	return e;
+}
+function layer(name) { return el("g", { "data-layer": name }, svg); }
+function pathOf(pts) { return "M" + pts.map(p => p[0].toFixed(0) + " " + p[1].toFixed(0)).join(" L"); }
+
+el("image", { href: "map.png", x: bx, y: bz, width: bw, height: bh, preserveAspectRatio: "none", style: "image-rendering: pixelated" }, svg);
+
+// Seas.
+const seas = layer("seas");
+for (const [name, x, z, s] of DATA.seas) {
+	const t = el("text", { x, y: z, class: "sea", "font-size": 150 * s }, seas);
+	t.textContent = name;
+}
+
+// Named capes, isles and bays.
+for (const f of DATA.features) {
+	const t = el("text", { x: f.x, y: f.z + (f.kind === "isle" ? 0 : 0), class: "sea feature", "font-size": 85 }, seas);
+	t.textContent = f.name;
+}
+
+// Roads and passes.
+const roads = layer("roads");
+for (const r of DATA.roads) el("path", { d: pathOf(r), class: "road" }, roads);
+
+// Zones: hit areas, names, levels.
+const zonesG = layer("zones");
+const levelsG = layer("levels");
+const byKey = {};
+for (const z of DATA.zones) {
+	byKey[z.key] = z;
+	const [x0, z0, x1, z1] = z.rect;
+	const g = el("g", { class: z.built ? "built" : "planned" }, zonesG);
+	const hit = el("path", { d: z.outline, class: "zone-hit", "fill-rule": "evenodd" }, g);
+	hit.addEventListener("mousemove", ev => tip(ev, zoneTip(z)));
+	hit.addEventListener("mouseleave", hideTip);
+	hit.addEventListener("click", () => pick(z, hit));
+	const [cx, cz] = z.middle;
+	const size = Math.max(70, Math.min(130, Math.min(x1 - x0, z1 - z0) / 7));
+	const name = el("text", { x: cx, y: cz, class: "zone-label " + z.faction, "font-size": size, "stroke-width": size / 5 }, g);
+	name.textContent = z.name;
+	if (z.kind === "city" || z.kind === "sanctuary") drawCity(g, cx, cz - size * 1.4, z.faction);
+	if (z.start) drawStart(g, cx, cz - size * 1.35, z.faction);
+	const lv = el("text", { x: cx, y: cz + size * 0.95, class: "levels " + z.faction, "font-size": size * 0.72, "stroke-width": size / 6 }, levelsG);
+	lv.textContent = z.levels ? z.levels[0] + "–" + z.levels[1] + (z.built ? "  ✔" : "") : (z.kind === "city" ? "capital" : z.kind) + (z.built ? "  ✔" : "");
+}
+
+function drawCity(g, x, y, faction) {
+	const c = { alliance: "#9cc8ff", horde: "#ff9c8a", neutral: "#c9f0c4", contested: "#ffe7a6" }[faction];
+	const s = 34;
+	const p = `M${x - 3 * s} ${y + 2 * s} V${y - s} h${s} v${-s} h${s} v${s} h${s} v${-2 * s} h${s * 0.66} v${-s} h${s * 0.66} v${s} h${s * 0.66} v${2 * s} h${s} v${-s} h${s} v${s} h${s} V${y + 2 * s} Z`;
+	el("path", { d: p, fill: c, stroke: "#000", "stroke-width": 14 }, g);
+}
+function drawStart(g, x, y, faction) {
+	const c = { alliance: "#9cc8ff", horde: "#ff9c8a" }[faction] || "#fff";
+	el("path", { d: `M${x - 18} ${y + 70} V${y - 70} L${x + 80} ${y - 45} L${x - 18} ${y - 18}`, fill: c, stroke: "#000", "stroke-width": 12 }, g);
+}
+
+// Dungeons and raids.
+const dung = layer("dungeons");
+for (const d of DATA.dungeons) {
+	const raid = !d.levels;
+	const s = raid ? 1.35 : 1.0;
+	const g = el("g", { class: "icon", transform: `translate(${d.x.toFixed(0)} ${d.z.toFixed(0)}) scale(${s})` }, dung);
+	// A skull: round crown, jaw, eyes.
+	el("path", { d: "M-55 10 a55 55 0 1 1 110 0 v20 h-22 v22 h-66 v-22 h-22 Z", fill: raid ? "#e8a0ff" : "#f2ead8", stroke: "#000", "stroke-width": 12 }, g);
+	el("circle", { cx: -22, cy: 0, r: 15, fill: "#000" }, g);
+	el("circle", { cx: 22, cy: 0, r: 15, fill: "#000" }, g);
+	const hit = el("circle", { r: 80, fill: "transparent" }, g);
+	hit.addEventListener("mousemove", ev => tip(ev, `<b>${d.name}</b><br>${raid ? "Raid" : "Dungeon, levels " + d.levels[0] + "–" + d.levels[1]}<br>In ${d.zone}<br><span class="muted">Stands in for ${d.classic}</span>`));
+	hit.addEventListener("mouseleave", hideTip);
+}
+
+// Ships, airships and the tram.
+const routes = layer("routes");
+for (const r of DATA.routes) {
+	const d = r.path.length > 2 ? pathOf(r.path) : arc(r.path[0], r.path[1]);
+	el("path", { d, class: "route " + r.kind }, routes);
+	const hit = el("path", { d, class: "route-hit" }, routes);
+	const kind = { ship: "Ship", airship: "Airship", tram: "Tram" }[r.kind];
+	hit.addEventListener("mousemove", ev => tip(ev, `<b>${kind}</b><br>${r.from} to ${r.to}<br>${r.about}`));
+	hit.addEventListener("mouseleave", hideTip);
+	for (const end of [r.path[0], r.path[r.path.length - 1]])
+		el("circle", { cx: end[0], cy: end[1], r: 45, fill: r.kind === "airship" ? "#ffb46a" : "#f4f0e0", stroke: "#000", "stroke-width": 12 }, routes);
+}
+function arc(a, b) {
+	const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+	const dx = b[0] - a[0], dz = b[1] - a[1];
+	const len = Math.hypot(dx, dz);
+	const bend = 0.18 * len;
+	return `M${a[0]} ${a[1]} Q${mx - dz / len * bend} ${mz + dx / len * bend} ${b[0]} ${b[1]}`;
+}
+
+// Continent names, on top.
+const conts = layer("continents");
+for (const c of DATA.continents) {
+	const t = el("text", { x: c.x, y: c.z, class: "continent", "font-size": 420 }, conts);
+	t.textContent = c.name.toUpperCase();
+}
+
+// Panel: details, layers, key.
+function zoneTip(z) {
+	const lv = z.levels ? `Levels ${z.levels[0]}–${z.levels[1]}` : (z.kind === "city" ? "Capital" : "Sanctuary");
+	return `<b>${z.name}</b> <span class="fac-${z.faction}">${z.faction}</span><br>${lv}${z.built ? " — built" : ""}<br>${z.theme}`;
+}
+let picked = null;
+function pick(z, hit) {
+	if (picked) picked.classList.remove("picked");
+	picked = hit;
+	hit.classList.add("picked");
+	const lv = z.levels ? `Levels ${z.levels[0]}–${z.levels[1]}` : (z.kind === "city" ? "Capital" : "Sanctuary");
+	const w = z.rect[2] - z.rect[0], h = z.rect[3] - z.rect[1];
+	const ds = DATA.dungeons.filter(d => d.zone === z.name).map(d => d.name);
+	document.getElementById("detail").innerHTML =
+		`<h2>${z.name}</h2><p><span class="fac-${z.faction}">${z.faction}</span> · ${lv} · ${z.built ? "built" : "planned"}</p>` +
+		`<p>${z.theme}</p><p><b>Settlement:</b> ${z.hub}</p><p><b>Places:</b> ${z.places.join(", ")}</p>` +
+		`<p><b>Opens onto:</b> ${z.links.join(", ")}</p>` + (ds.length ? `<p><b>Dungeons:</b> ${ds.join(", ")}</p>` : "") +
+		`<p class="muted">${w} × ${h} yards · stands in for ${z.classic}</p>`;
+}
+const tipEl = document.getElementById("tip");
+function tip(ev, html) {
+	tipEl.innerHTML = html;
+	tipEl.style.display = "block";
+	const r = tipEl.getBoundingClientRect();
+	let x = ev.clientX + 16, y = ev.clientY + 16;
+	if (x + r.width > innerWidth - 340) x = ev.clientX - r.width - 16;
+	if (y + r.height > innerHeight) y = ev.clientY - r.height - 16;
+	tipEl.style.left = x + "px";
+	tipEl.style.top = y + "px";
+}
+function hideTip() { tipEl.style.display = "none"; }
+for (const box of document.querySelectorAll("[data-layer]")) {
+	if (box.tagName !== "INPUT") continue;
+	box.addEventListener("change", () => {
+		for (const g of svg.querySelectorAll(`g[data-layer="${box.dataset.layer}"]`)) g.style.display = box.checked ? "" : "none";
+	});
+}
+const legend = [
+	['<svg viewBox="0 0 26 14"><text x="13" y="11" font-size="11" text-anchor="middle" fill="#9cc8ff">Aa</text></svg>', "Alliance zone"],
+	['<svg viewBox="0 0 26 14"><text x="13" y="11" font-size="11" text-anchor="middle" fill="#ff9c8a">Aa</text></svg>', "Horde zone"],
+	['<svg viewBox="0 0 26 14"><text x="13" y="11" font-size="11" text-anchor="middle" fill="#ffe7a6">Aa</text></svg>', "Contested zone"],
+	['<svg viewBox="0 0 26 14"><text x="13" y="11" font-size="9" text-anchor="middle" fill="#ccc">✔</text></svg>', "Built (italic: planned)"],
+	['<svg viewBox="0 0 26 14"><path d="M5 13V4h3V2h2v2h2V0h2v4h2V2h2v2h3v9Z" fill="#ccc"/></svg>', "Capital"],
+	['<svg viewBox="0 0 26 14"><path d="M10 14V1l9 3-9 3" fill="#ccc"/></svg>', "Starting valley"],
+	['<svg viewBox="0 0 26 14"><circle cx="13" cy="6" r="5" fill="#f2ead8"/><rect x="10" y="9" width="6" height="4" fill="#f2ead8"/></svg>', "Dungeon"],
+	['<svg viewBox="0 0 26 14"><circle cx="13" cy="6" r="5" fill="#e8a0ff"/><rect x="10" y="9" width="6" height="4" fill="#e8a0ff"/></svg>', "Raid"],
+	['<svg viewBox="0 0 26 14"><path d="M1 7H25" stroke="#f1deb0" stroke-width="2" stroke-dasharray="4 3"/></svg>', "Road through a pass"],
+	['<svg viewBox="0 0 26 14"><path d="M1 7H25" stroke="#f4f0e0" stroke-width="2" stroke-dasharray="7 4"/></svg>', "Ship"],
+	['<svg viewBox="0 0 26 14"><path d="M1 7H25" stroke="#ffb46a" stroke-width="3" stroke-dasharray="1 4"/></svg>', "Airship"],
+	['<svg viewBox="0 0 26 14"><path d="M1 7H25" stroke="#c9a24a" stroke-width="3" stroke-dasharray="1 3"/></svg>', "Tram"],
+	['<svg viewBox="0 0 26 14"><rect width="26" height="14" fill="#767066"/></svg>', "Uncharted highland"],
+];
+document.getElementById("legend").innerHTML = legend.map(([i, t]) => `${i}<span>${t}</span>`).join("");
+
+// Pan and zoom.
+function apply() { svg.setAttribute("viewBox", view.map(v => v.toFixed(1)).join(" ")); }
+function fit() {
+	// Fit the map left of the panel.
+	const r = svg.getBoundingClientRect();
+	const room = Math.max(200, r.width - 352);
+	const scale = Math.max(bw / room, bh / r.height);
+	const w = r.width * scale, h = r.height * scale;
+	view = [bx - (room * scale - bw) / 2, bz - (h - bh) / 2, w, h];
+	apply();
+}
+function toMap(ev) {
+	const r = svg.getBoundingClientRect();
+	return [view[0] + (ev.clientX - r.left) / r.width * view[2], view[1] + (ev.clientY - r.top) / r.height * view[3]];
+}
+svg.addEventListener("wheel", ev => {
+	ev.preventDefault();
+	const [mx, mz] = toMap(ev);
+	const f = Math.exp(ev.deltaY * 0.0015);
+	const w = Math.max(1500, Math.min(bw * 1.6, view[2] * f));
+	const k = w / view[2];
+	view = [mx - (mx - view[0]) * k, mz - (mz - view[1]) * k, view[2] * k, view[3] * k];
+	apply();
+}, { passive: false });
+let drag = null;
+svg.addEventListener("mousedown", ev => { drag = [ev.clientX, ev.clientY, view[0], view[1]]; svg.classList.add("dragging"); });
+addEventListener("mouseup", () => { drag = null; svg.classList.remove("dragging"); });
+addEventListener("mousemove", ev => {
+	if (!drag) return;
+	const r = svg.getBoundingClientRect();
+	view[0] = drag[2] - (ev.clientX - drag[0]) / r.width * view[2];
+	view[1] = drag[3] - (ev.clientY - drag[1]) / r.height * view[3];
+	apply();
+});
+document.getElementById("reset").addEventListener("click", fit);
+addEventListener("resize", fit);
+fit();
+</script>
+</body>
+</html>

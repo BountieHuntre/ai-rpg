@@ -32,6 +32,8 @@ const EFFECT_SCHOOL_DAMAGE := 2
 static var EFFECT_DUMMY := 3
 const EFFECT_APPLY_AURA := 6
 const EFFECT_HEAL := 10
+## A spell's Dispel type: Magic (classic's DispelType 1).
+const DISPEL_MAGIC := 1
 static var EFFECT_PERSISTENT_AREA_AURA := 27
 const EFFECT_ENERGIZE := 30
 const EFFECT_WEAPON_PERCENT_DAMAGE := 31

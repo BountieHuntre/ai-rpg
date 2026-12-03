@@ -6,6 +6,20 @@ everything about the class: abilities by level, talent trees with a talent
 calculator, mechanics, items it needs, playerbot behaviour and what adding it
 would take.
 
+Every class keeps the class rules (`scripts/spells/class_rules.gd`; check a
+class in the game with `tools/spells/check_class_rules.gd`):
+
+- Something new to train every 2 levels (below).
+- Each rank is at least as strong as the one before, and no worse for its mana.
+- A new character of every race can use at least two abilities with its
+  starting gear.
+- Every trainable spell and talent rank has a tooltip.
+- The tools for its roles by set levels: a taunt for tanks by 20, a heal for
+  healers by 6, an interrupt by 20 and an area attack by 30.
+- Bots use every active ability, unless it's skipped on purpose.
+- Training up to any level costs at most half the money a player has made by
+  then.
+
 Every class has something new to train every 2 levels: at each even level
 from 2 to 60, at least one new ability or a new rank of one. The check below
 holds a design to it, the data generator refuses to build a class that breaks

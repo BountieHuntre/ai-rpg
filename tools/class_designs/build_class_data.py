@@ -30,8 +30,10 @@ STARTING_SWORD_BASE = 8177
 RACES = [1, 2, 3, 4, 5, 6, 7, 8]
 # What a spell costs at the trainer by the level it's learned at: classic's
 # class trainers' (the Templar's list), written here since the classic
-# classes are gone.
-TRAINER_COSTS = {1: 10, 4: 100, 6: 100, 8: 100, 10: 300, 12: 1000, 14: 2000, 16: 3000, 18: 3500, 20: 4000,
+# classes are gone; levels 2 and 4 cheaper than classic's (2c, 50c), so the
+# first visits cost under half of what a new character has made
+# (ClassRules' cost rule).
+TRAINER_COSTS = {1: 10, 2: 2, 4: 50, 6: 100, 8: 100, 10: 300, 12: 1000, 14: 2000, 16: 3000, 18: 3500, 20: 4000,
                  22: 4000, 24: 5000, 26: 6000, 28: 9000, 30: 11000, 32: 12000, 34: 13000, 36: 14000, 38: 16000,
                  40: 20000, 42: 21000, 44: 22000, 46: 24000, 48: 26000, 50: 28000, 52: 46000, 54: 40000,
                  56: 42000, 58: 44000, 60: 46000}

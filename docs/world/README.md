@@ -40,6 +40,24 @@ Change the plan there and rerun it:
 
     python tools/world/plan_world.py
 
+## The map
+
+`map.html` (open it in a browser: zones' plans on hover, pan and zoom) and
+`map.png` are the world map concept, drawn from the plan by
+`tools/world/draw_map.py`: Kareth to the west and Aldmark to the east in one
+sea, each zone's land, its ridges of edge mountains with passes where the plan
+links two zones, the roads between them, capitals, starting valleys, dungeons
+and raids, and the ships (finding their way by sea), airships and tram. Zones
+are drawn from the plan's rectangles bent by noise, so their borders and coasts
+wander (each stays one piece, beside the neighbours the plan gives it), and the
+coast is shaped by hand in `draw_map.py`'s `COAST` list: named capes, isles,
+bays and inlets (Cape of Sands, Fogmarsh Bay, Gullhook Point, the Corsair
+Isles...). The seas' and coast features' names are proposals. In the game a
+zone is still its square of world yards, its edge mountains winding inside it.
+Rerun it after `plan_world.py`:
+
+    python tools/world/draw_map.py
+
 ## Built so far
 
 - Aldmark: Ashford Vale and Harrowfield (Humans); Frosthollow and Highpeak (Dwarves and Gnomes); Gravesend and Duskmoor Glades (the Undead).

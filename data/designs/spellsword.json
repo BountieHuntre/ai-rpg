@@ -547,7 +547,7 @@
 					],
 					"trainer": {
 						"level": 2,
-						"price": 10
+						"price": 2
 					},
 					"book_tab": 2
 				},
@@ -1297,7 +1297,7 @@
 					],
 					"trainer": {
 						"level": 4,
-						"price": 100
+						"price": 50
 					},
 					"book_tab": 1
 				},

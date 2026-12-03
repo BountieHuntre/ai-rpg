@@ -82,6 +82,15 @@ static var CASTER_RANGE := 25.0
 ## Far from the player, the BotManager ticks the bot itself, a slice of the
 ## far bots each frame, in bigger steps: its nodes' own per-frame work is
 ## switched off.
+## Moving, for casting: a far bot walks the ground's height without
+## collision, so it's never "on the floor" and only its walking counts
+## (otherwise far bots could never cast a spell with a cast time).
+func is_moving() -> bool:
+	if _far:
+		return Vector2(velocity.x, velocity.z).length() > 0.1
+	return super()
+
+
 func set_far(far: bool) -> void:
 	if far == _far:
 		return
@@ -151,6 +160,11 @@ var role := ""
 const CLASS_ROLES := {
 	ClassicData.CharClass.SPELLSWORD: ["Tank", "Damage"],
 }
+## Below this share of mana, a fighting Spellsword bot calls on Sap Edge.
+static var SPELLSWORD_SAP_BELOW := 0.4
+## Abilities bots leave alone on purpose (ClassRules' bot rule asks every
+## other active ability to be used in this file, by name).
+const SKIPPED_ABILITIES: Array[String] = []
 ## Below this share of health, a bot that isn't the healer still heals.
 static var EMERGENCY_HEAL := 0.35
 ## Which buff it keeps up in each of its class's categories (BUFF_CATEGORIES):
@@ -1325,13 +1339,26 @@ func _use_spellsword_spells() -> void:
 		return
 	if fighting and tank and me.health < me.max_health * 0.6 and _lacks(me, "Runic Ward") and _try("Runic Ward", me):
 		return
+	if fighting and me.mana < me.max_mana * SPELLSWORD_SAP_BELOW and _try("Sap Edge", me):
+		return
 	if _enemy == null:
 		return
 	var distance := me.distance_to(_enemy)
-	# Closing in: tanks throw a blade to pull, others step in.
+	# Closing in: tanks throw a blade to pull, others step in; before those
+	# are learned, a Spark pulls from range.
 	if not fighting and distance > 8.0 and _try("Hurl Blade" if tank else "Phase Step", _enemy):
 		return
-	if _enemy.is_casting and _try("Severing Sigil", _enemy):
+	if not fighting and distance > 8.0 and distance <= 20.0 and _try("Spark", _enemy):
+		return
+	# A caster: cut it off, else turn its spell back.
+	if _enemy.is_casting and (_try("Severing Sigil", _enemy) or _try("Mirror Guard", me)):
+		return
+	if distance <= me.melee_range + 1.0 and _has_magic_buff(_enemy) and _try("Spell Shatter", _enemy):
+		return
+	# Crowded: whirl glyphs round it, and root those coming in.
+	if fighting and crowd >= 3 and _try("Glyph Storm", me):
+		return
+	if fighting and _loose_enemies() + crowd >= 3 and _try("Binding Glyph", _enemy):
 		return
 	var resonance := me.resonance
 	if tank:
@@ -1355,6 +1382,15 @@ func _use_spellsword_spells() -> void:
 	if crowd >= 2 and _try("Arc Cleave", _enemy):
 		return
 	_try("Arcane Strike", _enemy)
+
+
+## Whether an enemy holds a magic buff of its own that a dispel can strike
+## away (SpellCaster._dispellable's rule for enemies).
+func _has_magic_buff(target: Combatant) -> bool:
+	for aura in target.auras:
+		if aura.caster == target and int(aura.spell.get("Dispel", 0)) == SpellDB.DISPEL_MAGIC:
+			return true
+	return false
 
 
 ## Living enemies fighting within a radius of the bot.
@@ -1433,11 +1469,16 @@ func _try(spell_name: String, target: Combatant) -> bool:
 		_friend = target
 	if not target.is_alive() and not SpellCaster.is_resurrection(spell):
 		return false
-	if not spells.problem(id).is_empty():
-		return false
-	_has_destination = false
+	# A spell with a cast time is checked as it stands still for it (it stops
+	# to cast; walking was never the reason not to).
+	var walking := Vector2(velocity.x, velocity.z)
 	velocity.x = 0.0
 	velocity.z = 0.0
+	if not spells.problem(id).is_empty():
+		velocity.x = walking.x
+		velocity.z = walking.y
+		return false
+	_has_destination = false
 	spells.cast(id)
 	return true
 

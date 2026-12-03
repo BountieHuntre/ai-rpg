@@ -63,6 +63,11 @@ func _initialize() -> void:
 		differences += found
 		print("%s: %d spells, %d differences" % [spec[2], owned.size(), found])
 	print("DONE: %d differences" % differences)
+	# The class rules (ClassRules), for each class of the game's own.
+	var rules = load("res://scripts/spells/class_rules.gd")
+	for spec: Array in designs.CLASSES:
+		for line: String in rules.problems(int(spec[0])):
+			print("RULE %s: %s" % [spec[2], line])
 	quit()
 
 
