@@ -266,7 +266,9 @@ class LauncherForm : Form
 	bool replaced;
 	bool busy;
 	RichTextBox notes;
-	GiltButton profileButton, options, modsButton, play, verify;
+	GiltButton profileButton, options, modsButton, play, verify, checkUpdates;
+	// While looking for releases (at start or from Check for Updates).
+	bool checking;
 	GiltBar bar;
 	Label status;
 	ContextMenuStrip profileMenu;
@@ -368,6 +370,9 @@ class LauncherForm : Form
 		verify = new GiltButton("Verify Files", Theme.Body(15)) { Bounds = new Rectangle(x, 220, w, 38) };
 		verify.Click += async (s, e) => await VerifyFiles();
 		Controls.Add(verify);
+		checkUpdates = new GiltButton("Check for Updates", Theme.Body(15)) { Bounds = new Rectangle(x, 268, w, 38) };
+		checkUpdates.Click += async (s, e) => await CheckLatest();
+		Controls.Add(checkUpdates);
 		status = new Label { Bounds = new Rectangle(x, 430, w, 60), Font = Theme.Body(14), ForeColor = Theme.Text, BackColor = Theme.Back, TextAlign = ContentAlignment.BottomLeft };
 		Controls.Add(status);
 		bar = new GiltBar { Bounds = new Rectangle(x, 494, w, 16) };
@@ -442,6 +447,7 @@ class LauncherForm : Form
 		var ready = current != null && installed.ContainsKey(current.Version);
 		play.Enabled = !busy && current != null && (ready || available.ContainsKey(current.Version));
 		verify.Enabled = !busy && ready;
+		checkUpdates.Enabled = !busy && !checking;
 		options.Enabled = !busy && current != null;
 		modsButton.Enabled = current != null;
 		modsButton.Text = current == null || current.Mods.Count == 0 ? "Mods" : "Mods   (" + current.Mods.Count + " on)";
@@ -974,14 +980,26 @@ class LauncherForm : Form
 
 	async Task CheckLatest()
 	{
+		if (checking || busy) return;
+		checking = true;
+		try { await CheckLatestNow(); }
+		finally
+		{
+			checking = false;
+			Refresh_();
+		}
+	}
+
+	async Task CheckLatestNow()
+	{
 		SetStatus("Looking for updates...");
+		Refresh_();
 		try { await FindReleases(); } catch { available.Clear(); }
 		var newestOut = Ordered(available.Keys).FirstOrDefault() ?? "";
 		latest = newestOut != "" ? await FetchManifest(newestOut) : null;
 		if (latest == null)
 		{
-			SetStatus(installed.Count == 0 ? "Couldn't reach the update server." : "Ready.");
-			Refresh_();
+			SetStatus(installed.Count == 0 || available.Count == 0 ? "Couldn't reach the update server." : "Ready.");
 			return;
 		}
 		if (await UpdateLauncher()) return;
