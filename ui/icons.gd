@@ -176,6 +176,9 @@ static func portrait_key(unit: Node) -> String:
 		if kind == CREATURE_TYPE_UNDEAD:
 			return "banish"
 		return "strike"
+	# Pets (the falcon too): a beast's tooth and claw.
+	if unit is Pet:
+		return "tooth_claw"
 	return "token"
 
 

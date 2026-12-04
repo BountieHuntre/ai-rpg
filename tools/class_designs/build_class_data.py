@@ -104,8 +104,9 @@ def build(name):
         next_id[0] += 1
         return next_id[0]
 
-    # Abilities, a row per rank.
-    for ability in design["abilities"]:
+    def add_ability(ability):
+        """An ability's rows, a rank each, with its trainer entries and book tab:
+        none for the pet's own (spec `pet`: paid in focus, learned by the pet)."""
         name = ability["name"]
         spec = cls.ABILITY[name]
         cost = percent(ability["cost"])
@@ -118,6 +119,10 @@ def build(name):
             row["School"] = SCHOOL[spec.get("school", "arcane")]
             row["BaseLevel"] = row["SpellLevel"] = level
             row["ManaCostPercentage"] = cost
+            if spec.get("pet"):
+                row["PowerType"] = POWER_FOCUS
+                row["ManaCostPercentage"] = 0
+                row["ManaCost"] = int(ability["cost"].split()[0]) if ability["cost"][0].isdigit() else 0
             row["RecoveryTime"] = int(cooldown * 1000)
             row["StartRecoveryTime"] = 1500 if spec.get("gcd") else 0
             row["CastingTimeIndex"] = CAST.get(cast, 1)
@@ -146,6 +151,10 @@ def build(name):
             spells[str(spell_id)] = row
             chains[str(spell_id)] = {"prev": ids[-1] if ids else 0, "first": ids[0] if ids else spell_id, "rank": rank_index + 1}
             ids.append(spell_id)
+            if spec.get("negate"):
+                row["EffectBasePoints1"] = -(row["EffectBasePoints1"] + 1) - 1
+            if spec.get("pet"):
+                continue
             entry = {"teach": spell_id, "spells": [spell_id], "cost": 0, "level": level}
             if name in cls.QUEST_SPELLS and rank_index == 0:
                 entry["quest"] = True
@@ -153,6 +162,14 @@ def build(name):
             tab = cls.FORM_TAB.get(name, cls.BOOK_TAB[ability["category"]])
             book_tabs[str(spell_id)] = tab
         by_name[name] = ids
+
+    # Abilities, a row per rank: those added after the class was first built
+    # (the spec's ADDED_LATER) come after everything else, so no spell id
+    # changes under saved characters.
+    later = getattr(cls, "ADDED_LATER", [])
+    for ability in design["abilities"]:
+        if ability["name"] not in later:
+            add_ability(ability)
 
     # Helper spells, then the forms' passives.
     helper_ids = {}
@@ -267,6 +284,9 @@ def build(name):
                 prereq = [[talent_ids[talent["requires"]], required["ranks"]]]
             entries.append({"id": talent_id, "tier": talent["row"] - 1, "column": talent["col"], "ranks": ranks, "prereq": prereq})
         trees.append({"id": cls.FIRST_TREE + order, "name": tree["name"], "order": order, "talents": entries})
+
+    for later_name in later:
+        add_ability(next(a for a in design["abilities"] if a["name"] == later_name))
 
     # Something new to train every 2 levels (check_design.py's rule): the
     # build stops rather than write a class with an empty trainer level.

@@ -56,9 +56,23 @@ static var HOOD_RADIUS := 4.0
 static var HOOD_HEAL := 0.02
 ## How fast a companion flies, and rises or sinks.
 static var FLY_SPEED := 9.0
+## Where a flying companion's click shape sits over it (its model hovers
+## there), and the shape's radius, so clicks on the bird target it.
+static var COMPANION_PICK_HEIGHT := 1.8
+static var COMPANION_PICK_RADIUS := 0.6
+## A companion's Hood on autocast: it goes up below this share of its
+## health, and comes down at this share.
+static var HOOD_AUTO_BELOW := 0.3
+static var HOOD_AUTO_UNTIL := 0.95
 ## How fast a dead falcon falls, yards a second.
 static var FALL_SPEED := 9.0
 static var CLIMB_SPEED := 4.0
+## A companion's dive (Stoop): how fast it flies at its target, yards a
+## second, how near counts as there, and the longest it takes before it
+## strikes anyway.
+static var DIVE_SPEED := 26.0
+static var DIVE_REACH := 1.5
+static var DIVE_LONGEST := 3.0
 
 var owner_unit: PlayerUnit
 var record: Dictionary = {}
@@ -83,6 +97,11 @@ var _bond_id := 0
 ## and numbers), and its hooded circling's angle.
 var _owner_key := ""
 var _circle := 0.0
+## A dive under way (Stoop): what it's diving at, what happens on arrival,
+## and the time left before it strikes anyway.
+var _dive: Combatant = null
+var _dive_hit := Callable()
+var _dive_left := 0.0
 
 
 func is_companion() -> bool:
@@ -112,6 +131,10 @@ func _ready() -> void:
 	capsule.height = 1.2
 	shape.shape = capsule
 	shape.position.y = 0.6
+	if is_companion():
+		capsule.radius = COMPANION_PICK_RADIUS
+		capsule.height = COMPANION_PICK_RADIUS * 2.0
+		shape.position.y = COMPANION_PICK_HEIGHT
 	add_child(shape)
 	_visual = Node3D.new()
 	_visual.name = "Visual"
@@ -225,8 +248,31 @@ func _apply_companion_stats() -> void:
 	c.dodge = CombatRules.NPC_AVOIDANCE
 	c.max_mana = PetDB.MAX_FOCUS
 	c.health = mini(c.health, c.max_health)
+	_learn_companion_spells(level)
 	_owner_key = _companion_key()
 	changed.emit()
+
+
+## A companion's abilities by its owner's level (FalconerAbilities.falcon_spells):
+## each new one on autocast, a new rank taking the old one's place there.
+func _learn_companion_spells(level: int) -> void:
+	var known: Array[int] = FalconerAbilities.falcon_spells(level)
+	var old: Array = record.get("spells", [])
+	var autocast: Array = record.get("autocast", [])
+	var offered: Array = record.get("offered", [])
+	for id in known:
+		var spell_name := str(SpellDB.get_spell(id).SpellName)
+		var before := old.filter(func(other: Variant) -> bool: return str(SpellDB.get_spell(int(other)).get("SpellName", "")) == spell_name and int(other) != id)
+		for previous: Variant in before:
+			if previous in autocast:
+				autocast[autocast.find(previous)] = id
+		if not spell_name in offered:
+			offered.append(spell_name)
+			if not id in autocast:
+				autocast.append(id)
+	record.spells = known
+	record.autocast = autocast.filter(func(id: Variant) -> bool: return int(id) in known)
+	record.offered = offered
 
 
 ## An owner's passive talent's amount (its aura's first value), or 0.
@@ -481,6 +527,9 @@ func _physics_process(delta: float) -> void:
 ## straight through what's in the way.
 func _fly(delta: float) -> void:
 	velocity = Vector3.ZERO
+	if _dive:
+		_fly_dive(delta)
+		return
 	var destination := _destination()
 	var height := FLY_HEIGHT
 	var ground := owner_unit.global_position.y
@@ -504,6 +553,35 @@ func _fly(delta: float) -> void:
 	var facing_at := target.body.global_position if target and not is_hooded() else global_position + offset
 	if (facing_at - global_position).length() > 0.1:
 		rotation.y = atan2(-(facing_at.x - global_position.x), -(facing_at.z - global_position.z))
+
+
+## Dives at a target (Stoop), flying straight at it at DIVE_SPEED, and runs
+## `on_hit` when it gets there (at once while far from the player).
+func dive_at(at: Combatant, on_hit: Callable) -> void:
+	target = at
+	if _far or not is_inside_tree():
+		on_hit.call()
+		return
+	_dive = at
+	_dive_hit = on_hit
+	_dive_left = DIVE_LONGEST
+
+
+func _fly_dive(delta: float) -> void:
+	_dive_left -= delta
+	if not is_instance_valid(_dive) or not _dive.is_alive() or not combatant.is_alive():
+		_dive = null
+		return
+	var aim := _dive.body.global_position + Vector3.UP * STRIKE_HEIGHT
+	var offset := aim - global_position
+	if offset.length() <= DIVE_REACH or _dive_left <= 0.0:
+		_dive = null
+		var hit := _dive_hit
+		_dive_hit = Callable()
+		hit.call()
+		return
+	global_position += offset.normalized() * minf(DIVE_SPEED * delta, offset.length())
+	rotation.y = atan2(-offset.x, -offset.z)
 
 
 ## Hood: up out of reach, or back down. Creatures forget it while it circles.
@@ -543,6 +621,15 @@ func _think() -> void:
 		if is_hooded():
 			target = null
 			combatant.attack_target = null
+			# Hood on autocast: down again once it's healed.
+			if _autocasts("Hood") and combatant.health >= combatant.max_health * HOOD_AUTO_UNTIL:
+				set_hooded(false)
+			return
+		# Hood on autocast: up out of reach when it would only die.
+		if _autocasts("Hood") and combatant.is_in_combat() and combatant.health < combatant.max_health * HOOD_AUTO_BELOW:
+			for id in record.get("autocast", []):
+				if str(SpellDB.get_spell(int(id)).SpellName) == "Hood":
+					cast(SpellDB.get_spell(int(id)), null)
 			return
 	# Lost: back beside its owner.
 	if global_position.distance_to(owner_at) > LEASH:
@@ -570,6 +657,10 @@ func _use_abilities() -> void:
 		var spell := SpellDB.get_spell(int(id))
 		if spell.is_empty() or SpellDB.is_passive(spell) or _cooldowns.has(int(id)):
 			continue
+		# A companion's Hood has its own rule (_think), and it screeches only
+		# at a target casting something.
+		if is_companion() and (spell.SpellName == "Hood" or spell.SpellName == "Screech" and not target.is_casting):
+			continue
 		if cast(spell, target):
 			return
 
@@ -587,8 +678,20 @@ func cast(spell: Dictionary, on: Combatant) -> bool:
 		if combatant.distance_to(on) > reach:
 			return false
 	combatant.spend_mana(cost)
-	var cooldown := SpellDB.cooldown(spell, combatant)
+	# A companion's abilities are changed by its owner's talents.
+	var owner_combatant := owner_unit.combatant if is_companion() and is_instance_valid(owner_unit) else combatant
+	var cooldown := SpellDB.cooldown(spell, owner_combatant)
 	if cooldown > 0.0:
 		_cooldowns[int(spell.Id)] = cooldown
-	PetAbilities.cast(self, spell, on)
+	var falconer: FalconerAbilities = (owner_unit.get("spells") as SpellCaster).falconer() if is_companion() and is_instance_valid(owner_unit) else null
+	if falconer == null or not falconer.falcon_cast(self, spell, on):
+		PetAbilities.cast(self, spell, on)
 	return true
+
+
+## Whether it has an ability of that name on autocast.
+func _autocasts(spell_name: String) -> bool:
+	for id in record.get("autocast", []):
+		if str(SpellDB.get_spell(int(id)).get("SpellName", "")) == spell_name:
+			return true
+	return false

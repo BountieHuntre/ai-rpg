@@ -68,6 +68,10 @@
 		{
 			"name": "Utility",
 			"tint": "argent"
+		},
+		{
+			"name": "Pet bar",
+			"tint": "gules"
 		}
 	],
 	"overview_counts": [
@@ -82,6 +86,10 @@
 		[
 			"Traps",
 			"Trap"
+		],
+		[
+			"Falcon's own",
+			"Pet bar"
 		]
 	],
 	"mechanics": [
@@ -91,7 +99,8 @@
 			"summary": "A companion from level 1, always a falcon.",
 			"text": [
 				"Every Falconer has their own falcon, named at character creation. It attacks what it's sent at, and can circle overhead out of reach (Hood) when it would only die.",
-				"It grows with the Falconer's level and gear (a share of their attack power and Stamina) rather than by its own levels. If it dies, Whistle brings it back after 10 sec out of combat, or at once with Mend Feathers' top rank."
+				"It grows with the Falconer's level and gear (a share of their attack power and Stamina) rather than by its own levels. If it dies, Whistle brings it back after 10 sec out of combat, or at once with Mend Feathers' top rank.",
+				"The falcon has abilities of its own on the pet bar (Harry, Stoop, Screech and Hood), learned as the Falconer levels with no training and paid for with the falcon's focus; each can be set to autocast with a right-click. Its Attack, Follow and Stay are there too."
 			]
 		},
 		{
@@ -174,7 +183,7 @@
 			"range": "40 yd",
 			"cast": "Instant",
 			"cooldown": "None",
-			"text": "Sends your falcon at the target. It attacks until called back, and Stoop and Screech come from it.",
+			"text": "Sends your falcon at the target. It attacks until called back, using its own abilities from the pet bar.",
 			"ranks": [
 				[
 					1,
@@ -293,6 +302,37 @@
 			]
 		},
 		{
+			"name": "Harry",
+			"icon": "cyclone",
+			"category": "Pet bar",
+			"level": 4,
+			"cost": "15 focus",
+			"range": "Melee",
+			"cast": "Instant",
+			"cooldown": "12 sec",
+			"text": "Your falcon beats its wings in its target's face: the target's chance to hit is lowered by {0}% for 8 sec. Your falcon learns it at level 4 (no training) and uses it from the pet bar; autocast on.",
+			"ranks": [
+				[
+					4,
+					[
+						5
+					]
+				],
+				[
+					30,
+					[
+						8
+					]
+				],
+				[
+					50,
+					[
+						10
+					]
+				]
+			]
+		},
+		{
 			"name": "Mend Feathers",
 			"icon": "heart",
 			"category": "Falcon",
@@ -350,13 +390,13 @@
 		{
 			"name": "Stoop",
 			"icon": "feather",
-			"category": "Falcon",
+			"category": "Pet bar",
 			"level": 8,
-			"cost": "8% of base mana",
-			"range": "40 yd",
+			"cost": "25 focus",
+			"range": "Melee",
 			"cast": "Instant",
 			"cooldown": "10 sec",
-			"text": "Your falcon dives on the target from on high for {0} damage.",
+			"text": "Your falcon dives on its target from on high for {0} damage. Your falcon learns it at level 8 (no training) and uses it from the pet bar; autocast on.",
 			"ranks": [
 				[
 					8,
@@ -397,6 +437,49 @@
 			]
 		},
 		{
+			"name": "Signal Arrow",
+			"icon": "quiver",
+			"category": "Shot",
+			"level": 8,
+			"cost": "7% of base mana",
+			"range": "35 yd",
+			"cast": "Instant",
+			"cooldown": "12 sec",
+			"text": "A whistling arrow for weapon damage plus {0}. Your falcon's next attack on the target within 10 sec is a critical strike.",
+			"ranks": [
+				[
+					8,
+					[
+						18
+					]
+				],
+				[
+					20,
+					[
+						40
+					]
+				],
+				[
+					32,
+					[
+						66
+					]
+				],
+				[
+					44,
+					[
+						94
+					]
+				],
+				[
+					56,
+					[
+						124
+					]
+				]
+			]
+		},
+		{
 			"name": "Snare Trap",
 			"icon": "hobble",
 			"category": "Trap",
@@ -416,13 +499,30 @@
 		{
 			"name": "Screech",
 			"icon": "shout_red",
-			"category": "Falcon",
+			"category": "Pet bar",
 			"level": 12,
-			"cost": "4% of base mana",
-			"range": "40 yd",
+			"cost": "20 focus",
+			"range": "Melee",
 			"cast": "Instant",
 			"cooldown": "8 sec",
-			"text": "Your falcon screeches at the target, making it attack the falcon for 3 sec and interrupting its spell.",
+			"text": "Your falcon screeches at its target, making it attack the falcon for 3 sec and interrupting its spell. Your falcon learns it at level 12 (no training) and uses it from the pet bar; autocast on (it screeches at a casting target).",
+			"ranks": [
+				[
+					12,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Hushing Arrow",
+			"icon": "shout_dark",
+			"category": "Shot",
+			"level": 12,
+			"cost": "6% of base mana",
+			"range": "35 yd",
+			"cast": "Instant",
+			"cooldown": "20 sec",
+			"text": "An arrow to the throat: interrupts the target's spell and keeps it from casting spells of that school for 3 sec.",
 			"ranks": [
 				[
 					12,
@@ -486,14 +586,31 @@
 		},
 		{
 			"name": "Hood",
-			"icon": "feather",
-			"category": "Falcon",
+			"icon": "helm_cloth_common",
+			"category": "Pet bar",
 			"level": 18,
 			"cost": "None",
 			"range": "Self",
 			"cast": "Instant",
 			"cooldown": "None",
-			"text": "Calls your falcon to circle overhead out of reach; it heals 2% a second while it circles.",
+			"text": "Your falcon circles overhead out of reach; it heals 2% a second while it circles. Again to bring it down. Your falcon learns it at level 18 (no training) and uses it from the pet bar; autocast on (it circles up below 30% health and comes down healed).",
+			"ranks": [
+				[
+					18,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Stillness",
+			"icon": "mind_calm",
+			"category": "Utility",
+			"level": 18,
+			"cost": "4% of base mana",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "1 min",
+			"text": "You go still as a hunter in the grass: your threat on every enemy is halved, and you're 15% more likely to dodge for 6 sec.",
 			"ranks": [
 				[
 					18,
@@ -1533,9 +1650,9 @@
 	"bots_intro": "How a Falconer bot would fight, and how it keeps its falcon alive.",
 	"bots": [
 		"Sends the falcon in first and shoots once it has the creature's attention; Quarry on elites and bosses.",
-		"Rotation: Barbed Arrow on everything, Stoop on cooldown, Aimed Shot on elites, Steady Shot otherwise, Spread Shot or Volley against three or more.",
-		"Keeps range: Pinning Shot or Snare Trap when something comes for it, Wingbeat when it can't, the hand axe only when cornered.",
-		"Screech to interrupt casting creatures. Mend Feathers below 50%, Hood the falcon below 20%.",
+		"Rotation: Barbed Arrow on everything, Signal Arrow before the falcon's Stoop, Aimed Shot on elites, Steady Shot otherwise, Spread Shot or Volley against three or more.",
+		"Keeps range: Pinning Shot or Snare Trap when something comes for it, Wingbeat when it can't, Stillness when it pulls a group's creature off the tank.",
+		"Hushing Arrow to interrupt casting creatures. Mend Feathers below 50%. The falcon's Harry, Stoop, Screech and Hood stay on autocast.",
 		"Party bar: Falcon (Attack with me, Guard me, Hooded)."
 	],
 	"implementation": [
@@ -1570,6 +1687,10 @@
 		[
 			"Bots",
 			"Bots send the falcon first, hood and mend it, and use every ability but Hawk's Eye. No Falcon category on the party bar: the pet bar commands the falcon."
+		],
+		[
+			"Planned (2026-12-04)",
+			"Stoop, Screech and Hood move to the falcon's pet bar with a new Harry, learned by the falcon by its owner's level and paid with focus, the owner's talents still changing them; the Falconer gains Signal Arrow (8), Hushing Arrow (12, its interrupt) and Stillness (18) in their place."
 		]
 	]
 }

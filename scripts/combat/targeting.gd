@@ -105,7 +105,10 @@ func target_combatant() -> Combatant:
 ## The targeted playerbot's Combatant (alive or dead), or null.
 func friendly_combatant() -> Combatant:
 	var bot := target as Bot
-	return bot.combatant if bot else null
+	if bot:
+		return bot.combatant
+	var pet := target as Pet
+	return pet.combatant if pet else null
 
 
 ## Reaction colors: red for creatures that attack on sight, yellow for
@@ -142,10 +145,16 @@ func set_target(node: Node3D) -> void:
 	target = node
 	if target:
 		_set_ring_color(reaction_color(target))
-	# Auto-attack follows target changes but never starts from selecting alone.
-	if _player.combatant.attack_target:
+	# Auto-attack (swinging or shooting) follows target changes but never
+	# starts from selecting alone.
+	var me := _player.combatant
+	if me.attack_target or me.shoot_target:
 		var fighting := target_combatant()
-		_player.combatant.attack_target = fighting if fighting and fighting.is_alive() else null
+		if fighting and fighting.is_alive():
+			_player.spells.start_auto_attack(fighting, me.shoot_target != null)
+		else:
+			me.attack_target = null
+			me.stop_shooting()
 
 
 ## Moves to the next enemy on screen, nearest first, as Tab does in WoW.
@@ -217,6 +226,10 @@ func on_camera_clicked(screen_position: Vector2, button: MouseButton) -> void:
 	if collider is Bot:
 		set_target(collider)
 		return
+	# A pet (the falcon, a bot's pet) is targeted like a playerbot.
+	if collider is Pet:
+		set_target(collider)
+		return
 	var enemy := collider as Enemy
 	if not enemy:
 		return
@@ -238,7 +251,8 @@ func on_camera_clicked(screen_position: Vector2, button: MouseButton) -> void:
 		return
 	set_target(enemy)
 	if button == MOUSE_BUTTON_RIGHT:
-		_player.combatant.attack_target = enemy.combatant
+		# A Falconer shoots it, others swing (SpellCaster.start_auto_attack).
+		_player.spells.start_auto_attack(enemy.combatant)
 
 
 func _ready() -> void:

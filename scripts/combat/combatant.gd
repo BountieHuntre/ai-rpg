@@ -994,20 +994,43 @@ func _tick_shooting(delta: float) -> void:
 
 ## Sends a shot flying; it lands when it gets there.
 func _launch_shot(target: Combatant) -> void:
+	launch_shot_flight(target, _land_shot.bind(target))
+
+
+## A shot from its ranged weapon flying at a target, running `on_hit` when it
+## gets there (an ability's shot, which lands at once, passes nothing): an
+## arrow from a bow or crossbow, a bullet from a gun, else a small block
+## (a wand's in its school's colour).
+func launch_shot_flight(target: Combatant, on_hit := Callable()) -> void:
+	if ranged_weapon.is_empty() or body == null or not body.is_inside_tree():
+		return
 	var flight := Projectile.new()
 	var mesh := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	var wand := int(ranged_weapon.school) != 0
-	box.size = Vector3.ONE * (0.18 if wand else 0.08)
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = SHOT_COLORS.get(int(ranged_weapon.school), Color(0.85, 0.8, 0.6))
-	box.material = material
-	mesh.mesh = box
 	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var kind := int(ranged_weapon.get("kind", 0))
+	if kind in BOW_KINDS or kind == GUN_KIND:
+		mesh.mesh = Vfx.shot_mesh("arrow" if kind in BOW_KINDS else "bullet")
+		flight.point_along = true
+	else:
+		var box := BoxMesh.new()
+		var wand := int(ranged_weapon.school) != 0
+		box.size = Vector3.ONE * (0.18 if wand else 0.08)
+		var material := StandardMaterial3D.new()
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.albedo_color = SHOT_COLORS.get(int(ranged_weapon.school), Color(0.85, 0.8, 0.6))
+		box.material = material
+		mesh.mesh = box
 	flight.add_child(mesh)
 	body.get_parent().add_child(flight)
-	flight.launch(body.global_position + Vector3.UP * 1.3, target, SHOT_SPEED, _land_shot.bind(target))
+	flight.launch(body.global_position + Vector3.UP * 1.3, target, SHOT_SPEED, on_hit if on_hit.is_valid() else func() -> void: pass)
+	if flight.point_along:
+		flight.look_at(target.body.global_position + Vector3.UP * Projectile.AIM_HEIGHT)
+
+
+## Ranged weapon subclasses that shoot arrows (bows, crossbows) and bullets
+## (guns).
+const BOW_KINDS := [2, 18]
+const GUN_KIND := 3
 
 
 ## Bolt colours by school (physical, holy, fire, nature, frost, shadow, arcane).

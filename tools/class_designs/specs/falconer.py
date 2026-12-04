@@ -39,9 +39,14 @@ FLAG = {name: 1 << i for i, name in enumerate([
     "Steady Shot", "Talons", "Quarry", "Barbed Arrow", "Mend Feathers", "Stoop", "Snare Trap", "Screech",
     "Pinning Shot", "Thorn Trap", "Hood", "Volley", "Fleet Foot", "Aimed Shot", "Smoke Trap", "Spread Shot",
     "Startle", "Hawk's Eye", "Hooded Fury", "Piercing Arrow", "Wingbeat", "Talon Storm", "Hail of Arrows",
-    "Lay of the Land",
+    "Lay of the Land", "Harry", "Signal Arrow", "Hushing Arrow", "Stillness",
 ])}
-SHOTS = ["Steady Shot", "Barbed Arrow", "Pinning Shot", "Aimed Shot", "Spread Shot", "Piercing Arrow", "Volley"]
+SHOTS = ["Steady Shot", "Barbed Arrow", "Pinning Shot", "Aimed Shot", "Spread Shot", "Piercing Arrow", "Volley", "Signal Arrow", "Hushing Arrow"]
+# Abilities added after the class was first built: their rows come after
+# everything else (build_class_data.py), so saved characters' spell ids hold.
+ADDED_LATER = ["Harry", "Signal Arrow", "Hushing Arrow", "Stillness"]
+# The magnitude of a hit-chance aura (SPELL_AURA_MOD_HIT_CHANCE).
+AURA_MOD_HIT_CHANCE = 54
 TRAPS = ["Snare Trap", "Thorn Trap", "Smoke Trap"]
 
 SHOT = {"school": "physical", "target": TARGET_ENEMY, "range": SHOT_RANGE, "dmg_class": DMG_CLASS_RANGED, "gcd": True}
@@ -62,12 +67,22 @@ ABILITY = {
     "Quarry": {"school": "physical", "target": TARGET_ENEMY, "range": 50, "duration": 120, "effects": [[EFFECT_APPLY_AURA, AURA_MOD_DAMAGE_TAKEN, 1]], "gcd": True},
     "Barbed Arrow": shot(duration=15, ticks=5, mechanic=15, effects=[[EFFECT_APPLY_AURA, AURA_PERIODIC_DAMAGE, 0]]),
     "Mend Feathers": {"school": "nature", "range": 40, "duration": 10, "channel": True, "effects": [[EFFECT_DUMMY, 0, 0]]},
-    "Stoop": {"school": "physical", "target": TARGET_ENEMY, "range": 40, "effects": [[EFFECT_DUMMY, 0, 0]]},
+    # The falcon's own (`pet`): on its pet bar, paid in focus, learned by
+    # its owner's level (FalconerAbilities.falcon_spells), never trained.
+    "Stoop": {"school": "physical", "target": TARGET_ENEMY, "range": 40, "pet": True, "effects": [[EFFECT_DUMMY, 0, 0]]},
     "Snare Trap": trap("Snared", 8, [[EFFECT_APPLY_AURA, AURA_MOD_ROOT, 0, 0]], icon="hobble", text="Rooted by a snare."),
-    "Screech": {"school": "physical", "target": TARGET_ENEMY, "range": 40, "duration": 3, "effects": [[EFFECT_INTERRUPT, 0, 0], [EFFECT_APPLY_AURA, AURA_MOD_TAUNT, 0]]},
+    "Screech": {"school": "physical", "target": TARGET_ENEMY, "range": 40, "duration": 3, "pet": True, "effects": [[EFFECT_INTERRUPT, 0, 0], [EFFECT_APPLY_AURA, AURA_MOD_TAUNT, 0]]},
     "Pinning Shot": shot(duration=10, effects=[[EFFECT_APPLY_AURA, AURA_MOD_DECREASE_SPEED, 0, -50]]),
     "Thorn Trap": trap("Thorns", 15, [[EFFECT_PERSISTENT_AREA_AURA, AURA_PERIODIC_DAMAGE, 0]], radius=5, ticks=15, icon="bleed", text="Bleeding from thorns."),
-    "Hood": {"school": "physical", "effects": [[EFFECT_DUMMY, 0, 0]]},
+    "Hood": {"school": "physical", "pet": True, "effects": [[EFFECT_DUMMY, 0, 0]]},
+    # Harry: the target's chance to hit lowered (a negative hit aura on it).
+    "Harry": {"school": "physical", "target": TARGET_ENEMY, "range": 5, "duration": 8, "pet": True, "negate": True,
+              "effects": [[EFFECT_APPLY_AURA, AURA_MOD_HIT_CHANCE, 0]]},
+    # Signal Arrow's mark for the falcon and Hushing Arrow's interrupt are
+    # FalconerAbilities'; Stillness halves threat there too.
+    "Signal Arrow": shot(effects=[[EFFECT_WEAPON_DAMAGE_PLUS, 0, 0]]),
+    "Hushing Arrow": shot(effects=[[EFFECT_INTERRUPT, 0, 0]]),
+    "Stillness": {"school": "physical", "duration": 6, "effects": [[EFFECT_APPLY_AURA, AURA_MOD_DODGE_PERCENT, 0, 15]]},
     "Volley": shot(gcd=True, channel=True, duration=6, radius=8, ticks=6, target_a=TARGET_GROUND_CHANNELED,
                    effects=[[EFFECT_PERSISTENT_AREA_AURA, AURA_PERIODIC_DAMAGE, 0]]),
     "Fleet Foot": {"school": "physical", "duration": 6, "effects": [[EFFECT_APPLY_AURA, AURA_MOD_INCREASE_SPEED, 0, 40]]},
@@ -161,7 +176,7 @@ START = ["Steady Shot", "Talons"]
 COST_SCALE = 0.8
 # Spellbook tabs by the design's categories: the falcon's on Aerie's, shots
 # on Fletching's, traps on Wildcraft's, the rest General.
-BOOK_TAB = {"Falcon": 0, "Shot": 1, "Trap": 2, "Utility": -1}
+BOOK_TAB = {"Falcon": 0, "Shot": 1, "Trap": 2, "Utility": -1, "Pet bar": 0}
 FORM_TAB = {}
 
 # The bow and hand axe every Falconer starts with: classic's Weathered

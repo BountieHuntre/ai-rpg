@@ -7,6 +7,8 @@ static var AIM_HEIGHT := 1.1
 var _target: Combatant
 var _speed := 0.0
 var _on_hit: Callable
+## Turned to face where it flies each step (an arrow or bullet).
+var point_along := false
 
 
 func launch(from: Vector3, target: Combatant, speed: float, on_hit: Callable) -> void:
@@ -27,3 +29,5 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 	else:
 		global_position = global_position.move_toward(aim, step)
+		if point_along and global_position.distance_to(aim) > 0.01:
+			look_at(aim)

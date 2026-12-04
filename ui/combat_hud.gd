@@ -363,10 +363,13 @@ func _process(delta: float) -> void:
 	var target := _player.targeting.target_combatant()
 	var npc := _player.targeting.target as Npc
 	var bot := _player.targeting.target as Bot
-	_target_frame.visible = target != null or npc != null or bot != null
-	if bot:
-		# Other players: blue name, green health bar.
-		var c := bot.combatant
+	var pet := _player.targeting.target as Pet
+	# A friendly unit with a frame like a player's: a playerbot or a pet.
+	var friend: Combatant = bot.combatant if bot else (pet.combatant if pet else null)
+	_target_frame.visible = target != null or npc != null or friend != null
+	if friend:
+		# Other players and pets: blue name, green health bar.
+		var c := friend
 		_target_name.text = c.display_name
 		_target_name.add_theme_color_override("font_color", Targeting.PLAYER_COLOR)
 		_target_level.text = "Lv %d" % c.level
@@ -404,9 +407,9 @@ func _process(delta: float) -> void:
 		if key != _target_portrait_key:
 			_target_portrait_key = key
 			_target_portrait.texture = Icons.texture(key)
-	_update_target_of_target(target if target else (bot.combatant if bot else null))
-	_update_target_auras(target if target else (bot.combatant if bot else null))
-	_update_target_cast(target if target else (bot.combatant if bot else null))
+	_update_target_of_target(target if target else friend)
+	_update_target_auras(target if target else friend)
+	_update_target_cast(target if target else friend)
 
 	var casting: Dictionary = _player.spells.casting
 	_cast_frame.visible = not casting.is_empty()
@@ -840,7 +843,7 @@ func _update_target_of_target(c: Combatant) -> void:
 		return
 	_tot_frame.position = _target_frame.position + Vector2(_target_frame.size.x + TOT_GAP * _ui_scale, 0.0)
 	_tot_name.text = tot.display_name
-	var friendly := tot.body is PlayerUnit
+	var friendly := tot.body is PlayerUnit or tot.body is Pet
 	_tot_name.add_theme_color_override("font_color", Targeting.PLAYER_COLOR if friendly else Targeting.name_color(tot.body))
 	_tot_health.color = Color(0.25, 0.7, 0.25) if friendly else TARGET_HEALTH
 	_set_bar(_tot_health, tot.health, tot.max_health)

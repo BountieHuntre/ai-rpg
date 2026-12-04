@@ -211,8 +211,12 @@ func cast(spell: Dictionary, target: Combatant) -> bool:
 			return true
 	if not is_shot(spell):
 		return false
-	if target and target != me:
+	# A shot at its target flew there first (SpellCaster); others it hits
+	# (Spread Shot's) show the bow drawn and an arrow of their own.
+	if target and target != me and caster.flown_shot() != target:
 		_unit.combatant.shot.emit(target)
+		if not SpellDB.has_effect(spell, SpellDB.EFFECT_PERSISTENT_AREA_AURA):
+			_unit.combatant.launch_shot_flight(target)
 	if SpellDB.has_effect(spell, SpellDB.EFFECT_PERSISTENT_AREA_AURA):
 		var at := caster.landing_point()
 		var enemy := _unit.enemy_target()

@@ -166,9 +166,8 @@ static var SPELLSWORD_SAP_BELOW := 0.4
 ## Abilities bots leave alone on purpose (ClassRules' bot rule asks every
 ## other active ability to be used in this file, by name).
 const SKIPPED_ABILITIES: Array[String] = ["Hawk's Eye"]
-## A Falconer bot hoods its falcon below this share of the falcon's health,
-## and mends it out of a fight below FALCON_MEND_BELOW.
-static var FALCON_HOOD_BELOW := 0.3
+## A Falconer bot mends its falcon out of a fight below this share of the
+## falcon's health (the falcon hoods itself, its Hood on autocast).
 static var FALCON_MEND_BELOW := 0.7
 ## Below this share of health, a bot that isn't the healer still heals.
 static var EMERGENCY_HEAL := 0.35
@@ -1392,11 +1391,12 @@ func _use_spellsword_spells() -> void:
 	_try("Arcane Strike", _enemy)
 
 
-## A Falconer: the falcon sent first and kept alive (hooded when hurt,
-## mended after), Quarry on elites, the crowd shot down with Talon Storm,
-## Hail of Arrows, Spread Shot, Volley and traps, casters screeched at,
-## those chasing it pinned, snared or leapt away from, then Hooded Fury,
-## Stoop, Barbed Arrow, Piercing Arrow, Aimed Shot and Steady Shot.
+## A Falconer: the falcon sent first and mended after a fight (its own
+## Harry, Stoop, Screech and Hood are on autocast), Quarry on elites, the
+## crowd shot down with Talon Storm, Hail of Arrows, Spread Shot, Volley and
+## traps, casters hushed, those chasing it pinned, snared or leapt away from,
+## Stillness when a party's creature turns on it, then Hooded Fury, Signal
+## Arrow, Barbed Arrow, Piercing Arrow, Aimed Shot and Steady Shot.
 func _use_falconer_spells() -> void:
 	var me := combatant
 	# Its group's fight counts, though nothing has hit it yet.
@@ -1404,10 +1404,6 @@ func _use_falconer_spells() -> void:
 	var falcon := spells.falconer().falcon()
 	if falcon:
 		var share := float(falcon.combatant.health) / maxf(falcon.combatant.max_health, 1.0)
-		if falcon.is_hooded() and (share >= 0.95 or not fighting) and _try("Hood", me):
-			return
-		if fighting and not falcon.is_hooded() and share < FALCON_HOOD_BELOW and _try("Hood", me):
-			return
 		if not fighting and share < FALCON_MEND_BELOW and _try("Mend Feathers", me):
 			return
 	if _enemy == null:
@@ -1419,7 +1415,7 @@ func _use_falconer_spells() -> void:
 	var elite := _enemy.body is Enemy and ((_enemy.body as Enemy).elite or (_enemy.body as Enemy).boss)
 	if (elite or crowd >= 2) and _lacks(_enemy, "Quarry", false) and _try("Quarry", _enemy):
 		return
-	if _enemy.is_casting and _try("Screech", _enemy):
+	if _enemy.is_casting and _try("Hushing Arrow", _enemy):
 		return
 	# Crowded.
 	if crowd >= 3:
@@ -1437,11 +1433,13 @@ func _use_falconer_spells() -> void:
 	if victim == me and distance <= me.melee_range + 1.0 and me.health < me.max_health * 0.5:
 		if _try("Snare Trap", me) or _try("Wingbeat", me) or _try("Fleet Foot", me):
 			return
+	if victim == me and in_party and current_role() != "Tank" and _lacks(me, "Stillness") and _try("Stillness", me):
+		return
 	if victim == me and _lacks(_enemy, "Pinning Shot") and _try("Pinning Shot", _enemy):
 		return
 	if elite and _try("Hooded Fury", me):
 		return
-	if _try("Stoop", _enemy):
+	if falcon and _try("Signal Arrow", _enemy):
 		return
 	if _lacks(_enemy, "Barbed Arrow", false) and _try("Barbed Arrow", _enemy):
 		return

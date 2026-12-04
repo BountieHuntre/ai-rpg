@@ -6,9 +6,13 @@ extends Node
 ## SpellCaster, asked before RangedAbilities:
 ##   The falcon: a companion Pet (Pet.is_companion) every Falconer has from
 ##   level 1, made and kept out here; dead, it comes back by itself once its
-##   owner is out of combat a while. Talons sends it, Stoop dives, Screech
-##   interrupts and draws the target to it, Mend Feathers heals it, Hood
-##   sends it up out of reach.
+##   owner is out of combat a while. Talons sends it and Mend Feathers heals
+##   it. Its own abilities (FALCON_SPELLS: Harry, Stoop diving, Screech
+##   interrupting and drawing the target to it, Hood sending it up out of
+##   reach) are on its pet bar, learned by its owner's level (falcon_spells)
+##   and paid in its focus; Pet.cast brings them here (falcon_cast).
+##   Signal Arrow marks a target for the falcon's next attack to crit;
+##   Hushing Arrow interrupts; Stillness halves its threat.
 ##   Shots go to RangedAbilities (weapon shots, debuff shots, Volley's rain,
 ##   Hawk's Eye's far sight); Spread Shot and Piercing Arrow hit several
 ##   here, and any shot starts Shoot.
@@ -23,7 +27,10 @@ const FAMILY := 13
 const FALCON_ENTRY := 901900
 const FALCON_NAMES := ["Kestrel", "Swiftwing", "Talon", "Merlin", "Gale", "Ashfeather", "Shrike", "Brightwing",
 	"Sable", "Skye", "Rook", "Ember", "Flint", "Wren", "Harrow", "Vesper"]
-const SHOTS := ["Steady Shot", "Barbed Arrow", "Pinning Shot", "Aimed Shot", "Spread Shot", "Piercing Arrow"]
+const SHOTS := ["Steady Shot", "Barbed Arrow", "Pinning Shot", "Aimed Shot", "Spread Shot", "Piercing Arrow", "Signal Arrow"]
+## The falcon's own abilities, on its pet bar: learned by its owner's level,
+## never trained, autocast to start with.
+const FALCON_SPELLS := ["Harry", "Stoop", "Screech", "Hood"]
 ## Seconds out of combat before a dead falcon comes back.
 static var FALCON_RETURN := 10.0
 ## How often the falcon is looked after (made, called back out).
@@ -47,6 +54,12 @@ static var WINGBEAT_YARDS := 15.0
 static var FURY_HASTE := 0.4
 ## Kindred Spirit: the share of the falcon's damage its owner takes instead.
 static var KINDRED_SHARE := 0.2
+## Hushing Arrow: seconds the target's school is locked.
+static var HUSH_LOCKOUT := 3.0
+## Signal Arrow: seconds the falcon has to make its next attack a crit.
+static var SIGNAL_TIME := 10.0
+## Stillness: the share of its threat it keeps on every enemy.
+static var STILLNESS_THREAT := 0.5
 ## Wild Snare's reach when the Snare Trap springs.
 static var WILD_SNARE_RADIUS := 6.0
 
@@ -59,6 +72,9 @@ var _out_of_combat := 0.0
 var _hail_left := 0
 ## Hunter's Bond: the falcon's next hit is this much stronger (%).
 var _bond_bonus := 0.0
+## Signal Arrow's mark: the target and when it runs out.
+var _signal: Combatant = null
+var _signal_until := 0.0
 ## Traps set, oldest first.
 var _traps: Array[Trap] = []
 ## The falcon whose signals are connected.
@@ -152,6 +168,7 @@ func _keep_falcon() -> void:
 	var pet: Pet = _unit.pet
 	var out := pet != null and is_instance_valid(pet)
 	var dead: bool = record.get("dead", false) or (out and not pet.combatant.is_alive())
+	_drop_falcon_spells()
 	if dead:
 		if _out_of_combat >= FALCON_RETURN:
 			if out:
@@ -190,6 +207,12 @@ func _on_falcon_proc(flags: int, ex: int, other: Combatant, _spell: Dictionary, 
 	if _bond_bonus > 0.0:
 		other.take_damage(roundi(amount * _bond_bonus / 100.0), pet.combatant)
 		_bond_bonus = 0.0
+	# Signal Arrow: its next attack on the marked target is a critical strike
+	# (a melee crit doubles the hit, so the other half lands as one).
+	if other == _signal and _now() < _signal_until:
+		_signal = null
+		if ex & Combatant.PROC_EX_CRIT == 0 and other.is_alive():
+			other.take_damage(amount, pet.combatant, true)
 	if other.is_alive() and randf() * 100.0 < _talent("Twin Wings"):
 		other.take_damage(amount, pet.combatant, ex & Combatant.PROC_EX_CRIT != 0)
 
@@ -231,7 +254,7 @@ func problem(spell: Dictionary, _target: Combatant) -> String:
 	if int(spell.get("SpellFamilyName", 0)) != FAMILY:
 		return ""
 	match str(spell.SpellName):
-		"Talons", "Stoop", "Screech", "Mend Feathers", "Hood", "Talon Storm", "Hooded Fury":
+		"Talons", "Mend Feathers", "Talon Storm", "Hooded Fury":
 			var record := caster.ranged().pet_record()
 			if record.is_empty():
 				return ERR_NO_FALCON
@@ -251,6 +274,9 @@ func cast(spell: Dictionary, target: Combatant) -> bool:
 	var pet := falcon()
 	if name in SHOTS:
 		_shoot(spell, target)
+		if name == "Signal Arrow":
+			_signal = target
+			_signal_until = _now() + SIGNAL_TIME
 		return true
 	match name:
 		"Talons":
@@ -258,20 +284,17 @@ func cast(spell: Dictionary, target: Combatant) -> bool:
 				pet.set_hooded(false)
 			pet.order_attack(target)
 			Sfx.play_at("buff", _unit.global_position)
-		"Stoop":
-			_call_down(pet)
-			var damage := (SpellDB.effect_value(spell, 0, level, me) + pet.combatant.attack_power * STOOP_ATTACK_POWER) * (1.0 + _talent("Sharp Talons") / 100.0)
-			pet.global_position = target.body.global_position + Vector3.UP * Pet.STRIKE_HEIGHT
-			target.take_damage(roundi(damage), pet.combatant)
-			_provoke(target, pet)
-			pet.order_attack(target)
-			var dive := _talent("Screaming Dive")
-			if dive > 0.0:
-				_helper_aura("Screaming Dive", target, dive)
-			Sfx.play_at("swing", target.body.global_position)
-		"Screech":
-			_call_down(pet)
-			_screech(target, pet)
+		"Hushing Arrow":
+			target.interrupt_cast(HUSH_LOCKOUT)
+			_provoke(target)
+			Sfx.play_at("bolt_hit", target.body.global_position)
+		"Stillness":
+			caster._buff(spell, me)
+			for node in get_tree().get_nodes_in_group("enemies"):
+				var enemy := node as Enemy
+				if enemy.threat.has(me):
+					enemy.threat[me] = float(enemy.threat[me]) * STILLNESS_THREAT
+			Sfx.play_at("buff", _unit.global_position)
 		"Mend Feathers":
 			if _talent("Bond of the Glove") > 0.0:
 				for aura in pet.combatant.auras.duplicate():
@@ -279,9 +302,6 @@ func cast(spell: Dictionary, target: Combatant) -> bool:
 						pet.combatant.remove_aura(int(aura.spell.Id))
 			caster._start_channel(spell, pet.combatant)
 			_mend_tick = 1.0
-		"Hood":
-			pet.set_hooded(not pet.is_hooded())
-			Sfx.play_at("buff", _unit.global_position)
 		"Quarry":
 			caster._replace_own(spell, target, func(other: Dictionary) -> bool: return other.SpellName == spell.SpellName)
 		"Fleet Foot", "Lay of the Land":
@@ -321,6 +341,86 @@ func cast(spell: Dictionary, target: Combatant) -> bool:
 		_:
 			return false
 	return true
+
+
+## The falcon's own abilities (Pet.cast, paid in its focus): Stoop, Screech
+## and Hood here, with its owner's talents; false for those PetAbilities
+## carries out from their effects (Harry).
+func falcon_cast(pet: Pet, spell: Dictionary, target: Combatant) -> bool:
+	var me := _combatant
+	match str(spell.SpellName):
+		"Stoop":
+			# It flies down at the target, striking when it gets there.
+			_call_down(pet)
+			var damage := (SpellDB.effect_value(spell, 0, _level(), me) + pet.combatant.attack_power * STOOP_ATTACK_POWER) * (1.0 + _talent("Sharp Talons") / 100.0)
+			pet.dive_at(target, func() -> void:
+				if not is_instance_valid(pet) or not is_instance_valid(target) or not target.is_alive():
+					return
+				target.take_damage(roundi(damage), pet.combatant)
+				_provoke(target, pet)
+				pet.order_attack(target)
+				var dive := _talent("Screaming Dive")
+				if dive > 0.0:
+					_helper_aura("Screaming Dive", target, dive)
+				Sfx.play_at("swing", target.body.global_position))
+		"Screech":
+			_call_down(pet)
+			_screech(target, pet)
+		"Hood":
+			pet.set_hooded(not pet.is_hooded())
+			Sfx.play_at("buff", pet.global_position)
+		_:
+			return false
+	return true
+
+
+## The falcon's abilities known at a level: the highest rank of each of
+## FALCON_SPELLS learned by then (SpellLevel), in that order.
+static func falcon_spells(level: int) -> Array[int]:
+	var known: Array[int] = []
+	for spell_name: String in FALCON_SPELLS:
+		var best := 0
+		for id in _ranks_of(spell_name):
+			if int(SpellDB.get_spell(id).get("SpellLevel", 1)) <= level:
+				best = id
+		if best:
+			known.append(best)
+	return known
+
+
+## Every rank of a falcon ability, lowest first.
+static var _ranks := {}
+static func _ranks_of(spell_name: String) -> Array:
+	if not _ranks.has(spell_name):
+		var ids: Array = []
+		for extra: Dictionary in ClassicData.class_files():
+			for key: String in extra.get("spells", {}):
+				if str(extra.spells[key].SpellName) == spell_name and int(extra.spells[key].get("PowerType", 0)) == SpellDB.POWER_FOCUS:
+					ids.append(int(key))
+		ids.sort()
+		_ranks[spell_name] = ids
+	return _ranks[spell_name]
+
+
+## Whether a spell is one of the falcon's own (not its owner's to cast).
+static func is_falcon_spell(id: int) -> bool:
+	var spell := SpellDB.get_spell(id)
+	return int(spell.get("SpellFamilyName", 0)) == FAMILY and int(spell.get("PowerType", 0)) == SpellDB.POWER_FOCUS
+
+
+## The falcon's abilities were once its owner's: taken out of what an older
+## character knows and off its bars.
+func _drop_falcon_spells() -> void:
+	var profile := _unit.profile
+	var gone := profile.known_spells.filter(func(id: int) -> bool: return is_falcon_spell(id))
+	if gone.is_empty():
+		return
+	profile.known_spells.assign(profile.known_spells.filter(func(id: int) -> bool: return not is_falcon_spell(id)))
+	if profile == GameState:
+		for i in GameState.action_bar.size():
+			if int(GameState.action_bar[i]) in gone:
+				GameState.action_bar[i] = 0
+		GameState.spells_changed.emit()
 
 
 ## The falcon comes down from Hood to do what it's told.

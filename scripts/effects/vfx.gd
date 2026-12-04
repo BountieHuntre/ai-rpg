@@ -924,6 +924,11 @@ static var RAIN_DENSITY := 80
 ## An arrow's and a hailstone's length, in yards.
 static var ARROW_LENGTH := 1.2
 static var HAIL_SIZE := 0.6
+## A flying arrow's size against a raining one's; a gun's bullet's width and
+## its tracer's length, in yards.
+static var ARROW_FLIGHT_SCALE := 0.7
+static var BULLET_SIZE := 0.07
+static var BULLET_TRACER := 0.5
 ## Hailstorm's stones: each its own, falling this fast (yards a second) with a
 ## frosty trail, so many a second per 10 yards of radius, bursting where it
 ## hits the ground.
@@ -1010,6 +1015,44 @@ static func stop_rain(effect: Node3D) -> void:
 ## A projectile for rain, lengthwise along +Y (the way it falls once turned
 ## along its velocity), its parts in their own colours: an arrow (steel head,
 ## wooden shaft, white fletching) or a hailstone (an ice crystal).
+## A flying shot's mesh, pointing along -Z (as look_at aims): "arrow" (a bow's
+## or crossbow's, ARROW_FLIGHT_SCALE of the rain's) or "bullet" (a gun's lead
+## slug with a bright tracer streak behind it, BULLET_*).
+static func shot_mesh(kind: String) -> Mesh:
+	var key := "shot_" + kind
+	if _meshes.has(key):
+		return _meshes[key]
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	if kind == "arrow":
+		var half := ARROW_LENGTH * ARROW_FLIGHT_SCALE / 2.0
+		_rain_box(st, Vector3(0, -half * 0.2, 0), Vector3(0.04, half * 1.6, 0.04), Color(0.5, 0.36, 0.2))
+		_rain_spike(st, Vector3(0, half * 0.6, 0), half * 0.4, 0.06, Color(0.78, 0.8, 0.85))
+		_rain_box(st, Vector3(0, -half * 0.85, 0), Vector3(0.12, half * 0.35, 0.01), Color(0.92, 0.9, 0.85))
+		_rain_box(st, Vector3(0, -half * 0.85, 0), Vector3(0.01, half * 0.35, 0.12), Color(0.92, 0.9, 0.85))
+	else:
+		_rain_box(st, Vector3.ZERO, Vector3(BULLET_SIZE, BULLET_SIZE * 1.6, BULLET_SIZE), Color(0.42, 0.42, 0.46))
+		_rain_spike(st, Vector3(0, BULLET_SIZE * 0.8, 0), BULLET_SIZE * 0.6, BULLET_SIZE * 0.5, Color(0.55, 0.55, 0.6))
+		_rain_box(st, Vector3(0, -BULLET_SIZE * 0.8 - BULLET_TRACER / 2.0, 0), Vector3(BULLET_SIZE * 0.4, BULLET_TRACER, BULLET_SIZE * 0.4), Color(1.0, 0.85, 0.45, 0.7))
+	st.generate_normals()
+	var mesh := st.commit()
+	# Built along +Y: turned to point along -Z.
+	var turned := ArrayMesh.new()
+	var arrays := mesh.surface_get_arrays(0)
+	var turn := Basis(Vector3.RIGHT, -PI / 2.0)
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	for i in points.size():
+		points[i] = turn * points[i]
+		normals[i] = turn * normals[i]
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	turned.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	turned.surface_set_material(0, _rain_material())
+	_meshes[key] = turned
+	return turned
+
+
 static func _rain_mesh(kind: String) -> Mesh:
 	var key := "rain_" + kind
 	if _meshes.has(key):

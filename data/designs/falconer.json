@@ -295,7 +295,7 @@
 					"range": 40,
 					"requires_item": "none",
 					"item_types": "all",
-					"text": "Sends your falcon at the target. It attacks until called back, and Stoop and Screech come from it.",
+					"text": "Sends your falcon at the target. It attacks until called back, using its own abilities from the pet bar.",
 					"icon": "tooth_claw",
 					"effects": [
 						{
@@ -1097,197 +1097,6 @@
 			]
 		},
 		{
-			"name": "Stoop",
-			"ranks": [
-				{
-					"id": 901031,
-					"name": "Stoop",
-					"rank": 1,
-					"damage_class": "magic",
-					"level": 8,
-					"base_level": 8,
-					"proc_chance": 101,
-					"family": 13,
-					"family_flags": 32,
-					"prevention": 1,
-					"range": 40,
-					"cooldown": 10,
-					"cost_percent": 8,
-					"requires_item": "none",
-					"item_types": "all",
-					"text": "Your falcon dives on the target from on high for 30 damage.",
-					"icon": "feather",
-					"effects": [
-						{
-							"type": "dummy",
-							"value": 30,
-							"target": "enemy"
-						}
-					],
-					"trainer": {
-						"level": 8,
-						"price": 80
-					},
-					"book_tab": 0
-				},
-				{
-					"id": 901032,
-					"name": "Stoop",
-					"rank": 2,
-					"damage_class": "magic",
-					"level": 20,
-					"base_level": 20,
-					"proc_chance": 101,
-					"family": 13,
-					"family_flags": 32,
-					"prevention": 1,
-					"range": 40,
-					"cooldown": 10,
-					"cost_percent": 8,
-					"requires_item": "none",
-					"item_types": "all",
-					"text": "Your falcon dives on the target from on high for 68 damage.",
-					"icon": "feather",
-					"effects": [
-						{
-							"type": "dummy",
-							"value": 68,
-							"target": "enemy"
-						}
-					],
-					"trainer": {
-						"level": 20,
-						"price": 3200
-					},
-					"book_tab": 0
-				},
-				{
-					"id": 901033,
-					"name": "Stoop",
-					"rank": 3,
-					"damage_class": "magic",
-					"level": 30,
-					"base_level": 30,
-					"proc_chance": 101,
-					"family": 13,
-					"family_flags": 32,
-					"prevention": 1,
-					"range": 40,
-					"cooldown": 10,
-					"cost_percent": 8,
-					"requires_item": "none",
-					"item_types": "all",
-					"text": "Your falcon dives on the target from on high for 105 damage.",
-					"icon": "feather",
-					"effects": [
-						{
-							"type": "dummy",
-							"value": 105,
-							"target": "enemy"
-						}
-					],
-					"trainer": {
-						"level": 30,
-						"price": 8800
-					},
-					"book_tab": 0
-				},
-				{
-					"id": 901034,
-					"name": "Stoop",
-					"rank": 4,
-					"damage_class": "magic",
-					"level": 40,
-					"base_level": 40,
-					"proc_chance": 101,
-					"family": 13,
-					"family_flags": 32,
-					"prevention": 1,
-					"range": 40,
-					"cooldown": 10,
-					"cost_percent": 8,
-					"requires_item": "none",
-					"item_types": "all",
-					"text": "Your falcon dives on the target from on high for 148 damage.",
-					"icon": "feather",
-					"effects": [
-						{
-							"type": "dummy",
-							"value": 148,
-							"target": "enemy"
-						}
-					],
-					"trainer": {
-						"level": 40,
-						"price": 16000
-					},
-					"book_tab": 0
-				},
-				{
-					"id": 901035,
-					"name": "Stoop",
-					"rank": 5,
-					"damage_class": "magic",
-					"level": 50,
-					"base_level": 50,
-					"proc_chance": 101,
-					"family": 13,
-					"family_flags": 32,
-					"prevention": 1,
-					"range": 40,
-					"cooldown": 10,
-					"cost_percent": 8,
-					"requires_item": "none",
-					"item_types": "all",
-					"text": "Your falcon dives on the target from on high for 194 damage.",
-					"icon": "feather",
-					"effects": [
-						{
-							"type": "dummy",
-							"value": 194,
-							"target": "enemy"
-						}
-					],
-					"trainer": {
-						"level": 50,
-						"price": 22400
-					},
-					"book_tab": 0
-				},
-				{
-					"id": 901036,
-					"name": "Stoop",
-					"rank": 6,
-					"damage_class": "magic",
-					"level": 60,
-					"base_level": 60,
-					"proc_chance": 101,
-					"family": 13,
-					"family_flags": 32,
-					"prevention": 1,
-					"range": 40,
-					"cooldown": 10,
-					"cost_percent": 8,
-					"requires_item": "none",
-					"item_types": "all",
-					"text": "Your falcon dives on the target from on high for 245 damage.",
-					"icon": "feather",
-					"effects": [
-						{
-							"type": "dummy",
-							"value": 245,
-							"target": "enemy"
-						}
-					],
-					"trainer": {
-						"level": 60,
-						"price": 36800
-					},
-					"book_tab": 0
-				}
-			]
-		},
-		{
 			"name": "Snare Trap",
 			"ranks": [
 				{
@@ -1322,48 +1131,6 @@
 						"price": 240
 					},
 					"book_tab": 2
-				}
-			]
-		},
-		{
-			"name": "Screech",
-			"ranks": [
-				{
-					"id": 901039,
-					"name": "Screech",
-					"damage_class": "magic",
-					"level": 12,
-					"base_level": 12,
-					"proc_chance": 101,
-					"family": 13,
-					"family_flags": 128,
-					"prevention": 1,
-					"duration": 3,
-					"range": 40,
-					"cooldown": 8,
-					"cost_percent": 4,
-					"requires_item": "none",
-					"item_types": "all",
-					"text": "Your falcon screeches at the target, making it attack the falcon for 3 sec and interrupting its spell.",
-					"icon": "shout_red",
-					"effects": [
-						{
-							"type": "interrupt_cast",
-							"value": 0,
-							"target": "enemy"
-						},
-						{
-							"type": "apply_aura",
-							"aura": "taunt",
-							"value": 0,
-							"target": "enemy"
-						}
-					],
-					"trainer": {
-						"level": 12,
-						"price": 800
-					},
-					"book_tab": 0
 				}
 			]
 		},
@@ -1544,38 +1311,6 @@
 						"price": 36800
 					},
 					"book_tab": 2
-				}
-			]
-		},
-		{
-			"name": "Hood",
-			"ranks": [
-				{
-					"id": 901049,
-					"name": "Hood",
-					"damage_class": "magic",
-					"level": 18,
-					"base_level": 18,
-					"proc_chance": 101,
-					"family": 13,
-					"family_flags": 1024,
-					"prevention": 1,
-					"requires_item": "none",
-					"item_types": "all",
-					"text": "Calls your falcon to circle overhead out of reach; it heals 2% a second while it circles.",
-					"icon": "feather",
-					"effects": [
-						{
-							"type": "dummy",
-							"value": 0,
-							"target": "self"
-						}
-					],
-					"trainer": {
-						"level": 18,
-						"price": 2800
-					},
-					"book_tab": 0
 				}
 			]
 		},
@@ -4182,7 +3917,7 @@
 							"aura": "flat_modifier",
 							"value": 2,
 							"modifies": "range",
-							"affects": 567561,
+							"affects": 101230857,
 							"target": "self"
 						}
 					],
@@ -4211,7 +3946,7 @@
 							"aura": "flat_modifier",
 							"value": 4,
 							"modifies": "range",
-							"affects": 567561,
+							"affects": 101230857,
 							"target": "self"
 						}
 					],
@@ -4240,7 +3975,7 @@
 							"aura": "flat_modifier",
 							"value": 6,
 							"modifies": "range",
-							"affects": 567561,
+							"affects": 101230857,
 							"target": "self"
 						}
 					],
@@ -4745,7 +4480,7 @@
 							"aura": "percent_modifier",
 							"value": 6,
 							"modifies": "crit_damage",
-							"affects": 567561,
+							"affects": 101230857,
 							"target": "self"
 						}
 					],
@@ -4774,7 +4509,7 @@
 							"aura": "percent_modifier",
 							"value": 12,
 							"modifies": "crit_damage",
-							"affects": 567561,
+							"affects": 101230857,
 							"target": "self"
 						}
 					],
@@ -4803,7 +4538,7 @@
 							"aura": "percent_modifier",
 							"value": 18,
 							"modifies": "crit_damage",
-							"affects": 567561,
+							"affects": 101230857,
 							"target": "self"
 						}
 					],
@@ -4832,7 +4567,7 @@
 							"aura": "percent_modifier",
 							"value": 24,
 							"modifies": "crit_damage",
-							"affects": 567561,
+							"affects": 101230857,
 							"target": "self"
 						}
 					],
@@ -4861,7 +4596,7 @@
 							"aura": "percent_modifier",
 							"value": 30,
 							"modifies": "crit_damage",
-							"affects": 567561,
+							"affects": 101230857,
 							"target": "self"
 						}
 					],
@@ -4895,7 +4630,7 @@
 							"aura": "percent_modifier",
 							"value": -3,
 							"modifies": "cost",
-							"affects": 567561,
+							"affects": 101230857,
 							"target": "self"
 						}
 					],
@@ -4924,7 +4659,7 @@
 							"aura": "percent_modifier",
 							"value": -6,
 							"modifies": "cost",
-							"affects": 567561,
+							"affects": 101230857,
 							"target": "self"
 						}
 					],
@@ -4953,7 +4688,7 @@
 							"aura": "percent_modifier",
 							"value": -9,
 							"modifies": "cost",
-							"affects": 567561,
+							"affects": 101230857,
 							"target": "self"
 						}
 					],
@@ -6991,6 +6726,255 @@
 						}
 					],
 					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Signal Arrow",
+			"ranks": [
+				{
+					"id": 901235,
+					"name": "Signal Arrow",
+					"rank": 1,
+					"damage_class": "ranged",
+					"level": 8,
+					"base_level": 8,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 33554432,
+					"prevention": 1,
+					"cooldown": 12,
+					"gcd": 1.5,
+					"cost_percent": 7,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A whistling arrow for weapon damage plus 18. Your falcon's next attack on the target within 10 sec is a critical strike.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 18,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 8,
+						"price": 80
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901236,
+					"name": "Signal Arrow",
+					"rank": 2,
+					"damage_class": "ranged",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 33554432,
+					"prevention": 1,
+					"cooldown": 12,
+					"gcd": 1.5,
+					"cost_percent": 7,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A whistling arrow for weapon damage plus 40. Your falcon's next attack on the target within 10 sec is a critical strike.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 40,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 20,
+						"price": 3200
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901237,
+					"name": "Signal Arrow",
+					"rank": 3,
+					"damage_class": "ranged",
+					"level": 32,
+					"base_level": 32,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 33554432,
+					"prevention": 1,
+					"cooldown": 12,
+					"gcd": 1.5,
+					"cost_percent": 7,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A whistling arrow for weapon damage plus 66. Your falcon's next attack on the target within 10 sec is a critical strike.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 66,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 32,
+						"price": 9600
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901238,
+					"name": "Signal Arrow",
+					"rank": 4,
+					"damage_class": "ranged",
+					"level": 44,
+					"base_level": 44,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 33554432,
+					"prevention": 1,
+					"cooldown": 12,
+					"gcd": 1.5,
+					"cost_percent": 7,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A whistling arrow for weapon damage plus 94. Your falcon's next attack on the target within 10 sec is a critical strike.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 94,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 44,
+						"price": 17600
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901239,
+					"name": "Signal Arrow",
+					"rank": 5,
+					"damage_class": "ranged",
+					"level": 56,
+					"base_level": 56,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 33554432,
+					"prevention": 1,
+					"cooldown": 12,
+					"gcd": 1.5,
+					"cost_percent": 7,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A whistling arrow for weapon damage plus 124. Your falcon's next attack on the target within 10 sec is a critical strike.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 124,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 56,
+						"price": 33600
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Hushing Arrow",
+			"ranks": [
+				{
+					"id": 901240,
+					"name": "Hushing Arrow",
+					"damage_class": "ranged",
+					"level": 12,
+					"base_level": 12,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 67108864,
+					"prevention": 1,
+					"cooldown": 20,
+					"gcd": 1.5,
+					"cost_percent": 6,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "An arrow to the throat: interrupts the target's spell and keeps it from casting spells of that school for 3 sec.",
+					"icon": "shout_dark",
+					"effects": [
+						{
+							"type": "interrupt_cast",
+							"value": 0,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 12,
+						"price": 800
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Stillness",
+			"ranks": [
+				{
+					"id": 901241,
+					"name": "Stillness",
+					"damage_class": "magic",
+					"level": 18,
+					"base_level": 18,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 134217728,
+					"prevention": 1,
+					"duration": 6,
+					"cooldown": 60,
+					"cost_percent": 4,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You go still as a hunter in the grass: your threat on every enemy is halved, and you're 15% more likely to dodge for 6 sec.",
+					"icon": "mind_calm",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dodge_percent",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 18,
+						"price": 2800
+					},
+					"book_tab": -1
 				}
 			]
 		}

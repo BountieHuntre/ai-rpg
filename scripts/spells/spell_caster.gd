@@ -370,17 +370,60 @@ func _push_back() -> void:
 	_cast_left = minf(_cast_left + delay, _cast_total)
 
 
+## Attack: starts or stops fighting the target, as start_auto_attack does
+## (a Falconer shoots it).
 func _toggle_attack() -> void:
 	var me := _unit.combatant
-	if me.attack_target:
+	if me.attack_target or me.shoot_target:
 		me.attack_target = null
+		me.stop_shooting()
 		return
 	var target := _unit.enemy_target()
 	if target == null or not target.is_alive():
 		failed.emit(ERR_NO_TARGET)
 		return
-	me.stop_shooting()
-	me.attack_target = target
+	start_auto_attack(target)
+
+
+## Whether its class fights with its ranged weapon rather than in melee (the
+## Falconer), when it holds one that isn't a wand.
+func prefers_ranged() -> bool:
+	var weapon: Dictionary = _unit.combatant.ranged_weapon
+	return ClassicData.rules_class(_unit.profile.char_class) == ClassicData.CharClass.FALCONER 		and not weapon.is_empty() and int(weapon.get("kind", 0)) != Inventory.WEAPON_SUBCLASS_WAND
+
+
+## Starts fighting a target: shooting it when `ranged` (by default, when its
+## class prefers ranged) and a shot can reach it, else swinging at it. Keeps
+## on as it is if it's already fighting that target that way.
+func start_auto_attack(target: Combatant, ranged: Variant = null) -> void:
+	var me := _unit.combatant
+	if target == null or not target.is_alive():
+		return
+	var shoot: bool = prefers_ranged() if ranged == null else bool(ranged)
+	if shoot and me.shot_problem(target).is_empty():
+		if me.shoot_target != target:
+			me.start_shooting(target)
+		return
+	if me.attack_target != target:
+		me.stop_shooting()
+		me.attack_target = target
+
+
+## A harmful spell cast at an enemy starts the player fighting it: a ranged
+## ability (DmgClass 3) by shooting, a melee one (2) by swinging, anything
+## else as its class fights (start_auto_attack).
+func _attack_after(spell: Dictionary, target: Combatant) -> void:
+	if not _unit is Player or target == null or target == _unit.combatant or not target.body is Enemy:
+		return
+	if SpellDB.target_type(spell) != SpellDB.TARGET_ENEMY or not target.is_alive():
+		return
+	match int(spell.get("DmgClass", 0)):
+		3:
+			start_auto_attack(target, true)
+		2:
+			start_auto_attack(target, false)
+		_:
+			start_auto_attack(target)
 
 
 ## Shoot: starts or stops shooting the target with the ranged weapon.
@@ -540,6 +583,7 @@ func _finish(spell: Dictionary, target: Combatant) -> void:
 	if _melee.queue(spell):
 		return
 	spell_finished.emit(spell)
+	_attack_after(spell, target)
 	var extra_crit := 0.0
 	if int(spell.get("AttributesEx", 0)) & SpellDB.ATTR_EX_DRAIN_ALL_POWER:
 		me.spend_mana(int(me.mana))
@@ -555,7 +599,17 @@ func _finish(spell: Dictionary, target: Combatant) -> void:
 	# Projectile) reach an enemy after the flight, as in CMaNGOS, shown as a
 	# bolt; the rest land now.
 	var speed := float(spell.get("Speed", 0))
-	if speed > 0.0 and not RangedAbilities.is_shot(spell) and target and target != me \
+	# A shot from the ranged weapon (any ability with one, not a ground
+	# rain) flies as its arrow or bullet and lands when it gets there.
+	if RangedAbilities.is_shot(spell) and target and target != me and not me.ranged_weapon.is_empty() \
+			and not SpellDB.has_effect(spell, SpellDB.EFFECT_PERSISTENT_AREA_AURA):
+		me.shot.emit(target)
+		me.launch_shot_flight(target, func() -> void:
+			if is_instance_valid(self) and is_instance_valid(target) and target.is_alive():
+				_flown_shot = target
+				_land(spell, target, extra_crit)
+				_flown_shot = null)
+	elif speed > 0.0 and not RangedAbilities.is_shot(spell) and target and target != me \
 			and SpellDB.target_type(spell) == SpellDB.TARGET_ENEMY:
 		var flight := _unit.global_position.distance_to(target.body.global_position) / speed
 		Vfx.bolt(_unit, target.body, int(spell.get("School", 0)), flight)
@@ -576,6 +630,15 @@ func _finish(spell: Dictionary, target: Combatant) -> void:
 
 ## A spell's effects reaching its target: a class's own, the building
 ## blocks', else by what its effects do.
+## The target of the shot landing now, whose arrow already flew (RangedAbilities
+## draws no second one).
+var _flown_shot: Combatant = null
+
+
+func flown_shot() -> Combatant:
+	return _flown_shot
+
+
 func _land(spell: Dictionary, target: Combatant, extra_crit: float) -> void:
 	if not _falconer.cast(spell, target) and not _spellsword.cast(spell, target) and not _ranged.cast(spell, target) and not _melee.cast(spell, target):
 		_generic_spell(spell, target, extra_crit)
