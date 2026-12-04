@@ -22,6 +22,7 @@ extends Node
 
 const ERR_NO_FALCON := "Your falcon isn't here"
 const ERR_FALCON_DEAD := "Your falcon is dead"
+const ERR_EVADING := "That target is going home"
 const FAMILY := 13
 ## The falcon's look (data/creatures/901900_falcon.tres).
 const FALCON_ENTRY := 901900
@@ -250,7 +251,7 @@ func _physics_process(delta: float) -> void:
 # Casting.
 
 ## Why a Falconer ability can't be used now, or "".
-func problem(spell: Dictionary, _target: Combatant) -> String:
+func problem(spell: Dictionary, target: Combatant) -> String:
 	if int(spell.get("SpellFamilyName", 0)) != FAMILY:
 		return ""
 	match str(spell.SpellName):
@@ -260,6 +261,10 @@ func problem(spell: Dictionary, _target: Combatant) -> String:
 				return ERR_NO_FALCON
 			if falcon() == null:
 				return ERR_FALCON_DEAD
+			# A creature going home leaves the falcon nothing to strike, and
+			# it drops such a target at once (Pet._think).
+			if str(spell.SpellName) == "Talons" and target and target.body is Enemy and (target.body as Enemy).state == Enemy.State.RETURN:
+				return ERR_EVADING
 	return ""
 
 

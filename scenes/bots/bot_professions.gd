@@ -24,6 +24,11 @@ static var FIRST_LEVEL := 5
 static var SKILL_PER_LEVEL := 5
 ## The quality it disenchants (greens: blues and better it keeps to trade).
 static var DISENCHANT_QUALITY := 2
+## Standing over a node (within reach across the ground) but this many yards
+## above or below it, as on a hill over a cave's ore: it gives the node up.
+static var OUT_OF_REACH_HEIGHT := 4.0
+## Seconds before it tries a node it gave up again.
+static var GIVE_UP_FOR := 120.0
 
 var bot: Bot
 var node: GatherNode
@@ -32,6 +37,8 @@ var _check_left := 0.0
 ## A craft underway ({ "id", "kind": "make" | "disenchant" | "enchant", ... }).
 var _making := {}
 var _kills_seen := 0
+## Nodes it gave up as out of reach, with the time it may try them again.
+var _given_up := {}
 
 
 ## The two professions a bot takes, the same for the same name: mostly the
@@ -184,6 +191,8 @@ func _find_node(center: Vector3, radius: float, in_party: bool, player: Player) 
 		var distance := center.distance_to(gather.global_position)
 		if distance >= best_distance or not _valid_node(gather):
 			continue
+		if _given_up.has(gather) and Time.get_ticks_msec() / 1000.0 < float(_given_up[gather]):
+			continue
 		var name := gather.profession()
 		if not Professions.knows(profile, name) or Professions.value(profile, name) < gather.skill_needed():
 			continue
@@ -239,6 +248,15 @@ func _gather_step() -> bool:
 		node = null
 		return false
 	if bot.global_position.distance_to(node.global_position) > Gathering.REACH - 1.5:
+		var across := Vector2(bot.global_position.x - node.global_position.x, bot.global_position.z - node.global_position.z).length()
+		if across <= Gathering.REACH - 1.5 and absf(bot.global_position.y - node.global_position.y) > OUT_OF_REACH_HEIGHT:
+			# Over it but on another level (a cave's ore under the hill): it
+			# can't get there from here, so it leaves it for a while.
+			_given_up[node] = Time.get_ticks_msec() / 1000.0 + GIVE_UP_FOR
+			_release()
+			node = null
+			bot._has_destination = false
+			return false
 		bot._go_to(node.global_position)
 		return true
 	bot._has_destination = false
