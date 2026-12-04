@@ -111,7 +111,7 @@ func friendly_combatant() -> Combatant:
 ## Reaction colors: red for creatures that attack on sight, yellow for
 ## passive ones that only fight back, green for friendly NPCs.
 static func reaction_color(unit: Node) -> Color:
-	if unit is Npc or unit is PlayerUnit:
+	if unit is Npc or unit is PlayerUnit or unit is Pet:
 		return FRIENDLY_COLOR
 	var enemy := unit as Enemy
 	if enemy and not enemy.is_aggressive():
@@ -120,11 +120,13 @@ static func reaction_color(unit: Node) -> Color:
 
 
 ## The same reactions as text colors, brighter so names read well: red for
-## aggressive creatures, yellow for passive ones, green for friendly NPCs.
+## aggressive creatures, yellow for passive ones, green for friendly NPCs,
+## blue for players, playerbots and their pets.
 static func name_color(unit: Node) -> Color:
 	if unit is Npc:
 		return FRIENDLY_COLOR
-	if unit is PlayerUnit:
+	# Pets are players' (the player's and playerbots'): named as players are.
+	if unit is PlayerUnit or unit is Pet:
 		return PLAYER_COLOR
 	var enemy := unit as Enemy
 	if enemy and enemy.is_tapped_by_others():

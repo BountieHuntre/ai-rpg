@@ -1399,7 +1399,8 @@ func _use_spellsword_spells() -> void:
 ## Stoop, Barbed Arrow, Piercing Arrow, Aimed Shot and Steady Shot.
 func _use_falconer_spells() -> void:
 	var me := combatant
-	var fighting := me.is_in_combat()
+	# Its group's fight counts, though nothing has hit it yet.
+	var fighting := me.is_in_combat() or _enemy != null
 	var falcon := spells.falconer().falcon()
 	if falcon:
 		var share := float(falcon.combatant.health) / maxf(falcon.combatant.max_health, 1.0)
@@ -1606,7 +1607,13 @@ func _move(delta: float) -> void:
 	if direction != Vector3.ZERO and _sidestep_left > 0.0:
 		_sidestep_left -= delta
 		direction = (direction + Basis(Vector3.UP, PI / 2.0) * direction * _sidestep_side).normalized()
+	# Faces what it swings at or shoots, else, standing, the enemy it's
+	# about to cast at (shots and spells need it in front).
 	var target := combatant.attack_target
+	if target == null:
+		target = combatant.shoot_target
+	if target == null and direction == Vector3.ZERO:
+		target = _enemy
 	if target and is_instance_valid(target) and target.is_alive():
 		_face(target.body.global_position)
 	elif direction != Vector3.ZERO:
