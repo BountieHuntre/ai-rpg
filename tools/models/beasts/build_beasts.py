@@ -2,8 +2,8 @@
 tiger and thunder lizard (whose long tail adds two bones, LIZARD_BONES), and
 the eight-legged spider, scorpion and crab (the spider's legs, `eight_legs`,
 with pincer arms, `claw_bones`, and the scorpion's tail of five segments),
-the two-legged birds (`BIRDS`: tallbird, swoop, owl and the raptor, one rig proportioned
-per species) and the hovering bat, each with its animations, exported to assets/models/<species>/<species>.glb
+the two-legged birds (`BIRDS`: tallbird, swoop, owl, the raptor and the falcon, one rig proportioned
+per species; a bird with `flies` hovers and beats its wings, `flier_animations`) and the hovering bat, each with its animations, exported to assets/models/<species>/<species>.glb
 (a .blend of each saved beside this script).
 
 Run headless (`-- tiger crab` after it builds only those):
@@ -272,6 +272,12 @@ def bird_body(species):
 		for k in range(3):
 			b.beam(h0 + Vector((0, hs * 0.3 - k * hs * 0.25, hs * 0.75)), h0 + Vector((0, -hs * 0.6 - k * hs * 0.3, hs * 1.4 - k * hs * 0.2)),
 				   hs * 0.3, hs * 0.12, "Head", "hair", taper=0.2, up=(1, 0, 0))
+	if p.get("flies"):
+		# A falcon's dark stripe down from under each eye.
+		for x in (-1, 1):
+			ey = h0 + (h1 - h0) * 0.5
+			b.beam((x * hs * 0.8, ey.y + hs * 0.05, ey.z + hs * 0.05), (x * hs * 0.75, ey.y - hs * 0.05, ey.z - hs * 0.6),
+				   hs * 0.3, hs * 0.12, "Head", "hair", taper=0.5)
 	if species == "swoop":
 		# A ruff of pale feathers round the base of the neck.
 		b.loft([(n0 + Vector((0, -0.02, -0.02)), neck_r * 1.9, neck_r * 1.7, "Neck"), (n0 + (n1 - n0) * 0.45, neck_r * 1.5, neck_r * 1.4, "Neck")],
@@ -281,19 +287,23 @@ def bird_body(species):
 	for side, x in (("Right", 1), ("Left", -1)):
 		s0, e = at[side + "WingUpper"]
 		_e, t = at[side + "WingLower"]
-		wide = r * (1.1 if species != "tallbird" else 0.8)
+		wide = r * (0.8 if species == "tallbird" else 1.25 if p.get("flies") else 1.1)
 		b.beam(s0, e, wide, r * 0.14, side + "WingUpper", "hair", taper=0.95, up=(1, 0, -0.35 * x))
 		b.beam(e, t, wide * 0.95, r * 0.1, side + "WingLower", "hair", taper=0.45, up=(1, 0, -0.35 * x))
 		b.beam(s0 + Vector((0, -0.01, 0.01)), s0 + (e - s0) * 0.7, wide * 0.8, r * 0.16, side + "WingUpper", "skin", taper=0.8,
 			   up=(1, 0, -0.35 * x))
-		for k, off in enumerate((-0.35, 0.0, 0.35)):
+		# A flier's flight feathers close into a long point, the middle longest.
+		flies = p.get("flies", False)
+		for k, off in enumerate((-0.22, 0.0, 0.22) if flies else (-0.35, 0.0, 0.35)):
 			edge = Vector((x * wide * off, 0, 0))
-			b.beam(e + (t - e) * 0.5 + edge, t + edge + (t - e) * (0.25 - 0.08 * abs(k - 1)), wide * 0.3, r * 0.06,
+			reach = (0.4 - 0.18 * abs(k - 1)) if flies else (0.25 - 0.08 * abs(k - 1))
+			b.beam(e + (t - e) * 0.5 + edge, t + edge * (0.5 if flies else 1.0) + (t - e) * reach, wide * 0.3, r * 0.06,
 				   side + "WingLower", "hair", taper=0.3, up=(1, 0, -0.35 * x), shade=0.85)
 	# The tail fan.
 	t0, t1 = at["Tail"]
 	for k, spread in enumerate((-1, 0, 1)):
-		b.beam(t0 + Vector((spread * r * 0.15, 0, 0)), t1 + Vector((spread * r * 0.45, 0, 0)), r * 0.45, r * 0.08, "Tail", "hair",
+		fan = 0.3 if p.get("flies") else 0.45
+		b.beam(t0 + Vector((spread * r * 0.15, 0, 0)), t1 + Vector((spread * r * fan, 0, 0)), r * 0.45, r * 0.08, "Tail", "hair",
 			   taper=0.75, up=(1, 0, 0), shade=0.9 + 0.05 * k)
 	# Legs: a feathered thigh, a bare shin and foot, three toes and a spur.
 	leg = p["leg"]
@@ -958,6 +968,68 @@ def bird_animations(species):
 	return a
 
 
+def bird_flap(p, frames, beat, lean=0.0, bob=0.04, head=0.0):
+	"""A flying bird's wings beating: spread out about Z and beating about X
+	(-X raises them), the outer wing lagging behind and swept back; legs tucked
+	back under the tail, the body pitched by `lean` (forward is negative) at
+	its hover height, bobbing against the beat, the head held level."""
+	rise = p["hover"] - p["hip"]
+	keys = []
+	for f in range(0, frames + 1, 2):
+		t = f / frames
+		w = math.sin(math.tau * t)
+		lag = math.sin(math.tau * t - 0.9)
+		q = {}
+		q.update(both("WingUpper", (-8 - beat * w, 0, 84)))
+		q.update(both("WingLower", (-beat * 0.55 * lag, 0, -18 - 8 * max(0.0, lag))))
+		q.update(both("Thigh", (-78, 0, 0)))
+		q.update(both("Shin", (30, 0, 0)))
+		q.update(both("Foot", (40, 0, 0)))
+		q["Pelvis"] = (lean, 0, 0)
+		q["Neck"] = (-lean * 0.4, 0, 0)
+		q["Head"] = (-lean * 0.5 + head + 3 * w, 0, 0)
+		q["Tail"] = (6 * w, 0, 0)
+		q["loc"] = {"Root": (0, 0, rise - bob * w)}
+		keys.append((f, q))
+	return keys
+
+
+def flier_animations(species):
+	"""A bird that flies rather than walks (the falcon): it hovers at its
+	`hover` height beating its wings in every loop, faster and leaning forward
+	when moving, dives at its target talons first, and drops to the ground
+	dying, lying as the walking birds do."""
+	p = BIRDS[species]
+	h = p["hip"]
+	rise = p["hover"] - h
+	a = {}
+	a["idle"] = bird_flap(p, 16, 34)
+	a["ready"] = bird_flap(p, 14, 40, lean=-6, head=4)
+	a["walk"] = bird_flap(p, 12, 44, lean=-16, bob=0.03)
+	a["run"] = bird_flap(p, 10, 50, lean=-28, bob=0.03)
+	ready0 = a["ready"][0][1]
+	# The strike: wings thrown up and the body reared back, then a dive
+	# forward and down, talons reaching, the wings swept back.
+	rear = pose(ready0, both("WingUpper", (-60, 0, 84)), both("WingLower", (-20, 0, -10)), both("Thigh", (-20, 0, 0)),
+				Pelvis=(20, 0, 0), Neck=(-8, 0, 0), Head=(-6, 0, 0), loc={"Root": (0, -0.08, rise + 0.12)})
+	dive = pose(ready0, both("WingUpper", (-35, 0, 55)), both("WingLower", (0, 0, -45)), both("Thigh", (40, 0, 0)),
+				both("Shin", (-20, 0, 0)), both("Foot", (-30, 0, 0)), Pelvis=(-35, 0, 0), Neck=(14, 0, 0), Head=(10, 0, 0),
+				loc={"Root": (0, 0.4, rise - 0.4)})
+	a["attack"] = [(0, ready0), (4, rear), (8, dive), (11, dive), (18, ready0)]
+	knocked = pose(ready0, both("WingUpper", (-55, 0, 84)), Pelvis=(22, 0, 0), loc={"Root": (0, -0.12, rise + 0.06)})
+	a["hit"] = [(0, ready0), (3, knocked), (10, ready0)]
+	# Death: wings flung up, it tumbles and drops, landing on its side as a
+	# walking bird lies dead.
+	dead = bird_animations(species)["dead"][0][1]
+	crumple = pose(both("WingUpper", (-75, 0, 70)), both("WingLower", (-30, 0, -20)), both("Thigh", (-40, 0, 0)), Pelvis=(30, 0, 0),
+				   Neck=(30, 0, 0), Root=(0, 30, 0), loc={"Root": (0, 0, rise * 0.65)})
+	falling = pose(crumple, Root=(0, 60, 0), loc={"Root": (0, 0, rise * 0.25)})
+	a["death"] = [(0, ready0), (4, crumple), (9, falling), (13, pose(dead, Root=(0, 75, 0))), (16, dead),
+				  (19, pose(dead, Root=(0, 84, 0))), (22, dead)]
+	a["dead"] = [(0, dead), (10, dead)]
+	return a
+
+
 # ---------------------------------------------------------------- main
 
 def build(species, bones, parts_fn, anims):
@@ -1015,7 +1087,8 @@ def build_one(species, shape=None):
 		elif species in BIRDS:
 			if shape is not None:
 				BIRDS[species] = shape
-			build(species, bird_bones(BIRDS[species]), lambda: bird_body(species), bird_animations(species))
+			anims = flier_animations(species) if BIRDS[species].get("flies") else bird_animations(species)
+			build(species, bird_bones(BIRDS[species]), lambda: bird_body(species), anims)
 	finally:
 		bh.place = human_place
 

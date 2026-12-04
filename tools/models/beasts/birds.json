@@ -41,6 +41,22 @@
 		"tail": 0.12,
 		"leg": 0.03
 	},
+	"falcon": {
+		"note": "The Falconer's falcon, flying (`flies`, hovering at `hover` yards): small, a hooked beak, long pointed wings, a narrow tail and a dark stripe under each eye.",
+		"hip": 0.12,
+		"length": 0.26,
+		"girth": 0.075,
+		"upright": 0.05,
+		"neck": [0.04, 0.035],
+		"head": 0.05,
+		"beak": 0.04,
+		"hook": 0.025,
+		"wing": 0.42,
+		"tail": 0.17,
+		"leg": 0.012,
+		"flies": true,
+		"hover": 1.5
+	},
 	"raptor": {
 		"note": "A raptor on the same rig (`arms`): a level body, a long stiff tail, a toothed snout for the beak, small clawed arms on the wing bones, a quill crest, stripes down its back and a sickle claw on each foot (raptor_body).",
 		"hip": 0.52,

@@ -15,8 +15,13 @@ static var LIFETIME := 60.0
 ## spell's duration and hit everything inside each tick.
 static var AREA_TICK := 1.0
 
+## It went off on an enemy (FalconerAbilities adds its talents' effects).
+signal sprung(enemy: Combatant)
+
 var spell: Dictionary = {}
 var radius := 5.0
+## How many enemies it catches before it's used up (Lay of the Land: two).
+var uses := 1
 var owner_unit: PlayerUnit
 var lifetime := LIFETIME
 var _age := 0.0
@@ -24,6 +29,8 @@ var _age := 0.0
 var _area_left := 0.0
 var _area_tick := 0.0
 var _model: Node3D
+## Enemies it has caught already, so a second use takes another.
+var _caught: Array[Enemy] = []
 
 
 func _ready() -> void:
@@ -36,6 +43,11 @@ func _ready() -> void:
 		var angle := TAU * i / 6.0
 		var tooth := Props.box(_model, Vector3(cos(angle) * 0.4, 0.05, sin(angle) * 0.4), Vector3(0.06, 0.18, 0.06), color, 0.0, false)
 		tooth.rotation.z = 0.3
+
+
+## Armed at once (Lay of the Land).
+func arm_now() -> void:
+	_age = maxf(_age, ARM_TIME)
 
 
 func _physics_process(delta: float) -> void:
@@ -53,7 +65,7 @@ func _physics_process(delta: float) -> void:
 		return
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Enemy
-		if enemy.combatant.is_alive() and enemy.global_position.distance_to(global_position) <= radius:
+		if enemy.combatant.is_alive() and enemy.global_position.distance_to(global_position) <= radius and not _caught.has(enemy):
 			_spring(enemy)
 			return
 
@@ -76,13 +88,18 @@ func _spring(enemy: Enemy) -> void:
 		_area_tick = 0.0
 		_model.visible = false
 		_hit_area(_entrap)
+		sprung.emit(enemy.combatant)
 		return
 	# Burning Trap's fire and Frostbind Trap's freeze: on the enemy itself.
 	enemy.combatant.add_aura(spell, caster)
 	if SpellDB.has_effect(spell, SpellDB.AURA_MOD_STUN, true):
 		enemy.combatant.stun(SpellDB.duration(spell, caster))
 	_entrap(enemy.combatant)
-	queue_free()
+	sprung.emit(enemy.combatant)
+	uses -= 1
+	_caught.append(enemy)
+	if uses <= 0:
+		queue_free()
 
 
 ## Ensnaring Traps: a chance (its ProcChance) that what the trap hits is

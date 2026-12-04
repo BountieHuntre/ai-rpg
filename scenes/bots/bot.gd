@@ -159,12 +159,17 @@ const BEHAVIORS := ["Assist", "Defend", "Passive"]
 var role := ""
 const CLASS_ROLES := {
 	ClassicData.CharClass.SPELLSWORD: ["Tank", "Damage"],
+	ClassicData.CharClass.FALCONER: ["Damage"],
 }
 ## Below this share of mana, a fighting Spellsword bot calls on Sap Edge.
 static var SPELLSWORD_SAP_BELOW := 0.4
 ## Abilities bots leave alone on purpose (ClassRules' bot rule asks every
 ## other active ability to be used in this file, by name).
-const SKIPPED_ABILITIES: Array[String] = []
+const SKIPPED_ABILITIES: Array[String] = ["Hawk's Eye"]
+## A Falconer bot hoods its falcon below this share of the falcon's health,
+## and mends it out of a fight below FALCON_MEND_BELOW.
+static var FALCON_HOOD_BELOW := 0.3
+static var FALCON_MEND_BELOW := 0.7
 ## Below this share of health, a bot that isn't the healer still heals.
 static var EMERGENCY_HEAL := 0.35
 ## Which buff it keeps up in each of its class's categories (BUFF_CATEGORIES):
@@ -502,8 +507,8 @@ func _think() -> void:
 	if _enemy:
 		_resting = false
 		sitting = false
-		# A bot with a wand stays back and shoots it; one that shoots fights
-		# in melee only in the dead zone.
+		# A bot with a wand stays back and shoots it, as does one that shoots
+		# (ranged weapons have no dead zone).
 		var wanding := _shoots_wand()
 		var shooting := _shoots_ranged()
 		if wanding or shooting:
@@ -1162,6 +1167,8 @@ func _use_spells() -> void:
 		return
 	if profile.char_class == ClassicData.CharClass.SPELLSWORD:
 		_use_spellsword_spells()
+	elif profile.char_class == ClassicData.CharClass.FALCONER:
+		_use_falconer_spells()
 	else:
 		_use_generic_spells()
 
@@ -1246,12 +1253,13 @@ func _use_generic_spells() -> void:
 			return
 
 
-## Whether it fights its enemy with its ranged weapon: it knows Auto Shot,
-## holds one, and the enemy is past the dead zone.
+## Whether it fights its enemy with its ranged weapon: it knows Auto Shot
+## or is a Falconer, and holds one.
 func _shoots_ranged() -> bool:
-	if not RangedAbilities.AUTO_SHOT in profile.known_spells or combatant.ranged_weapon.is_empty() or _enemy == null:
+	var shooter := RangedAbilities.AUTO_SHOT in profile.known_spells or profile.char_class == ClassicData.CharClass.FALCONER
+	if not shooter or combatant.ranged_weapon.is_empty() or _enemy == null:
 		return false
-	return combatant.distance_to(_enemy) >= float(combatant.ranged_weapon.get("min_range", 8.0))
+	return combatant.distance_to(_enemy) >= float(combatant.ranged_weapon.get("min_range", 0.0))
 
 
 ## A bot that knows Tame Beast and has no pet tames the nearest beast it can
@@ -1382,6 +1390,76 @@ func _use_spellsword_spells() -> void:
 	if crowd >= 2 and _try("Arc Cleave", _enemy):
 		return
 	_try("Arcane Strike", _enemy)
+
+
+## A Falconer: the falcon sent first and kept alive (hooded when hurt,
+## mended after), Quarry on elites, the crowd shot down with Talon Storm,
+## Hail of Arrows, Spread Shot, Volley and traps, casters screeched at,
+## those chasing it pinned, snared or leapt away from, then Hooded Fury,
+## Stoop, Barbed Arrow, Piercing Arrow, Aimed Shot and Steady Shot.
+func _use_falconer_spells() -> void:
+	var me := combatant
+	var fighting := me.is_in_combat()
+	var falcon := spells.falconer().falcon()
+	if falcon:
+		var share := float(falcon.combatant.health) / maxf(falcon.combatant.max_health, 1.0)
+		if falcon.is_hooded() and (share >= 0.95 or not fighting) and _try("Hood", me):
+			return
+		if fighting and not falcon.is_hooded() and share < FALCON_HOOD_BELOW and _try("Hood", me):
+			return
+		if not fighting and share < FALCON_MEND_BELOW and _try("Mend Feathers", me):
+			return
+	if _enemy == null:
+		return
+	var distance := me.distance_to(_enemy)
+	var crowd := _crowd_round(_enemy, 8.0)
+	if falcon and not falcon.is_hooded() and falcon.target != _enemy and _try("Talons", _enemy):
+		return
+	var elite := _enemy.body is Enemy and ((_enemy.body as Enemy).elite or (_enemy.body as Enemy).boss)
+	if (elite or crowd >= 2) and _lacks(_enemy, "Quarry", false) and _try("Quarry", _enemy):
+		return
+	if _enemy.is_casting and _try("Screech", _enemy):
+		return
+	# Crowded.
+	if crowd >= 3:
+		if _try("Talon Storm", _enemy) or (_lacks(me, "Hail of Arrows") and _try("Hail of Arrows", me)) or _try("Spread Shot", _enemy) or _try("Volley", _enemy):
+			return
+		if _crowd_near(10.0) >= 2 and (_enemy.body as Enemy) and (_enemy.body as Enemy).combatant.creature_type_mask() & 1 and _try("Startle", me):
+			return
+	if fighting and _crowd_near(6.0) >= 2:
+		if _lacks(me, "Lay of the Land") and _try("Lay of the Land", me):
+			return
+		if _try("Thorn Trap", me) or _try("Smoke Trap", me):
+			return
+	# Chased and hurt: get away.
+	var victim: Combatant = (_enemy.body as Enemy).current_victim() if _enemy.body is Enemy else null
+	if victim == me and distance <= me.melee_range + 1.0 and me.health < me.max_health * 0.5:
+		if _try("Snare Trap", me) or _try("Wingbeat", me) or _try("Fleet Foot", me):
+			return
+	if victim == me and _lacks(_enemy, "Pinning Shot") and _try("Pinning Shot", _enemy):
+		return
+	if elite and _try("Hooded Fury", me):
+		return
+	if _try("Stoop", _enemy):
+		return
+	if _lacks(_enemy, "Barbed Arrow", false) and _try("Barbed Arrow", _enemy):
+		return
+	if crowd >= 2 and _try("Piercing Arrow", _enemy):
+		return
+	if _try("Aimed Shot", _enemy):
+		return
+	_try("Steady Shot", _enemy)
+
+
+## Living enemies fighting within a radius of a target.
+func _crowd_round(target: Combatant, radius: float) -> int:
+	var count := 0
+	var at := target.body.global_position
+	for node in _creatures_near(30.0):
+		var enemy := node as Enemy
+		if enemy.combatant.is_alive() and enemy.state == Enemy.State.CHASE and at.distance_to(enemy.global_position) <= radius:
+			count += 1
+	return count
 
 
 ## Whether an enemy holds a magic buff of its own that a dispel can strike

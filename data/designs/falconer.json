@@ -1,0 +1,7649 @@
+{
+	"class": 6,
+	"trainer": "falconer",
+	"spells": [
+		{
+			"name": "Steady Shot",
+			"ranks": [
+				{
+					"id": 901001,
+					"name": "Steady Shot",
+					"rank": 1,
+					"damage_class": "ranged",
+					"level": 1,
+					"base_level": 1,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 1,
+					"gcd": 1.5,
+					"cost_percent": 5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A careful shot for weapon damage plus 6.",
+					"icon": "bow_common",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 6,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 1,
+						"price": 8
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901002,
+					"name": "Steady Shot",
+					"rank": 2,
+					"damage_class": "ranged",
+					"level": 8,
+					"base_level": 8,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 1,
+					"gcd": 1.5,
+					"cost_percent": 5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A careful shot for weapon damage plus 14.",
+					"icon": "bow_common",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 14,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 8,
+						"price": 80
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901003,
+					"name": "Steady Shot",
+					"rank": 3,
+					"damage_class": "ranged",
+					"level": 16,
+					"base_level": 16,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 1,
+					"gcd": 1.5,
+					"cost_percent": 5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A careful shot for weapon damage plus 25.",
+					"icon": "bow_common",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 25,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 16,
+						"price": 2400
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901004,
+					"name": "Steady Shot",
+					"rank": 4,
+					"damage_class": "ranged",
+					"level": 24,
+					"base_level": 24,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 1,
+					"gcd": 1.5,
+					"cost_percent": 5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A careful shot for weapon damage plus 38.",
+					"icon": "bow_common",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 38,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 24,
+						"price": 4000
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901005,
+					"name": "Steady Shot",
+					"rank": 5,
+					"damage_class": "ranged",
+					"level": 32,
+					"base_level": 32,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 1,
+					"gcd": 1.5,
+					"cost_percent": 5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A careful shot for weapon damage plus 52.",
+					"icon": "bow_common",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 52,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 32,
+						"price": 9600
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901006,
+					"name": "Steady Shot",
+					"rank": 6,
+					"damage_class": "ranged",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 1,
+					"gcd": 1.5,
+					"cost_percent": 5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A careful shot for weapon damage plus 68.",
+					"icon": "bow_common",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 68,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 40,
+						"price": 16000
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901007,
+					"name": "Steady Shot",
+					"rank": 7,
+					"damage_class": "ranged",
+					"level": 48,
+					"base_level": 48,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 1,
+					"gcd": 1.5,
+					"cost_percent": 5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A careful shot for weapon damage plus 85.",
+					"icon": "bow_common",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 85,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 48,
+						"price": 20800
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901008,
+					"name": "Steady Shot",
+					"rank": 8,
+					"damage_class": "ranged",
+					"level": 56,
+					"base_level": 56,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 1,
+					"gcd": 1.5,
+					"cost_percent": 5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A careful shot for weapon damage plus 103.",
+					"icon": "bow_common",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 103,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 56,
+						"price": 33600
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Talons",
+			"ranks": [
+				{
+					"id": 901009,
+					"name": "Talons",
+					"damage_class": "magic",
+					"level": 1,
+					"base_level": 1,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 2,
+					"prevention": 1,
+					"range": 40,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Sends your falcon at the target. It attacks until called back, and Stoop and Screech come from it.",
+					"icon": "tooth_claw",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 0,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 1,
+						"price": 8
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Quarry",
+			"ranks": [
+				{
+					"id": 901010,
+					"name": "Quarry",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 2,
+					"base_level": 2,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 4,
+					"prevention": 1,
+					"gcd": 1.5,
+					"cost_percent": 3,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Marks a target as your quarry for 2 min: your shots and your falcon deal 3 more damage to it.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_taken",
+							"value": 3,
+							"schools": [
+								"physical"
+							],
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 50,
+						"Duration": 120
+					},
+					"trainer": {
+						"level": 2,
+						"price": 2
+					},
+					"book_tab": -1
+				},
+				{
+					"id": 901011,
+					"name": "Quarry",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 12,
+					"base_level": 12,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 4,
+					"prevention": 1,
+					"gcd": 1.5,
+					"cost_percent": 3,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Marks a target as your quarry for 2 min: your shots and your falcon deal 8.2 more damage to it.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_taken",
+							"value": 8,
+							"schools": [
+								"physical"
+							],
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 50,
+						"Duration": 120
+					},
+					"trainer": {
+						"level": 12,
+						"price": 800
+					},
+					"book_tab": -1
+				},
+				{
+					"id": 901012,
+					"name": "Quarry",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 22,
+					"base_level": 22,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 4,
+					"prevention": 1,
+					"gcd": 1.5,
+					"cost_percent": 3,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Marks a target as your quarry for 2 min: your shots and your falcon deal 15 more damage to it.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_taken",
+							"value": 15,
+							"schools": [
+								"physical"
+							],
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 50,
+						"Duration": 120
+					},
+					"trainer": {
+						"level": 22,
+						"price": 3200
+					},
+					"book_tab": -1
+				},
+				{
+					"id": 901013,
+					"name": "Quarry",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 32,
+					"base_level": 32,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 4,
+					"prevention": 1,
+					"gcd": 1.5,
+					"cost_percent": 3,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Marks a target as your quarry for 2 min: your shots and your falcon deal 22 more damage to it.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_taken",
+							"value": 22,
+							"schools": [
+								"physical"
+							],
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 50,
+						"Duration": 120
+					},
+					"trainer": {
+						"level": 32,
+						"price": 9600
+					},
+					"book_tab": -1
+				},
+				{
+					"id": 901014,
+					"name": "Quarry",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 42,
+					"base_level": 42,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 4,
+					"prevention": 1,
+					"gcd": 1.5,
+					"cost_percent": 3,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Marks a target as your quarry for 2 min: your shots and your falcon deal 31 more damage to it.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_taken",
+							"value": 31,
+							"schools": [
+								"physical"
+							],
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 50,
+						"Duration": 120
+					},
+					"trainer": {
+						"level": 42,
+						"price": 16800
+					},
+					"book_tab": -1
+				},
+				{
+					"id": 901015,
+					"name": "Quarry",
+					"rank": 6,
+					"damage_class": "magic",
+					"level": 52,
+					"base_level": 52,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 4,
+					"prevention": 1,
+					"gcd": 1.5,
+					"cost_percent": 3,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Marks a target as your quarry for 2 min: your shots and your falcon deal 40 more damage to it.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_taken",
+							"value": 40,
+							"schools": [
+								"physical"
+							],
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 50,
+						"Duration": 120
+					},
+					"trainer": {
+						"level": 52,
+						"price": 36800
+					},
+					"book_tab": -1
+				}
+			]
+		},
+		{
+			"name": "Barbed Arrow",
+			"ranks": [
+				{
+					"id": 901016,
+					"name": "Barbed Arrow",
+					"rank": 1,
+					"damage_class": "ranged",
+					"level": 4,
+					"base_level": 4,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 15,
+					"gcd": 1.5,
+					"cost_percent": 6,
+					"requires_item": "none",
+					"item_types": "all",
+					"mechanic": "bleed",
+					"text": "An arrow that tears: 24 damage over 15 sec.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 5,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 4,
+						"price": 40
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901017,
+					"name": "Barbed Arrow",
+					"rank": 2,
+					"damage_class": "ranged",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 15,
+					"gcd": 1.5,
+					"cost_percent": 6,
+					"requires_item": "none",
+					"item_types": "all",
+					"mechanic": "bleed",
+					"text": "An arrow that tears: 43 damage over 15 sec.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 9,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 10,
+						"price": 240
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901018,
+					"name": "Barbed Arrow",
+					"rank": 3,
+					"damage_class": "ranged",
+					"level": 18,
+					"base_level": 18,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 15,
+					"gcd": 1.5,
+					"cost_percent": 6,
+					"requires_item": "none",
+					"item_types": "all",
+					"mechanic": "bleed",
+					"text": "An arrow that tears: 74 damage over 15 sec.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 15,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 18,
+						"price": 2800
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901019,
+					"name": "Barbed Arrow",
+					"rank": 4,
+					"damage_class": "ranged",
+					"level": 26,
+					"base_level": 26,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 15,
+					"gcd": 1.5,
+					"cost_percent": 6,
+					"requires_item": "none",
+					"item_types": "all",
+					"mechanic": "bleed",
+					"text": "An arrow that tears: 109 damage over 15 sec.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 22,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 26,
+						"price": 4800
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901020,
+					"name": "Barbed Arrow",
+					"rank": 5,
+					"damage_class": "ranged",
+					"level": 34,
+					"base_level": 34,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 15,
+					"gcd": 1.5,
+					"cost_percent": 6,
+					"requires_item": "none",
+					"item_types": "all",
+					"mechanic": "bleed",
+					"text": "An arrow that tears: 148 damage over 15 sec.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 30,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 34,
+						"price": 10400
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901021,
+					"name": "Barbed Arrow",
+					"rank": 6,
+					"damage_class": "ranged",
+					"level": 42,
+					"base_level": 42,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 15,
+					"gcd": 1.5,
+					"cost_percent": 6,
+					"requires_item": "none",
+					"item_types": "all",
+					"mechanic": "bleed",
+					"text": "An arrow that tears: 190 damage over 15 sec.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 38,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 42,
+						"price": 16800
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901022,
+					"name": "Barbed Arrow",
+					"rank": 7,
+					"damage_class": "ranged",
+					"level": 50,
+					"base_level": 50,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 15,
+					"gcd": 1.5,
+					"cost_percent": 6,
+					"requires_item": "none",
+					"item_types": "all",
+					"mechanic": "bleed",
+					"text": "An arrow that tears: 236 damage over 15 sec.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 47,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 50,
+						"price": 22400
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901023,
+					"name": "Barbed Arrow",
+					"rank": 8,
+					"damage_class": "ranged",
+					"level": 58,
+					"base_level": 58,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 15,
+					"gcd": 1.5,
+					"cost_percent": 6,
+					"requires_item": "none",
+					"item_types": "all",
+					"mechanic": "bleed",
+					"text": "An arrow that tears: 284 damage over 15 sec.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 57,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 58,
+						"price": 35200
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Mend Feathers",
+			"ranks": [
+				{
+					"id": 901024,
+					"name": "Mend Feathers",
+					"rank": 1,
+					"school": "nature",
+					"damage_class": "magic",
+					"level": 6,
+					"base_level": 6,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 10,
+					"range": 40,
+					"cost_percent": 10,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals your falcon for 60 over 10 sec.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 60,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 6,
+						"price": 80
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 901025,
+					"name": "Mend Feathers",
+					"rank": 2,
+					"school": "nature",
+					"damage_class": "magic",
+					"level": 14,
+					"base_level": 14,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 10,
+					"range": 40,
+					"cost_percent": 10,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals your falcon for 116 over 10 sec.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 116,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 14,
+						"price": 1600
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 901026,
+					"name": "Mend Feathers",
+					"rank": 3,
+					"school": "nature",
+					"damage_class": "magic",
+					"level": 22,
+					"base_level": 22,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 10,
+					"range": 40,
+					"cost_percent": 10,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals your falcon for 181 over 10 sec.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 181,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 22,
+						"price": 3200
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 901027,
+					"name": "Mend Feathers",
+					"rank": 4,
+					"school": "nature",
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 10,
+					"range": 40,
+					"cost_percent": 10,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals your falcon for 255 over 10 sec.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 255,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 30,
+						"price": 8800
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 901028,
+					"name": "Mend Feathers",
+					"rank": 5,
+					"school": "nature",
+					"damage_class": "magic",
+					"level": 38,
+					"base_level": 38,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 10,
+					"range": 40,
+					"cost_percent": 10,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals your falcon for 337 over 10 sec.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 337,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 38,
+						"price": 12800
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 901029,
+					"name": "Mend Feathers",
+					"rank": 6,
+					"school": "nature",
+					"damage_class": "magic",
+					"level": 46,
+					"base_level": 46,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 10,
+					"range": 40,
+					"cost_percent": 10,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals your falcon for 425 over 10 sec.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 425,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 46,
+						"price": 19200
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 901030,
+					"name": "Mend Feathers",
+					"rank": 7,
+					"school": "nature",
+					"damage_class": "magic",
+					"level": 54,
+					"base_level": 54,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 10,
+					"range": 40,
+					"cost_percent": 10,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals your falcon for 519 over 10 sec.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 519,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 54,
+						"price": 32000
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Stoop",
+			"ranks": [
+				{
+					"id": 901031,
+					"name": "Stoop",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 8,
+					"base_level": 8,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 32,
+					"prevention": 1,
+					"range": 40,
+					"cooldown": 10,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon dives on the target from on high for 30 damage.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 30,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 8,
+						"price": 80
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 901032,
+					"name": "Stoop",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 32,
+					"prevention": 1,
+					"range": 40,
+					"cooldown": 10,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon dives on the target from on high for 68 damage.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 68,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 20,
+						"price": 3200
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 901033,
+					"name": "Stoop",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 32,
+					"prevention": 1,
+					"range": 40,
+					"cooldown": 10,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon dives on the target from on high for 105 damage.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 105,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 30,
+						"price": 8800
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 901034,
+					"name": "Stoop",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 32,
+					"prevention": 1,
+					"range": 40,
+					"cooldown": 10,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon dives on the target from on high for 148 damage.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 148,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 40,
+						"price": 16000
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 901035,
+					"name": "Stoop",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 50,
+					"base_level": 50,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 32,
+					"prevention": 1,
+					"range": 40,
+					"cooldown": 10,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon dives on the target from on high for 194 damage.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 194,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 50,
+						"price": 22400
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 901036,
+					"name": "Stoop",
+					"rank": 6,
+					"damage_class": "magic",
+					"level": 60,
+					"base_level": 60,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 32,
+					"prevention": 1,
+					"range": 40,
+					"cooldown": 10,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon dives on the target from on high for 245 damage.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 245,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 60,
+						"price": 36800
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Snare Trap",
+			"ranks": [
+				{
+					"id": 901037,
+					"name": "Snare Trap",
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"category": 901,
+					"family": 13,
+					"family_flags": 64,
+					"prevention": 1,
+					"cooldown": 15,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lays a snare that roots the first enemy to cross it for 8 sec.",
+					"icon": "hobble",
+					"effects": [
+						{
+							"type": "summon_object_slot1",
+							"value": 0,
+							"dice": 0,
+							"misc": 901038,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 10,
+						"price": 240
+					},
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Screech",
+			"ranks": [
+				{
+					"id": 901039,
+					"name": "Screech",
+					"damage_class": "magic",
+					"level": 12,
+					"base_level": 12,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 128,
+					"prevention": 1,
+					"duration": 3,
+					"range": 40,
+					"cooldown": 8,
+					"cost_percent": 4,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon screeches at the target, making it attack the falcon for 3 sec and interrupting its spell.",
+					"icon": "shout_red",
+					"effects": [
+						{
+							"type": "interrupt_cast",
+							"value": 0,
+							"target": "enemy"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "taunt",
+							"value": 0,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 12,
+						"price": 800
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Pinning Shot",
+			"ranks": [
+				{
+					"id": 901040,
+					"name": "Pinning Shot",
+					"damage_class": "ranged",
+					"level": 14,
+					"base_level": 14,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 256,
+					"prevention": 1,
+					"duration": 10,
+					"gcd": 1.5,
+					"cost_percent": 6,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Pins the target's foot: slowed by 50% for 10 sec.",
+					"icon": "hobble",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "slow",
+							"value": -50,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 14,
+						"price": 1600
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Thorn Trap",
+			"ranks": [
+				{
+					"id": 901041,
+					"name": "Thorn Trap",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 16,
+					"base_level": 16,
+					"proc_chance": 101,
+					"category": 901,
+					"family": 13,
+					"family_flags": 512,
+					"prevention": 1,
+					"cooldown": 15,
+					"gcd": 1.5,
+					"cost_percent": 9,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lays a trap of thorns: 60 damage over 15 sec to the first enemy and those within 5 yards.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "summon_object_slot1",
+							"value": 0,
+							"dice": 0,
+							"misc": 901042,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 16,
+						"price": 2400
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 901043,
+					"name": "Thorn Trap",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 28,
+					"base_level": 28,
+					"proc_chance": 101,
+					"category": 901,
+					"family": 13,
+					"family_flags": 512,
+					"prevention": 1,
+					"cooldown": 15,
+					"gcd": 1.5,
+					"cost_percent": 9,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lays a trap of thorns: 108 damage over 15 sec to the first enemy and those within 5 yards.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "summon_object_slot1",
+							"value": 0,
+							"dice": 0,
+							"misc": 901044,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 28,
+						"price": 7200
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 901045,
+					"name": "Thorn Trap",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"category": 901,
+					"family": 13,
+					"family_flags": 512,
+					"prevention": 1,
+					"cooldown": 15,
+					"gcd": 1.5,
+					"cost_percent": 9,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lays a trap of thorns: 164 damage over 15 sec to the first enemy and those within 5 yards.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "summon_object_slot1",
+							"value": 0,
+							"dice": 0,
+							"misc": 901046,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 40,
+						"price": 16000
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 901047,
+					"name": "Thorn Trap",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 52,
+					"base_level": 52,
+					"proc_chance": 101,
+					"category": 901,
+					"family": 13,
+					"family_flags": 512,
+					"prevention": 1,
+					"cooldown": 15,
+					"gcd": 1.5,
+					"cost_percent": 9,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lays a trap of thorns: 227 damage over 15 sec to the first enemy and those within 5 yards.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "summon_object_slot1",
+							"value": 0,
+							"dice": 0,
+							"misc": 901048,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 52,
+						"price": 36800
+					},
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Hood",
+			"ranks": [
+				{
+					"id": 901049,
+					"name": "Hood",
+					"damage_class": "magic",
+					"level": 18,
+					"base_level": 18,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 1024,
+					"prevention": 1,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Calls your falcon to circle overhead out of reach; it heals 2% a second while it circles.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 0,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 18,
+						"price": 2800
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Volley",
+			"ranks": [
+				{
+					"id": 901050,
+					"name": "Volley",
+					"rank": 1,
+					"damage_class": "ranged",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 2048,
+					"prevention": 1,
+					"duration": 6,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Looses arrows over an area 8 yards across for 6 sec: 22 damage every second to enemies in it.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "persistent_area_aura",
+							"aura": "periodic_damage",
+							"value": 4,
+							"target": "enemies_in_area_channeled",
+							"radius": 8,
+							"period": 1
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 20,
+						"price": 3200
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901051,
+					"name": "Volley",
+					"rank": 2,
+					"damage_class": "ranged",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 2048,
+					"prevention": 1,
+					"duration": 6,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Looses arrows over an area 8 yards across for 6 sec: 34 damage every second to enemies in it.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "persistent_area_aura",
+							"aura": "periodic_damage",
+							"value": 6,
+							"target": "enemies_in_area_channeled",
+							"radius": 8,
+							"period": 1
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 30,
+						"price": 8800
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901052,
+					"name": "Volley",
+					"rank": 3,
+					"damage_class": "ranged",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 2048,
+					"prevention": 1,
+					"duration": 6,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Looses arrows over an area 8 yards across for 6 sec: 48 damage every second to enemies in it.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "persistent_area_aura",
+							"aura": "periodic_damage",
+							"value": 8,
+							"target": "enemies_in_area_channeled",
+							"radius": 8,
+							"period": 1
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 40,
+						"price": 16000
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901053,
+					"name": "Volley",
+					"rank": 4,
+					"damage_class": "ranged",
+					"level": 50,
+					"base_level": 50,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 2048,
+					"prevention": 1,
+					"duration": 6,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Looses arrows over an area 8 yards across for 6 sec: 63 damage every second to enemies in it.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "persistent_area_aura",
+							"aura": "periodic_damage",
+							"value": 10,
+							"target": "enemies_in_area_channeled",
+							"radius": 8,
+							"period": 1
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 50,
+						"price": 22400
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901054,
+					"name": "Volley",
+					"rank": 5,
+					"damage_class": "ranged",
+					"level": 60,
+					"base_level": 60,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 2048,
+					"prevention": 1,
+					"duration": 6,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Looses arrows over an area 8 yards across for 6 sec: 80 damage every second to enemies in it.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "persistent_area_aura",
+							"aura": "periodic_damage",
+							"value": 13,
+							"target": "enemies_in_area_channeled",
+							"radius": 8,
+							"period": 1
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 60,
+						"price": 36800
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Fleet Foot",
+			"ranks": [
+				{
+					"id": 901055,
+					"name": "Fleet Foot",
+					"damage_class": "magic",
+					"level": 22,
+					"base_level": 22,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 4096,
+					"prevention": 1,
+					"duration": 6,
+					"cooldown": 60,
+					"cost_percent": 5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You run 40% faster for 6 sec.",
+					"icon": "boon_unfettering",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "speed",
+							"value": 40,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 22,
+						"price": 3200
+					},
+					"book_tab": -1
+				}
+			]
+		},
+		{
+			"name": "Aimed Shot",
+			"ranks": [
+				{
+					"id": 901056,
+					"name": "Aimed Shot",
+					"rank": 1,
+					"damage_class": "ranged",
+					"level": 24,
+					"base_level": 24,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 8192,
+					"prevention": 1,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A slow, careful shot for weapon damage plus 70.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 70,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35,
+						"CastTime": 3
+					},
+					"trainer": {
+						"level": 24,
+						"price": 4000
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901057,
+					"name": "Aimed Shot",
+					"rank": 2,
+					"damage_class": "ranged",
+					"level": 32,
+					"base_level": 32,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 8192,
+					"prevention": 1,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A slow, careful shot for weapon damage plus 97.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 97,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35,
+						"CastTime": 3
+					},
+					"trainer": {
+						"level": 32,
+						"price": 9600
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901058,
+					"name": "Aimed Shot",
+					"rank": 3,
+					"damage_class": "ranged",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 8192,
+					"prevention": 1,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A slow, careful shot for weapon damage plus 126.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 126,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35,
+						"CastTime": 3
+					},
+					"trainer": {
+						"level": 40,
+						"price": 16000
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901059,
+					"name": "Aimed Shot",
+					"rank": 4,
+					"damage_class": "ranged",
+					"level": 48,
+					"base_level": 48,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 8192,
+					"prevention": 1,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A slow, careful shot for weapon damage plus 158.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 158,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35,
+						"CastTime": 3
+					},
+					"trainer": {
+						"level": 48,
+						"price": 20800
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901060,
+					"name": "Aimed Shot",
+					"rank": 5,
+					"damage_class": "ranged",
+					"level": 56,
+					"base_level": 56,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 8192,
+					"prevention": 1,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A slow, careful shot for weapon damage plus 191.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 191,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35,
+						"CastTime": 3
+					},
+					"trainer": {
+						"level": 56,
+						"price": 33600
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Smoke Trap",
+			"ranks": [
+				{
+					"id": 901061,
+					"name": "Smoke Trap",
+					"damage_class": "magic",
+					"level": 26,
+					"base_level": 26,
+					"proc_chance": 101,
+					"category": 901,
+					"family": 13,
+					"family_flags": 16384,
+					"prevention": 1,
+					"cooldown": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lays a trap that blinds the first enemy to cross it for 10 sec; damage breaks it.",
+					"icon": "cyclone",
+					"effects": [
+						{
+							"type": "summon_object_slot1",
+							"value": 0,
+							"dice": 0,
+							"misc": 901062,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 26,
+						"price": 4800
+					},
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Spread Shot",
+			"ranks": [
+				{
+					"id": 901063,
+					"name": "Spread Shot",
+					"rank": 1,
+					"damage_class": "ranged",
+					"level": 28,
+					"base_level": 28,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 32768,
+					"prevention": 1,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Splits your shot among the target and two enemies near it, each for weapon damage plus 40.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 40,
+							"target": "enemy",
+							"radius": 8
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 28,
+						"price": 7200
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901064,
+					"name": "Spread Shot",
+					"rank": 2,
+					"damage_class": "ranged",
+					"level": 36,
+					"base_level": 36,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 32768,
+					"prevention": 1,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Splits your shot among the target and two enemies near it, each for weapon damage plus 54.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 54,
+							"target": "enemy",
+							"radius": 8
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 36,
+						"price": 11200
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901065,
+					"name": "Spread Shot",
+					"rank": 3,
+					"damage_class": "ranged",
+					"level": 44,
+					"base_level": 44,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 32768,
+					"prevention": 1,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Splits your shot among the target and two enemies near it, each for weapon damage plus 68.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 68,
+							"target": "enemy",
+							"radius": 8
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 44,
+						"price": 17600
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901066,
+					"name": "Spread Shot",
+					"rank": 4,
+					"damage_class": "ranged",
+					"level": 52,
+					"base_level": 52,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 32768,
+					"prevention": 1,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Splits your shot among the target and two enemies near it, each for weapon damage plus 84.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 84,
+							"target": "enemy",
+							"radius": 8
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 52,
+						"price": 36800
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 901067,
+					"name": "Spread Shot",
+					"rank": 5,
+					"damage_class": "ranged",
+					"level": 60,
+					"base_level": 60,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 32768,
+					"prevention": 1,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Splits your shot among the target and two enemies near it, each for weapon damage plus 101.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 101,
+							"target": "enemy",
+							"radius": 8
+						}
+					],
+					"raw": {
+						"Range": 35
+					},
+					"trainer": {
+						"level": 60,
+						"price": 36800
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Startle",
+			"ranks": [
+				{
+					"id": 901068,
+					"name": "Startle",
+					"damage_class": "magic",
+					"level": 36,
+					"base_level": 36,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 65536,
+					"prevention": 1,
+					"duration": 6,
+					"cooldown": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"creature_types": [
+						"beast"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A whistle and a beat of wings: beasts within 10 yards flee for 6 sec.",
+					"icon": "fear",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "fear",
+							"value": 0,
+							"target": "self",
+							"radius": 10
+						}
+					],
+					"trainer": {
+						"level": 36,
+						"price": 11200
+					},
+					"book_tab": -1
+				}
+			]
+		},
+		{
+			"name": "Hawk's Eye",
+			"ranks": [
+				{
+					"id": 901069,
+					"name": "Hawk's Eye",
+					"damage_class": "magic",
+					"level": 38,
+					"base_level": 38,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 131072,
+					"prevention": 1,
+					"duration": 60,
+					"cost_percent": 5,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Sees through your falcon's eyes as it flies over a spot up to 500 yards away.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "add_farsight",
+							"value": 0,
+							"target": "self"
+						}
+					],
+					"raw": {
+						"Range": 100
+					},
+					"trainer": {
+						"level": 38,
+						"price": 12800
+					},
+					"book_tab": -1
+				}
+			]
+		},
+		{
+			"name": "Mail",
+			"ranks": [
+				{
+					"id": 901075,
+					"name": "Mail",
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "armor",
+					"item_types": [
+						"mail"
+					],
+					"text": "Lets you wear mail armor.",
+					"icon": "chest_mail_common",
+					"effects": [
+						{
+							"type": "proficiency",
+							"value": 0,
+							"dice": 0
+						}
+					],
+					"trainer": {
+						"level": 40,
+						"price": 2000
+					}
+				}
+			],
+			"chain": false
+		},
+		{
+			"name": "Fed Well",
+			"ranks": [
+				{
+					"id": 901076,
+					"name": "Fed Well",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's health is increased by 3%.",
+					"icon": "meat_raw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901077,
+					"name": "Fed Well",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's health is increased by 6%.",
+					"icon": "meat_raw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901078,
+					"name": "Fed Well",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's health is increased by 9%.",
+					"icon": "meat_raw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 9,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901079,
+					"name": "Fed Well",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's health is increased by 12%.",
+					"icon": "meat_raw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 12,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901080,
+					"name": "Fed Well",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's health is increased by 15%.",
+					"icon": "meat_raw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Sharp Talons",
+			"ranks": [
+				{
+					"id": 901081,
+					"name": "Sharp Talons",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon deals 3% more damage.",
+					"icon": "tooth_claw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901082,
+					"name": "Sharp Talons",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon deals 6% more damage.",
+					"icon": "tooth_claw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901083,
+					"name": "Sharp Talons",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon deals 9% more damage.",
+					"icon": "tooth_claw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 9,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901084,
+					"name": "Sharp Talons",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon deals 12% more damage.",
+					"icon": "tooth_claw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 12,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901085,
+					"name": "Sharp Talons",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon deals 15% more damage.",
+					"icon": "tooth_claw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "High Circling",
+			"ranks": [
+				{
+					"id": 901086,
+					"name": "High Circling",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Stoop's cooldown is 1 sec shorter.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -1000,
+							"modifies": "cooldown",
+							"affects": 32,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901087,
+					"name": "High Circling",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Stoop's cooldown is 2 sec shorter.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -2000,
+							"modifies": "cooldown",
+							"affects": 32,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901088,
+					"name": "High Circling",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Stoop's cooldown is 3 sec shorter.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -3000,
+							"modifies": "cooldown",
+							"affects": 32,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Trained Eye",
+			"ranks": [
+				{
+					"id": 901089,
+					"name": "Trained Eye",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's critical strike chance is increased by 3%.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901090,
+					"name": "Trained Eye",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's critical strike chance is increased by 6%.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Bond of the Glove",
+			"ranks": [
+				{
+					"id": 901091,
+					"name": "Bond of the Glove",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Mend Feathers heals 10% more and frees the falcon from slows.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 10,
+							"modifies": "all_effects",
+							"affects": 16,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901092,
+					"name": "Bond of the Glove",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Mend Feathers heals 20% more and frees the falcon from slows.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 20,
+							"modifies": "all_effects",
+							"affects": 16,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901093,
+					"name": "Bond of the Glove",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Mend Feathers heals 30% more and frees the falcon from slows.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 30,
+							"modifies": "all_effects",
+							"affects": 16,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901094,
+					"name": "Bond of the Glove",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Mend Feathers heals 40% more and frees the falcon from slows.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 40,
+							"modifies": "all_effects",
+							"affects": 16,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901095,
+					"name": "Bond of the Glove",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Mend Feathers heals 50% more and frees the falcon from slows.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 50,
+							"modifies": "all_effects",
+							"affects": 16,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Twin Wings",
+			"ranks": [
+				{
+					"id": 901096,
+					"name": "Twin Wings",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's attacks have a 3% chance to strike twice.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901097,
+					"name": "Twin Wings",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's attacks have a 6% chance to strike twice.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901098,
+					"name": "Twin Wings",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's attacks have a 9% chance to strike twice.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 9,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901099,
+					"name": "Twin Wings",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's attacks have a 12% chance to strike twice.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 12,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901100,
+					"name": "Twin Wings",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's attacks have a 15% chance to strike twice.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Hooded Fury",
+			"ranks": [
+				{
+					"id": 901101,
+					"name": "Hooded Fury",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 262144,
+					"prevention": 1,
+					"duration": 15,
+					"cooldown": 120,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Cooldown (2 min): your falcon attacks 40% faster for 15 sec and can't be crowd-controlled.",
+					"icon": "rage",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 40,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Screaming Dive",
+			"ranks": [
+				{
+					"id": 901102,
+					"name": "Screaming Dive",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Stoop stuns the target for 1 sec.",
+					"icon": "shout_red",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901103,
+					"name": "Screaming Dive",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Stoop stuns the target for 1 sec.",
+					"icon": "shout_red",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901104,
+					"name": "Screaming Dive",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Stoop stuns the target for 2 sec.",
+					"icon": "shout_red",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "One Mind",
+			"ranks": [
+				{
+					"id": 901105,
+					"name": "One Mind",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your falcon gain 2% Agility.",
+					"icon": "mind",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 2,
+							"stat": "agility",
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901106,
+					"name": "One Mind",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your falcon gain 4% Agility.",
+					"icon": "mind",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 4,
+							"stat": "agility",
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901107,
+					"name": "One Mind",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your falcon gain 6% Agility.",
+					"icon": "mind",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 6,
+							"stat": "agility",
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901108,
+					"name": "One Mind",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your falcon gain 8% Agility.",
+					"icon": "mind",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 8,
+							"stat": "agility",
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901109,
+					"name": "One Mind",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your falcon gain 10% Agility.",
+					"icon": "mind",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 10,
+							"stat": "agility",
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Watchful Wings",
+			"ranks": [
+				{
+					"id": 901110,
+					"name": "Watchful Wings",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's Screech also lowers the target's attack power by 5%.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 5,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901111,
+					"name": "Watchful Wings",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's Screech also lowers the target's attack power by 10%.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901112,
+					"name": "Watchful Wings",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's Screech also lowers the target's attack power by 15%.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Swift Return",
+			"ranks": [
+				{
+					"id": 901113,
+					"name": "Swift Return",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon moves 30% faster and comes back to the glove at once when called.",
+					"icon": "boon_unfettering",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 30,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901114,
+					"name": "Swift Return",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon moves 60% faster and comes back to the glove at once when called.",
+					"icon": "boon_unfettering",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 60,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Kindred Spirit",
+			"ranks": [
+				{
+					"id": 901115,
+					"name": "Kindred Spirit",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Damage your falcon takes is shared with you: you take 20% of it.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Hunter's Bond",
+			"ranks": [
+				{
+					"id": 901116,
+					"name": "Hunter's Bond",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your critical strikes make your falcon's next attack deal 20% more damage.",
+					"icon": "tooth_paw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 20,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901117,
+					"name": "Hunter's Bond",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your critical strikes make your falcon's next attack deal 40% more damage.",
+					"icon": "tooth_paw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 40,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901118,
+					"name": "Hunter's Bond",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your critical strikes make your falcon's next attack deal 60% more damage.",
+					"icon": "tooth_paw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 60,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Old Feathers",
+			"ranks": [
+				{
+					"id": 901119,
+					"name": "Old Feathers",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's armor is increased by 10%.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901120,
+					"name": "Old Feathers",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's armor is increased by 20%.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 20,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901121,
+					"name": "Old Feathers",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon's armor is increased by 30%.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 30,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Sky Lord",
+			"ranks": [
+				{
+					"id": 901122,
+					"name": "Sky Lord",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon gains 4% of your attack power.",
+					"icon": "rage",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901123,
+					"name": "Sky Lord",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon gains 8% of your attack power.",
+					"icon": "rage",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901124,
+					"name": "Sky Lord",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon gains 12% of your attack power.",
+					"icon": "rage",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 12,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901125,
+					"name": "Sky Lord",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon gains 16% of your attack power.",
+					"icon": "rage",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 16,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 901126,
+					"name": "Sky Lord",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your falcon gains 20% of your attack power.",
+					"icon": "rage",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 20,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Talon Storm",
+			"ranks": [
+				{
+					"id": 901127,
+					"name": "Talon Storm",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 2097152,
+					"prevention": 1,
+					"range": 40,
+					"cooldown": 120,
+					"gcd": 1.5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Cooldown (2 min): your falcon strikes every enemy within 8 yards of its target three times.",
+					"icon": "cyclone",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 3,
+							"target": "enemy",
+							"radius": 8
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Straight Shafts",
+			"ranks": [
+				{
+					"id": 901128,
+					"name": "Straight Shafts",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "weapon",
+					"item_types": [
+						"bow",
+						"gun",
+						"thrown",
+						"crossbow"
+					],
+					"text": "Your ranged critical strike chance is increased by 1%.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "crit_percent",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901129,
+					"name": "Straight Shafts",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "weapon",
+					"item_types": [
+						"bow",
+						"gun",
+						"thrown",
+						"crossbow"
+					],
+					"text": "Your ranged critical strike chance is increased by 2%.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "crit_percent",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901130,
+					"name": "Straight Shafts",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "weapon",
+					"item_types": [
+						"bow",
+						"gun",
+						"thrown",
+						"crossbow"
+					],
+					"text": "Your ranged critical strike chance is increased by 3%.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "crit_percent",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901131,
+					"name": "Straight Shafts",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "weapon",
+					"item_types": [
+						"bow",
+						"gun",
+						"thrown",
+						"crossbow"
+					],
+					"text": "Your ranged critical strike chance is increased by 4%.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "crit_percent",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901132,
+					"name": "Straight Shafts",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "weapon",
+					"item_types": [
+						"bow",
+						"gun",
+						"thrown",
+						"crossbow"
+					],
+					"text": "Your ranged critical strike chance is increased by 5%.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "crit_percent",
+							"value": 5,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Steady Hands",
+			"ranks": [
+				{
+					"id": 901133,
+					"name": "Steady Hands",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Steady Shot deals 3% more damage.",
+					"icon": "bow_common",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 3,
+							"modifies": "damage",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901134,
+					"name": "Steady Hands",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Steady Shot deals 6% more damage.",
+					"icon": "bow_common",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 6,
+							"modifies": "damage",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901135,
+					"name": "Steady Hands",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Steady Shot deals 9% more damage.",
+					"icon": "bow_common",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 9,
+							"modifies": "damage",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901136,
+					"name": "Steady Hands",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Steady Shot deals 12% more damage.",
+					"icon": "bow_common",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 12,
+							"modifies": "damage",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901137,
+					"name": "Steady Hands",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Steady Shot deals 15% more damage.",
+					"icon": "bow_common",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 15,
+							"modifies": "damage",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Long Draw",
+			"ranks": [
+				{
+					"id": 901138,
+					"name": "Long Draw",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shots reach 2 yards further.",
+					"icon": "bow_uncommon",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 2,
+							"modifies": "range",
+							"affects": 567561,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901139,
+					"name": "Long Draw",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shots reach 4 yards further.",
+					"icon": "bow_uncommon",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 4,
+							"modifies": "range",
+							"affects": 567561,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901140,
+					"name": "Long Draw",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shots reach 6 yards further.",
+					"icon": "bow_uncommon",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 6,
+							"modifies": "range",
+							"affects": 567561,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Barbed Heads",
+			"ranks": [
+				{
+					"id": 901141,
+					"name": "Barbed Heads",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Barbed Arrow lasts 2 sec longer.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 2000,
+							"modifies": "duration",
+							"affects": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901142,
+					"name": "Barbed Heads",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Barbed Arrow lasts 4 sec longer.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 4000,
+							"modifies": "duration",
+							"affects": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Light Feet",
+			"ranks": [
+				{
+					"id": 901143,
+					"name": "Light Feet",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You move 1% faster.",
+					"icon": "boon_unfettering",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "speed",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901144,
+					"name": "Light Feet",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You move 2% faster.",
+					"icon": "boon_unfettering",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "speed",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901145,
+					"name": "Light Feet",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You move 3% faster.",
+					"icon": "boon_unfettering",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "speed",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901146,
+					"name": "Light Feet",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You move 4% faster.",
+					"icon": "boon_unfettering",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "speed",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901147,
+					"name": "Light Feet",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You move 5% faster.",
+					"icon": "boon_unfettering",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "speed",
+							"value": 5,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Swift Nock",
+			"ranks": [
+				{
+					"id": 901148,
+					"name": "Swift Nock",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your ranged attack speed is increased by 3%.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "ranged_haste",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901149,
+					"name": "Swift Nock",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your ranged attack speed is increased by 6%.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "ranged_haste",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901150,
+					"name": "Swift Nock",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your ranged attack speed is increased by 9%.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "ranged_haste",
+							"value": 9,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901151,
+					"name": "Swift Nock",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your ranged attack speed is increased by 12%.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "ranged_haste",
+							"value": 12,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901152,
+					"name": "Swift Nock",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your ranged attack speed is increased by 15%.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "ranged_haste",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Piercing Arrow",
+			"ranks": [
+				{
+					"id": 901153,
+					"name": "Piercing Arrow",
+					"rank": 1,
+					"damage_class": "ranged",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 524288,
+					"prevention": 1,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 6,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Instant (6% of base mana, 10 sec): a shot that passes through the target, hitting everything in a line 30 yards long for weapon damage.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "weapon_damage",
+							"value": 0,
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Range": 35,
+						"EffectRadius1": 30
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Patient Aim",
+			"ranks": [
+				{
+					"id": 901154,
+					"name": "Patient Aim",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Aimed Shot's cast time is 0.2 sec shorter.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -200,
+							"modifies": "cast_time",
+							"affects": 8192,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901155,
+					"name": "Patient Aim",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Aimed Shot's cast time is 0.4 sec shorter.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -400,
+							"modifies": "cast_time",
+							"affects": 8192,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901156,
+					"name": "Patient Aim",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Aimed Shot's cast time is 0.6 sec shorter.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -600,
+							"modifies": "cast_time",
+							"affects": 8192,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Mortal Shots",
+			"ranks": [
+				{
+					"id": 901157,
+					"name": "Mortal Shots",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your ranged critical strikes deal 6% more damage.",
+					"icon": "strike_red",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 6,
+							"modifies": "crit_damage",
+							"affects": 567561,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901158,
+					"name": "Mortal Shots",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your ranged critical strikes deal 12% more damage.",
+					"icon": "strike_red",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 12,
+							"modifies": "crit_damage",
+							"affects": 567561,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901159,
+					"name": "Mortal Shots",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your ranged critical strikes deal 18% more damage.",
+					"icon": "strike_red",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 18,
+							"modifies": "crit_damage",
+							"affects": 567561,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901160,
+					"name": "Mortal Shots",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your ranged critical strikes deal 24% more damage.",
+					"icon": "strike_red",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 24,
+							"modifies": "crit_damage",
+							"affects": 567561,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901161,
+					"name": "Mortal Shots",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your ranged critical strikes deal 30% more damage.",
+					"icon": "strike_red",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 30,
+							"modifies": "crit_damage",
+							"affects": 567561,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Light Quivers",
+			"ranks": [
+				{
+					"id": 901162,
+					"name": "Light Quivers",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shots cost 3% less mana.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -3,
+							"modifies": "cost",
+							"affects": 567561,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901163,
+					"name": "Light Quivers",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shots cost 6% less mana.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -6,
+							"modifies": "cost",
+							"affects": 567561,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901164,
+					"name": "Light Quivers",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shots cost 9% less mana.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -9,
+							"modifies": "cost",
+							"affects": 567561,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Pinning",
+			"ranks": [
+				{
+					"id": 901165,
+					"name": "Pinning",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Pinning Shot lasts 1 sec longer.",
+					"icon": "hobble",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 1000,
+							"modifies": "duration",
+							"affects": 256,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901166,
+					"name": "Pinning",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Pinning Shot lasts 2 sec longer.",
+					"icon": "hobble",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 2000,
+							"modifies": "duration",
+							"affects": 256,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Deadeye",
+			"ranks": [
+				{
+					"id": 901167,
+					"name": "Deadeye",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Aimed Shot ignores 25% of the target's armor.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Crosswind",
+			"ranks": [
+				{
+					"id": 901168,
+					"name": "Crosswind",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Volley deals 10% more damage.",
+					"icon": "cyclone",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 10,
+							"modifies": "periodic_damage",
+							"affects": 2048,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901169,
+					"name": "Crosswind",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Volley deals 20% more damage.",
+					"icon": "cyclone",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 20,
+							"modifies": "periodic_damage",
+							"affects": 2048,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901170,
+					"name": "Crosswind",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Volley deals 30% more damage.",
+					"icon": "cyclone",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 30,
+							"modifies": "periodic_damage",
+							"affects": 2048,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Fletcher's Pride",
+			"ranks": [
+				{
+					"id": 901171,
+					"name": "Fletcher's Pride",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your ranged attack power is increased by 2%.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901172,
+					"name": "Fletcher's Pride",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your ranged attack power is increased by 4%.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901173,
+					"name": "Fletcher's Pride",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your ranged attack power is increased by 6%.",
+					"icon": "quiver",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Marksman's Calm",
+			"ranks": [
+				{
+					"id": 901174,
+					"name": "Marksman's Calm",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shots have a 2% chance to cost no mana.",
+					"icon": "mind_calm",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901175,
+					"name": "Marksman's Calm",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shots have a 4% chance to cost no mana.",
+					"icon": "mind_calm",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901176,
+					"name": "Marksman's Calm",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shots have a 6% chance to cost no mana.",
+					"icon": "mind_calm",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901177,
+					"name": "Marksman's Calm",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shots have a 8% chance to cost no mana.",
+					"icon": "mind_calm",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 901178,
+					"name": "Marksman's Calm",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shots have a 10% chance to cost no mana.",
+					"icon": "mind_calm",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Hail of Arrows",
+			"ranks": [
+				{
+					"id": 901179,
+					"name": "Hail of Arrows",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"charges": 3,
+					"family": 13,
+					"family_flags": 4194304,
+					"prevention": 1,
+					"duration": 20,
+					"cooldown": 60,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Cooldown (1 min): your next three shots strike up to 3 enemies each.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Woodwise",
+			"ranks": [
+				{
+					"id": 901180,
+					"name": "Woodwise",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your traps deal 3% more damage and last longer.",
+					"icon": "herb_thistle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 3,
+							"modifies": "all_effects",
+							"affects": 16960,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 3,
+							"modifies": "duration",
+							"affects": 16960,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901181,
+					"name": "Woodwise",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your traps deal 6% more damage and last longer.",
+					"icon": "herb_thistle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 6,
+							"modifies": "all_effects",
+							"affects": 16960,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 6,
+							"modifies": "duration",
+							"affects": 16960,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901182,
+					"name": "Woodwise",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your traps deal 9% more damage and last longer.",
+					"icon": "herb_thistle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 9,
+							"modifies": "all_effects",
+							"affects": 16960,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 9,
+							"modifies": "duration",
+							"affects": 16960,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901183,
+					"name": "Woodwise",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your traps deal 12% more damage and last longer.",
+					"icon": "herb_thistle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 12,
+							"modifies": "all_effects",
+							"affects": 16960,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 12,
+							"modifies": "duration",
+							"affects": 16960,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901184,
+					"name": "Woodwise",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your traps deal 15% more damage and last longer.",
+					"icon": "herb_thistle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 15,
+							"modifies": "all_effects",
+							"affects": 16960,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 15,
+							"modifies": "duration",
+							"affects": 16960,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Hide and Seek",
+			"ranks": [
+				{
+					"id": 901185,
+					"name": "Hide and Seek",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Enemies notice you 1 yards later.",
+					"icon": "passive",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "detect_range",
+							"value": -1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901186,
+					"name": "Hide and Seek",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Enemies notice you 2 yards later.",
+					"icon": "passive",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "detect_range",
+							"value": -2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901187,
+					"name": "Hide and Seek",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Enemies notice you 3 yards later.",
+					"icon": "passive",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "detect_range",
+							"value": -3,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901188,
+					"name": "Hide and Seek",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Enemies notice you 4 yards later.",
+					"icon": "passive",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "detect_range",
+							"value": -4,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901189,
+					"name": "Hide and Seek",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Enemies notice you 5 yards later.",
+					"icon": "passive",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "detect_range",
+							"value": -5,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Quick Set",
+			"ranks": [
+				{
+					"id": 901190,
+					"name": "Quick Set",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your traps' cooldowns are 2 sec shorter.",
+					"icon": "hobble",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -2000,
+							"modifies": "cooldown",
+							"affects": 16960,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901191,
+					"name": "Quick Set",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your traps' cooldowns are 4 sec shorter.",
+					"icon": "hobble",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -4000,
+							"modifies": "cooldown",
+							"affects": 16960,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901192,
+					"name": "Quick Set",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your traps' cooldowns are 6 sec shorter.",
+					"icon": "hobble",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -6000,
+							"modifies": "cooldown",
+							"affects": 16960,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Thick Hide",
+			"ranks": [
+				{
+					"id": 901193,
+					"name": "Thick Hide",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your armor is increased by 5%.",
+					"icon": "pelt",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "base_resistance_percent",
+							"value": 5,
+							"schools": [
+								"physical"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901194,
+					"name": "Thick Hide",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your armor is increased by 10%.",
+					"icon": "pelt",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "base_resistance_percent",
+							"value": 10,
+							"schools": [
+								"physical"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Hatchet Work",
+			"ranks": [
+				{
+					"id": 901195,
+					"name": "Hatchet Work",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "weapon",
+					"item_types": [
+						"axe",
+						"dagger"
+					],
+					"text": "Your melee attacks deal 3% more damage.",
+					"icon": "axe_common",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 3,
+							"schools": [
+								"physical"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901196,
+					"name": "Hatchet Work",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "weapon",
+					"item_types": [
+						"axe",
+						"dagger"
+					],
+					"text": "Your melee attacks deal 6% more damage.",
+					"icon": "axe_common",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 6,
+							"schools": [
+								"physical"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901197,
+					"name": "Hatchet Work",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "weapon",
+					"item_types": [
+						"axe",
+						"dagger"
+					],
+					"text": "Your melee attacks deal 9% more damage.",
+					"icon": "axe_common",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 9,
+							"schools": [
+								"physical"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901198,
+					"name": "Hatchet Work",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "weapon",
+					"item_types": [
+						"axe",
+						"dagger"
+					],
+					"text": "Your melee attacks deal 12% more damage.",
+					"icon": "axe_common",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 12,
+							"schools": [
+								"physical"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901199,
+					"name": "Hatchet Work",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "weapon",
+					"item_types": [
+						"axe",
+						"dagger"
+					],
+					"text": "Your melee attacks deal 15% more damage.",
+					"icon": "axe_common",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 15,
+							"schools": [
+								"physical"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Survivalist",
+			"ranks": [
+				{
+					"id": 901200,
+					"name": "Survivalist",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Stamina is increased by 2%.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 2,
+							"stat": "stamina",
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901201,
+					"name": "Survivalist",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Stamina is increased by 4%.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 4,
+							"stat": "stamina",
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901202,
+					"name": "Survivalist",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Stamina is increased by 6%.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 6,
+							"stat": "stamina",
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901203,
+					"name": "Survivalist",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Stamina is increased by 8%.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 8,
+							"stat": "stamina",
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901204,
+					"name": "Survivalist",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Stamina is increased by 10%.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 10,
+							"stat": "stamina",
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Wingbeat",
+			"ranks": [
+				{
+					"id": 901205,
+					"name": "Wingbeat",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 1048576,
+					"prevention": 1,
+					"cooldown": 20,
+					"cost_percent": 5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Instant (5% of base mana, 20 sec): leap 15 yards back, and your falcon screeches at the enemy before you.",
+					"icon": "blink",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Cold Trail",
+			"ranks": [
+				{
+					"id": 901206,
+					"name": "Cold Trail",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Snare Trap also slows by 10% for 6 sec after it breaks.",
+					"icon": "frost",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901207,
+					"name": "Cold Trail",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Snare Trap also slows by 20% for 6 sec after it breaks.",
+					"icon": "frost",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 20,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901208,
+					"name": "Cold Trail",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Snare Trap also slows by 30% for 6 sec after it breaks.",
+					"icon": "frost",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 30,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Trapper",
+			"ranks": [
+				{
+					"id": 901209,
+					"name": "Trapper",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You can have 1 more trap set at once.",
+					"icon": "hobble",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901210,
+					"name": "Trapper",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You can have 1 more trap set at once.",
+					"icon": "hobble",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901211,
+					"name": "Trapper",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You can have 1 more trap set at once.",
+					"icon": "hobble",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901212,
+					"name": "Trapper",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You can have 2 more trap set at once.",
+					"icon": "hobble",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901213,
+					"name": "Trapper",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You can have 2 more trap set at once.",
+					"icon": "hobble",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Barbed Wire",
+			"ranks": [
+				{
+					"id": 901214,
+					"name": "Barbed Wire",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your traps make their victims bleed for 15% of their damage.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901215,
+					"name": "Barbed Wire",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your traps make their victims bleed for 30% of their damage.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 30,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901216,
+					"name": "Barbed Wire",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your traps make their victims bleed for 45% of their damage.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 45,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Clever Escapes",
+			"ranks": [
+				{
+					"id": 901217,
+					"name": "Clever Escapes",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wingbeat's cooldown is 3 sec shorter.",
+					"icon": "blink",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -3000,
+							"modifies": "cooldown",
+							"affects": 1048576,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901218,
+					"name": "Clever Escapes",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wingbeat's cooldown is 6 sec shorter.",
+					"icon": "blink",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -6000,
+							"modifies": "cooldown",
+							"affects": 1048576,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Wild Snare",
+			"ranks": [
+				{
+					"id": 901219,
+					"name": "Wild Snare",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Snare Trap catches every enemy within 6 yards when it springs.",
+					"icon": "hobble",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Lucky Feather",
+			"ranks": [
+				{
+					"id": 901220,
+					"name": "Lucky Feather",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your chance to dodge is increased by 1%.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dodge_percent",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901221,
+					"name": "Lucky Feather",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your chance to dodge is increased by 2%.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dodge_percent",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901222,
+					"name": "Lucky Feather",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your chance to dodge is increased by 3%.",
+					"icon": "feather",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dodge_percent",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Bloodhound",
+			"ranks": [
+				{
+					"id": 901223,
+					"name": "Bloodhound",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You deal 1% more damage to beasts and humanoids.",
+					"icon": "tooth_tusk",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_done_versus",
+							"value": 1,
+							"misc": 65,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901224,
+					"name": "Bloodhound",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You deal 2% more damage to beasts and humanoids.",
+					"icon": "tooth_tusk",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_done_versus",
+							"value": 2,
+							"misc": 65,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901225,
+					"name": "Bloodhound",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You deal 3% more damage to beasts and humanoids.",
+					"icon": "tooth_tusk",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_done_versus",
+							"value": 3,
+							"misc": 65,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Dead Fall",
+			"ranks": [
+				{
+					"id": 901226,
+					"name": "Dead Fall",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Enemies caught in your traps take 2% more damage from you and your falcon.",
+					"icon": "stone",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901227,
+					"name": "Dead Fall",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Enemies caught in your traps take 4% more damage from you and your falcon.",
+					"icon": "stone",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901228,
+					"name": "Dead Fall",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Enemies caught in your traps take 6% more damage from you and your falcon.",
+					"icon": "stone",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901229,
+					"name": "Dead Fall",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Enemies caught in your traps take 8% more damage from you and your falcon.",
+					"icon": "stone",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 901230,
+					"name": "Dead Fall",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 13,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Enemies caught in your traps take 10% more damage from you and your falcon.",
+					"icon": "stone",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Lay of the Land",
+			"ranks": [
+				{
+					"id": 901231,
+					"name": "Lay of the Land",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 13,
+					"family_flags": 8388608,
+					"prevention": 1,
+					"duration": 20,
+					"cooldown": 180,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Cooldown (3 min): for 20 sec your traps arm at once and spring on two enemies each.",
+					"icon": "ground",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		}
+	],
+	"talents": [
+		{
+			"name": "Aerie",
+			"id": 9300,
+			"order": 0,
+			"talents": [
+				{
+					"name": "Fed Well",
+					"id": 9201,
+					"tier": 0,
+					"column": 0,
+					"ranks": [
+						901076,
+						901077,
+						901078,
+						901079,
+						901080
+					]
+				},
+				{
+					"name": "Sharp Talons",
+					"id": 9202,
+					"tier": 0,
+					"column": 2,
+					"ranks": [
+						901081,
+						901082,
+						901083,
+						901084,
+						901085
+					]
+				},
+				{
+					"name": "High Circling",
+					"id": 9203,
+					"tier": 1,
+					"column": 0,
+					"ranks": [
+						901086,
+						901087,
+						901088
+					]
+				},
+				{
+					"name": "Trained Eye",
+					"id": 9204,
+					"tier": 1,
+					"column": 1,
+					"ranks": [
+						901089,
+						901090
+					]
+				},
+				{
+					"name": "Bond of the Glove",
+					"id": 9205,
+					"tier": 1,
+					"column": 3,
+					"ranks": [
+						901091,
+						901092,
+						901093,
+						901094,
+						901095
+					]
+				},
+				{
+					"name": "Twin Wings",
+					"id": 9206,
+					"tier": 2,
+					"column": 0,
+					"ranks": [
+						901096,
+						901097,
+						901098,
+						901099,
+						901100
+					]
+				},
+				{
+					"name": "Hooded Fury",
+					"id": 9207,
+					"tier": 2,
+					"column": 1,
+					"ranks": [
+						901101
+					]
+				},
+				{
+					"name": "Screaming Dive",
+					"id": 9208,
+					"tier": 2,
+					"column": 2,
+					"ranks": [
+						901102,
+						901103,
+						901104
+					]
+				},
+				{
+					"name": "One Mind",
+					"id": 9209,
+					"tier": 3,
+					"column": 1,
+					"ranks": [
+						901105,
+						901106,
+						901107,
+						901108,
+						901109
+					],
+					"prereq": [
+						[
+							9207,
+							1
+						]
+					]
+				},
+				{
+					"name": "Watchful Wings",
+					"id": 9210,
+					"tier": 3,
+					"column": 3,
+					"ranks": [
+						901110,
+						901111,
+						901112
+					]
+				},
+				{
+					"name": "Swift Return",
+					"id": 9211,
+					"tier": 4,
+					"column": 0,
+					"ranks": [
+						901113,
+						901114
+					]
+				},
+				{
+					"name": "Kindred Spirit",
+					"id": 9212,
+					"tier": 4,
+					"column": 1,
+					"ranks": [
+						901115
+					],
+					"prereq": [
+						[
+							9209,
+							5
+						]
+					]
+				},
+				{
+					"name": "Hunter's Bond",
+					"id": 9213,
+					"tier": 4,
+					"column": 2,
+					"ranks": [
+						901116,
+						901117,
+						901118
+					]
+				},
+				{
+					"name": "Old Feathers",
+					"id": 9214,
+					"tier": 5,
+					"column": 0,
+					"ranks": [
+						901119,
+						901120,
+						901121
+					]
+				},
+				{
+					"name": "Sky Lord",
+					"id": 9215,
+					"tier": 5,
+					"column": 2,
+					"ranks": [
+						901122,
+						901123,
+						901124,
+						901125,
+						901126
+					]
+				},
+				{
+					"name": "Talon Storm",
+					"id": 9216,
+					"tier": 6,
+					"column": 1,
+					"ranks": [
+						901127
+					],
+					"prereq": [
+						[
+							9212,
+							1
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Fletching",
+			"id": 9301,
+			"order": 1,
+			"talents": [
+				{
+					"name": "Straight Shafts",
+					"id": 9217,
+					"tier": 0,
+					"column": 0,
+					"ranks": [
+						901128,
+						901129,
+						901130,
+						901131,
+						901132
+					]
+				},
+				{
+					"name": "Steady Hands",
+					"id": 9218,
+					"tier": 0,
+					"column": 2,
+					"ranks": [
+						901133,
+						901134,
+						901135,
+						901136,
+						901137
+					]
+				},
+				{
+					"name": "Long Draw",
+					"id": 9219,
+					"tier": 1,
+					"column": 0,
+					"ranks": [
+						901138,
+						901139,
+						901140
+					]
+				},
+				{
+					"name": "Barbed Heads",
+					"id": 9220,
+					"tier": 1,
+					"column": 1,
+					"ranks": [
+						901141,
+						901142
+					]
+				},
+				{
+					"name": "Light Feet",
+					"id": 9221,
+					"tier": 1,
+					"column": 3,
+					"ranks": [
+						901143,
+						901144,
+						901145,
+						901146,
+						901147
+					]
+				},
+				{
+					"name": "Swift Nock",
+					"id": 9222,
+					"tier": 2,
+					"column": 0,
+					"ranks": [
+						901148,
+						901149,
+						901150,
+						901151,
+						901152
+					]
+				},
+				{
+					"name": "Piercing Arrow",
+					"id": 9223,
+					"tier": 2,
+					"column": 1,
+					"ranks": [
+						901153
+					]
+				},
+				{
+					"name": "Patient Aim",
+					"id": 9224,
+					"tier": 2,
+					"column": 2,
+					"ranks": [
+						901154,
+						901155,
+						901156
+					]
+				},
+				{
+					"name": "Mortal Shots",
+					"id": 9225,
+					"tier": 3,
+					"column": 1,
+					"ranks": [
+						901157,
+						901158,
+						901159,
+						901160,
+						901161
+					],
+					"prereq": [
+						[
+							9223,
+							1
+						]
+					]
+				},
+				{
+					"name": "Light Quivers",
+					"id": 9226,
+					"tier": 3,
+					"column": 3,
+					"ranks": [
+						901162,
+						901163,
+						901164
+					]
+				},
+				{
+					"name": "Pinning",
+					"id": 9227,
+					"tier": 4,
+					"column": 0,
+					"ranks": [
+						901165,
+						901166
+					]
+				},
+				{
+					"name": "Deadeye",
+					"id": 9228,
+					"tier": 4,
+					"column": 1,
+					"ranks": [
+						901167
+					],
+					"prereq": [
+						[
+							9225,
+							5
+						]
+					]
+				},
+				{
+					"name": "Crosswind",
+					"id": 9229,
+					"tier": 4,
+					"column": 2,
+					"ranks": [
+						901168,
+						901169,
+						901170
+					]
+				},
+				{
+					"name": "Fletcher's Pride",
+					"id": 9230,
+					"tier": 5,
+					"column": 0,
+					"ranks": [
+						901171,
+						901172,
+						901173
+					]
+				},
+				{
+					"name": "Marksman's Calm",
+					"id": 9231,
+					"tier": 5,
+					"column": 2,
+					"ranks": [
+						901174,
+						901175,
+						901176,
+						901177,
+						901178
+					]
+				},
+				{
+					"name": "Hail of Arrows",
+					"id": 9232,
+					"tier": 6,
+					"column": 1,
+					"ranks": [
+						901179
+					],
+					"prereq": [
+						[
+							9228,
+							1
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Wildcraft",
+			"id": 9302,
+			"order": 2,
+			"talents": [
+				{
+					"name": "Woodwise",
+					"id": 9233,
+					"tier": 0,
+					"column": 0,
+					"ranks": [
+						901180,
+						901181,
+						901182,
+						901183,
+						901184
+					]
+				},
+				{
+					"name": "Hide and Seek",
+					"id": 9234,
+					"tier": 0,
+					"column": 2,
+					"ranks": [
+						901185,
+						901186,
+						901187,
+						901188,
+						901189
+					]
+				},
+				{
+					"name": "Quick Set",
+					"id": 9235,
+					"tier": 1,
+					"column": 0,
+					"ranks": [
+						901190,
+						901191,
+						901192
+					]
+				},
+				{
+					"name": "Thick Hide",
+					"id": 9236,
+					"tier": 1,
+					"column": 1,
+					"ranks": [
+						901193,
+						901194
+					]
+				},
+				{
+					"name": "Hatchet Work",
+					"id": 9237,
+					"tier": 1,
+					"column": 3,
+					"ranks": [
+						901195,
+						901196,
+						901197,
+						901198,
+						901199
+					]
+				},
+				{
+					"name": "Survivalist",
+					"id": 9238,
+					"tier": 2,
+					"column": 0,
+					"ranks": [
+						901200,
+						901201,
+						901202,
+						901203,
+						901204
+					]
+				},
+				{
+					"name": "Wingbeat",
+					"id": 9239,
+					"tier": 2,
+					"column": 1,
+					"ranks": [
+						901205
+					]
+				},
+				{
+					"name": "Cold Trail",
+					"id": 9240,
+					"tier": 2,
+					"column": 2,
+					"ranks": [
+						901206,
+						901207,
+						901208
+					]
+				},
+				{
+					"name": "Trapper",
+					"id": 9241,
+					"tier": 3,
+					"column": 1,
+					"ranks": [
+						901209,
+						901210,
+						901211,
+						901212,
+						901213
+					],
+					"prereq": [
+						[
+							9239,
+							1
+						]
+					]
+				},
+				{
+					"name": "Barbed Wire",
+					"id": 9242,
+					"tier": 3,
+					"column": 3,
+					"ranks": [
+						901214,
+						901215,
+						901216
+					]
+				},
+				{
+					"name": "Clever Escapes",
+					"id": 9243,
+					"tier": 4,
+					"column": 0,
+					"ranks": [
+						901217,
+						901218
+					]
+				},
+				{
+					"name": "Wild Snare",
+					"id": 9244,
+					"tier": 4,
+					"column": 1,
+					"ranks": [
+						901219
+					],
+					"prereq": [
+						[
+							9241,
+							5
+						]
+					]
+				},
+				{
+					"name": "Lucky Feather",
+					"id": 9245,
+					"tier": 4,
+					"column": 2,
+					"ranks": [
+						901220,
+						901221,
+						901222
+					]
+				},
+				{
+					"name": "Bloodhound",
+					"id": 9246,
+					"tier": 5,
+					"column": 0,
+					"ranks": [
+						901223,
+						901224,
+						901225
+					]
+				},
+				{
+					"name": "Dead Fall",
+					"id": 9247,
+					"tier": 5,
+					"column": 2,
+					"ranks": [
+						901226,
+						901227,
+						901228,
+						901229,
+						901230
+					]
+				},
+				{
+					"name": "Lay of the Land",
+					"id": 9248,
+					"tier": 6,
+					"column": 1,
+					"ranks": [
+						901231
+					],
+					"prereq": [
+						[
+							9244,
+							1
+						]
+					]
+				}
+			]
+		}
+	],
+	"start_spells": {
+		"1-6": [
+			901001,
+			901009
+		],
+		"2-6": [
+			901001,
+			901009
+		],
+		"3-6": [
+			901001,
+			901009
+		],
+		"4-6": [
+			901001,
+			901009
+		],
+		"5-6": [
+			901001,
+			901009
+		],
+		"6-6": [
+			901001,
+			901009
+		],
+		"7-6": [
+			901001,
+			901009
+		],
+		"8-6": [
+			901001,
+			901009
+		]
+	}
+}

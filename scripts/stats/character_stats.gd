@@ -141,6 +141,8 @@ func refresh() -> void:
 	# Hawk Spirit and Sharpshooter's Aura (SPELL_AURA_MOD_RANGED_ATTACK_POWER),
 	# Quick Fire (SPELL_AURA_MOD_RANGED_HASTE).
 	c.ranged_attack_power = maxi(ranged_attack_power(char_class, level, agility) + roundi(c.aura_total(AURA_MOD_RANGED_ATTACK_POWER)), 0)
+	# The Falconer's Fletcher's Pride: ranged attack power by a percentage.
+	c.ranged_attack_power = roundi(c.ranged_attack_power * (1.0 + _talent_amount("Fletcher's Pride") / 100.0))
 	var ranged_haste := c.aura_total(AURA_MOD_RANGED_HASTE)
 	if not c.ranged_weapon.is_empty() and ranged_haste != 0.0:
 		c.ranged_weapon = c.ranged_weapon.duplicate()
@@ -262,11 +264,17 @@ static func mana_from_intellect(intellect: int) -> int:
 ## Templar's dodge, crit, regen and spell crit (CMaNGOS Player::UpdateAttackPowerAndDamage,
 ## GetDodgeFromAgility, OCTRegenMPPerSpirit, OCTRegenHPPerSpirit). A new class
 ## of the game's own gets its own arm in each.
-static func ranged_attack_power(_c: ClassicData.CharClass, level: int, agility: int) -> int:
+static func ranged_attack_power(c: ClassicData.CharClass, level: int, agility: int) -> int:
+	# The Falconer: classic's hunter (level * 2 + Agility - 10).
+	if ClassicData.rules_class(c) == ClassicData.CharClass.FALCONER:
+		return level * 2 + agility - 10
 	return level + agility - 10
 
 
-static func melee_attack_power(_c: ClassicData.CharClass, level: int, strength: int, _agility: int) -> int:
+static func melee_attack_power(c: ClassicData.CharClass, level: int, strength: int, agility: int) -> int:
+	# The Falconer: classic's hunter (level * 2 + Strength + Agility - 20).
+	if ClassicData.rules_class(c) == ClassicData.CharClass.FALCONER:
+		return level * 2 + strength + agility - 20
 	return level * 3 + strength * 2 - 20
 
 

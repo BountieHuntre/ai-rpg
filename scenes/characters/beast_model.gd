@@ -10,7 +10,7 @@ extends Node3D
 const SHADER := preload("res://shaders/character.gdshader")
 const LOOPS := ["idle", "ready", "walk", "run", "dead"]
 ## The two-legged ones (tools/models/beasts/build_beasts.py's BIRDS).
-const BIRDS := ["tallbird", "swoop", "owl"]
+const BIRDS := ["tallbird", "swoop", "owl", "falcon"]
 ## Speeds the walk and run cycles were made for, in yards per second.
 static var WALK_SPEED := 2.5
 static var RUN_SPEED := 7.0

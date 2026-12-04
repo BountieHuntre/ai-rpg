@@ -1216,7 +1216,9 @@ func _on_pet_frame_input(event: InputEvent) -> void:
 		return
 	if click.button_index == MOUSE_BUTTON_RIGHT:
 		_pet_menu.clear()
-		_pet_menu.add_item("Abandon Pet", 0)
+		# A Falconer's falcon is theirs for good.
+		if not pet.is_companion():
+			_pet_menu.add_item("Abandon Pet", 0)
 		_pet_menu.add_item("Cancel", 2)
 		_pet_menu.reset_size()
 		_pet_menu.popup(Rect2i(Vector2i(get_viewport().get_mouse_position()), Vector2i.ZERO))

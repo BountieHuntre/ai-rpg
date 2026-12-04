@@ -252,3 +252,14 @@ npc_name = "Miravel Lumen"
 subname = "Enchanting Supplies"
 vendor = 15419
 race = "wood_elf"
+
+[node name="AerisHawkmoon" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-2070, 6, -4362.5)
+rotation = Vector3(0, 1.5708, 0)
+npc_name = "Aeris Hawkmoon"
+subname = "Falconer Trainer"
+trainer = "falconer"
+appearance = {
+"body": 0
+}
+race = "wood_elf"

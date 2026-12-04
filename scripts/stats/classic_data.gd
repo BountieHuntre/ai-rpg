@@ -3,8 +3,9 @@ extends RefCounted
 ## Classic WoW (patch 1.12) player tables and class constants.
 ## See data/classic/SOURCE.md for where the numbers come from.
 
-## SPELLSWORD is the game's own class (no classic one has its number).
-enum CharClass { WARRIOR = 1, PALADIN = 2, HUNTER = 3, ROGUE = 4, PRIEST = 5, SHAMAN = 7, MAGE = 8, WARLOCK = 9, SPELLSWORD = 10, DRUID = 11 }
+## SPELLSWORD and FALCONER are the game's own classes (no classic one has
+## their numbers: classic 1.12 never used 6).
+enum CharClass { WARRIOR = 1, PALADIN = 2, HUNTER = 3, ROGUE = 4, PRIEST = 5, FALCONER = 6, SHAMAN = 7, MAGE = 8, WARLOCK = 9, SPELLSWORD = 10, DRUID = 11 }
 enum Race { HUMAN = 1, ORC = 2, DWARF = 3, NIGHT_ELF = 4, UNDEAD = 5, TAUREN = 6, GNOME = 7, TROLL = 8 }
 enum Stat { STRENGTH, AGILITY, STAMINA, INTELLECT, SPIRIT }
 
@@ -14,13 +15,14 @@ const CHARACTERS_PATH := "res://data/classic/characters.json"
 ## The game's own classes' data (tools/class_designs/build_class_data.py), in
 ## spells.json's shape plus their player tables and starting kits: SpellDB
 ## and ClassicData merge it over the classic data.
-const CLASS_FILES := ["res://data/classes/spellsword.json"]
+const CLASS_FILES := ["res://data/classes/spellsword.json", "res://data/classes/falconer.json"]
 
 ## The game's own classes (the enum keeps classic's numbers, which the data,
 ## saves and mods use; classic's classes were scrapped, so only the game's
 ## own are named). Mods' classes are added at load (static vars for that).
 static var CLASS_NAMES := {
 	CharClass.SPELLSWORD: "Spellsword",
+	CharClass.FALCONER: "Falconer",
 }
 ## Classic's classes, scrapped: characters and bots of them are deleted
 ## (GameState.list_characters, BotManager).

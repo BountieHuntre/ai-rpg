@@ -279,6 +279,9 @@ static func bot_trees(char_class: int, role: String) -> Array[int]:
 		return order
 	if char_class == ClassicData.CharClass.SPELLSWORD:
 		order.assign([1, 2, 0] if role == "Tank" else [0, 2, 1])
+	# Falconers: Aerie, then Fletching (the Austringer).
+	if char_class == ClassicData.CharClass.FALCONER:
+		order.assign([0, 1, 2])
 	return order
 
 

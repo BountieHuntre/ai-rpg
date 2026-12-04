@@ -382,7 +382,9 @@ static func gear_totals(equipment: Dictionary) -> Dictionary:
 ## Ranged weapon subclasses: how far each shoots, [range, minimum] in yards
 ## (classic's 35 for bows and guns, 30 for thrown weapons and wands; the dead
 ## zone under 8 yards for all but wands).
-const RANGED_REACH := { 2: [35.0, 8.0], 3: [35.0, 8.0], 18: [35.0, 8.0], 16: [30.0, 8.0], 19: [30.0, 0.0] }
+## Reach and least reach by ranged weapon subclass: no dead zone, every
+## ranged weapon fires at any range (unlike classic's 8 yards).
+const RANGED_REACH := { 2: [35.0, 0.0], 3: [35.0, 0.0], 18: [35.0, 0.0], 16: [30.0, 0.0], 19: [30.0, 0.0] }
 static var WEAPON_SUBCLASS_WAND := 19
 
 
@@ -390,7 +392,7 @@ static var WEAPON_SUBCLASS_WAND := 19
 ## (the weapon subclass) and reach.
 static func ranged_weapon(item: Dictionary) -> Dictionary:
 	var subclass := int(item.subclass)
-	var reach: Array = RANGED_REACH.get(subclass, [30.0, 8.0])
+	var reach: Array = RANGED_REACH.get(subclass, [30.0, 0.0])
 	return {
 		"min": float(item.dmg_min1), "max": float(item.dmg_max1), "speed": int(item.delay) / 1000.0,
 		"school": int(item.get("dmg_type1", 0)) if subclass == WEAPON_SUBCLASS_WAND else 0, "kind": subclass,

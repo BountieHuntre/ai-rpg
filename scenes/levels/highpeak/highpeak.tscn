@@ -311,3 +311,13 @@ subname = "Enchanting Supplies"
 vendor = 15419
 race = "gnome"
 
+[node name="TorvikGyrfal" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-123.0, 7.1, -791.0)
+rotation = Vector3(0, 3.14159, 0)
+npc_name = "Torvik Gyrfal"
+subname = "Falconer Trainer"
+trainer = "falconer"
+appearance = {
+"body": 0
+}
+race = "dwarf"

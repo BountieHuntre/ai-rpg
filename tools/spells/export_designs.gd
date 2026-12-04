@@ -75,9 +75,9 @@ func _initialize() -> void:
 ## before the designs (and before lengthening buffs).
 func _raw_data() -> Dictionary:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SPELLS_PATH))
-	for path: String in ["res://data/classes/spellsword.json"]:
+	for path: String in ["res://data/classes/spellsword.json", "res://data/classes/falconer.json"]:
 		var extra: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
-		for key in ["spells", "chains", "start_spells", "talents", "book_tabs", "links", "trainers"]:
+		for key in ["spells", "chains", "start_spells", "talents", "book_tabs", "links", "trainers", "traps"]:
 			(data[key] as Dictionary).merge(extra.get(key, {}), true)
 	return data
 

@@ -89,3 +89,13 @@ appearance = {
 }
 race = "undead"
 
+[node name="EdwinRook" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-2510.0, 5.1, -4210.6)
+rotation = Vector3(0, 3.14159, 0)
+npc_name = "Edwin Rook"
+subname = "Falconer Trainer"
+trainer = "falconer"
+appearance = {
+"body": 0
+}
+race = "undead"

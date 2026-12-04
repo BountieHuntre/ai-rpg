@@ -68,6 +68,12 @@ body_colors = PackedColorArray(0.42, 0.25, 0.55, 1, 0.3, 0.22, 0.5, 1)
 legs_like_body = true
 legs_pattern_like_body = true
 
+[sub_resource type="Resource" id="Resource_fa1cn"]
+script = ExtResource("2_oe5io")
+trades = PackedStringArray("falconer")
+body_colors = PackedColorArray(0.3, 0.4, 0.22, 1, 0.24, 0.34, 0.2, 1, 0.42, 0.3, 0.18, 1)
+body_patterns = Array[int]([4, 5])
+
 [resource]
 script = ExtResource("1_ucexn")
 cloth = PackedColorArray(0.68, 0.24, 0.2, 1, 0.26, 0.37, 0.66, 1, 0.36, 0.53, 0.25, 1, 0.52, 0.33, 0.62, 1, 0.74, 0.68, 0.52, 1, 0.5, 0.4, 0.32, 1)
@@ -98,4 +104,4 @@ name_colors = Dictionary[String, Color]({
 "white": Color(0.88, 0.88, 0.85, 1)
 })
 gem_colors = PackedColorArray(0.75, 0.2, 0.18, 1, 0.75, 0.2, 0.18, 1, 0.3, 0.8, 0.3, 1, 0.25, 0.5, 0.95, 1, 0.65, 0.3, 0.9, 1, 1, 0.55, 0.15, 1)
-trades = Array[ExtResource("2_oe5io")]([SubResource("Resource_pnnyj"), SubResource("Resource_nkxpe"), SubResource("Resource_jn4uw"), SubResource("Resource_ik3bt"), SubResource("Resource_pwpx2"), SubResource("Resource_4fxvh"), SubResource("Resource_5oqmk"), SubResource("Resource_i2y1m"), SubResource("Resource_ad0ne")])
+trades = Array[ExtResource("2_oe5io")]([SubResource("Resource_pnnyj"), SubResource("Resource_nkxpe"), SubResource("Resource_jn4uw"), SubResource("Resource_ik3bt"), SubResource("Resource_pwpx2"), SubResource("Resource_4fxvh"), SubResource("Resource_5oqmk"), SubResource("Resource_i2y1m"), SubResource("Resource_ad0ne"), SubResource("Resource_fa1cn")])

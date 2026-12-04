@@ -12,11 +12,19 @@ extends CharacterBody3D
 ##   It earns its owner's kill XP and levels up, never past its owner.
 ## Its record (PetDB.new_record) is what's saved: GameState.pet for the
 ## player's.
+## A companion (record "companion", the Falconer's falcon) is no tamed beast:
+## it is its owner's level, its stats a share of its owner's (and their
+## Aerie talents, read by name), it earns no XP, and it flies, at a height
+## while following and down to its target's to strike, through what's in
+## the way. Hooded (record "hooded", the Hood ability) it circles high over
+## its owner out of reach, healing.
 
 signal changed
 
 ## Where it keeps when following: behind and to the left of its owner.
 const FOLLOW_OFFSET := Vector3(-1.6, 0.0, 1.6)
+## A companion keeps at its owner's right shoulder.
+const COMPANION_OFFSET := Vector3(0.9, 0.0, 0.3)
 static var RUN_SPEED := 7.0
 static var ACCELERATION := 60.0
 static var GRAVITY := 19.29
@@ -30,6 +38,27 @@ static var REGEN_SHARE := 0.02
 static var THINK := 0.25
 ## The hidden passive whose trigger is Frenzy's attack speed.
 static var FRENZY_PASSIVE := 20784
+## A companion's shares of its owner: health, armour, and ranged attack
+## power as its attack power.
+static var COMPANION_HEALTH := 0.5
+static var COMPANION_ARMOR := 0.6
+static var COMPANION_ATTACK_POWER := 0.35
+## A companion's weapon damage per level (least, most) and swing time.
+static var COMPANION_DAMAGE := Vector2(0.75, 1.25)
+static var COMPANION_SWING := 2.0
+## How high a companion flies over the ground following, and over its
+## target striking (on top of its model's own hover); hooded, how high and wide it circles, and its health back
+## a second while hooded (a share of its most).
+static var FLY_HEIGHT := 0.8
+static var STRIKE_HEIGHT := 0.0
+static var HOOD_HEIGHT := 9.0
+static var HOOD_RADIUS := 4.0
+static var HOOD_HEAL := 0.02
+## How fast a companion flies, and rises or sinks.
+static var FLY_SPEED := 9.0
+## How fast a dead falcon falls, yards a second.
+static var FALL_SPEED := 9.0
+static var CLIMB_SPEED := 4.0
 
 var owner_unit: PlayerUnit
 var record: Dictionary = {}
@@ -50,6 +79,18 @@ var _far := false
 var _owner_talents := ""
 ## Kindred Bond's aura on its owner, while it's out.
 var _bond_id := 0
+## A companion: what its stats were last worked out from (its owner's level
+## and numbers), and its hooded circling's angle.
+var _owner_key := ""
+var _circle := 0.0
+
+
+func is_companion() -> bool:
+	return record.get("companion", false)
+
+
+func is_hooded() -> bool:
+	return is_companion() and record.get("hooded", false)
 
 
 func setup(owner: PlayerUnit, pet_record: Dictionary) -> void:
@@ -62,6 +103,9 @@ func _ready() -> void:
 	add_to_group("pets")
 	collision_layer = Enemy.UNIT_LAYER
 	collision_mask = 1
+	# A companion flies through what's in the way.
+	if is_companion():
+		collision_mask = 0
 	var shape := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = 0.4
@@ -116,6 +160,9 @@ func _exit_tree() -> void:
 ## from its level (level - level/4 to level + level/4 every 2 seconds), and
 ## its passive abilities.
 func apply_stats() -> void:
+	if is_companion():
+		_apply_companion_stats()
+		return
 	var level := int(record.level)
 	var stats := PetDB.level_stats(level)
 	var modifiers: Array = PetDB.family(int(record.family)).get("modifiers", [1.0, 1.0, 1.0])
@@ -156,6 +203,45 @@ func apply_stats() -> void:
 	c.health = mini(c.health, c.max_health)
 	_update_bond()
 	changed.emit()
+
+
+## A companion's stats: its owner's level, and shares of its owner's health,
+## armour and ranged attack power, raised by the owner's Aerie talents.
+func _apply_companion_stats() -> void:
+	var c := combatant
+	var owner_c := owner_unit.combatant
+	var level := owner_unit.profile.level
+	record.level = level
+	c.display_name = str(record.name)
+	c.level = level
+	c.max_health = maxi(roundi(owner_c.max_health * COMPANION_HEALTH * (1.0 + _owner_talent("Fed Well") / 100.0)), 1)
+	c.armor = roundi(owner_c.armor * COMPANION_ARMOR * (1.0 + _owner_talent("Old Feathers") / 100.0))
+	var damage := 1.0 + _owner_talent("Sharp Talons") / 100.0
+	c.min_damage = level * COMPANION_DAMAGE.x * damage
+	c.max_damage = level * COMPANION_DAMAGE.y * damage
+	c.swing_interval = COMPANION_SWING
+	c.attack_power = roundi(owner_c.ranged_attack_power * (COMPANION_ATTACK_POWER + _owner_talent("Sky Lord") / 100.0) * (1.0 + _owner_talent("One Mind") / 100.0))
+	c.melee_crit = CombatRules.NPC_CRIT + _owner_talent("Trained Eye")
+	c.dodge = CombatRules.NPC_AVOIDANCE
+	c.max_mana = PetDB.MAX_FOCUS
+	c.health = mini(c.health, c.max_health)
+	_owner_key = _companion_key()
+	changed.emit()
+
+
+## An owner's passive talent's amount (its aura's first value), or 0.
+func _owner_talent(talent_name: String, effect := 0) -> float:
+	if not is_instance_valid(owner_unit):
+		return 0.0
+	for aura in owner_unit.combatant.auras:
+		if aura.get("talent", false) and str(aura.spell.SpellName) == talent_name:
+			return float(aura.amounts[effect])
+	return 0.0
+
+
+func _companion_key() -> String:
+	var o := owner_unit.combatant
+	return "%d/%d/%d/%d" % [owner_unit.profile.level, o.max_health, o.armor, o.ranged_attack_power]
 
 
 ## The owner's talent auras, to notice when they change.
@@ -289,7 +375,7 @@ func _on_owner_hit(_amount: int, source: Combatant, _crit: bool) -> void:
 ## Kill XP its owner earned: the same for it, up to its owner's level
 ## (Pet::GivePetXP).
 func give_xp(amount: int) -> void:
-	if not combatant.is_alive() or amount <= 0:
+	if is_companion() or not combatant.is_alive() or amount <= 0:
 		return
 	var cap := owner_unit.profile.level
 	if int(record.level) >= cap:
@@ -351,6 +437,10 @@ func _physics_process(delta: float) -> void:
 			_cooldowns.erase(id)
 	if not combatant.is_alive():
 		velocity = Vector3.ZERO
+		# A falcon falls to the ground where it died.
+		if is_companion():
+			var floor_y := World.current.height_at(global_position.x, global_position.z, global_position.y) if World.current else owner_unit.global_position.y
+			global_position.y = move_toward(global_position.y, floor_y, FALL_SPEED * delta)
 		return
 	# Beast Discipline speeds its focus (SPELL_AURA_MOD_POWER_REGEN_PERCENT).
 	var focus_rate := 1.0 + combatant.aura_total(SpellDB.AURA_MOD_POWER_REGEN_PERCENT) / 100.0
@@ -361,6 +451,9 @@ func _physics_process(delta: float) -> void:
 	if _think_left <= 0.0:
 		_think_left = THINK
 		_think()
+	if is_companion():
+		_fly(delta)
+		return
 	var destination := _destination()
 	var offset := destination - global_position
 	offset.y = 0.0
@@ -383,6 +476,50 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
+## A companion's flight: to its target, its post or beside its owner at a
+## height over the ground there (hooded, circling high over its owner),
+## straight through what's in the way.
+func _fly(delta: float) -> void:
+	velocity = Vector3.ZERO
+	var destination := _destination()
+	var height := FLY_HEIGHT
+	var ground := owner_unit.global_position.y
+	if is_hooded():
+		_circle += delta * 0.8
+		destination = owner_unit.global_position + Vector3(cos(_circle), 0.0, sin(_circle)) * HOOD_RADIUS
+		height = HOOD_HEIGHT
+		combatant.health = mini(combatant.health + maxi(roundi(combatant.max_health * HOOD_HEAL * delta), 1), combatant.max_health)
+	elif target and is_instance_valid(target) and target.is_alive():
+		height = STRIKE_HEIGHT
+		ground = target.body.global_position.y
+	var offset := destination - global_position
+	offset.y = 0.0
+	var speed := FLY_SPEED * combatant.speed_multiplier() * (1.0 + _owner_talent("Swift Return") / 100.0) if not combatant.is_rooted() and not combatant.is_stunned() else 0.0
+	if is_hooded():
+		speed = maxf(speed, FLY_SPEED)
+	var step := minf(speed * delta, offset.length())
+	if offset.length() > 0.05:
+		global_position += offset.normalized() * step
+	global_position.y = move_toward(global_position.y, ground + height, CLIMB_SPEED * delta * (3.0 if absf(global_position.y - ground - height) > 4.0 else 1.0))
+	var facing_at := target.body.global_position if target and not is_hooded() else global_position + offset
+	if (facing_at - global_position).length() > 0.1:
+		rotation.y = atan2(-(facing_at.x - global_position.x), -(facing_at.z - global_position.z))
+
+
+## Hood: up out of reach, or back down. Creatures forget it while it circles.
+func set_hooded(on: bool) -> void:
+	record.hooded = on
+	if on:
+		target = null
+		combatant.attack_target = null
+		collision_layer = 0
+		for node in get_tree().get_nodes_in_group("enemies"):
+			(node as Enemy).forget(combatant)
+	else:
+		collision_layer = Enemy.UNIT_LAYER
+	changed.emit()
+
+
 ## Where it's going: its target, its post, or beside its owner.
 func _destination() -> Vector3:
 	if target and is_instance_valid(target) and target.is_alive():
@@ -393,13 +530,20 @@ func _destination() -> Vector3:
 	if order == "stay":
 		return _stay_at
 	var owner_basis := Basis(Vector3.UP, owner_unit.facing)
-	var spot := owner_unit.global_position + owner_basis * FOLLOW_OFFSET
+	var spot := owner_unit.global_position + owner_basis * (COMPANION_OFFSET if is_companion() else FOLLOW_OFFSET)
 	return spot if global_position.distance_to(spot) > 1.0 else global_position
 
 
 ## Picks what to fight and uses its abilities (PetAI::UpdateAI).
 func _think() -> void:
 	var owner_at := owner_unit.global_position
+	if is_companion():
+		if _owner_key != _companion_key():
+			apply_stats()
+		if is_hooded():
+			target = null
+			combatant.attack_target = null
+			return
 	# Lost: back beside its owner.
 	if global_position.distance_to(owner_at) > LEASH:
 		global_position = owner_at + Basis(Vector3.UP, owner_unit.facing) * FOLLOW_OFFSET

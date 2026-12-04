@@ -78,6 +78,8 @@ var _procs := SpellProcs.new()
 var _melee := MeleeAbilities.new()
 ## The Spellsword's: forms, Edges, Resonance and Release.
 var _spellsword := SpellswordAbilities.new()
+## The Falconer's: the falcon, shots that hit several, traps' talents.
+var _falconer := FalconerAbilities.new()
 ## Ranged building blocks: shots, traps, tracking, far sight, pets.
 var _ranged := RangedAbilities.new()
 
@@ -105,6 +107,9 @@ func _ready() -> void:
 	add_child(_spellsword)
 	_ranged.name = "RangedAbilities"
 	add_child(_ranged)
+	_falconer.name = "FalconerAbilities"
+	add_child(_falconer)
+	_ranged.trap_set.connect(_falconer.on_trap_set)
 	var talent_procs := TalentProcs.new()
 	talent_procs.name = "TalentProcs"
 	add_child(talent_procs)
@@ -440,6 +445,9 @@ func _find_problem(spell: Dictionary, target: Combatant, starting: bool) -> Stri
 	var melee_problem := _melee.problem(spell, target)
 	if not melee_problem.is_empty():
 		return melee_problem
+	var falconer_problem := _falconer.problem(spell, target)
+	if not falconer_problem.is_empty():
+		return falconer_problem
 	var spellsword_problem := _spellsword.problem(spell, target)
 	if not spellsword_problem.is_empty():
 		return spellsword_problem
@@ -569,7 +577,7 @@ func _finish(spell: Dictionary, target: Combatant) -> void:
 ## A spell's effects reaching its target: a class's own, the building
 ## blocks', else by what its effects do.
 func _land(spell: Dictionary, target: Combatant, extra_crit: float) -> void:
-	if not _spellsword.cast(spell, target) and not _ranged.cast(spell, target) and not _melee.cast(spell, target):
+	if not _falconer.cast(spell, target) and not _spellsword.cast(spell, target) and not _ranged.cast(spell, target) and not _melee.cast(spell, target):
 		_generic_spell(spell, target, extra_crit)
 
 
@@ -882,6 +890,10 @@ func start_category_cooldown(spell: Dictionary) -> void:
 
 
 ## The ranged and pet building blocks: the pet's record, Beast Training.
+func falconer() -> FalconerAbilities:
+	return _falconer
+
+
 func ranged() -> RangedAbilities:
 	return _ranged
 

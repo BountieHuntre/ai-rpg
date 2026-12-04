@@ -167,3 +167,13 @@ subname = "Enchanting Supplies"
 vendor = 15419
 race = "undead"
 
+[node name="HesterCrowe" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-1736, 5, -4182.5)
+rotation = Vector3(0, 1.5708, 0)
+npc_name = "Hester Crowe"
+subname = "Falconer Trainer"
+trainer = "falconer"
+appearance = {
+"body": 1
+}
+race = "undead"

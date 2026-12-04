@@ -19,7 +19,7 @@ static var SHOOT := 5019
 const FLYOUTS := {}
 ## SpellFamilyName of the classes' own spells (mage to paladin and shaman).
 ## 12 is the Spellsword's, the game's own class (ClassicData.CLASS_FILES).
-const CLASS_SPELL_FAMILIES := [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+const CLASS_SPELL_FAMILIES := [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
 static var LONG_BUFF_FROM := 300.0
 static var LONG_BUFF := 3600.0
 static var LONG_BUFF_DURATION_INDEX := 42
@@ -493,6 +493,7 @@ static func start_spells(race: int, char_class: int) -> Array:
 ## and mods' classes' (their `trainer`, else "mod_<number>").
 static var TRAINER_CLASSES := _with_mod_trainers({
 	"spellsword": ClassicData.CharClass.SPELLSWORD,
+	"falconer": ClassicData.CharClass.FALCONER,
 })
 
 
@@ -593,7 +594,7 @@ static func _get_data() -> Dictionary:
 		_data = Mods.read_json(SPELLS_PATH)
 		# The game's own classes, over classic's.
 		for extra: Dictionary in ClassicData.class_files():
-			for key in ["spells", "chains", "start_spells", "talents", "book_tabs", "links", "trainers"]:
+			for key in ["spells", "chains", "start_spells", "talents", "book_tabs", "links", "trainers", "traps"]:
 				(_data[key] as Dictionary).merge(extra.get(key, {}), true)
 		# Every class's spells and talents as its design file has them
 		# (data/designs, SpellDesigns), over both.

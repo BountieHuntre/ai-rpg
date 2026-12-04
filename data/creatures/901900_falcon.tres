@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CreatureLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/creature_look.gd" id="1_htbyt"]
+
+[resource]
+script = ExtResource("1_htbyt")
+entry = 901900
+creature_name = "Falcon"
+size = Vector3(0.55, 0.55, 0.55)
+color = Color(0.5, 0.4, 0.3, 1)
+model = "falcon"

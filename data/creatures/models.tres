@@ -96,6 +96,12 @@ name = "bat"
 base_size = 0.65
 beast = true
 
+[sub_resource type="Resource" id="Resource_f4lc0"]
+script = ExtResource("1_cc1i8")
+name = "falcon"
+base_size = 0.45
+beast = true
+
 [sub_resource type="Resource" id="Resource_yyft7"]
 script = ExtResource("1_cc1i8")
 name = "harpy"
@@ -128,4 +134,4 @@ base_size = 0.65
 
 [resource]
 script = ExtResource("2_pvoac")
-models = Array[ExtResource("1_cc1i8")]([SubResource("Resource_3np85"), SubResource("Resource_hk0cg"), SubResource("Resource_biji2"), SubResource("Resource_ol2q0"), SubResource("Resource_00hdm"), SubResource("Resource_usw66"), SubResource("Resource_s743m"), SubResource("Resource_yrh4x"), SubResource("Resource_xnx1o"), SubResource("Resource_5fqwk"), SubResource("Resource_f08wv"), SubResource("Resource_o67qb"), SubResource("Resource_cgdly"), SubResource("Resource_bsa5a"), SubResource("Resource_cuekk"), SubResource("Resource_evlwq"), SubResource("Resource_6l5fi"), SubResource("Resource_yyft7"), SubResource("Resource_5xhqw"), SubResource("Resource_78ms1"), SubResource("Resource_mac1h"), SubResource("Resource_cpw1k"), SubResource("Resource_n84ps")])
+models = Array[ExtResource("1_cc1i8")]([SubResource("Resource_3np85"), SubResource("Resource_hk0cg"), SubResource("Resource_biji2"), SubResource("Resource_ol2q0"), SubResource("Resource_00hdm"), SubResource("Resource_usw66"), SubResource("Resource_s743m"), SubResource("Resource_yrh4x"), SubResource("Resource_xnx1o"), SubResource("Resource_5fqwk"), SubResource("Resource_f08wv"), SubResource("Resource_o67qb"), SubResource("Resource_cgdly"), SubResource("Resource_bsa5a"), SubResource("Resource_cuekk"), SubResource("Resource_evlwq"), SubResource("Resource_6l5fi"), SubResource("Resource_f4lc0"), SubResource("Resource_yyft7"), SubResource("Resource_5xhqw"), SubResource("Resource_78ms1"), SubResource("Resource_mac1h"), SubResource("Resource_cpw1k"), SubResource("Resource_n84ps")])

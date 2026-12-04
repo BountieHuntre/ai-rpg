@@ -212,3 +212,13 @@ appearance = {
 }
 race = "orc"
 
+[node name="UrgaSkyhook" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2529.26, 6.05, -1675.02)
+rotation = Vector3(0, 0.9098, 0)
+npc_name = "Urga Skyhook"
+subname = "Falconer Trainer"
+trainer = "falconer"
+appearance = {
+"body": 1
+}
+race = "orc"

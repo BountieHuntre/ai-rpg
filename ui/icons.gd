@@ -150,6 +150,7 @@ static func spell_key(spell: Dictionary) -> String:
 ## A class's emblem, for the portraits of the player and playerbots.
 const CLASS_PORTRAITS := {
 	10: "sword_rare",
+	6: "feather",
 }
 ## Words in a creature's name and its portrait, then its kind.
 ## Words in creature names pick portraits: IconMaps.creature_portraits (data/icons.tres).

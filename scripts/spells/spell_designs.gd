@@ -15,7 +15,7 @@ const DESIGN_DIR := "res://data/designs/"
 const NAMES_PATH := "res://data/designs/names.json"
 ## Each design file's class: [class id, its trainer list's key, file name].
 ## The game's own classes only (classic's were scrapped).
-const CLASSES := [[10, "spellsword", "spellsword"]]
+const CLASSES := [[10, "spellsword", "spellsword"], [6, "falconer", "falconer"]]
 ## New spells and talents a design adds take ids from here up (no classic
 ## spell or the Spellsword's uses them).
 static var NEW_SPELL_IDS := 950000
@@ -726,7 +726,7 @@ static func encode_class(data: Dictionary, class_id: int, trainer: String, owned
 ## trainer (its list), talents, start_spells, book_tabs, links, procs, bonus,
 ## and the side tables }.
 ## Each class's spell family (SpellFamilyName), by its trainer list.
-const CLASS_FAMILIES := { "spellsword": 12 }
+const CLASS_FAMILIES := { "spellsword": 12, "falconer": 13 }
 
 
 ## Tags: a rank's `"tags": ["radiant_strike"]` gives it a bit of the class's

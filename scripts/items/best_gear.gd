@@ -24,10 +24,18 @@ const SPECS := {
 		{ "stats": [1.0, 0.8, 2.2, 1.6, 0.0], "armor": 0.12, "health": 0.2, "mana": 0.06, "dps": 5.0, "block": 1.0, "hands": "shield" },
 		{ "stats": [1.2, 0.4, 1.0, 2.0, 0.6], "armor": 0.03, "health": 0.1, "mana": 0.1, "dps": 9.0, "block": 0.0, "hands": "any" },
 	],
+	# Falconer: Agility first in every build; the bow carries the damage, the
+	# hand weapon only stats (Aerie, Fletching, Wildcraft).
+	ClassicData.CharClass.FALCONER: [
+		{ "stats": [0.3, 2.0, 1.2, 0.8, 0.3], "armor": 0.03, "health": 0.1, "mana": 0.06, "dps": 2.0, "ranged_dps": 12.0, "block": 0.0, "hands": "any" },
+		{ "stats": [0.2, 2.2, 1.0, 0.8, 0.2], "armor": 0.03, "health": 0.1, "mana": 0.06, "dps": 2.0, "ranged_dps": 14.0, "block": 0.0, "hands": "any" },
+		{ "stats": [0.4, 2.0, 1.3, 0.7, 0.2], "armor": 0.04, "health": 0.12, "mana": 0.06, "dps": 3.0, "ranged_dps": 11.0, "block": 0.0, "hands": "any" },
+	],
 }
 ## With no talent points spent (or a tie): an all-round build per class.
 const WEIGHTS := {
 	ClassicData.CharClass.SPELLSWORD: { "stats": [1.6, 0.8, 1.2, 1.4, 0.3], "armor": 0.05, "health": 0.1, "mana": 0.07, "dps": 9.0, "block": 0.3, "hands": "any" },
+	ClassicData.CharClass.FALCONER: { "stats": [0.3, 2.0, 1.2, 0.8, 0.3], "armor": 0.03, "health": 0.1, "mana": 0.06, "dps": 2.0, "ranged_dps": 12.0, "block": 0.0, "hands": "any" },
 }
 const DEFAULT_WEIGHTS := { "stats": [1.0, 1.0, 1.0, 1.0, 1.0], "armor": 0.04, "health": 0.1, "mana": 0.07, "dps": 5.0, "block": 0.2, "hands": "any" }
 ## How much a build favours its own weapon style: a matching set's score is

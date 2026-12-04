@@ -32,11 +32,13 @@ const ERR_TOO_HIGH := "That creature is too high level for you to tame."
 ## value in percent, when higher).
 static var REVIVE_SHARE := 0.15
 ## The pet spells, by name: a class that knows one of them has a pet.
-const PET_SPELLS := ["Tame Beast", "Call Pet", "Dismiss Pet", "Revive Pet", "Beast Training"]
+const PET_SPELLS := ["Tame Beast", "Call Pet", "Dismiss Pet", "Revive Pet", "Beast Training", "Talons"]
 
 signal beast_training_requested
 ## The pet came out, went away, or changed (level, health, abilities).
 signal pet_changed
+## A trap was just set (FalconerAbilities keeps their count and talents).
+signal trap_set(trap: Trap)
 ## Effects and auras (CMaNGOS SpellEffects, SpellAuraNames).
 const EFFECT_WEAPON_DAMAGE := 58
 const EFFECT_THREAT := 63
@@ -336,6 +338,7 @@ func _set_trap(spell: Dictionary) -> void:
 			trap.lifetime = maxf(SpellDB.duration(spell, _combatant), Trap.LIFETIME)
 			_unit.get_parent().add_child(trap)
 			trap.global_position = _unit.global_position
+			trap_set.emit(trap)
 	# Every trap shares the cooldown (their spell category).
 	caster.start_category_cooldown(spell)
 	Sfx.play_at("buff", _unit.global_position)
