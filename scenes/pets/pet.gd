@@ -35,8 +35,13 @@ static var ACCELERATION := 60.0
 static var GRAVITY := 19.29
 ## Aggressive: enemies this near its owner are attacked.
 const AGGRESSIVE_RADIUS := 15.0
-## Too far from its owner (a teleport, a long fall): it comes back to them.
-static var LEASH := 60.0
+## Further than this from its owner (left behind, a teleport, a long fall):
+## it teleports beside them, as party bots do (Bot.TELEPORT_DISTANCE).
+static var TELEPORT_DISTANCE := 40.0
+## Following, it also teleports after this many seconds of getting no closer
+## while more than BEHIND_DISTANCE yards away (stuck on a wall or a tree).
+static var BEHIND_TIME := 4.0
+static var BEHIND_DISTANCE := 12.0
 ## Health back a second out of combat: a share of its maximum (CMaNGOS
 ## regenerates pets as creatures out of combat).
 static var REGEN_SHARE := 0.02
@@ -96,6 +101,10 @@ var mode := "defensive"
 var target: Combatant
 var _stay_at := Vector3.ZERO
 var _think_left := 0.0
+## How long it has been getting no closer to its owner while well back, and
+## how far it was at the last think.
+var _behind_for := 0.0
+var _last_owner_distance := 0.0
 var _cooldowns: Dictionary = {}
 var _visual: Node3D
 var _model: Node3D
@@ -715,10 +724,9 @@ func _think() -> void:
 				if str(SpellDB.get_spell(int(id)).SpellName) == "Hood":
 					cast(SpellDB.get_spell(int(id)), null)
 			return
-	# Lost: back beside its owner.
-	if global_position.distance_to(owner_at) > LEASH:
-		global_position = owner_at + Basis(Vector3.UP, owner_unit.facing) * FOLLOW_OFFSET
-		target = null
+	# Left behind or lost: back beside its owner.
+	if _left_behind():
+		_teleport_to_owner()
 	if target and (not is_instance_valid(target) or not target.is_alive() or target.body is Enemy and (target.body as Enemy).state == Enemy.State.RETURN):
 		target = null
 	if target == null and mode == "aggressive":
@@ -732,6 +740,38 @@ func _think() -> void:
 	if target:
 		combatant.enter_combat()
 		_use_abilities()
+
+
+## Left behind: further than TELEPORT_DISTANCE from its owner, or following
+## and no closer for BEHIND_TIME while more than BEHIND_DISTANCE back. One
+## told to stay stays, and none teleports to an owner who's dead or in the air.
+func _left_behind() -> bool:
+	var distance := global_position.distance_to(owner_unit.global_position)
+	var closing := distance < _last_owner_distance - 0.5
+	_last_owner_distance = distance
+	var following := order != "stay" and target == null
+	_behind_for = 0.0 if closing or distance <= BEHIND_DISTANCE or not following else _behind_for + THINK
+	if order == "stay" or not owner_unit.combatant.is_alive():
+		return false
+	var owner_body := owner_unit as CharacterBody3D
+	if owner_body and not owner_body.is_on_floor() and not owner_unit.get("_far"):
+		return false
+	return distance > TELEPORT_DISTANCE or _behind_for >= BEHIND_TIME
+
+
+## Beside its owner at once, dropping whatever it was fighting.
+func _teleport_to_owner() -> void:
+	_behind_for = 0.0
+	target = null
+	combatant.attack_target = null
+	velocity = Vector3.ZERO
+	var spot := owner_unit.global_position + Basis(Vector3.UP, owner_unit.facing) * (COMPANION_OFFSET if flies() else FOLLOW_OFFSET)
+	if flies():
+		spot.y = owner_unit.global_position.y + FLY_HEIGHT
+	else:
+		spot.y = owner_unit.global_position.y + 0.3
+	global_position = spot
+	_last_owner_distance = global_position.distance_to(owner_unit.global_position)
 
 
 ## Autocast abilities, in the order it knows them, when it has the focus and
