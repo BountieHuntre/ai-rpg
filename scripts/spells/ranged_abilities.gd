@@ -32,7 +32,7 @@ const ERR_TOO_HIGH := "That creature is too high level for you to tame."
 ## value in percent, when higher).
 static var REVIVE_SHARE := 0.15
 ## The pet spells, by name: a class that knows one of them has a pet.
-const PET_SPELLS := ["Tame Beast", "Call Pet", "Dismiss Pet", "Revive Pet", "Beast Training", "Talons"]
+const PET_SPELLS := ["Tame Beast", "Call Pet", "Dismiss Pet", "Revive Pet", "Beast Training", "Talons", "Raise Thrall"]
 
 signal beast_training_requested
 ## The pet came out, went away, or changed (level, health, abilities).

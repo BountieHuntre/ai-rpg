@@ -11,8 +11,8 @@ extends RefCounted
 ## and only while their weapon or stance requirement is met.
 
 static var FIRST_LEVEL := 10
-## Talents bots leave alone, by name: ones that do nothing yet (none now).
-const BOT_SKIPS: Array[String] = []
+## Talents bots leave alone, by name: ones that do nothing yet (the Gravecaller's Deep Rot).
+const BOT_SKIPS: Array[String] = ["Deep Rot"]
 ## Unlearning costs 1 gold, then 5, then 10, rising 5 gold each time to 50
 ## (Player::resetTalentsCost in CMaNGOS; the cost there also falls back by
 ## 5 gold a month, which isn't kept here).
@@ -282,6 +282,9 @@ static func bot_trees(char_class: int, role: String) -> Array[int]:
 	# Falconers: Aerie, then Fletching (the Austringer).
 	if char_class == ClassicData.CharClass.FALCONER:
 		order.assign([0, 1, 2])
+	# Gravecallers: Rot, then Shade (the Plaguebringer).
+	if char_class == ClassicData.CharClass.GRAVECALLER:
+		order.assign([1, 2, 0])
 	return order
 
 

@@ -65,6 +65,10 @@
 		{
 			"name": "Utility",
 			"tint": "or"
+		},
+		{
+			"name": "Pet bar",
+			"tint": "gules"
 		}
 	],
 	"overview_counts": [
@@ -84,7 +88,9 @@
 			"summary": "A skeleton raised from the dead, from level 1.",
 			"text": [
 				"Raise Thrall calls up a skeleton that fights for the Gravecaller until it falls apart or is dismissed. It grows with the Gravecaller's level and gear rather than by its own levels.",
-				"With the Bonewarden talent it can be raised with a shield, to tank."
+				"With the Bonewarden talent it can be raised with a shield, to tank.",
+				"It fights with abilities of its own on the pet bar, paid in its focus and on autocast: Bone Strike from level 4, Rattle (a taunt) from 10, and a Bonewarden's Shield Wall from 20.",
+				"A dead thrall stays dead until it's raised again; it's kept between sessions like any pet."
 			]
 		},
 		{
@@ -93,7 +99,8 @@
 			"summary": "Gathered from the dead, 0 to 5.",
 			"text": [
 				"Each enemy that dies within 20 yards of the Gravecaller gives 1 Grave Dust (2 if its own curse was on it). It fades 30 seconds after combat.",
-				"Deathknell and Corpse Burst spend it; the more spent, the stronger."
+				"Deathknell and Corpse Burst spend it; the more spent, the stronger.",
+				"Shown as five skull gems along the player frame."
 			]
 		}
 	],
@@ -737,6 +744,79 @@
 					[]
 				]
 			]
+		},
+		{
+			"name": "Bone Strike",
+			"icon": "slam",
+			"category": "Pet bar",
+			"level": 4,
+			"cost": "25 focus",
+			"range": "Melee",
+			"cast": "Instant",
+			"cooldown": "6 sec",
+			"text": "Your thrall swings with all its weight: weapon damage plus {0}. Your thrall learns it at level 4 (no training) and uses it from the pet bar; autocast on.",
+			"ranks": [
+				[
+					4,
+					[
+						6
+					]
+				],
+				[
+					20,
+					[
+						24
+					]
+				],
+				[
+					36,
+					[
+						46
+					]
+				],
+				[
+					52,
+					[
+						72
+					]
+				]
+			]
+		},
+		{
+			"name": "Rattle",
+			"icon": "shout_dark",
+			"category": "Pet bar",
+			"level": 10,
+			"cost": "20 focus",
+			"range": "Melee",
+			"cast": "Instant",
+			"cooldown": "10 sec",
+			"text": "Your thrall rattles its bones at its target, making it attack the thrall for 3 sec. Your thrall learns it at level 10 (no training) and uses it from the pet bar; autocast on.",
+			"ranks": [
+				[
+					10,
+					[]
+				]
+			]
+		},
+		{
+			"name": "Shield Wall",
+			"icon": "shield_common",
+			"category": "Pet bar",
+			"level": 20,
+			"cost": "30 focus",
+			"range": "Self",
+			"cast": "Instant",
+			"cooldown": "30 sec",
+			"text": "Your Bonewarden sets its shield: it takes {0}% less damage for 8 sec. Only a Bonewarden learns it, from level 20 (no training); autocast on, when it's hurt.",
+			"ranks": [
+				[
+					20,
+					[
+						30
+					]
+				]
+			]
 		}
 	],
 	"passives": [
@@ -1052,7 +1132,7 @@
 					]
 				},
 				{
-					"name": "Grave Chill",
+					"name": "Bitter Chill",
 					"icon": "frost",
 					"row": 2,
 					"col": 1,
@@ -1505,8 +1585,8 @@
 				"Creeping Rot": 5,
 				"Black Tongue": 5,
 				"Lingering Decay": 3,
-				"Grave Chill": 2,
-				"Putrefaction": 5
+				"Putrefaction": 5,
+				"Bitter Chill": 2
 			}
 		},
 		{
@@ -1526,14 +1606,14 @@
 				"Creeping Rot": 5,
 				"Black Tongue": 5,
 				"Lingering Decay": 3,
-				"Grave Chill": 2,
 				"Putrefaction": 5,
 				"Carrion Feast": 3,
 				"Dark Bolt": 5,
 				"Quick Hands": 5,
 				"Deep Drink": 3,
 				"Cold Gaze": 2,
-				"Unseen Hand": 5
+				"Unseen Hand": 5,
+				"Bitter Chill": 2
 			}
 		},
 		{
@@ -1549,7 +1629,6 @@
 				"Creeping Rot": 5,
 				"Black Tongue": 5,
 				"Lingering Decay": 3,
-				"Grave Chill": 2,
 				"Putrefaction": 5,
 				"Death Coil": 1,
 				"Grave Lord": 5,
@@ -1560,7 +1639,8 @@
 				"Deep Drink": 3,
 				"Cold Gaze": 2,
 				"Unseen Hand": 5,
-				"Shadow Weaving": 3
+				"Shadow Weaving": 3,
+				"Bitter Chill": 2
 			}
 		}
 	],
@@ -1570,16 +1650,17 @@
 		"Rotation: Rot and Wither on the target, Grave Bolt between, Deathknell at 3 Grave Dust or more, Corpse Burst when three enemies are near a corpse, Plague Cloud against three or more.",
 		"Siphon when below 60% health, Soul Tap when low on mana and above 70% health, Mend Bones on the thrall below 50%.",
 		"Hush of the Grave on casting creatures; Dread Howl or Bone Prison on a second attacker.",
-		"Party bar: Thrall (Skeleton, Bonewarden) when the talent is known."
+		"Party bar: Thrall (Skeleton, Bonewarden) when the talent is known.",
+		"Its thrall's abilities run on autocast."
 	],
 	"implementation": [
 		[
 			"Class slot",
-			"A class id of our own, a trainer list, race pairings and talents from its design file."
+			"Class 12 (classic's numbers stop at 11; mods' classes move to 13), spell family 14, spells from 902000, talents from 9600, trees from 9700, trainer gravecaller."
 		],
 		[
 			"Thrall",
-			"A pet from level 1 on the pet system, raised by a summon spell, with stats from the owner. Its model is the Undead's skeleton creature model with the game's own skeleton gear, a shield for the Bonewarden."
+			"A companion pet on foot (the falcon's companion rules without its flying): raised by Raise Thrall (6 sec, 30% of base mana), stats from its owner's level, Stamina and spell power, saved like any pet. Its model is the Undead in bone colours with a sword, as the Rattlebone Skeletons are, and a shield for the Bonewarden. Its own abilities (Bone Strike, Rattle, Shield Wall) are on its pet bar. The Ossuary's second thrall is a temporary one, off the pet bar and never saved."
 		],
 		[
 			"Grave Dust",
@@ -1592,6 +1673,14 @@
 		[
 			"Bots",
 			"Bots that know Raise Thrall use it as the pet routine does."
+		],
+		[
+			"Starting kit",
+			"The race's classic warlock clothes and dagger with water, and a Bone Wand of the game's own (a level 1 wand). Stats: each race's warrior row plus the Undead warlock's difference; health and mana as classic's warlock."
+		],
+		[
+			"Departures",
+			"As built: Deep Rot (Rot stacking) does nothing yet, as Rot replaces itself, and bots don't take it; Unbreakable's 15% counts against every creature spell, not only areas; the thrall is the dressed Undead skeleton, with no model of its own; Corpse Burst leaves the corpse lying, marked used, rather than taking it away; the thrall's own abilities are paid in focus like the falcon's."
 		]
 	]
 }

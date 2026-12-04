@@ -729,7 +729,7 @@ func _build_player_frame() -> void:
 	_trough(frame, Vector2(x0, 23), Vector2(inner, 9))
 	_player_mana = _bar(frame, Vector2(x0, 23), Vector2(inner, 9), Color(0.2, 0.4, 0.85))
 	_player_mana_text = _bar_text(frame, Vector2(x0, 23), Vector2(inner, 9))
-	if _player.profile.char_class == ClassicData.CharClass.SPELLSWORD:
+	if ClassicData.rules_class(_player.profile.char_class) in [ClassicData.CharClass.SPELLSWORD, ClassicData.CharClass.GRAVECALLER]:
 		_resonance = Control.new()
 		_resonance.position = Vector2(x0 + 2, 32.0) * _ui_scale
 		_resonance.size = Vector2(5 * (RESONANCE_GEM + 1.6), RESONANCE_GEM + 1) * _ui_scale
@@ -739,15 +739,34 @@ func _build_player_frame() -> void:
 	_build_xp_bar()
 
 
-## Lit gems for each point of Resonance, dark ones for the rest.
+## Lit gems for each point of the class's power, dark ones for the rest: the
+## Spellsword's Resonance as violet diamonds, the Gravecaller's Grave Dust as
+## pale green skulls.
 func _draw_resonance() -> void:
-	var have := _player.combatant.resonance
+	var dust := ClassicData.rules_class(_player.profile.char_class) == ClassicData.CharClass.GRAVECALLER
+	var have := _player.combatant.grave_dust if dust else _player.combatant.resonance
 	var r := RESONANCE_GEM * _ui_scale / 2.0
+	var line := maxf(_ui_scale * 0.5, 1.0)
 	for i in 5:
 		var center := Vector2((i * (RESONANCE_GEM + 1.6) + RESONANCE_GEM / 2.0) * _ui_scale, r + 0.5 * _ui_scale)
+		if dust:
+			# A skull: a round crown over a narrower jaw, two dark eyes.
+			var lit := i < have
+			var bone := Color(0.78, 0.9, 0.62) if lit else Color(0.12, 0.13, 0.11)
+			var skull := PackedVector2Array()
+			for step in 10:
+				var angle := PI + step * PI / 9.0
+				skull.append(center + Vector2(cos(angle), sin(angle) * 0.9) * r)
+			skull.append_array([center + Vector2(r * 0.6, r * 0.55), center + Vector2(r * 0.45, r), center + Vector2(-r * 0.45, r), center + Vector2(-r * 0.6, r * 0.55)])
+			_resonance.draw_colored_polygon(skull, bone)
+			_resonance.draw_polyline(skull + PackedVector2Array([skull[0]]), UiStyle.GOLD, line)
+			if lit:
+				for side in [-1.0, 1.0]:
+					_resonance.draw_circle(center + Vector2(side * r * 0.38, r * 0.05), r * 0.22, Color(0.08, 0.1, 0.06))
+			continue
 		var gem := PackedVector2Array([center + Vector2(0, -r), center + Vector2(r, 0), center + Vector2(0, r), center + Vector2(-r, 0)])
 		_resonance.draw_colored_polygon(gem, Color(0.75, 0.55, 1.0) if i < have else Color(0.12, 0.1, 0.16))
-		_resonance.draw_polyline(gem + PackedVector2Array([gem[0]]), UiStyle.GOLD, maxf(_ui_scale * 0.5, 1.0))
+		_resonance.draw_polyline(gem + PackedVector2Array([gem[0]]), UiStyle.GOLD, line)
 
 
 ## Width in HUD units a frame's top row needs for a name, a gap and a level

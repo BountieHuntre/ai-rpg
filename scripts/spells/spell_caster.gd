@@ -80,6 +80,8 @@ var _melee := MeleeAbilities.new()
 var _spellsword := SpellswordAbilities.new()
 ## The Falconer's: the falcon, shots that hit several, traps' talents.
 var _falconer := FalconerAbilities.new()
+## The Gravecaller's: the thrall, Grave Dust, its areas and talents.
+var _gravecaller := GravecallerAbilities.new()
 ## Ranged building blocks: shots, traps, tracking, far sight, pets.
 var _ranged := RangedAbilities.new()
 
@@ -110,6 +112,8 @@ func _ready() -> void:
 	_falconer.name = "FalconerAbilities"
 	add_child(_falconer)
 	_ranged.trap_set.connect(_falconer.on_trap_set)
+	_gravecaller.name = "GravecallerAbilities"
+	add_child(_gravecaller)
 	var talent_procs := TalentProcs.new()
 	talent_procs.name = "TalentProcs"
 	add_child(talent_procs)
@@ -488,6 +492,9 @@ func _find_problem(spell: Dictionary, target: Combatant, starting: bool) -> Stri
 	var melee_problem := _melee.problem(spell, target)
 	if not melee_problem.is_empty():
 		return melee_problem
+	var gravecaller_problem := _gravecaller.problem(spell, target)
+	if not gravecaller_problem.is_empty():
+		return gravecaller_problem
 	var falconer_problem := _falconer.problem(spell, target)
 	if not falconer_problem.is_empty():
 		return falconer_problem
@@ -640,7 +647,7 @@ func flown_shot() -> Combatant:
 
 
 func _land(spell: Dictionary, target: Combatant, extra_crit: float) -> void:
-	if not _falconer.cast(spell, target) and not _spellsword.cast(spell, target) and not _ranged.cast(spell, target) and not _melee.cast(spell, target):
+	if not _gravecaller.cast(spell, target) and not _falconer.cast(spell, target) and not _spellsword.cast(spell, target) and not _ranged.cast(spell, target) and not _melee.cast(spell, target):
 		_generic_spell(spell, target, extra_crit)
 
 
@@ -957,6 +964,10 @@ func falconer() -> FalconerAbilities:
 	return _falconer
 
 
+func gravecaller() -> GravecallerAbilities:
+	return _gravecaller
+
+
 func ranged() -> RangedAbilities:
 	return _ranged
 
@@ -1153,4 +1164,6 @@ func _spell_power() -> float:
 	var stats := _unit.get_node_or_null("CharacterStats") as CharacterStats
 	if stats == null:
 		return 0.0
-	return stats.stats[ClassicData.Stat.SPIRIT] * _unit.combatant.aura_total(CharacterStats.AURA_MOD_SPELL_DAMAGE_OF_STAT) / 100.0
+	# Gloom (the Gravecaller's) adds a share of Spirit too.
+	var share := _unit.combatant.aura_total(CharacterStats.AURA_MOD_SPELL_DAMAGE_OF_STAT) + _gravecaller._talent("Gloom")
+	return stats.stats[ClassicData.Stat.SPIRIT] * share / 100.0

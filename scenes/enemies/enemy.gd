@@ -486,11 +486,20 @@ func _apply_human_look(dressed: CreatureLook) -> void:
 	_visual.scale = Vector3.ONE
 	if model:
 		return
+	# Each brigand its own face: seeded by its place in the world.
+	var human := dressed_model(dressed, hash(str(name) + str(creature_entry)))
+	model = human
+	_visual.add_child(human)
+	human.attach_creature(self, combatant)
+
+
+## A dressed creature look's model (Enemy's and the Gravecaller's thrall's,
+## Pet): its race's body with a face from `seed_value`, its gear, and its
+## band's colours on its head and chest.
+static func dressed_model(dressed: CreatureLook, seed_value: int) -> HumanoidModel:
 	var gear := dressed.gear()
 	var human := HumanoidModel.new()
 	human.race = dressed.model
-	# Each brigand its own face: seeded by its place in the world.
-	var seed_value := hash(str(name) + str(creature_entry))
 	var look := HumanoidModel.random_appearance(seed_value)
 	look.body = 0 if seed_value % 4 != 0 else 1
 	human.set_appearance(look)
@@ -503,9 +512,7 @@ func _apply_human_look(dressed: CreatureLook) -> void:
 	if not gear.has("helm") and dressed.cloak:
 		outfit[HumanoidModel.BACK] = band
 	human.outfit = outfit
-	model = human
-	_visual.add_child(human)
-	human.attach_creature(self, combatant)
+	return human
 
 
 func face_toward(point: Vector3) -> void:
@@ -840,6 +847,8 @@ func _update_sheep() -> void:
 
 func _on_died() -> void:
 	state = State.DEAD
+	# Gravecallers near gather Grave Dust from it.
+	GravecallerAbilities.creature_died(self)
 	collision_layer = CORPSE_LAYER
 	_fit_corpse_shape()
 	# The tapping unit's group gets the kill. Loot is only kept for the

@@ -18,6 +18,11 @@ extends CharacterBody3D
 ## while following and down to its target's to strike, through what's in
 ## the way. Hooded (record "hooded", the Hood ability) it circles high over
 ## its owner out of reach, healing.
+## The Gravecaller's thrall is a companion that walks (record "flies" false):
+## a dressed skeleton (Enemy.dressed_model), raised by Raise Thrall and kept
+## until it dies or is dismissed; its stats from its owner's level, spell
+## power and Bone talents (_apply_thrall_stats). Ossuary's second thrall is
+## one with "temporary": no record keeps it, nor the pet bar.
 
 signal changed
 
@@ -64,6 +69,14 @@ static var COMPANION_PICK_RADIUS := 0.6
 ## health, and comes down at this share.
 static var HOOD_AUTO_BELOW := 0.3
 static var HOOD_AUTO_UNTIL := 0.95
+## A thrall's health as a share of its owner's, its armour a level, its
+## weapon damage a level (least, most) and swing time, and a Bonewarden's
+## extra health (a share).
+static var THRALL_HEALTH := 0.75
+static var THRALL_ARMOR := 18.0
+static var THRALL_DAMAGE := Vector2(0.9, 1.4)
+static var THRALL_SWING := 2.0
+static var BONEWARDEN_HEALTH := 0.3
 ## How fast a dead falcon falls, yards a second.
 static var FALL_SPEED := 9.0
 static var CLIMB_SPEED := 4.0
@@ -108,8 +121,18 @@ func is_companion() -> bool:
 	return record.get("companion", false)
 
 
+## A companion that flies (the falcon; older falcons' records say nothing).
+func flies() -> bool:
+	return is_companion() and record.get("flies", true)
+
+
+## The Gravecaller's thrall (or a temporary one from Ossuary).
+func is_thrall() -> bool:
+	return is_companion() and not flies()
+
+
 func is_hooded() -> bool:
-	return is_companion() and record.get("hooded", false)
+	return flies() and record.get("hooded", false)
 
 
 func setup(owner: PlayerUnit, pet_record: Dictionary) -> void:
@@ -123,7 +146,7 @@ func _ready() -> void:
 	collision_layer = Enemy.UNIT_LAYER
 	collision_mask = 1
 	# A companion flies through what's in the way.
-	if is_companion():
+	if flies():
 		collision_mask = 0
 	var shape := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
@@ -131,7 +154,7 @@ func _ready() -> void:
 	capsule.height = 1.2
 	shape.shape = capsule
 	shape.position.y = 0.6
-	if is_companion():
+	if flies():
 		capsule.radius = COMPANION_PICK_RADIUS
 		capsule.height = COMPANION_PICK_RADIUS * 2.0
 		shape.position.y = COMPANION_PICK_HEIGHT
@@ -231,6 +254,9 @@ func apply_stats() -> void:
 ## A companion's stats: its owner's level, and shares of its owner's health,
 ## armour and ranged attack power, raised by the owner's Aerie talents.
 func _apply_companion_stats() -> void:
+	if is_thrall():
+		_apply_thrall_stats()
+		return
 	var c := combatant
 	var owner_c := owner_unit.combatant
 	var level := owner_unit.profile.level
@@ -253,10 +279,60 @@ func _apply_companion_stats() -> void:
 	changed.emit()
 
 
-## A companion's abilities by its owner's level (FalconerAbilities.falcon_spells):
-## each new one on autocast, a new rank taking the old one's place there.
+## A thrall's stats: its owner's level, a share of its owner's health, its
+## own armour and weapon by level, its owner's spell power as attack power
+## (Undying Servant), and the Bone talents (read by name on its owner).
+func _apply_thrall_stats() -> void:
+	var c := combatant
+	var owner_c := owner_unit.combatant
+	var level := owner_unit.profile.level
+	record.level = level
+	c.display_name = str(record.name)
+	c.level = level
+	var stamina := 0.0
+	var stats := owner_unit.get_node_or_null("CharacterStats") as CharacterStats
+	if stats:
+		stamina = float(stats.stats[ClassicData.Stat.STAMINA])
+	var health := owner_c.max_health * THRALL_HEALTH
+	# Bound Soul: a share of its owner's Stamina; Master of Bones: health and
+	# damage by its owner's Stamina.
+	health += stamina * _owner_talent("Bound Soul") / 100.0 * 10.0
+	health *= 1.0 + _owner_talent("Thick Bones") / 100.0 + (BONEWARDEN_HEALTH if is_bonewarden() else 0.0)
+	health += stamina * _owner_talent("Master of Bones") / 10.0
+	c.max_health = maxi(roundi(health), 1)
+	c.armor = roundi(level * THRALL_ARMOR * (1.0 + _owner_talent("Hollow Ribs") / 100.0))
+	var damage := (1.0 + _owner_talent("Grave Strength") / 100.0) * (1.0 + stamina * _owner_talent("Master of Bones") / 10000.0)
+	c.min_damage = maxf(level * THRALL_DAMAGE.x, 1.0) * damage
+	c.max_damage = maxf(level * THRALL_DAMAGE.y, 2.0) * damage
+	c.swing_interval = THRALL_SWING
+	var spell_power := 0.0
+	var spells := owner_unit.get("spells") as SpellCaster
+	if spells:
+		spell_power = spells._spell_power()
+	c.attack_power = roundi(spell_power * _owner_talent("Undying Servant") / 100.0)
+	c.melee_crit = CombatRules.NPC_CRIT
+	c.dodge = CombatRules.NPC_AVOIDANCE
+	c.parry = CombatRules.NPC_AVOIDANCE
+	c.block = (CombatRules.NPC_AVOIDANCE if is_bonewarden() else 0.0) + _owner_talent("Ancient Bones")
+	c.block_value = level
+	c.max_mana = PetDB.MAX_FOCUS
+	c.health = mini(c.health, c.max_health)
+	if not record.get("temporary", false):
+		_learn_companion_spells(level)
+	_owner_key = _companion_key()
+	changed.emit()
+
+
+## A Bonewarden: a thrall raised with a shield (the Bonewarden talent).
+func is_bonewarden() -> bool:
+	return is_thrall() and int(record.get("entry", 0)) == GravecallerAbilities.BONEWARDEN_ENTRY
+
+
+## A companion's abilities by its owner's level (FalconerAbilities.falcon_spells,
+## GravecallerAbilities.thrall_spells): each new one on autocast, a new rank
+## taking the old one's place there.
 func _learn_companion_spells(level: int) -> void:
-	var known: Array[int] = FalconerAbilities.falcon_spells(level)
+	var known: Array[int] = GravecallerAbilities.thrall_spells(level, is_bonewarden()) if is_thrall() else FalconerAbilities.falcon_spells(level)
 	var old: Array = record.get("spells", [])
 	var autocast: Array = record.get("autocast", [])
 	var offered: Array = record.get("offered", [])
@@ -287,7 +363,7 @@ func _owner_talent(talent_name: String, effect := 0) -> float:
 
 func _companion_key() -> String:
 	var o := owner_unit.combatant
-	return "%d/%d/%d/%d" % [owner_unit.profile.level, o.max_health, o.armor, o.ranged_attack_power]
+	return "%d/%d/%d/%d/%d" % [owner_unit.profile.level, o.max_health, o.armor, o.ranged_attack_power, o.max_mana]
 
 
 ## The owner's talent auras, to notice when they change.
@@ -357,6 +433,14 @@ func _build_model() -> void:
 	var entry := int(record.entry)
 	var look := CreatureLooks.of(entry)
 	var color := look.color if look else Color(0.6, 0.5, 0.4)
+	# A dressed look (the thrall): the race's body in its gear.
+	if look and look.dressed:
+		var human := Enemy.dressed_model(look, hash(str(record.get("name", "")) + str(entry)))
+		human.name = "Model"
+		_visual.add_child(human)
+		human.attach_creature(self, combatant)
+		_model = human
+		return
 	if look and look.model != "" and not look.dressed:
 		var kind := look.model
 		var info := CreatureLooks.model(kind)
@@ -484,7 +568,7 @@ func _physics_process(delta: float) -> void:
 	if not combatant.is_alive():
 		velocity = Vector3.ZERO
 		# A falcon falls to the ground where it died.
-		if is_companion():
+		if flies():
 			var floor_y := World.current.height_at(global_position.x, global_position.z, global_position.y) if World.current else owner_unit.global_position.y
 			global_position.y = move_toward(global_position.y, floor_y, FALL_SPEED * delta)
 		return
@@ -497,7 +581,7 @@ func _physics_process(delta: float) -> void:
 	if _think_left <= 0.0:
 		_think_left = THINK
 		_think()
-	if is_companion():
+	if flies():
 		_fly(delta)
 		return
 	var destination := _destination()
@@ -608,7 +692,7 @@ func _destination() -> Vector3:
 	if order == "stay":
 		return _stay_at
 	var owner_basis := Basis(Vector3.UP, owner_unit.facing)
-	var spot := owner_unit.global_position + owner_basis * (COMPANION_OFFSET if is_companion() else FOLLOW_OFFSET)
+	var spot := owner_unit.global_position + owner_basis * (COMPANION_OFFSET if flies() else FOLLOW_OFFSET)
 	return spot if global_position.distance_to(spot) > 1.0 else global_position
 
 
@@ -659,7 +743,10 @@ func _use_abilities() -> void:
 			continue
 		# A companion's Hood has its own rule (_think), and it screeches only
 		# at a target casting something.
-		if is_companion() and (spell.SpellName == "Hood" or spell.SpellName == "Screech" and not target.is_casting):
+		if flies() and (spell.SpellName == "Hood" or spell.SpellName == "Screech" and not target.is_casting):
+			continue
+		# A Bonewarden sets its shield only when hurt.
+		if is_thrall() and spell.SpellName == "Shield Wall" and combatant.health > combatant.max_health * GravecallerAbilities.SHIELD_WALL_BELOW:
 			continue
 		if cast(spell, target):
 			return
@@ -683,8 +770,13 @@ func cast(spell: Dictionary, on: Combatant) -> bool:
 	var cooldown := SpellDB.cooldown(spell, owner_combatant)
 	if cooldown > 0.0:
 		_cooldowns[int(spell.Id)] = cooldown
-	var falconer: FalconerAbilities = (owner_unit.get("spells") as SpellCaster).falconer() if is_companion() and is_instance_valid(owner_unit) else null
-	if falconer == null or not falconer.falcon_cast(self, spell, on):
+	var caster := owner_unit.get("spells") as SpellCaster if is_companion() and is_instance_valid(owner_unit) else null
+	var done := false
+	if caster and is_thrall():
+		done = caster.gravecaller().thrall_cast(self, spell, on)
+	elif caster:
+		done = caster.falconer().falcon_cast(self, spell, on)
+	if not done:
 		PetAbilities.cast(self, spell, on)
 	return true
 

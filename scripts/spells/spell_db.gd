@@ -494,6 +494,7 @@ static func start_spells(race: int, char_class: int) -> Array:
 static var TRAINER_CLASSES := _with_mod_trainers({
 	"spellsword": ClassicData.CharClass.SPELLSWORD,
 	"falconer": ClassicData.CharClass.FALCONER,
+	"gravecaller": ClassicData.CharClass.GRAVECALLER,
 })
 
 

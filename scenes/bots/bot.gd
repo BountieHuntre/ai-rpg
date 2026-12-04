@@ -65,11 +65,15 @@ static var BUFF_REFRESH := 30.0
 ## None keeps none.
 const BUFF_CATEGORIES := {
 	ClassicData.CharClass.SPELLSWORD: ["Edge", "Form"],
+	ClassicData.CharClass.GRAVECALLER: ["Thrall"],
 }
 const CATEGORY_SPELLS := {
 	"Edge": ["Flame Edge", "Frost Edge", "Storm Edge", "Warding Edge"],
 	"Form": ["Bladesong Form", "Wardweave Form"],
 }
+## Categories whose choices aren't spells: the Gravecaller's thrall, a
+## Skeleton or (with the Bonewarden talent) a Bonewarden; their icons.
+const CHOICE_ICONS := { "Skeleton": "tooth", "Bonewarden": "shield_common" }
 ## A bot that shoots stands this far from its enemy.
 static var SHOOT_RANGE := 25.0
 ## How far a bot with Tame Beast and no pet looks for a beast, and how often.
@@ -160,15 +164,23 @@ var role := ""
 const CLASS_ROLES := {
 	ClassicData.CharClass.SPELLSWORD: ["Tank", "Damage"],
 	ClassicData.CharClass.FALCONER: ["Damage"],
+	ClassicData.CharClass.GRAVECALLER: ["Damage"],
 }
 ## Below this share of mana, a fighting Spellsword bot calls on Sap Edge.
 static var SPELLSWORD_SAP_BELOW := 0.4
 ## Abilities bots leave alone on purpose (ClassRules' bot rule asks every
 ## other active ability to be used in this file, by name).
-const SKIPPED_ABILITIES: Array[String] = ["Hawk's Eye"]
+const SKIPPED_ABILITIES: Array[String] = ["Hawk's Eye", "Dismiss Thrall"]
 ## A Falconer bot mends its falcon out of a fight below this share of the
 ## falcon's health (the falcon hoods itself, its Hood on autocast).
 static var FALCON_MEND_BELOW := 0.7
+## A Gravecaller bot mends its thrall below this share of its health, and
+## taps its health for mana below this share of mana while above
+## GRAVE_TAP_HEALTH; it siphons below GRAVE_SIPHON_BELOW of its health.
+static var THRALL_MEND_BELOW := 0.5
+static var GRAVE_TAP_MANA := 0.3
+static var GRAVE_TAP_HEALTH := 0.7
+static var GRAVE_SIPHON_BELOW := 0.6
 ## Below this share of health, a bot that isn't the healer still heals.
 static var EMERGENCY_HEAL := 0.35
 ## Which buff it keeps up in each of its class's categories (BUFF_CATEGORIES):
@@ -628,6 +640,10 @@ func order_attack(target: Combatant) -> void:
 ## The spells of a buff category it knows.
 func buff_options(category: String) -> Array[String]:
 	var known: Array[String] = []
+	if category == "Thrall":
+		if spells.gravecaller()._knows("Bonewarden"):
+			known.assign(["Bonewarden", "Skeleton"])
+		return known
 	for spell_name: String in CATEGORY_SPELLS.get(category, []):
 		if profile.best_rank(spell_name) != 0:
 			known.append(spell_name)
@@ -1168,6 +1184,8 @@ func _use_spells() -> void:
 		_use_spellsword_spells()
 	elif profile.char_class == ClassicData.CharClass.FALCONER:
 		_use_falconer_spells()
+	elif profile.char_class == ClassicData.CharClass.GRAVECALLER:
+		_use_gravecaller_spells()
 	else:
 		_use_generic_spells()
 
@@ -1448,6 +1466,97 @@ func _use_falconer_spells() -> void:
 	if _try("Aimed Shot", _enemy):
 		return
 	_try("Steady Shot", _enemy)
+
+
+# Gravecaller spells: its thrall raised and sent in first, Bone Armor kept
+# up; Rot and Wither on its enemy with Grave Bolt between, Grave Dust spent
+# on Deathknell or a Corpse Burst among three, Plague Cloud on a crowd; it
+# siphons when hurt, taps its health for mana, mends its thrall, hushes
+# casters and frightens or binds a second attacker.
+
+func _use_gravecaller_spells() -> void:
+	var me := combatant
+	var fighting := me.is_in_combat() or _enemy != null
+	var grave := spells.gravecaller()
+	var thrall := grave.thrall()
+	if thrall == null and not fighting and _try("Raise Thrall", me):
+		return
+	if not fighting and _lacks(me, "Bone Armor") and _try("Bone Armor", me):
+		return
+	if thrall and thrall.combatant.health < thrall.combatant.max_health * THRALL_MEND_BELOW and _try("Mend Bones", me):
+		return
+	var tap := me.mana < me.max_mana * GRAVE_TAP_MANA and me.health > me.max_health * GRAVE_TAP_HEALTH
+	if _enemy == null:
+		if tap:
+			_try("Soul Tap", me)
+		return
+	if thrall and thrall.target != _enemy:
+		thrall.order_attack(_enemy)
+	if _enemy.is_casting and _try("Hush of the Grave", _enemy):
+		return
+	# A second attacker: frightened or bound in bones.
+	var second := _second_attacker()
+	if second:
+		var main := _enemy
+		_enemy = second
+		var done := _try("Dread Howl", second) or (_lacks(second, "Bone Prison", false) and _try("Bone Prison", second))
+		_enemy = main
+		if done:
+			return
+	if me.health < me.max_health * GRAVE_SIPHON_BELOW and (_try("Death Coil", _enemy) or _try("Siphon", _enemy)):
+		return
+	if tap and _try("Soul Tap", me):
+		return
+	var elite := _enemy.body is Enemy and ((_enemy.body as Enemy).elite or (_enemy.body as Enemy).boss)
+	var crowd := _crowd_round(_enemy, 8.0)
+	if (elite or crowd >= 2) and _try("Ossuary", me):
+		return
+	if crowd >= 3 and (_try("Plague Cloud", _enemy) or (_crowd_near(8.0) >= 2 and _try("Unhallowed Ground", me))):
+		return
+	if crowd >= 2 and not _lacks(_enemy, "Rot", false) and _try("Pestilence", _enemy):
+		return
+	if (elite or crowd >= 2) and not _lacks(_enemy, "Rot", false) and _try("Blight", _enemy):
+		return
+	# Grave Dust: a Corpse Burst among three, else Deathknell at three or more;
+	# Soul Harvest when there's little and the dead lie near.
+	if me.grave_dust >= 1 and _corpse_crowd(grave) >= 3 and _try("Corpse Burst", me):
+		return
+	if me.grave_dust >= 3 and _try("Deathknell", _enemy):
+		return
+	if me.grave_dust <= 1 and elite and _try("Soul Harvest", me):
+		return
+	if _lacks(_enemy, "Rot", false) and _try("Rot", _enemy):
+		return
+	if _lacks(_enemy, "Wither", false) and _try("Wither", _enemy):
+		return
+	var victim: Combatant = (_enemy.body as Enemy).current_victim() if _enemy.body is Enemy else null
+	if victim == me and _lacks(_enemy, "Grave Chill", false) and _try("Grave Chill", _enemy):
+		return
+	if elite and _try("Death Coil", _enemy):
+		return
+	_try("Grave Bolt", _enemy)
+
+
+## Another creature on this bot besides its enemy, or null.
+func _second_attacker() -> Combatant:
+	for node in _creatures_near(10.0):
+		var enemy := node as Enemy
+		if enemy.combatant != _enemy and enemy.combatant.is_alive() and enemy.state == Enemy.State.CHASE and enemy.current_victim() == combatant:
+			return enemy.combatant
+	return null
+
+
+## Living enemies round the corpse Corpse Burst would burst.
+func _corpse_crowd(grave: GravecallerAbilities) -> int:
+	var corpse := grave._corpse_for(null)
+	if corpse == null:
+		return 0
+	var count := 0
+	for node in _creatures_near(40.0):
+		var enemy := node as Enemy
+		if enemy.combatant.is_alive() and enemy.state == Enemy.State.CHASE and enemy.global_position.distance_to(corpse.global_position) <= 8.0:
+			count += 1
+	return count
 
 
 ## Living enemies fighting within a radius of a target.

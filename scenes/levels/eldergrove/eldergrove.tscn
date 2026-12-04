@@ -263,3 +263,14 @@ appearance = {
 "body": 0
 }
 race = "wood_elf"
+
+[node name="ThalanDuskwhisper" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-2070.0, 6.0, -4364.7)
+rotation = Vector3(0, 1.5708, 0)
+npc_name = "Thalan Duskwhisper"
+subname = "Gravecaller Trainer"
+trainer = "gravecaller"
+appearance = {
+"body": 0
+}
+race = "wood_elf"

@@ -75,8 +75,11 @@ func _initialize() -> void:
 ## before the designs (and before lengthening buffs).
 func _raw_data() -> Dictionary:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SPELLS_PATH))
-	for path: String in ["res://data/classes/spellsword.json", "res://data/classes/falconer.json"]:
-		var extra: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	# Every class file in data/classes/ (ClassicData.CLASS_FILES), by name.
+	var files := Array(DirAccess.get_files_at("res://data/classes/")).filter(func(file: String) -> bool: return file.ends_with(".json"))
+	files.sort()
+	for file: String in files:
+		var extra: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/classes/" + file))
 		for key in ["spells", "chains", "start_spells", "talents", "book_tabs", "links", "trainers", "traps"]:
 			(data[key] as Dictionary).merge(extra.get(key, {}), true)
 	return data

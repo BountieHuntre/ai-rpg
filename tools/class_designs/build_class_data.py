@@ -57,6 +57,14 @@ def finish_row(row, spec, values, cast, rank_index, spells, traps, new_id, cls):
         row["ProcCharges"] = spec["charges"]
     if "category" in spec:
         row["Category"] = spec["category"]
+    if "speed" in spec:
+        row["Speed"] = spec["speed"]
+    if "dispel" in spec:
+        row["Dispel"] = spec["dispel"]
+    if spec.get("spread") and len(values) > 1:
+        # A damage range: the rank's two values are its least and most.
+        row["EffectBasePoints1"] = int(values[0]) - 1
+        row["EffectDieSides1"] = int(values[1]) - int(values[0]) + 1
     if spec.get("ticks"):
         # A periodic aura: the design gives the whole amount; each tick its share.
         for i in (1, 2, 3):
@@ -194,18 +202,20 @@ def build(name):
         for spell_id in by_name[form]:
             links[str(spell_id)] = helper_ids[passive]
 
-    # Mail proficiency at 40.
-    mail_id = new_id()
-    mail = blank(mail_id, "Mail", family=cls.FAMILY)
-    mail["Effect1"] = EFFECT_PROFICIENCY
-    mail["EquippedItemClass"] = 4
-    mail["EquippedItemSubClassMask"] = 1 << 3
-    mail["Attributes"] = ATTR_PASSIVE
-    mail["BaseLevel"] = mail["SpellLevel"] = 40
-    mail["Description"] = "Lets you wear mail armor."
-    mail["Icon"] = "chest_mail_common"
-    spells[str(mail_id)] = mail
-    trainer.append({"teach": mail_id, "spells": [mail_id], "cost": 0, "level": 40})
+    # Mail proficiency at 40 (none for a class whose spec sets MAIL_AT None).
+    mail_at = getattr(cls, "MAIL_AT", 40)
+    mail_id = new_id() if mail_at else -1
+    if mail_at:
+        mail = blank(mail_id, "Mail", family=cls.FAMILY)
+        mail["Effect1"] = EFFECT_PROFICIENCY
+        mail["EquippedItemClass"] = 4
+        mail["EquippedItemSubClassMask"] = 1 << 3
+        mail["Attributes"] = ATTR_PASSIVE
+        mail["BaseLevel"] = mail["SpellLevel"] = mail_at
+        mail["Description"] = "Lets you wear mail armor."
+        mail["Icon"] = "chest_mail_common"
+        spells[str(mail_id)] = mail
+        trainer.append({"teach": mail_id, "spells": [mail_id], "cost": 0, "level": mail_at})
 
     # Talents: trees, and a row per rank.
     trees = []

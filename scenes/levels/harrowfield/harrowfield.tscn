@@ -151,3 +151,13 @@ trainer = "falconer"
 appearance = {
 "body": 0
 }
+
+[node name="CorwinBleak" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-1.2, 5.0, 426.5)
+rotation = Vector3(0, 3.14159, 0)
+npc_name = "Corwin Bleak"
+subname = "Gravecaller Trainer"
+trainer = "gravecaller"
+appearance = {
+"body": 0
+}

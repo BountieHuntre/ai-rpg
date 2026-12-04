@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CreatureLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/creature_look.gd" id="1_thrall"]
+
+[resource]
+script = ExtResource("1_thrall")
+entry = 902900
+creature_name = "Skeletal Thrall"
+color = Color(0.86, 0.83, 0.74, 1)
+model = "undead"
+dressed = true
+band = Color(0.2, 0.22, 0.2, 1)
+cloak = false
+main = "sword"

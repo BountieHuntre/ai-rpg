@@ -28,6 +28,7 @@ const RACE_TEXT := {
 const CLASS_TEXT := {
 	ClassicData.CharClass.SPELLSWORD: "Writes spells into the blade: holds the line with wards, or cuts with fire, frost and storm.",
 	ClassicData.CharClass.FALCONER: "Hunts with a bow and a falcon on the glove: shots, traps and a bird that dives on what the arrows haven't brought down.",
+	ClassicData.CharClass.GRAVECALLER: "Calls on the dead: a skeletal thrall at its side, curses that rot, and Grave Dust gathered from every fallen foe.",
 }
 const NAME_STARTS := ["Al", "Bran", "Cor", "Dun", "El", "Fen", "Gar", "Hal", "Is", "Jor", "Kel", "Lor",
 	"Mar", "Nor", "Os", "Per", "Quen", "Ros", "Sel", "Tor", "Ul", "Vor", "Wen", "Yr",

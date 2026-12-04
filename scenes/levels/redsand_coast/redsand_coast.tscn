@@ -243,3 +243,14 @@ appearance = {
 "body": 0
 }
 race = "troll"
+
+[node name="VashiDuskfang" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2063.1, 5.1, -1812.4)
+rotation = Vector3(0, 3.14159, 0)
+npc_name = "Vashi Duskfang"
+subname = "Gravecaller Trainer"
+trainer = "gravecaller"
+appearance = {
+"body": 1
+}
+race = "troll"

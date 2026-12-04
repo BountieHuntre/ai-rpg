@@ -152,6 +152,15 @@ var off_swing_interval := 0.0
 var swing_replacer: Callable
 ## The Spellsword's power built up in the blade, 0 to 5 (SpellswordAbilities).
 var resonance := 0
+## The Gravecaller's Grave Dust, gathered from the dead, 0 to 5
+## (GravecallerAbilities).
+var grave_dust := 0
+## Its auras as they were when it died (cleared at once): who had a curse on it.
+var auras_at_death: Array[Dictionary] = []
+## Called for each tick of damage over time this unit put on another:
+## (target, aura, amount) -> amount (the Gravecaller's Putrefaction crits,
+## Hungry Grave, Soul Rot).
+var periodic_hook: Callable
 ## Changes damage before shields take it: (amount, school, source) -> amount
 ## (the Spellsword's Mirror Guard and Warding Mana).
 var damage_filter: Callable
@@ -204,6 +213,7 @@ func reset() -> void:
 	_stun_left = 0.0
 	_combat_left = 0.0
 	resonance = 0
+	grave_dust = 0
 	clear_auras()
 
 
@@ -770,6 +780,7 @@ func take_damage(amount: int, source: Combatant, crit := false, school := 0) -> 
 	_break_on_damage(amount)
 	if health == 0:
 		attack_target = null
+		auras_at_death = auras.duplicate()
 		_clear_auras_on_death()
 		died.emit()
 		if source and is_instance_valid(source):
@@ -1160,6 +1171,8 @@ func _tick_periodic(aura: Dictionary, delta: float) -> void:
 				_triggered(SpellDB.get_spell(int(spell.get("EffectTriggerSpell%d" % (i + 1), 0))))
 			else:
 				var before := health
+				if caster and caster.periodic_hook.is_valid():
+					amount = float(caster.periodic_hook.call(self, aura, amount))
 				take_damage(roundi(amount), caster, false, int(spell.get("School", 0)))
 				# Draining life heals the caster by what it took, times the effect's multiplier.
 				if kind == SpellDB.AURA_PERIODIC_LEECH and caster and caster.is_alive():

@@ -160,3 +160,14 @@ appearance = {
 "body": 1
 }
 race = "dwarf"
+
+[node name="HrodnaColdbarrow" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-885.7, 6.1, -1030.0)
+rotation = Vector3(0, 3.14159, 0)
+npc_name = "Hrodna Coldbarrow"
+subname = "Gravecaller Trainer"
+trainer = "gravecaller"
+appearance = {
+"body": 1
+}
+race = "dwarf"

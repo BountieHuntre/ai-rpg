@@ -86,8 +86,11 @@ static func rank_problems(list: Array, char_class: int) -> PackedStringArray:
 		for i in 3:
 			if int(spell.get("Effect%d" % (i + 1), 0)) == 0:
 				continue
-			var now := absf(SpellDB.effect_value(spell, i, level_of[id]))
-			var was := absf(SpellDB.effect_value(before, i, level_of[previous]))
+			# A range's middle, not a roll within it.
+			var range_now := SpellDB.effect_range(spell, i, level_of[id])
+			var range_was := SpellDB.effect_range(before, i, level_of[previous])
+			var now := absf((range_now.x + maxf(range_now.y, range_now.x)) / 2.0)
+			var was := absf((range_was.x + maxf(range_was.y, range_was.x)) / 2.0)
 			if now < was:
 				out.append("Ranks: %s's effect %d (%s) is weaker than the rank before (%s)" % [name, i + 1, _num(now), _num(was)])
 				continue

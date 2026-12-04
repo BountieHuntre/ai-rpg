@@ -1,0 +1,7888 @@
+{
+	"class": 12,
+	"trainer": "gravecaller",
+	"spells": [
+		{
+			"name": "Grave Bolt",
+			"ranks": [
+				{
+					"id": 902001,
+					"name": "Grave Bolt",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 1,
+					"base_level": 1,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A bolt of grave-cold shadow: 12 to 16 shadow damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								12,
+								16
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 1,
+						"price": 8
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902002,
+					"name": "Grave Bolt",
+					"rank": 2,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 6,
+					"base_level": 6,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A bolt of grave-cold shadow: 23 to 30 shadow damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								23,
+								30
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 6,
+						"price": 80
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902003,
+					"name": "Grave Bolt",
+					"rank": 3,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 12,
+					"base_level": 12,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A bolt of grave-cold shadow: 38 to 51 shadow damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								38,
+								51
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 12,
+						"price": 800
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902004,
+					"name": "Grave Bolt",
+					"rank": 4,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 18,
+					"base_level": 18,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A bolt of grave-cold shadow: 56 to 75 shadow damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								56,
+								75
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 18,
+						"price": 2800
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902005,
+					"name": "Grave Bolt",
+					"rank": 5,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 24,
+					"base_level": 24,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A bolt of grave-cold shadow: 76 to 101 shadow damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								76,
+								101
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 24,
+						"price": 4000
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902006,
+					"name": "Grave Bolt",
+					"rank": 6,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A bolt of grave-cold shadow: 97 to 129 shadow damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								97,
+								129
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 30,
+						"price": 8800
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902007,
+					"name": "Grave Bolt",
+					"rank": 7,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 36,
+					"base_level": 36,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A bolt of grave-cold shadow: 120 to 160 shadow damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								120,
+								160
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 36,
+						"price": 11200
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902008,
+					"name": "Grave Bolt",
+					"rank": 8,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 42,
+					"base_level": 42,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A bolt of grave-cold shadow: 144 to 192 shadow damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								144,
+								192
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 42,
+						"price": 16800
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902009,
+					"name": "Grave Bolt",
+					"rank": 9,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 48,
+					"base_level": 48,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A bolt of grave-cold shadow: 170 to 227 shadow damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								170,
+								227
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 48,
+						"price": 20800
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902010,
+					"name": "Grave Bolt",
+					"rank": 10,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 54,
+					"base_level": 54,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A bolt of grave-cold shadow: 197 to 263 shadow damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								197,
+								263
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 54,
+						"price": 32000
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902011,
+					"name": "Grave Bolt",
+					"rank": 11,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 60,
+					"base_level": 60,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A bolt of grave-cold shadow: 225 to 300 shadow damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								225,
+								300
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 60,
+						"price": 36800
+					},
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Raise Thrall",
+			"ranks": [
+				{
+					"id": 902012,
+					"name": "Raise Thrall",
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 1,
+					"base_level": 1,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 2,
+					"prevention": 1,
+					"gcd": 1.5,
+					"cost_percent": 30,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Raises a skeletal thrall to fight for you.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 0,
+							"target": "self"
+						}
+					],
+					"raw": {
+						"CastTime": 6
+					},
+					"trainer": {
+						"level": 1,
+						"price": 8
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Rot",
+			"ranks": [
+				{
+					"id": 902013,
+					"name": "Rot",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 2,
+					"base_level": 2,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 4,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 7,
+					"requires_item": "none",
+					"item_types": "all",
+					"dispel": "curse",
+					"text": "Curses the target to rot: 24 shadow damage over 18 sec.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 4,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Duration": 18
+					},
+					"trainer": {
+						"level": 2,
+						"price": 2
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902014,
+					"name": "Rot",
+					"rank": 2,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 4,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 7,
+					"requires_item": "none",
+					"item_types": "all",
+					"dispel": "curse",
+					"text": "Curses the target to rot: 56 shadow damage over 18 sec.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 9,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Duration": 18
+					},
+					"trainer": {
+						"level": 10,
+						"price": 240
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902015,
+					"name": "Rot",
+					"rank": 3,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 18,
+					"base_level": 18,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 4,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 7,
+					"requires_item": "none",
+					"item_types": "all",
+					"dispel": "curse",
+					"text": "Curses the target to rot: 96 shadow damage over 18 sec.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 16,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Duration": 18
+					},
+					"trainer": {
+						"level": 18,
+						"price": 2800
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902016,
+					"name": "Rot",
+					"rank": 4,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 26,
+					"base_level": 26,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 4,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 7,
+					"requires_item": "none",
+					"item_types": "all",
+					"dispel": "curse",
+					"text": "Curses the target to rot: 142 shadow damage over 18 sec.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 24,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Duration": 18
+					},
+					"trainer": {
+						"level": 26,
+						"price": 4800
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902017,
+					"name": "Rot",
+					"rank": 5,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 34,
+					"base_level": 34,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 4,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 7,
+					"requires_item": "none",
+					"item_types": "all",
+					"dispel": "curse",
+					"text": "Curses the target to rot: 192 shadow damage over 18 sec.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 32,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Duration": 18
+					},
+					"trainer": {
+						"level": 34,
+						"price": 10400
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902018,
+					"name": "Rot",
+					"rank": 6,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 42,
+					"base_level": 42,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 4,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 7,
+					"requires_item": "none",
+					"item_types": "all",
+					"dispel": "curse",
+					"text": "Curses the target to rot: 248 shadow damage over 18 sec.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 41,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Duration": 18
+					},
+					"trainer": {
+						"level": 42,
+						"price": 16800
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902019,
+					"name": "Rot",
+					"rank": 7,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 50,
+					"base_level": 50,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 4,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 7,
+					"requires_item": "none",
+					"item_types": "all",
+					"dispel": "curse",
+					"text": "Curses the target to rot: 307 shadow damage over 18 sec.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 51,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Duration": 18
+					},
+					"trainer": {
+						"level": 50,
+						"price": 22400
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902020,
+					"name": "Rot",
+					"rank": 8,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 58,
+					"base_level": 58,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 4,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 7,
+					"requires_item": "none",
+					"item_types": "all",
+					"dispel": "curse",
+					"text": "Curses the target to rot: 370 shadow damage over 18 sec.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 62,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"raw": {
+						"Duration": 18
+					},
+					"trainer": {
+						"level": 58,
+						"price": 35200
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Bone Armor",
+			"ranks": [
+				{
+					"id": 902021,
+					"name": "Bone Armor",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 4,
+					"base_level": 4,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 1800,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Bones knit round you: armor increased by 40 for 30 min.",
+					"icon": "ward_dread",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "resistance",
+							"value": 40,
+							"schools": [
+								"physical"
+							],
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 4,
+						"price": 40
+					},
+					"book_tab": -1
+				},
+				{
+					"id": 902022,
+					"name": "Bone Armor",
+					"rank": 2,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 1800,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Bones knit round you: armor increased by 137 for 30 min.",
+					"icon": "ward_dread",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "resistance",
+							"value": 137,
+							"schools": [
+								"physical"
+							],
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 20,
+						"price": 3200
+					},
+					"book_tab": -1
+				},
+				{
+					"id": 902023,
+					"name": "Bone Armor",
+					"rank": 3,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 36,
+					"base_level": 36,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 1800,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Bones knit round you: armor increased by 263 for 30 min.",
+					"icon": "ward_dread",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "resistance",
+							"value": 263,
+							"schools": [
+								"physical"
+							],
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 36,
+						"price": 11200
+					},
+					"book_tab": -1
+				},
+				{
+					"id": 902024,
+					"name": "Bone Armor",
+					"rank": 4,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 52,
+					"base_level": 52,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 1800,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Bones knit round you: armor increased by 413 for 30 min.",
+					"icon": "ward_dread",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "resistance",
+							"value": 413,
+							"schools": [
+								"physical"
+							],
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 52,
+						"price": 36800
+					},
+					"book_tab": -1
+				}
+			]
+		},
+		{
+			"name": "Siphon",
+			"ranks": [
+				{
+					"id": 902025,
+					"name": "Siphon",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 6,
+					"base_level": 6,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 5,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Drains 30 health from the target over 5 sec, healing you for as much.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_leech",
+							"value": 30,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 6,
+						"price": 80
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902026,
+					"name": "Siphon",
+					"rank": 2,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 14,
+					"base_level": 14,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 5,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Drains 58 health from the target over 5 sec, healing you for as much.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_leech",
+							"value": 58,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 14,
+						"price": 1600
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902027,
+					"name": "Siphon",
+					"rank": 3,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 22,
+					"base_level": 22,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 5,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Drains 91 health from the target over 5 sec, healing you for as much.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_leech",
+							"value": 91,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 22,
+						"price": 3200
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902028,
+					"name": "Siphon",
+					"rank": 4,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 5,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Drains 128 health from the target over 5 sec, healing you for as much.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_leech",
+							"value": 128,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 30,
+						"price": 8800
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902029,
+					"name": "Siphon",
+					"rank": 5,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 38,
+					"base_level": 38,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 5,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Drains 168 health from the target over 5 sec, healing you for as much.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_leech",
+							"value": 168,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 38,
+						"price": 12800
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902030,
+					"name": "Siphon",
+					"rank": 6,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 46,
+					"base_level": 46,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 5,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Drains 212 health from the target over 5 sec, healing you for as much.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_leech",
+							"value": 212,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 46,
+						"price": 19200
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902031,
+					"name": "Siphon",
+					"rank": 7,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 54,
+					"base_level": 54,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 5,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Drains 260 health from the target over 5 sec, healing you for as much.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_leech",
+							"value": 260,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 54,
+						"price": 32000
+					},
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Mend Bones",
+			"ranks": [
+				{
+					"id": 902032,
+					"name": "Mend Bones",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 8,
+					"base_level": 8,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 32,
+					"prevention": 1,
+					"duration": 10,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals your thrall for 70 over 10 sec.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 70,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 8,
+						"price": 80
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 902033,
+					"name": "Mend Bones",
+					"rank": 2,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 16,
+					"base_level": 16,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 32,
+					"prevention": 1,
+					"duration": 10,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals your thrall for 126 over 10 sec.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 126,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 16,
+						"price": 2400
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 902034,
+					"name": "Mend Bones",
+					"rank": 3,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 24,
+					"base_level": 24,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 32,
+					"prevention": 1,
+					"duration": 10,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals your thrall for 191 over 10 sec.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 191,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 24,
+						"price": 4000
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 902035,
+					"name": "Mend Bones",
+					"rank": 4,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 32,
+					"base_level": 32,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 32,
+					"prevention": 1,
+					"duration": 10,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals your thrall for 264 over 10 sec.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 264,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 32,
+						"price": 9600
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 902036,
+					"name": "Mend Bones",
+					"rank": 5,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 32,
+					"prevention": 1,
+					"duration": 10,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals your thrall for 344 over 10 sec.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 344,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 40,
+						"price": 16000
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 902037,
+					"name": "Mend Bones",
+					"rank": 6,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 48,
+					"base_level": 48,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 32,
+					"prevention": 1,
+					"duration": 10,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals your thrall for 431 over 10 sec.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 431,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 48,
+						"price": 20800
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 902038,
+					"name": "Mend Bones",
+					"rank": 7,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 56,
+					"base_level": 56,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 32,
+					"prevention": 1,
+					"duration": 10,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals your thrall for 522 over 10 sec.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 522,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 56,
+						"price": 33600
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Grave Chill",
+			"ranks": [
+				{
+					"id": 902039,
+					"name": "Grave Chill",
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 64,
+					"prevention": 1,
+					"duration": 12,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 6,
+					"requires_item": "none",
+					"item_types": "all",
+					"dispel": "curse",
+					"text": "Curses the target with the grave's cold: slowed by 30% for 12 sec.",
+					"icon": "frost",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "slow",
+							"value": -30,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 10,
+						"price": 240
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Dread Howl",
+			"ranks": [
+				{
+					"id": 902040,
+					"name": "Dread Howl",
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 12,
+					"base_level": 12,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 128,
+					"prevention": 1,
+					"cast": 1.5,
+					"duration": 8,
+					"range": 20,
+					"cooldown": 30,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"mechanic": "fear",
+					"text": "A howl from beyond: the target flees in fear for 8 sec.",
+					"icon": "fear",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "fear",
+							"value": 0,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 12,
+						"price": 800
+					},
+					"book_tab": -1
+				}
+			]
+		},
+		{
+			"name": "Hush of the Grave",
+			"ranks": [
+				{
+					"id": 902041,
+					"name": "Hush of the Grave",
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 14,
+					"base_level": 14,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 256,
+					"prevention": 1,
+					"duration": 4,
+					"range": 30,
+					"cooldown": 12,
+					"cost_percent": 6,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hushes the target: interrupts its spell and locks that school for 4 sec.",
+					"icon": "boon_quietude",
+					"effects": [
+						{
+							"type": "interrupt_cast",
+							"value": 0,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 14,
+						"price": 1600
+					},
+					"book_tab": -1
+				}
+			]
+		},
+		{
+			"name": "Wither",
+			"ranks": [
+				{
+					"id": 902042,
+					"name": "Wither",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 16,
+					"base_level": 16,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 512,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"dispel": "curse",
+					"text": "Curses the target to wither: it deals 10% less damage and takes 70 shadow damage over 2 min.",
+					"icon": "hex",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 2,
+							"target": "enemy",
+							"period": 3
+						},
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": -10,
+							"schools": [
+								"physical",
+								"holy",
+								"fire",
+								"nature",
+								"frost",
+								"shadow",
+								"arcane"
+							],
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Duration": 120
+					},
+					"trainer": {
+						"level": 16,
+						"price": 2400
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902043,
+					"name": "Wither",
+					"rank": 2,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 28,
+					"base_level": 28,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 512,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"dispel": "curse",
+					"text": "Curses the target to wither: it deals 10% less damage and takes 126 shadow damage over 2 min.",
+					"icon": "hex",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 3,
+							"target": "enemy",
+							"period": 3
+						},
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": -10,
+							"schools": [
+								"physical",
+								"holy",
+								"fire",
+								"nature",
+								"frost",
+								"shadow",
+								"arcane"
+							],
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Duration": 120
+					},
+					"trainer": {
+						"level": 28,
+						"price": 7200
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902044,
+					"name": "Wither",
+					"rank": 3,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 512,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"dispel": "curse",
+					"text": "Curses the target to wither: it deals 10% less damage and takes 191 shadow damage over 2 min.",
+					"icon": "hex",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 5,
+							"target": "enemy",
+							"period": 3
+						},
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": -10,
+							"schools": [
+								"physical",
+								"holy",
+								"fire",
+								"nature",
+								"frost",
+								"shadow",
+								"arcane"
+							],
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Duration": 120
+					},
+					"trainer": {
+						"level": 40,
+						"price": 16000
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902045,
+					"name": "Wither",
+					"rank": 4,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 52,
+					"base_level": 52,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 512,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"dispel": "curse",
+					"text": "Curses the target to wither: it deals 10% less damage and takes 264 shadow damage over 2 min.",
+					"icon": "hex",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 7,
+							"target": "enemy",
+							"period": 3
+						},
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": -10,
+							"schools": [
+								"physical",
+								"holy",
+								"fire",
+								"nature",
+								"frost",
+								"shadow",
+								"arcane"
+							],
+							"target": "enemy"
+						}
+					],
+					"raw": {
+						"Duration": 120
+					},
+					"trainer": {
+						"level": 52,
+						"price": 36800
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Soul Tap",
+			"ranks": [
+				{
+					"id": 902046,
+					"name": "Soul Tap",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 18,
+					"base_level": 18,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1024,
+					"prevention": 1,
+					"gcd": 1.5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Turns 60 of your health into as much mana.",
+					"icon": "boon_clarity",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 60,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 18,
+						"price": 2800
+					},
+					"book_tab": -1
+				},
+				{
+					"id": 902047,
+					"name": "Soul Tap",
+					"rank": 2,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1024,
+					"prevention": 1,
+					"gcd": 1.5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Turns 104 of your health into as much mana.",
+					"icon": "boon_clarity",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 104,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 30,
+						"price": 8800
+					},
+					"book_tab": -1
+				},
+				{
+					"id": 902048,
+					"name": "Soul Tap",
+					"rank": 3,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 42,
+					"base_level": 42,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1024,
+					"prevention": 1,
+					"gcd": 1.5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Turns 155 of your health into as much mana.",
+					"icon": "boon_clarity",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 155,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 42,
+						"price": 16800
+					},
+					"book_tab": -1
+				},
+				{
+					"id": 902049,
+					"name": "Soul Tap",
+					"rank": 4,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 54,
+					"base_level": 54,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1024,
+					"prevention": 1,
+					"gcd": 1.5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Turns 212 of your health into as much mana.",
+					"icon": "boon_clarity",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 212,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 54,
+						"price": 32000
+					},
+					"book_tab": -1
+				}
+			]
+		},
+		{
+			"name": "Corpse Burst",
+			"ranks": [
+				{
+					"id": 902050,
+					"name": "Corpse Burst",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 2048,
+					"prevention": 1,
+					"range": 30,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Bursts a corpse: 50 shadow damage to enemies within 8 yards of it, 25% more per Grave Dust spent.",
+					"icon": "nova_arcane",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 50,
+							"target": "self",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 20,
+						"price": 3200
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902051,
+					"name": "Corpse Burst",
+					"rank": 2,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 28,
+					"base_level": 28,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 2048,
+					"prevention": 1,
+					"range": 30,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Bursts a corpse: 72 shadow damage to enemies within 8 yards of it, 25% more per Grave Dust spent.",
+					"icon": "nova_arcane",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 72,
+							"target": "self",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 28,
+						"price": 7200
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902052,
+					"name": "Corpse Burst",
+					"rank": 3,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 36,
+					"base_level": 36,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 2048,
+					"prevention": 1,
+					"range": 30,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Bursts a corpse: 96 shadow damage to enemies within 8 yards of it, 25% more per Grave Dust spent.",
+					"icon": "nova_arcane",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 96,
+							"target": "self",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 36,
+						"price": 11200
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902053,
+					"name": "Corpse Burst",
+					"rank": 4,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 44,
+					"base_level": 44,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 2048,
+					"prevention": 1,
+					"range": 30,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Bursts a corpse: 123 shadow damage to enemies within 8 yards of it, 25% more per Grave Dust spent.",
+					"icon": "nova_arcane",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 123,
+							"target": "self",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 44,
+						"price": 17600
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902054,
+					"name": "Corpse Burst",
+					"rank": 5,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 52,
+					"base_level": 52,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 2048,
+					"prevention": 1,
+					"range": 30,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Bursts a corpse: 151 shadow damage to enemies within 8 yards of it, 25% more per Grave Dust spent.",
+					"icon": "nova_arcane",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 151,
+							"target": "self",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 52,
+						"price": 36800
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902055,
+					"name": "Corpse Burst",
+					"rank": 6,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 60,
+					"base_level": 60,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 2048,
+					"prevention": 1,
+					"range": 30,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Bursts a corpse: 181 shadow damage to enemies within 8 yards of it, 25% more per Grave Dust spent.",
+					"icon": "nova_arcane",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 181,
+							"target": "self",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 60,
+						"price": 36800
+					},
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Bone Prison",
+			"ranks": [
+				{
+					"id": 902056,
+					"name": "Bone Prison",
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 22,
+					"base_level": 22,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 4096,
+					"prevention": 1,
+					"cast": 1.5,
+					"duration": 10,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"mechanic": "root",
+					"text": "Bones rise round the target, rooting it for 10 sec.",
+					"icon": "stone",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "root",
+							"value": 0,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 22,
+						"price": 3200
+					},
+					"book_tab": -1
+				}
+			]
+		},
+		{
+			"name": "Plague Cloud",
+			"ranks": [
+				{
+					"id": 902057,
+					"name": "Plague Cloud",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 26,
+					"base_level": 26,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 8192,
+					"prevention": 1,
+					"duration": 10,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A cloud of plague 8 yards across for 10 sec: 12 shadow damage a second to enemies in it.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 12,
+							"target": "enemies_in_area_instant",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 26,
+						"price": 4800
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902058,
+					"name": "Plague Cloud",
+					"rank": 2,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 34,
+					"base_level": 34,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 8192,
+					"prevention": 1,
+					"duration": 10,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A cloud of plague 8 yards across for 10 sec: 16 shadow damage a second to enemies in it.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 16,
+							"target": "enemies_in_area_instant",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 34,
+						"price": 10400
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902059,
+					"name": "Plague Cloud",
+					"rank": 3,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 42,
+					"base_level": 42,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 8192,
+					"prevention": 1,
+					"duration": 10,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A cloud of plague 8 yards across for 10 sec: 21 shadow damage a second to enemies in it.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 21,
+							"target": "enemies_in_area_instant",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 42,
+						"price": 16800
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902060,
+					"name": "Plague Cloud",
+					"rank": 4,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 50,
+					"base_level": 50,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 8192,
+					"prevention": 1,
+					"duration": 10,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A cloud of plague 8 yards across for 10 sec: 26 shadow damage a second to enemies in it.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 26,
+							"target": "enemies_in_area_instant",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 50,
+						"price": 22400
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902061,
+					"name": "Plague Cloud",
+					"rank": 5,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 58,
+					"base_level": 58,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 8192,
+					"prevention": 1,
+					"duration": 10,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A cloud of plague 8 yards across for 10 sec: 31 shadow damage a second to enemies in it.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 31,
+							"target": "enemies_in_area_instant",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 58,
+						"price": 35200
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Deathknell",
+			"ranks": [
+				{
+					"id": 902062,
+					"name": "Deathknell",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 32,
+					"base_level": 32,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 16384,
+					"prevention": 1,
+					"cast": 1.5,
+					"range": 30,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Tolls the target's knell: 160 shadow damage, 30% more per Grave Dust spent.",
+					"icon": "execute",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": 160,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 32,
+						"price": 9600
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902063,
+					"name": "Deathknell",
+					"rank": 2,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 38,
+					"base_level": 38,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 16384,
+					"prevention": 1,
+					"cast": 1.5,
+					"range": 30,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Tolls the target's knell: 196 shadow damage, 30% more per Grave Dust spent.",
+					"icon": "execute",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": 196,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 38,
+						"price": 12800
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902064,
+					"name": "Deathknell",
+					"rank": 3,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 44,
+					"base_level": 44,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 16384,
+					"prevention": 1,
+					"cast": 1.5,
+					"range": 30,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Tolls the target's knell: 234 shadow damage, 30% more per Grave Dust spent.",
+					"icon": "execute",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": 234,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 44,
+						"price": 17600
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902065,
+					"name": "Deathknell",
+					"rank": 4,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 50,
+					"base_level": 50,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 16384,
+					"prevention": 1,
+					"cast": 1.5,
+					"range": 30,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Tolls the target's knell: 274 shadow damage, 30% more per Grave Dust spent.",
+					"icon": "execute",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": 274,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 50,
+						"price": 22400
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 902066,
+					"name": "Deathknell",
+					"rank": 5,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 56,
+					"base_level": 56,
+					"speed": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 16384,
+					"prevention": 1,
+					"cast": 1.5,
+					"range": 30,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Tolls the target's knell: 316 shadow damage, 30% more per Grave Dust spent.",
+					"icon": "execute",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": 316,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 56,
+						"price": 33600
+					},
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Unhallowed Ground",
+			"ranks": [
+				{
+					"id": 902067,
+					"name": "Unhallowed Ground",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 36,
+					"base_level": 36,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 32768,
+					"prevention": 1,
+					"duration": 10,
+					"cooldown": 30,
+					"gcd": 1.5,
+					"cost_percent": 15,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Makes the ground under you unhallowed for 10 sec: enemies in it take 20 shadow damage a second and heal 50% less.",
+					"icon": "ground",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 20,
+							"target": "self",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 36,
+						"price": 11200
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902068,
+					"name": "Unhallowed Ground",
+					"rank": 2,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 48,
+					"base_level": 48,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 32768,
+					"prevention": 1,
+					"duration": 10,
+					"cooldown": 30,
+					"gcd": 1.5,
+					"cost_percent": 15,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Makes the ground under you unhallowed for 10 sec: enemies in it take 28 shadow damage a second and heal 50% less.",
+					"icon": "ground",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 28,
+							"target": "self",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 48,
+						"price": 20800
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 902069,
+					"name": "Unhallowed Ground",
+					"rank": 3,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 60,
+					"base_level": 60,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 32768,
+					"prevention": 1,
+					"duration": 10,
+					"cooldown": 30,
+					"gcd": 1.5,
+					"cost_percent": 15,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Makes the ground under you unhallowed for 10 sec: enemies in it take 38 shadow damage a second and heal 50% less.",
+					"icon": "ground",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 38,
+							"target": "self",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 60,
+						"price": 36800
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Dismiss Thrall",
+			"ranks": [
+				{
+					"id": 902070,
+					"name": "Dismiss Thrall",
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 1,
+					"base_level": 1,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 65536,
+					"prevention": 1,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lets your thrall fall apart. It gives 1 Grave Dust.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 0,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 1,
+						"price": 8
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Thick Bones",
+			"ranks": [
+				{
+					"id": 902084,
+					"name": "Thick Bones",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's health is increased by 3%.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902085,
+					"name": "Thick Bones",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's health is increased by 6%.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902086,
+					"name": "Thick Bones",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's health is increased by 9%.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 9,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902087,
+					"name": "Thick Bones",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's health is increased by 12%.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 12,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902088,
+					"name": "Thick Bones",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's health is increased by 15%.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Grave Strength",
+			"ranks": [
+				{
+					"id": 902089,
+					"name": "Grave Strength",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall deals 3% more damage.",
+					"icon": "slam",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902090,
+					"name": "Grave Strength",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall deals 6% more damage.",
+					"icon": "slam",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902091,
+					"name": "Grave Strength",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall deals 9% more damage.",
+					"icon": "slam",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 9,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902092,
+					"name": "Grave Strength",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall deals 12% more damage.",
+					"icon": "slam",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 12,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902093,
+					"name": "Grave Strength",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall deals 15% more damage.",
+					"icon": "slam",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Bonemeal",
+			"ranks": [
+				{
+					"id": 902094,
+					"name": "Bonemeal",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Mend Bones heals 10% more.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 10,
+							"modifies": "all_effects",
+							"affects": 32,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902095,
+					"name": "Bonemeal",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Mend Bones heals 20% more.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 20,
+							"modifies": "all_effects",
+							"affects": 32,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902096,
+					"name": "Bonemeal",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Mend Bones heals 30% more.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 30,
+							"modifies": "all_effects",
+							"affects": 32,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Rattling Bones",
+			"ranks": [
+				{
+					"id": 902097,
+					"name": "Rattling Bones",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's attacks cause 15% more threat.",
+					"icon": "taunt",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902098,
+					"name": "Rattling Bones",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's attacks cause 30% more threat.",
+					"icon": "taunt",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 30,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Hollow Ribs",
+			"ranks": [
+				{
+					"id": 902099,
+					"name": "Hollow Ribs",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's armor is increased by 10%.",
+					"icon": "shield_wood",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902100,
+					"name": "Hollow Ribs",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's armor is increased by 20%.",
+					"icon": "shield_wood",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 20,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902101,
+					"name": "Hollow Ribs",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's armor is increased by 30%.",
+					"icon": "shield_wood",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 30,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902102,
+					"name": "Hollow Ribs",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's armor is increased by 40%.",
+					"icon": "shield_wood",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 40,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902103,
+					"name": "Hollow Ribs",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's armor is increased by 50%.",
+					"icon": "shield_wood",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 50,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Bound Soul",
+			"ranks": [
+				{
+					"id": 902104,
+					"name": "Bound Soul",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your thrall share 4% of each other's Stamina.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902105,
+					"name": "Bound Soul",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your thrall share 8% of each other's Stamina.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902106,
+					"name": "Bound Soul",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your thrall share 12% of each other's Stamina.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 12,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902107,
+					"name": "Bound Soul",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your thrall share 16% of each other's Stamina.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 16,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902108,
+					"name": "Bound Soul",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your thrall share 20% of each other's Stamina.",
+					"icon": "heart",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 20,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Bonewarden",
+			"ranks": [
+				{
+					"id": 902109,
+					"name": "Bonewarden",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Raise Thrall can raise a Bonewarden instead: a skeleton with a shield and 30% more health that taunts what it fights.",
+					"icon": "shield_common",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Dead Weight",
+			"ranks": [
+				{
+					"id": 902110,
+					"name": "Dead Weight",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's attacks have a 2% chance to stun for 2 sec.",
+					"icon": "stun",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902111,
+					"name": "Dead Weight",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's attacks have a 4% chance to stun for 2 sec.",
+					"icon": "stun",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902112,
+					"name": "Dead Weight",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's attacks have a 6% chance to stun for 2 sec.",
+					"icon": "stun",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Undying Servant",
+			"ranks": [
+				{
+					"id": 902113,
+					"name": "Undying Servant",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall gains 6% of your spell power as attack power.",
+					"icon": "revive",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902114,
+					"name": "Undying Servant",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall gains 12% of your spell power as attack power.",
+					"icon": "revive",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 12,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902115,
+					"name": "Undying Servant",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall gains 18% of your spell power as attack power.",
+					"icon": "revive",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 18,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902116,
+					"name": "Undying Servant",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall gains 24% of your spell power as attack power.",
+					"icon": "revive",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 24,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902117,
+					"name": "Undying Servant",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall gains 30% of your spell power as attack power.",
+					"icon": "revive",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 30,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Marrow Feast",
+			"ranks": [
+				{
+					"id": 902118,
+					"name": "Marrow Feast",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall heals 5% of its health when it kills.",
+					"icon": "meat_raw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 5,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902119,
+					"name": "Marrow Feast",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall heals 10% of its health when it kills.",
+					"icon": "meat_raw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902120,
+					"name": "Marrow Feast",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall heals 15% of its health when it kills.",
+					"icon": "meat_raw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Grave Bond",
+			"ranks": [
+				{
+					"id": 902121,
+					"name": "Grave Bond",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Damage you take is shared with your thrall: it takes 10%.",
+					"icon": "oath_binding",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902122,
+					"name": "Grave Bond",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Damage you take is shared with your thrall: it takes 20%.",
+					"icon": "oath_binding",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 20,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Unbreakable",
+			"ranks": [
+				{
+					"id": 902123,
+					"name": "Unbreakable",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall can't be crowd-controlled and takes 15% less damage from areas.",
+					"icon": "shield_common",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Ancient Bones",
+			"ranks": [
+				{
+					"id": 902124,
+					"name": "Ancient Bones",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's chance to block is increased by 3%.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902125,
+					"name": "Ancient Bones",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's chance to block is increased by 6%.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902126,
+					"name": "Ancient Bones",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's chance to block is increased by 9%.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 9,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Cold Hands",
+			"ranks": [
+				{
+					"id": 902127,
+					"name": "Cold Hands",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's attacks slow by 10% for 4 sec.",
+					"icon": "frost",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902128,
+					"name": "Cold Hands",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's attacks slow by 20% for 4 sec.",
+					"icon": "frost",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 20,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902129,
+					"name": "Cold Hands",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's attacks slow by 30% for 4 sec.",
+					"icon": "frost",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 30,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Master of Bones",
+			"ranks": [
+				{
+					"id": 902130,
+					"name": "Master of Bones",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's health and damage are increased by 4% of your Stamina.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902131,
+					"name": "Master of Bones",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's health and damage are increased by 8% of your Stamina.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902132,
+					"name": "Master of Bones",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's health and damage are increased by 12% of your Stamina.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 12,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902133,
+					"name": "Master of Bones",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's health and damage are increased by 16% of your Stamina.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 16,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 902134,
+					"name": "Master of Bones",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your thrall's health and damage are increased by 20% of your Stamina.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 20,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Ossuary",
+			"ranks": [
+				{
+					"id": 902135,
+					"name": "Ossuary",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 1048576,
+					"prevention": 1,
+					"cooldown": 300,
+					"gcd": 1.5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Cooldown (5 min): raises a second thrall for 1 min.",
+					"icon": "tooth",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 60,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Creeping Rot",
+			"ranks": [
+				{
+					"id": 902136,
+					"name": "Creeping Rot",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rot deals 3% more damage.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 3,
+							"modifies": "periodic_damage",
+							"affects": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902137,
+					"name": "Creeping Rot",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rot deals 6% more damage.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 6,
+							"modifies": "periodic_damage",
+							"affects": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902138,
+					"name": "Creeping Rot",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rot deals 9% more damage.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 9,
+							"modifies": "periodic_damage",
+							"affects": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902139,
+					"name": "Creeping Rot",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rot deals 12% more damage.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 12,
+							"modifies": "periodic_damage",
+							"affects": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902140,
+					"name": "Creeping Rot",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rot deals 15% more damage.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 15,
+							"modifies": "periodic_damage",
+							"affects": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Black Tongue",
+			"ranks": [
+				{
+					"id": 902141,
+					"name": "Black Tongue",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your curses cost 3% less mana.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -3,
+							"modifies": "cost",
+							"affects": 41540,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902142,
+					"name": "Black Tongue",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your curses cost 6% less mana.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -6,
+							"modifies": "cost",
+							"affects": 41540,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902143,
+					"name": "Black Tongue",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your curses cost 9% less mana.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -9,
+							"modifies": "cost",
+							"affects": 41540,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902144,
+					"name": "Black Tongue",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your curses cost 12% less mana.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -12,
+							"modifies": "cost",
+							"affects": 41540,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902145,
+					"name": "Black Tongue",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your curses cost 15% less mana.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -15,
+							"modifies": "cost",
+							"affects": 41540,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Lingering Decay",
+			"ranks": [
+				{
+					"id": 902146,
+					"name": "Lingering Decay",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rot and Wither last 1 sec longer.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 1000,
+							"modifies": "duration",
+							"affects": 516,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902147,
+					"name": "Lingering Decay",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rot and Wither last 2 sec longer.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 2000,
+							"modifies": "duration",
+							"affects": 516,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902148,
+					"name": "Lingering Decay",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rot and Wither last 3 sec longer.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 3000,
+							"modifies": "duration",
+							"affects": 516,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Bitter Chill",
+			"ranks": [
+				{
+					"id": 902149,
+					"name": "Bitter Chill",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Grave Chill slows by 5% more.",
+					"icon": "frost",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -5,
+							"modifies": "all_effects",
+							"affects": 64,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902150,
+					"name": "Bitter Chill",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Grave Chill slows by 10% more.",
+					"icon": "frost",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -10,
+							"modifies": "all_effects",
+							"affects": 64,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Putrefaction",
+			"ranks": [
+				{
+					"id": 902151,
+					"name": "Putrefaction",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage over time effects have a 1% chance to critically strike.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902152,
+					"name": "Putrefaction",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage over time effects have a 2% chance to critically strike.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902153,
+					"name": "Putrefaction",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage over time effects have a 3% chance to critically strike.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902154,
+					"name": "Putrefaction",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage over time effects have a 4% chance to critically strike.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902155,
+					"name": "Putrefaction",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage over time effects have a 5% chance to critically strike.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 5,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Carrion Feast",
+			"ranks": [
+				{
+					"id": 902156,
+					"name": "Carrion Feast",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "When an enemy with your Rot dies, you regain 2% of your mana.",
+					"icon": "meat_raw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902157,
+					"name": "Carrion Feast",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "When an enemy with your Rot dies, you regain 4% of your mana.",
+					"icon": "meat_raw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902158,
+					"name": "Carrion Feast",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "When an enemy with your Rot dies, you regain 6% of your mana.",
+					"icon": "meat_raw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902159,
+					"name": "Carrion Feast",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "When an enemy with your Rot dies, you regain 8% of your mana.",
+					"icon": "meat_raw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902160,
+					"name": "Carrion Feast",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "When an enemy with your Rot dies, you regain 10% of your mana.",
+					"icon": "meat_raw",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Pestilence",
+			"ranks": [
+				{
+					"id": 902161,
+					"name": "Pestilence",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 2097152,
+					"prevention": 1,
+					"range": 30,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Instant (10% of base mana, 10 sec): spreads your curses on the target to every enemy within 10 yards.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 0,
+							"target": "enemy",
+							"radius": 10
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Weakened Flesh",
+			"ranks": [
+				{
+					"id": 902162,
+					"name": "Weakened Flesh",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wither also lowers the target's Stamina by 3%.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902163,
+					"name": "Weakened Flesh",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wither also lowers the target's Stamina by 6%.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902164,
+					"name": "Weakened Flesh",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wither also lowers the target's Stamina by 9%.",
+					"icon": "bleed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 9,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Fester",
+			"ranks": [
+				{
+					"id": 902165,
+					"name": "Fester",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage over time effects deal 2% more damage.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 2,
+							"modifies": "periodic_damage",
+							"affects": 41492,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902166,
+					"name": "Fester",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage over time effects deal 4% more damage.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 4,
+							"modifies": "periodic_damage",
+							"affects": 41492,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902167,
+					"name": "Fester",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage over time effects deal 6% more damage.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 6,
+							"modifies": "periodic_damage",
+							"affects": 41492,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902168,
+					"name": "Fester",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage over time effects deal 8% more damage.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 8,
+							"modifies": "periodic_damage",
+							"affects": 41492,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902169,
+					"name": "Fester",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage over time effects deal 10% more damage.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 10,
+							"modifies": "periodic_damage",
+							"affects": 41492,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Graveyard Earth",
+			"ranks": [
+				{
+					"id": 902170,
+					"name": "Graveyard Earth",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Unhallowed Ground lasts 2 sec longer.",
+					"icon": "ground",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 2000,
+							"modifies": "duration",
+							"affects": 32768,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902171,
+					"name": "Graveyard Earth",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Unhallowed Ground lasts 4 sec longer.",
+					"icon": "ground",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 4000,
+							"modifies": "duration",
+							"affects": 32768,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902172,
+					"name": "Graveyard Earth",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Unhallowed Ground lasts 6 sec longer.",
+					"icon": "ground",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 6000,
+							"modifies": "duration",
+							"affects": 32768,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Plaguebearer",
+			"ranks": [
+				{
+					"id": 902173,
+					"name": "Plaguebearer",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Plague Cloud's damage grows 5% a second while enemies stay in it.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 5,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902174,
+					"name": "Plaguebearer",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Plague Cloud's damage grows 10% a second while enemies stay in it.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Soul Rot",
+			"ranks": [
+				{
+					"id": 902175,
+					"name": "Soul Rot",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rot ticks give 1 Grave Dust once every 6 sec.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Hungry Grave",
+			"ranks": [
+				{
+					"id": 902176,
+					"name": "Hungry Grave",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage over time effects heal you for 2% of their damage.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902177,
+					"name": "Hungry Grave",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage over time effects heal you for 4% of their damage.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902178,
+					"name": "Hungry Grave",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage over time effects heal you for 6% of their damage.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Malice",
+			"ranks": [
+				{
+					"id": 902179,
+					"name": "Malice",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow damage is increased by 1%.",
+					"icon": "hex",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 1,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902180,
+					"name": "Malice",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow damage is increased by 2%.",
+					"icon": "hex",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 2,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902181,
+					"name": "Malice",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow damage is increased by 3%.",
+					"icon": "hex",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 3,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Deep Rot",
+			"ranks": [
+				{
+					"id": 902182,
+					"name": "Deep Rot",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rot can stack 1 more times on the same target.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902183,
+					"name": "Deep Rot",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rot can stack 1 more times on the same target.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902184,
+					"name": "Deep Rot",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rot can stack 1 more times on the same target.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902185,
+					"name": "Deep Rot",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rot can stack 2 more times on the same target.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 902186,
+					"name": "Deep Rot",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rot can stack 2 more times on the same target.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Blight",
+			"ranks": [
+				{
+					"id": 902187,
+					"name": "Blight",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 4194304,
+					"prevention": 1,
+					"range": 30,
+					"cooldown": 120,
+					"gcd": 1.5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Cooldown (2 min): every curse on the target and those near it ticks at once.",
+					"icon": "poison",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 0,
+							"target": "enemy",
+							"radius": 10
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Dark Bolt",
+			"ranks": [
+				{
+					"id": 902188,
+					"name": "Dark Bolt",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Grave Bolt deals 3% more damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 3,
+							"modifies": "damage",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902189,
+					"name": "Dark Bolt",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Grave Bolt deals 6% more damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 6,
+							"modifies": "damage",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902190,
+					"name": "Dark Bolt",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Grave Bolt deals 9% more damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 9,
+							"modifies": "damage",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902191,
+					"name": "Dark Bolt",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Grave Bolt deals 12% more damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 12,
+							"modifies": "damage",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902192,
+					"name": "Dark Bolt",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Grave Bolt deals 15% more damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 15,
+							"modifies": "damage",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Quick Hands",
+			"ranks": [
+				{
+					"id": 902193,
+					"name": "Quick Hands",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Grave Bolt's cast time is 0.1 sec shorter.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -100,
+							"modifies": "cast_time",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902194,
+					"name": "Quick Hands",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Grave Bolt's cast time is 0.2 sec shorter.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -200,
+							"modifies": "cast_time",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902195,
+					"name": "Quick Hands",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Grave Bolt's cast time is 0.3 sec shorter.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -300,
+							"modifies": "cast_time",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902196,
+					"name": "Quick Hands",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Grave Bolt's cast time is 0.4 sec shorter.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -400,
+							"modifies": "cast_time",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902197,
+					"name": "Quick Hands",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Grave Bolt's cast time is 0.5 sec shorter.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -500,
+							"modifies": "cast_time",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Deep Drink",
+			"ranks": [
+				{
+					"id": 902198,
+					"name": "Deep Drink",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Siphon heals you for 5% more.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 5,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902199,
+					"name": "Deep Drink",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Siphon heals you for 10% more.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902200,
+					"name": "Deep Drink",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Siphon heals you for 15% more.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Cold Gaze",
+			"ranks": [
+				{
+					"id": 902201,
+					"name": "Cold Gaze",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow spells have a 1% higher chance to critically strike.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "spell_crit_chance_school",
+							"value": 1,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902202,
+					"name": "Cold Gaze",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow spells have a 2% higher chance to critically strike.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "spell_crit_chance_school",
+							"value": 2,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Unseen Hand",
+			"ranks": [
+				{
+					"id": 902203,
+					"name": "Unseen Hand",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spells cause 6% less threat.",
+					"icon": "mind",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "threat",
+							"value": -6,
+							"misc": 127,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902204,
+					"name": "Unseen Hand",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spells cause 12% less threat.",
+					"icon": "mind",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "threat",
+							"value": -12,
+							"misc": 127,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902205,
+					"name": "Unseen Hand",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spells cause 18% less threat.",
+					"icon": "mind",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "threat",
+							"value": -18,
+							"misc": 127,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902206,
+					"name": "Unseen Hand",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spells cause 24% less threat.",
+					"icon": "mind",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "threat",
+							"value": -24,
+							"misc": 127,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902207,
+					"name": "Unseen Hand",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spells cause 30% less threat.",
+					"icon": "mind",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "threat",
+							"value": -30,
+							"misc": 127,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Shadow Weaving",
+			"ranks": [
+				{
+					"id": 902208,
+					"name": "Shadow Weaving",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow spells make the target take 1% more shadow damage for 12 sec, stacking 5 times.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902209,
+					"name": "Shadow Weaving",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow spells make the target take 2% more shadow damage for 12 sec, stacking 5 times.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902210,
+					"name": "Shadow Weaving",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow spells make the target take 3% more shadow damage for 12 sec, stacking 5 times.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902211,
+					"name": "Shadow Weaving",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow spells make the target take 4% more shadow damage for 12 sec, stacking 5 times.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902212,
+					"name": "Shadow Weaving",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow spells make the target take 5% more shadow damage for 12 sec, stacking 5 times.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 5,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Death Coil",
+			"ranks": [
+				{
+					"id": 902213,
+					"name": "Death Coil",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 8388608,
+					"prevention": 1,
+					"range": 30,
+					"cooldown": 120,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Instant (14% of base mana, 2 min): a coil of shadow for heavy damage that makes the target flee for 3 sec and heals you for the damage.",
+					"icon": "shout_dark",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 0,
+							"target": "enemy"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Tomb Silence",
+			"ranks": [
+				{
+					"id": 902214,
+					"name": "Tomb Silence",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hush of the Grave also silences for 1 sec.",
+					"icon": "boon_quietude",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902215,
+					"name": "Tomb Silence",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hush of the Grave also silences for 2 sec.",
+					"icon": "boon_quietude",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902216,
+					"name": "Tomb Silence",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hush of the Grave also silences for 3 sec.",
+					"icon": "boon_quietude",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Grave Lord",
+			"ranks": [
+				{
+					"id": 902217,
+					"name": "Grave Lord",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your critical strikes with shadow spells deal 10% more damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 10,
+							"modifies": "crit_damage",
+							"affects": 8448533,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902218,
+					"name": "Grave Lord",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your critical strikes with shadow spells deal 20% more damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 20,
+							"modifies": "crit_damage",
+							"affects": 8448533,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902219,
+					"name": "Grave Lord",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your critical strikes with shadow spells deal 30% more damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 30,
+							"modifies": "crit_damage",
+							"affects": 8448533,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902220,
+					"name": "Grave Lord",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your critical strikes with shadow spells deal 40% more damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 40,
+							"modifies": "crit_damage",
+							"affects": 8448533,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902221,
+					"name": "Grave Lord",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your critical strikes with shadow spells deal 50% more damage.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 50,
+							"modifies": "crit_damage",
+							"affects": 8448533,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Corpse Light",
+			"ranks": [
+				{
+					"id": 902222,
+					"name": "Corpse Light",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Corpse Burst deals 10% more damage.",
+					"icon": "candle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 10,
+							"modifies": "damage",
+							"affects": 2048,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902223,
+					"name": "Corpse Light",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Corpse Burst deals 20% more damage.",
+					"icon": "candle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 20,
+							"modifies": "damage",
+							"affects": 2048,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902224,
+					"name": "Corpse Light",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Corpse Burst deals 30% more damage.",
+					"icon": "candle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 30,
+							"modifies": "damage",
+							"affects": 2048,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Soul Tax",
+			"ranks": [
+				{
+					"id": 902225,
+					"name": "Soul Tax",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Soul Tap gives 20% more mana.",
+					"icon": "pouch",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 20,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902226,
+					"name": "Soul Tax",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Soul Tap gives 40% more mana.",
+					"icon": "pouch",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 40,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Final Word",
+			"ranks": [
+				{
+					"id": 902227,
+					"name": "Final Word",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Deathknell deals 40% more damage to targets below 20% health.",
+					"icon": "execute",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Gloom",
+			"ranks": [
+				{
+					"id": 902228,
+					"name": "Gloom",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spell power is increased by 4% of your Spirit.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902229,
+					"name": "Gloom",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spell power is increased by 8% of your Spirit.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902230,
+					"name": "Gloom",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spell power is increased by 12% of your Spirit.",
+					"icon": "shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 12,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Hollow Eyes",
+			"ranks": [
+				{
+					"id": 902231,
+					"name": "Hollow Eyes",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Dread Howl's cooldown is 5 sec shorter.",
+					"icon": "fear",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -5000,
+							"modifies": "cooldown",
+							"affects": 128,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902232,
+					"name": "Hollow Eyes",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Dread Howl's cooldown is 10 sec shorter.",
+					"icon": "fear",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -10000,
+							"modifies": "cooldown",
+							"affects": 128,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902233,
+					"name": "Hollow Eyes",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Dread Howl's cooldown is 15 sec shorter.",
+					"icon": "fear",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -15000,
+							"modifies": "cooldown",
+							"affects": 128,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Grave Mastery",
+			"ranks": [
+				{
+					"id": 902234,
+					"name": "Grave Mastery",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow damage is increased by 2%.",
+					"icon": "hex",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 2,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902235,
+					"name": "Grave Mastery",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow damage is increased by 4%.",
+					"icon": "hex",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 4,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902236,
+					"name": "Grave Mastery",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow damage is increased by 6%.",
+					"icon": "hex",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 6,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902237,
+					"name": "Grave Mastery",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow damage is increased by 8%.",
+					"icon": "hex",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 8,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 902238,
+					"name": "Grave Mastery",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 14,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your shadow damage is increased by 10%.",
+					"icon": "hex",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 10,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Soul Harvest",
+			"ranks": [
+				{
+					"id": 902239,
+					"name": "Soul Harvest",
+					"rank": 1,
+					"school": "shadow",
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 14,
+					"family_flags": 16777216,
+					"prevention": 1,
+					"cooldown": 180,
+					"gcd": 1.5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Cooldown (3 min): gathers every Grave Dust you could hold from the dead within 30 yards.",
+					"icon": "shout_dark",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 0,
+							"target": "self"
+						}
+					],
+					"raw": {
+						"EffectRadius1": 30
+					},
+					"book_tab": 2
+				}
+			]
+		}
+	],
+	"talents": [
+		{
+			"name": "Bone",
+			"id": 9700,
+			"order": 0,
+			"talents": [
+				{
+					"name": "Thick Bones",
+					"id": 9601,
+					"tier": 0,
+					"column": 0,
+					"ranks": [
+						902084,
+						902085,
+						902086,
+						902087,
+						902088
+					]
+				},
+				{
+					"name": "Grave Strength",
+					"id": 9602,
+					"tier": 0,
+					"column": 2,
+					"ranks": [
+						902089,
+						902090,
+						902091,
+						902092,
+						902093
+					]
+				},
+				{
+					"name": "Bonemeal",
+					"id": 9603,
+					"tier": 1,
+					"column": 0,
+					"ranks": [
+						902094,
+						902095,
+						902096
+					]
+				},
+				{
+					"name": "Rattling Bones",
+					"id": 9604,
+					"tier": 1,
+					"column": 1,
+					"ranks": [
+						902097,
+						902098
+					]
+				},
+				{
+					"name": "Hollow Ribs",
+					"id": 9605,
+					"tier": 1,
+					"column": 3,
+					"ranks": [
+						902099,
+						902100,
+						902101,
+						902102,
+						902103
+					]
+				},
+				{
+					"name": "Bound Soul",
+					"id": 9606,
+					"tier": 2,
+					"column": 0,
+					"ranks": [
+						902104,
+						902105,
+						902106,
+						902107,
+						902108
+					]
+				},
+				{
+					"name": "Bonewarden",
+					"id": 9607,
+					"tier": 2,
+					"column": 1,
+					"ranks": [
+						902109
+					]
+				},
+				{
+					"name": "Dead Weight",
+					"id": 9608,
+					"tier": 2,
+					"column": 2,
+					"ranks": [
+						902110,
+						902111,
+						902112
+					]
+				},
+				{
+					"name": "Undying Servant",
+					"id": 9609,
+					"tier": 3,
+					"column": 1,
+					"ranks": [
+						902113,
+						902114,
+						902115,
+						902116,
+						902117
+					],
+					"prereq": [
+						[
+							9607,
+							1
+						]
+					]
+				},
+				{
+					"name": "Marrow Feast",
+					"id": 9610,
+					"tier": 3,
+					"column": 3,
+					"ranks": [
+						902118,
+						902119,
+						902120
+					]
+				},
+				{
+					"name": "Grave Bond",
+					"id": 9611,
+					"tier": 4,
+					"column": 0,
+					"ranks": [
+						902121,
+						902122
+					]
+				},
+				{
+					"name": "Unbreakable",
+					"id": 9612,
+					"tier": 4,
+					"column": 1,
+					"ranks": [
+						902123
+					],
+					"prereq": [
+						[
+							9609,
+							5
+						]
+					]
+				},
+				{
+					"name": "Ancient Bones",
+					"id": 9613,
+					"tier": 4,
+					"column": 2,
+					"ranks": [
+						902124,
+						902125,
+						902126
+					]
+				},
+				{
+					"name": "Cold Hands",
+					"id": 9614,
+					"tier": 5,
+					"column": 0,
+					"ranks": [
+						902127,
+						902128,
+						902129
+					]
+				},
+				{
+					"name": "Master of Bones",
+					"id": 9615,
+					"tier": 5,
+					"column": 2,
+					"ranks": [
+						902130,
+						902131,
+						902132,
+						902133,
+						902134
+					]
+				},
+				{
+					"name": "Ossuary",
+					"id": 9616,
+					"tier": 6,
+					"column": 1,
+					"ranks": [
+						902135
+					],
+					"prereq": [
+						[
+							9612,
+							1
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Rot",
+			"id": 9701,
+			"order": 1,
+			"talents": [
+				{
+					"name": "Creeping Rot",
+					"id": 9617,
+					"tier": 0,
+					"column": 0,
+					"ranks": [
+						902136,
+						902137,
+						902138,
+						902139,
+						902140
+					]
+				},
+				{
+					"name": "Black Tongue",
+					"id": 9618,
+					"tier": 0,
+					"column": 2,
+					"ranks": [
+						902141,
+						902142,
+						902143,
+						902144,
+						902145
+					]
+				},
+				{
+					"name": "Lingering Decay",
+					"id": 9619,
+					"tier": 1,
+					"column": 0,
+					"ranks": [
+						902146,
+						902147,
+						902148
+					]
+				},
+				{
+					"name": "Bitter Chill",
+					"id": 9620,
+					"tier": 1,
+					"column": 1,
+					"ranks": [
+						902149,
+						902150
+					]
+				},
+				{
+					"name": "Putrefaction",
+					"id": 9621,
+					"tier": 1,
+					"column": 3,
+					"ranks": [
+						902151,
+						902152,
+						902153,
+						902154,
+						902155
+					]
+				},
+				{
+					"name": "Carrion Feast",
+					"id": 9622,
+					"tier": 2,
+					"column": 0,
+					"ranks": [
+						902156,
+						902157,
+						902158,
+						902159,
+						902160
+					]
+				},
+				{
+					"name": "Pestilence",
+					"id": 9623,
+					"tier": 2,
+					"column": 1,
+					"ranks": [
+						902161
+					]
+				},
+				{
+					"name": "Weakened Flesh",
+					"id": 9624,
+					"tier": 2,
+					"column": 2,
+					"ranks": [
+						902162,
+						902163,
+						902164
+					]
+				},
+				{
+					"name": "Fester",
+					"id": 9625,
+					"tier": 3,
+					"column": 1,
+					"ranks": [
+						902165,
+						902166,
+						902167,
+						902168,
+						902169
+					],
+					"prereq": [
+						[
+							9623,
+							1
+						]
+					]
+				},
+				{
+					"name": "Graveyard Earth",
+					"id": 9626,
+					"tier": 3,
+					"column": 3,
+					"ranks": [
+						902170,
+						902171,
+						902172
+					]
+				},
+				{
+					"name": "Plaguebearer",
+					"id": 9627,
+					"tier": 4,
+					"column": 0,
+					"ranks": [
+						902173,
+						902174
+					]
+				},
+				{
+					"name": "Soul Rot",
+					"id": 9628,
+					"tier": 4,
+					"column": 1,
+					"ranks": [
+						902175
+					],
+					"prereq": [
+						[
+							9625,
+							5
+						]
+					]
+				},
+				{
+					"name": "Hungry Grave",
+					"id": 9629,
+					"tier": 4,
+					"column": 2,
+					"ranks": [
+						902176,
+						902177,
+						902178
+					]
+				},
+				{
+					"name": "Malice",
+					"id": 9630,
+					"tier": 5,
+					"column": 0,
+					"ranks": [
+						902179,
+						902180,
+						902181
+					]
+				},
+				{
+					"name": "Deep Rot",
+					"id": 9631,
+					"tier": 5,
+					"column": 2,
+					"ranks": [
+						902182,
+						902183,
+						902184,
+						902185,
+						902186
+					]
+				},
+				{
+					"name": "Blight",
+					"id": 9632,
+					"tier": 6,
+					"column": 1,
+					"ranks": [
+						902187
+					],
+					"prereq": [
+						[
+							9628,
+							1
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Shade",
+			"id": 9702,
+			"order": 2,
+			"talents": [
+				{
+					"name": "Dark Bolt",
+					"id": 9633,
+					"tier": 0,
+					"column": 0,
+					"ranks": [
+						902188,
+						902189,
+						902190,
+						902191,
+						902192
+					]
+				},
+				{
+					"name": "Quick Hands",
+					"id": 9634,
+					"tier": 0,
+					"column": 2,
+					"ranks": [
+						902193,
+						902194,
+						902195,
+						902196,
+						902197
+					]
+				},
+				{
+					"name": "Deep Drink",
+					"id": 9635,
+					"tier": 1,
+					"column": 0,
+					"ranks": [
+						902198,
+						902199,
+						902200
+					]
+				},
+				{
+					"name": "Cold Gaze",
+					"id": 9636,
+					"tier": 1,
+					"column": 1,
+					"ranks": [
+						902201,
+						902202
+					]
+				},
+				{
+					"name": "Unseen Hand",
+					"id": 9637,
+					"tier": 1,
+					"column": 3,
+					"ranks": [
+						902203,
+						902204,
+						902205,
+						902206,
+						902207
+					]
+				},
+				{
+					"name": "Shadow Weaving",
+					"id": 9638,
+					"tier": 2,
+					"column": 0,
+					"ranks": [
+						902208,
+						902209,
+						902210,
+						902211,
+						902212
+					]
+				},
+				{
+					"name": "Death Coil",
+					"id": 9639,
+					"tier": 2,
+					"column": 1,
+					"ranks": [
+						902213
+					]
+				},
+				{
+					"name": "Tomb Silence",
+					"id": 9640,
+					"tier": 2,
+					"column": 2,
+					"ranks": [
+						902214,
+						902215,
+						902216
+					]
+				},
+				{
+					"name": "Grave Lord",
+					"id": 9641,
+					"tier": 3,
+					"column": 1,
+					"ranks": [
+						902217,
+						902218,
+						902219,
+						902220,
+						902221
+					],
+					"prereq": [
+						[
+							9639,
+							1
+						]
+					]
+				},
+				{
+					"name": "Corpse Light",
+					"id": 9642,
+					"tier": 3,
+					"column": 3,
+					"ranks": [
+						902222,
+						902223,
+						902224
+					]
+				},
+				{
+					"name": "Soul Tax",
+					"id": 9643,
+					"tier": 4,
+					"column": 0,
+					"ranks": [
+						902225,
+						902226
+					]
+				},
+				{
+					"name": "Final Word",
+					"id": 9644,
+					"tier": 4,
+					"column": 1,
+					"ranks": [
+						902227
+					],
+					"prereq": [
+						[
+							9641,
+							5
+						]
+					]
+				},
+				{
+					"name": "Gloom",
+					"id": 9645,
+					"tier": 4,
+					"column": 2,
+					"ranks": [
+						902228,
+						902229,
+						902230
+					]
+				},
+				{
+					"name": "Hollow Eyes",
+					"id": 9646,
+					"tier": 5,
+					"column": 0,
+					"ranks": [
+						902231,
+						902232,
+						902233
+					]
+				},
+				{
+					"name": "Grave Mastery",
+					"id": 9647,
+					"tier": 5,
+					"column": 2,
+					"ranks": [
+						902234,
+						902235,
+						902236,
+						902237,
+						902238
+					]
+				},
+				{
+					"name": "Soul Harvest",
+					"id": 9648,
+					"tier": 6,
+					"column": 1,
+					"ranks": [
+						902239
+					],
+					"prereq": [
+						[
+							9644,
+							1
+						]
+					]
+				}
+			]
+		}
+	],
+	"start_spells": {
+		"1-12": [
+			902001,
+			902012,
+			902070
+		],
+		"2-12": [
+			902001,
+			902012,
+			902070
+		],
+		"3-12": [
+			902001,
+			902012,
+			902070
+		],
+		"4-12": [
+			902001,
+			902012,
+			902070
+		],
+		"5-12": [
+			902001,
+			902012,
+			902070
+		],
+		"6-12": [
+			902001,
+			902012,
+			902070
+		],
+		"7-12": [
+			902001,
+			902012,
+			902070
+		],
+		"8-12": [
+			902001,
+			902012,
+			902070
+		]
+	}
+}

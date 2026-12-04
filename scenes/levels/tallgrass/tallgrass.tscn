@@ -165,3 +165,14 @@ appearance = {
 "body": 0
 }
 race = "hornkin"
+
+[node name="TakodaGravehorn" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-786.3, 6.05, 637.2)
+rotation = Vector3(0, -1.5708, 0)
+npc_name = "Takoda Gravehorn"
+subname = "Gravecaller Trainer"
+trainer = "gravecaller"
+appearance = {
+"body": 0
+}
+race = "hornkin"

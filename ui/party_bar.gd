@@ -311,8 +311,7 @@ func _buff_slot(bot: Bot, category: String, x: float, y: float) -> float:
 		UiStyle.frame_box(box, _ui_scale)
 		view = _letter(box, category.substr(0, 1))
 	else:
-		UiStyle.spell_icon(box, bot.profile.best_rank(shown), _ui_scale)
-		view = box.get_child(box.get_child_count() - 1)
+		view = _choice_icon(box, bot, shown)
 	if choice == "Auto" and not known.is_empty():
 		_corner(box, "A")
 	var open := _flyout == [category]
@@ -337,7 +336,9 @@ func _draw_flyout(top: float) -> void:
 	var category: String = _open_at[1]
 	var choices: Array[String] = ["Auto"]
 	choices.append_array(_open_at[3])
-	choices.append("None")
+	# A thrall is always raised one way or the other.
+	if category != "Thrall":
+		choices.append("None")
 	var y := top
 	for each in choices:
 		y -= SLOT + GAP
@@ -351,8 +352,7 @@ func _choice_slot(bot: Bot, category: String, choice: String, x: float, y: float
 		UiStyle.frame_box(box, _ui_scale)
 		view = _letter(box, "A" if choice == "Auto" else "-")
 	else:
-		UiStyle.spell_icon(box, bot.profile.best_rank(choice), _ui_scale)
-		view = box.get_child(box.get_child_count() - 1)
+		view = _choice_icon(box, bot, choice)
 	var text: String = { "Auto": "Auto: %s chooses." % bot.profile.char_name, "None": "None: keep none up." }.get(choice, choice)
 	_finish(box, view, current, true, [text], func(_right_click: bool) -> void:
 		if choice == "Auto":
@@ -375,7 +375,19 @@ static func _auto_pick(bot: Bot, category: String, known: Array[String]) -> Stri
 		"Edge":
 			var edge := "Warding Edge" if bot.current_role() == "Tank" else "Flame Edge"
 			return edge if edge in known else known[0]
+		"Thrall":
+			return "Bonewarden" if "Bonewarden" in known else known[0]
 	return known[0]
+
+
+## A choice's picture: its spell's icon, or Bot.CHOICE_ICONS' for choices
+## that aren't spells (the thrall's).
+func _choice_icon(box: Control, bot: Bot, choice: String) -> Control:
+	if Bot.CHOICE_ICONS.has(choice):
+		UiStyle.frame_box(box, _ui_scale)
+		return UiStyle.icon(box, Icons.texture(Bot.CHOICE_ICONS[choice]), maxf(roundf(_ui_scale * 1.2), 2.0))
+	UiStyle.spell_icon(box, bot.profile.best_rank(choice), _ui_scale)
+	return box.get_child(box.get_child_count() - 1)
 
 
 func _letter(box: Control, text: String) -> Label:
