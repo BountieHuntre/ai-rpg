@@ -31,8 +31,8 @@ radius = 14.0
 [sub_resource type="Resource" id="Resource_wf5nq"]
 script = ExtResource("1_h2yfl")
 entry = 3236
-center = Vector2(2140, -1590)
-radius = 35.0
+center = Vector2(2060, -2478)
+radius = 22.0
 count = 8
 
 [sub_resource type="Resource" id="Resource_jdubn"]
@@ -52,7 +52,7 @@ count = 8
 [sub_resource type="Resource" id="Resource_uroue"]
 script = ExtResource("1_h2yfl")
 entry = 3237
-center = Vector2(1500, -1513)
+center = Vector2(1951, -2513)
 radius = 1.0
 
 [sub_resource type="Resource" id="Resource_86cqw"]
@@ -113,18 +113,18 @@ resource_name = "Tidebone village"
 script = ExtResource("3_nymae")
 name = "Tidebone village"
 key = "VILLAGE"
-center = Vector2(1470, -1625)
+center = Vector2(2085, -2440)
 radius = 20.0
-height = 2.8
+height = 4.0
 
 [sub_resource type="Resource" id="Resource_odyjt"]
 resource_name = "the Stranded Keep"
 script = ExtResource("3_nymae")
 name = "the Stranded Keep"
 key = "KEEP"
-center = Vector2(2185, -1632)
+center = Vector2(2160, -2468)
 radius = 16.0
-height = 3.0
+height = 7.0
 
 [sub_resource type="Resource" id="Resource_1kppy"]
 resource_name = "the Skull Rock cave mouth"
@@ -192,18 +192,9 @@ resource_name = "Vazzar's hut on the isle"
 script = ExtResource("3_nymae")
 name = "Vazzar's hut on the isle"
 key = "ISLE_HUT"
-center = Vector2(1508, -1508)
-radius = 9.0
-height = 3.2
-
-[sub_resource type="Resource" id="Resource_vkwki"]
-resource_name = "before the gate of Ironmaw Hold"
-script = ExtResource("3_nymae")
-name = "before the gate of Ironmaw Hold"
-key = "IRONMAW_GATE"
-center = Vector2(2235, -2318)
-radius = 14.0
-height = 12.0
+center = Vector2(1955, -2510)
+radius = 6.0
+height = 3.6
 
 [sub_resource type="Resource" id="Resource_80cfd"]
 resource_name = "Stormcrag Ridge"
@@ -249,17 +240,17 @@ height = 8.0
 resource_name = "Tidebone Isle"
 script = ExtResource("3_nymae")
 name = "Tidebone Isle"
-center = Vector2(1508, -1508)
-radius = 32.0
-height = 4.6
+center = Vector2(1955, -2510)
+radius = 16.0
+height = 4.2
 
 [sub_resource type="Resource" id="Resource_y2inv"]
 resource_name = "the little isle"
 script = ExtResource("3_nymae")
 name = "the little isle"
-center = Vector2(1600, -1490)
-radius = 22.0
-height = 3.8
+center = Vector2(2010, -2490)
+radius = 7.0
+height = 3.0
 
 [sub_resource type="Resource" id="Resource_61as7"]
 script = ExtResource("3_nymae")
@@ -289,21 +280,21 @@ center = Vector2(1620, -2060)
 resource_name = "the gate of Ironmaw Hold"
 script = ExtResource("4_w7nnh")
 name = "the gate of Ironmaw Hold"
-center = Vector2(2235, -2325)
-radius = 18.0
+center = Vector2(2265, -2150)
+radius = 30.0
 
 [sub_resource type="Resource" id="Resource_hj24u"]
 resource_name = "the Stranded Keep"
 script = ExtResource("4_w7nnh")
 name = "the Stranded Keep"
-center = Vector2(2185, -1630)
+center = Vector2(2160, -2466)
 radius = 22.0
 
 [sub_resource type="Resource" id="Resource_7300x"]
 resource_name = "the Tidebone village"
 script = ExtResource("4_w7nnh")
 name = "the Tidebone village"
-center = Vector2(1470, -1625)
+center = Vector2(2085, -2440)
 radius = 26.0
 
 [sub_resource type="Resource" id="Resource_im3ye"]
@@ -324,14 +315,14 @@ radius = 28.0
 resource_name = "the wreck"
 script = ExtResource("4_w7nnh")
 name = "the wreck"
-center = Vector2(2145, -1585)
+center = Vector2(2050, -2480)
 radius = 30.0
 
 [sub_resource type="Resource" id="Resource_hf1kj"]
-resource_name = "the Redwater mouth"
+resource_name = "the Redwater pools"
 script = ExtResource("4_w7nnh")
-name = "the Redwater mouth"
-center = Vector2(1885, -1585)
+name = "the Redwater pools"
+center = Vector2(1890, -1565)
 radius = 30.0
 
 [sub_resource type="Resource" id="Resource_4680p"]
@@ -359,8 +350,8 @@ radius = 40.0
 resource_name = "the Tidebone Isles"
 script = ExtResource("4_w7nnh")
 name = "the Tidebone Isles"
-center = Vector2(1545, -1505)
-radius = 70.0
+center = Vector2(1975, -2505)
+radius = 45.0
 
 [sub_resource type="Resource" id="Resource_px5bo"]
 resource_name = "the tigers' hills"
@@ -384,18 +375,26 @@ center = Vector2(1430, -2200)
 radius = 95.0
 
 [sub_resource type="Resource" id="Resource_5vacs"]
-resource_name = "the eastern shore"
+resource_name = "the salt flats"
 script = ExtResource("4_w7nnh")
-name = "the eastern shore"
+name = "the salt flats"
 center = Vector2(2050, -1610)
 radius = 120.0
 
 [sub_resource type="Resource" id="Resource_4jd04"]
-resource_name = "the western shore"
+resource_name = "the Redclaw flats"
 script = ExtResource("4_w7nnh")
-name = "the western shore"
+name = "the Redclaw flats"
 center = Vector2(1650, -1590)
 radius = 140.0
+
+[sub_resource type="Resource" id="Resource_psnoy"]
+script = ExtResource("6_ij4br")
+points = PackedVector2Array(1580, -1660, 1500, -1600, 1420, -1530, 1370, -1500)
+
+[sub_resource type="Resource" id="Resource_pad8c"]
+script = ExtResource("6_ij4br")
+points = PackedVector2Array(1856, -1620, 1830, -1555, 1800, -1470)
 
 [sub_resource type="Resource" id="Resource_7ycat"]
 script = ExtResource("6_ij4br")
@@ -403,11 +402,15 @@ points = PackedVector2Array(2235, -1745, 2160, -1765, 2098, -1788)
 
 [sub_resource type="Resource" id="Resource_xvb0q"]
 script = ExtResource("6_ij4br")
-points = PackedVector2Array(2022, -1792, 1950, -1760, 1890, -1745, 1800, -1735, 1680, -1700, 1580, -1660, 1492, -1630)
+points = PackedVector2Array(2022, -1792, 1950, -1760, 1890, -1745, 1800, -1735, 1680, -1700, 1580, -1660)
+
+[sub_resource type="Resource" id="Resource_tbvil"]
+script = ExtResource("6_ij4br")
+points = PackedVector2Array(2125, -2405, 2105, -2432, 2092, -2438)
 
 [sub_resource type="Resource" id="Resource_uexyq"]
 script = ExtResource("6_ij4br")
-points = PackedVector2Array(2070, -1752, 2120, -1700, 2172, -1648)
+points = PackedVector2Array(2092, -2226, 2105, -2330, 2125, -2405, 2155, -2448)
 
 [sub_resource type="Resource" id="Resource_yiu7t"]
 script = ExtResource("6_ij4br")
@@ -423,7 +426,7 @@ points = PackedVector2Array(2050, -1920, 2080, -2050, 2090, -2150, 2092, -2226)
 
 [sub_resource type="Resource" id="Resource_x178y"]
 script = ExtResource("6_ij4br")
-points = PackedVector2Array(2090, -2150, 2170, -2230, 2232, -2305)
+points = PackedVector2Array(2090, -2150, 2160, -2148, 2230, -2150)
 
 [sub_resource type="Resource" id="Resource_rbb6r"]
 script = ExtResource("6_ij4br")
@@ -482,33 +485,33 @@ radius = 60.0
 count = 8
 
 [sub_resource type="Resource" id="Resource_mo8ok"]
-resource_name = "Venomtail Scorpion, by the Tidebone village (9-10)"
+resource_name = "Venomtail Scorpion, south of the Tidebone village (9-10)"
 script = ExtResource("8_snnn2")
-name = "Venomtail Scorpion, by the Tidebone village (9-10)"
+name = "Venomtail Scorpion, south of the Tidebone village (9-10)"
 entry = 3127
 creature = "Venomtail Scorpion"
-center = Vector2(1610, -1660)
-radius = 45.0
+center = Vector2(2100, -2372)
+radius = 30.0
 count = 9
 
 [sub_resource type="Resource" id="Resource_dcxyg"]
-resource_name = "Small Shore Crab, the western shore (5)"
+resource_name = "Small Shore Crab, the inlet's south shore (5)"
 script = ExtResource("8_snnn2")
-name = "Small Shore Crab, the western shore (5)"
+name = "Small Shore Crab, the inlet's south shore (5)"
 entry = 3106
 creature = "Small Shore Crab"
-center = Vector2(1640, -1570)
-radius = 50.0
+center = Vector2(1980, -2440)
+radius = 20.0
 count = 8
 
 [sub_resource type="Resource" id="Resource_vgdb2"]
-resource_name = "Shore Crab, the eastern shore (7)"
+resource_name = "Shore Crab, the inlet's east shore (7)"
 script = ExtResource("8_snnn2")
-name = "Shore Crab, the eastern shore (7)"
+name = "Shore Crab, the inlet's east shore (7)"
 entry = 3107
 creature = "Shore Crab"
-center = Vector2(1980, -1590)
-radius = 45.0
+center = Vector2(2052, -2455)
+radius = 18.0
 count = 8
 
 [sub_resource type="Resource" id="Resource_56sw0"]
@@ -517,8 +520,8 @@ script = ExtResource("8_snnn2")
 name = "Barnacled Shore Crab (9)"
 entry = 3108
 creature = "Barnacled Shore Crab"
-center = Vector2(1360, -1590)
-radius = 35.0
+center = Vector2(2055, -2520)
+radius = 14.0
 count = 6
 
 [sub_resource type="Resource" id="Resource_yw2vr"]
@@ -527,8 +530,8 @@ script = ExtResource("8_snnn2")
 name = "Clawfolk Clacker (6)"
 entry = 3103
 creature = "Clawfolk Clacker"
-center = Vector2(2010, -1575)
-radius = 30.0
+center = Vector2(2010, -2442)
+radius = 18.0
 count = 6
 
 [sub_resource type="Resource" id="Resource_2emgv"]
@@ -537,8 +540,8 @@ script = ExtResource("8_snnn2")
 name = "Clawfolk Shellback (6-7)"
 entry = 3104
 creature = "Clawfolk Shellback"
-center = Vector2(1720, -1560)
-radius = 30.0
+center = Vector2(1950, -2442)
+radius = 14.0
 count = 6
 
 [sub_resource type="Resource" id="Resource_1b7l7"]
@@ -547,8 +550,8 @@ script = ExtResource("8_snnn2")
 name = "Clawfolk Snapper (8)"
 entry = 3105
 creature = "Clawfolk Snapper"
-center = Vector2(1420, -1575)
-radius = 25.0
+center = Vector2(2052, -2500)
+radius = 14.0
 count = 5
 
 [sub_resource type="Resource" id="Resource_ty6f0"]
@@ -557,8 +560,9 @@ script = ExtResource("8_snnn2")
 name = "Clawfolk Elder (8-9)"
 entry = 3141
 creature = "Clawfolk Elder"
-center = Vector2(1720, -1550)
+center = Vector2(2025, -2446)
 count = 2
+radius = 10.0
 
 [sub_resource type="Resource" id="Resource_qw2ga"]
 resource_name = "Redclaw Lasher, the raptors' beaches (6-7)"
@@ -723,8 +727,8 @@ script = ExtResource("8_snnn2")
 name = "Saltmarch Sailor, the Stranded Keep (5-6)"
 entry = 3128
 creature = "Saltmarch Sailor"
-center = Vector2(2165, -1655)
-radius = 40.0
+center = Vector2(2165, -2438)
+radius = 30.0
 count = 10
 
 [sub_resource type="Resource" id="Resource_h1aan"]
@@ -733,7 +737,7 @@ script = ExtResource("8_snnn2")
 name = "Saltmarch Marine, inside its walls (6-7)"
 entry = 3129
 creature = "Saltmarch Marine"
-center = Vector2(2187, -1630)
+center = Vector2(2162, -2470)
 radius = 14.0
 count = 8
 
@@ -743,7 +747,7 @@ script = ExtResource("8_snnn2")
 name = "Lieutenant Harwick (8)"
 entry = 3192
 creature = "Lieutenant Harwick"
-center = Vector2(2190, -1628)
+center = Vector2(2165, -2474)
 radius = 1.0
 
 [sub_resource type="Resource" id="Resource_eldk1"]
@@ -752,7 +756,7 @@ script = ExtResource("8_snnn2")
 name = "Watch Commander Pellam (9, rare)"
 entry = 5809
 creature = "Watch Commander Pellam"
-center = Vector2(2150, -1660)
+center = Vector2(2190, -2445)
 radius = 1.0
 
 [sub_resource type="Resource" id="Resource_lko1f"]
@@ -867,8 +871,8 @@ script = ExtResource("8_snnn2")
 name = "Cursecaller Troll, the Tidebone Isles (8-9)"
 entry = 3206
 creature = "Cursecaller Troll"
-center = Vector2(1520, -1500)
-radius = 22.0
+center = Vector2(1955, -2512)
+radius = 12.0
 count = 8
 
 [sub_resource type="Resource" id="Resource_a0qjd"]
@@ -877,8 +881,8 @@ script = ExtResource("8_snnn2")
 name = "Thralled Troll (8-9)"
 entry = 3207
 creature = "Thralled Troll"
-center = Vector2(1560, -1515)
-radius = 30.0
+center = Vector2(1948, -2502)
+radius = 10.0
 count = 8
 
 [sub_resource type="Resource" id="Resource_6vf85"]
@@ -887,8 +891,8 @@ script = ExtResource("8_snnn2")
 name = "the little isle"
 entry = 3206
 creature = "Cursecaller Troll"
-center = Vector2(1600, -1490)
-radius = 14.0
+center = Vector2(2010, -2490)
+radius = 5.0
 count = 4
 
 [sub_resource type="Resource" id="Resource_b1i3w"]
@@ -897,13 +901,13 @@ script = ExtResource("8_snnn2")
 name = "Vazzar, at his hut (10)"
 entry = 3205
 creature = "Vazzar"
-center = Vector2(1509, -1509)
+center = Vector2(1957, -2511)
 radius = 1.0
 
 [sub_resource type="Resource" id="Resource_ime2q"]
-resource_name = "Mudjaw Crocodile, the Redwater mouth (9-10)"
+resource_name = "Mudjaw Crocodile, the Redwater pools (9-10)"
 script = ExtResource("8_snnn2")
-name = "Mudjaw Crocodile, the Redwater mouth (9-10)"
+name = "Mudjaw Crocodile, the Redwater pools (9-10)"
 entry = 3110
 creature = "Mudjaw Crocodile"
 center = Vector2(1890, -1580)
@@ -923,10 +927,10 @@ radius = 1.0
 script = ExtResource("7_k2gwy")
 zone_name = "Redsand Coast"
 places = Array[ExtResource("4_w7nnh")]([SubResource("Resource_6b8im"), SubResource("Resource_03es3"), SubResource("Resource_wdoxx"), SubResource("Resource_e5dws"), SubResource("Resource_hj24u"), SubResource("Resource_7300x"), SubResource("Resource_im3ye"), SubResource("Resource_gfvl4"), SubResource("Resource_jt866"), SubResource("Resource_hf1kj"), SubResource("Resource_4680p"), SubResource("Resource_h26va"), SubResource("Resource_akngq"), SubResource("Resource_4c5rk"), SubResource("Resource_px5bo"), SubResource("Resource_6vf1p"), SubResource("Resource_baen1"), SubResource("Resource_5vacs"), SubResource("Resource_4jd04")])
-flats = Array[ExtResource("3_nymae")]([SubResource("Resource_kw3nt"), SubResource("Resource_odyjt"), SubResource("Resource_1kppy"), SubResource("Resource_cjq3j"), SubResource("Resource_ceqf0"), SubResource("Resource_850el"), SubResource("Resource_a7evs"), SubResource("Resource_rvl5m"), SubResource("Resource_u727n"), SubResource("Resource_lkga2"), SubResource("Resource_vkwki")])
+flats = Array[ExtResource("3_nymae")]([SubResource("Resource_kw3nt"), SubResource("Resource_odyjt"), SubResource("Resource_1kppy"), SubResource("Resource_cjq3j"), SubResource("Resource_ceqf0"), SubResource("Resource_850el"), SubResource("Resource_a7evs"), SubResource("Resource_rvl5m"), SubResource("Resource_u727n"), SubResource("Resource_lkga2")])
 hills = Array[ExtResource("3_nymae")]([SubResource("Resource_80cfd"), SubResource("Resource_po3s0"), SubResource("Resource_wsivu"), SubResource("Resource_07tov"), SubResource("Resource_7b3of"), SubResource("Resource_qbrqp"), SubResource("Resource_y2inv"), SubResource("Resource_61as7")])
 stream = PackedVector2Array(1880, -2330, 1900, -2200, 1880, -2080, 1900, -1960, 1880, -1840, 1890, -1720, 1880, -1600, 1885, -1540)
-roads = Array[ExtResource("6_ij4br")]([SubResource("Resource_7ycat"), SubResource("Resource_xvb0q"), SubResource("Resource_uexyq"), SubResource("Resource_yiu7t"), SubResource("Resource_2hdtv"), SubResource("Resource_4t5km"), SubResource("Resource_x178y"), SubResource("Resource_rbb6r"), SubResource("Resource_u5wmj")])
+roads = Array[ExtResource("6_ij4br")]([SubResource("Resource_7ycat"), SubResource("Resource_xvb0q"), SubResource("Resource_uexyq"), SubResource("Resource_tbvil"), SubResource("Resource_yiu7t"), SubResource("Resource_2hdtv"), SubResource("Resource_4t5km"), SubResource("Resource_x178y"), SubResource("Resource_rbb6r"), SubResource("Resource_u5wmj"), SubResource("Resource_psnoy"), SubResource("Resource_pad8c")])
 spawns = Array[ExtResource("8_snnn2")]([SubResource("Resource_rey64"), SubResource("Resource_c8ryk"), SubResource("Resource_u50p1"), SubResource("Resource_m4ftm"), SubResource("Resource_utrb3"), SubResource("Resource_mo8ok"), SubResource("Resource_dcxyg"), SubResource("Resource_vgdb2"), SubResource("Resource_56sw0"), SubResource("Resource_yw2vr"), SubResource("Resource_2emgv"), SubResource("Resource_1b7l7"), SubResource("Resource_ty6f0"), SubResource("Resource_qw2ga"), SubResource("Resource_4c5vk"), SubResource("Resource_xp2sx"), SubResource("Resource_f2gbw"), SubResource("Resource_mhtsi"), SubResource("Resource_okac8"), SubResource("Resource_edt7y"), SubResource("Resource_n8our"), SubResource("Resource_85st1"), SubResource("Resource_e30xv"), SubResource("Resource_6u50j"), SubResource("Resource_uvp8u"), SubResource("Resource_duhv3"), SubResource("Resource_fw123"), SubResource("Resource_utgxx"), SubResource("Resource_wsibj"), SubResource("Resource_vs3xb"), SubResource("Resource_h1aan"), SubResource("Resource_ujjql"), SubResource("Resource_eldk1"), SubResource("Resource_lko1f"), SubResource("Resource_6wny0"), SubResource("Resource_3bpld"), SubResource("Resource_1el02"), SubResource("Resource_uv7pc"), SubResource("Resource_hqec6"), SubResource("Resource_oyxaj"), SubResource("Resource_bck1s"), SubResource("Resource_jpkg3"), SubResource("Resource_xxajm"), SubResource("Resource_i05ed"), SubResource("Resource_cuybh"), SubResource("Resource_a0qjd"), SubResource("Resource_6vf85"), SubResource("Resource_b1i3w"), SubResource("Resource_ime2q"), SubResource("Resource_nuf1g")])
 chests = Array[ExtResource("1_h2yfl")]([SubResource("Resource_hjla2"), SubResource("Resource_jyi5e"), SubResource("Resource_cqoxf"), SubResource("Resource_wf5nq"), SubResource("Resource_jdubn"), SubResource("Resource_0hcda"), SubResource("Resource_uroue")])
 enclosures = Array[ExtResource("2_pottr")]([SubResource("Resource_86cqw"), SubResource("Resource_q38ct"), SubResource("Resource_x7gh7"), SubResource("Resource_mavl7"), SubResource("Resource_u36aq"), SubResource("Resource_a20jb"), SubResource("Resource_rw2ua")])

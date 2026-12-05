@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ZoneLayout" format=3 uid="uid://mus2028nl0v4"]
 
+[ext_resource type="Script" path="res://scripts/content/zone_building.gd" id="1_gxeve"]
 [ext_resource type="Script" path="res://scripts/content/zone_chest.gd" id="1_j6vl7"]
 [ext_resource type="Script" path="res://scripts/content/zone_enclosure.gd" id="2_r8mh7"]
 [ext_resource type="Script" path="res://scripts/content/zone_area.gd" id="3_gxeve"]
 [ext_resource type="Script" path="res://scripts/content/zone_place.gd" id="4_is8gi"]
 [ext_resource type="Script" path="res://scripts/content/zone_quest_object.gd" id="5_1t5g7"]
+[ext_resource type="Script" path="res://scripts/content/zone_placed.gd" id="5_is8gi"]
 [ext_resource type="Script" path="res://scripts/content/zone_road.gd" id="6_0reya"]
 [ext_resource type="Script" path="res://scripts/content/zone_layout.gd" id="7_sdvkr"]
 [ext_resource type="Script" path="res://scripts/content/zone_spawn.gd" id="8_ahpn1"]
@@ -73,6 +75,81 @@ center = Vector2(150, 40)
 radius = 35.0
 height = 8.0
 
+[sub_resource type="Resource" id="Resource_gxeve"]
+resource_name = "the Westbrook Terraces box"
+script = ExtResource("5_is8gi")
+name = "the Westbrook Terraces box"
+kind = "box"
+style = "Plaster and thatch"
+at = Vector2(-303, -11)
+turn = 0.0
+size = Vector3(9, 1.2, 0.5)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_is8gi"]
+resource_name = "the Westbrook Terraces box"
+script = ExtResource("5_is8gi")
+name = "the Westbrook Terraces box"
+kind = "box"
+style = "Plaster and thatch"
+at = Vector2(-303, 1)
+turn = 0.0
+size = Vector3(9, 1.2, 0.5)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_1t5g7"]
+resource_name = "the Westbrook Terraces box"
+script = ExtResource("5_is8gi")
+name = "the Westbrook Terraces box"
+kind = "box"
+style = "Plaster and thatch"
+at = Vector2(-287, -5)
+turn = 0.0
+size = Vector3(9, 1.2, 0.5)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_0reya"]
+resource_name = "Brigand's Lookout tent"
+script = ExtResource("5_is8gi")
+name = "Brigand's Lookout tent"
+kind = "tent"
+style = "Plaster and thatch"
+at = Vector2(275, 25)
+turn = 30.0
+size = Vector3(4, 2.4, 3.5)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_sdvkr"]
+resource_name = "Brigand's Lookout crate"
+script = ExtResource("5_is8gi")
+name = "Brigand's Lookout crate"
+kind = "crate"
+style = "Plaster and thatch"
+at = Vector2(279, 28)
+turn = 0.0
+size = Vector3(1.2, 1.2, 1.2)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
 [sub_resource type="Resource" id="Resource_4kkkr"]
 resource_name = "the bridge"
 script = ExtResource("4_is8gi")
@@ -135,6 +212,20 @@ name = "the north woods"
 center = Vector2(0, -115)
 radius = 75.0
 
+[sub_resource type="Resource" id="Resource_ahpn1"]
+resource_name = "the Westbrook Terraces"
+script = ExtResource("4_is8gi")
+name = "the Westbrook Terraces"
+center = Vector2(-295, -5)
+radius = 45.0
+
+[sub_resource type="Resource" id="Resource_3btmb"]
+resource_name = "Brigand's Lookout"
+script = ExtResource("4_is8gi")
+name = "Brigand's Lookout"
+center = Vector2(275, 25)
+radius = 20.0
+
 [sub_resource type="Resource" id="Resource_v1qfw"]
 script = ExtResource("6_0reya")
 points = PackedVector2Array(0, 22, 0, 60, 0, 86, 2, 112)
@@ -150,6 +241,18 @@ points = PackedVector2Array(2, 112, 50, 128, 100, 135)
 [sub_resource type="Resource" id="Resource_o1t2q"]
 script = ExtResource("6_0reya")
 points = PackedVector2Array(0, 40, 50, 20, 95, 0)
+
+[sub_resource type="Resource" id="Resource_7qe6x"]
+resource_name = "to the Westbrook Terraces"
+script = ExtResource("6_0reya")
+name = "to the Westbrook Terraces"
+points = PackedVector2Array(-100, 5, -198.3, 15.6, -277.02362, -4.0781345)
+
+[sub_resource type="Resource" id="Resource_edi6s"]
+resource_name = "to Brigand's Lookout"
+script = ExtResource("6_0reya")
+name = "to Brigand's Lookout"
+points = PackedVector2Array(95, 0, 187, -1.8999996, 267.07605, 23.899452)
 
 [sub_resource type="Resource" id="Resource_pt0iq"]
 resource_name = "Young Wolf, meadow"
@@ -286,6 +389,30 @@ center = Vector2(110, 140)
 radius = 12.0
 count = 4
 
+[sub_resource type="Resource" id="Resource_8xqhu"]
+script = ExtResource("8_ahpn1")
+entry = 299
+creature = "Young Wolf"
+center = Vector2(-305, -5)
+radius = 25.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_2vj0x"]
+script = ExtResource("8_ahpn1")
+entry = 69
+creature = "Timber Wolf"
+center = Vector2(-280, 15)
+radius = 20.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_tgrcj"]
+script = ExtResource("8_ahpn1")
+entry = 94
+creature = "Brigand Footpad"
+center = Vector2(275, 25)
+radius = 14.0
+count = 4
+
 [sub_resource type="Resource" id="Resource_lxbmq"]
 script = ExtResource("4_is8gi")
 center = Vector2(110, -20)
@@ -309,11 +436,13 @@ radius = 22.0
 [resource]
 script = ExtResource("7_sdvkr")
 zone_name = "Ashford Vale"
-places = Array[ExtResource("4_is8gi")]([SubResource("Resource_4kkkr"), SubResource("Resource_mu1f6"), SubResource("Resource_0ru8k"), SubResource("Resource_l5ol5"), SubResource("Resource_71hpm"), SubResource("Resource_l70tl"), SubResource("Resource_y5lx8"), SubResource("Resource_qi88s"), SubResource("Resource_spnfw")])
+places = Array[ExtResource("4_is8gi")]([SubResource("Resource_4kkkr"), SubResource("Resource_mu1f6"), SubResource("Resource_0ru8k"), SubResource("Resource_l5ol5"), SubResource("Resource_71hpm"), SubResource("Resource_l70tl"), SubResource("Resource_y5lx8"), SubResource("Resource_qi88s"), SubResource("Resource_spnfw"), SubResource("Resource_ahpn1"), SubResource("Resource_3btmb")])
 flats = Array[ExtResource("3_gxeve")]([SubResource("Resource_und3a"), SubResource("Resource_auccd")])
 hills = Array[ExtResource("3_gxeve")]([SubResource("Resource_nbx7y"), SubResource("Resource_axmlo"), SubResource("Resource_ndnpk"), SubResource("Resource_ugkll")])
 stream = PackedVector2Array(-210, 40, -120, 55, -40, 78, 0, 86, 50, 80, 110, 100, 210, 150)
-roads = Array[ExtResource("6_0reya")]([SubResource("Resource_v1qfw"), SubResource("Resource_c2l7k"), SubResource("Resource_ujuxc"), SubResource("Resource_o1t2q")])
+roads = Array[ExtResource("6_0reya")]([SubResource("Resource_v1qfw"), SubResource("Resource_c2l7k"), SubResource("Resource_ujuxc"), SubResource("Resource_o1t2q"), SubResource("Resource_7qe6x"), SubResource("Resource_edi6s")])
 woods = Array[ExtResource("4_is8gi")]([SubResource("Resource_lxbmq"), SubResource("Resource_hkavq"), SubResource("Resource_3va8m"), SubResource("Resource_ma3lt")])
-spawns = Array[ExtResource("8_ahpn1")]([SubResource("Resource_pt0iq"), SubResource("Resource_uvfs5"), SubResource("Resource_7ectm"), SubResource("Resource_13c5o"), SubResource("Resource_ktdgl"), SubResource("Resource_43pkh"), SubResource("Resource_6rla0"), SubResource("Resource_xp3hk"), SubResource("Resource_sv1ht"), SubResource("Resource_73jq8"), SubResource("Resource_33b7n"), SubResource("Resource_xo2ck"), SubResource("Resource_ceq2r"), SubResource("Resource_xf4ii")])
+spawns = Array[ExtResource("8_ahpn1")]([SubResource("Resource_pt0iq"), SubResource("Resource_uvfs5"), SubResource("Resource_7ectm"), SubResource("Resource_13c5o"), SubResource("Resource_ktdgl"), SubResource("Resource_43pkh"), SubResource("Resource_6rla0"), SubResource("Resource_xp3hk"), SubResource("Resource_sv1ht"), SubResource("Resource_73jq8"), SubResource("Resource_33b7n"), SubResource("Resource_xo2ck"), SubResource("Resource_ceq2r"), SubResource("Resource_xf4ii"), SubResource("Resource_8xqhu"), SubResource("Resource_2vj0x"), SubResource("Resource_tgrcj")])
 enclosures = Array[ExtResource("2_r8mh7")]([SubResource("Resource_3edla"), SubResource("Resource_10vov")])
+placed = Array[ExtResource("5_is8gi")]([SubResource("Resource_gxeve"), SubResource("Resource_is8gi"), SubResource("Resource_1t5g7"), SubResource("Resource_0reya"), SubResource("Resource_sdvkr")])
+detached = PackedStringArray()

@@ -13,7 +13,11 @@ static var LAND_SEED := 1077
 ## world coordinates, the first end in one zone and the last in the other; and
 ## the border it crosses, where it climbs highest: "z" for a border running
 ## east-west at that z, "x" for one running north-south. The mountains are
-## cut down along them and the edge walls open where they cross.
+## cut down along them and the edge walls open where they cross. A pass with
+## "to" leads to that zone (its plan name) and "kind" says whether it's a
+## "city" or a "zone"; while that zone isn't built (`shut`), the edge walls
+## stay closed across it and a gate stands shut at the border
+## (`build_pass_gates`).
 const PASSES := {
 	"aldmark": [
 		# Ashford Vale's bridge road south to Wexford.
@@ -22,6 +26,23 @@ const PASSES := {
 		{ "line": [Vector2(-2370, -4200), Vector2(-2335, -4195), Vector2(-2300, -4190), Vector2(-2265, -4185), Vector2(-2230, -4180)], "x": -2300.0 },
 		# Frosthollow's Frozen Stair east up into Highpeak.
 		{ "line": [Vector2(-770, -955), Vector2(-735, -958), Vector2(-700, -962), Vector2(-665, -966), Vector2(-630, -970)], "x": -700.0 },
+		# Passes to zones not built yet, at the middle of each shared border as
+		# the world map has them: shut by a gate at the border (`shut`) until
+		# the zone beyond is built.
+		# Harrowfield west to Aldgate, south-west to the Dunmarch, east to the
+		# Redcrag Hills and south to Gloamwood.
+		{ "line": [Vector2(-430, 600), Vector2(-465, 600), Vector2(-500, 600), Vector2(-535, 600), Vector2(-570, 600)], "x": -500.0, "to": "Aldgate", "kind": "city" },
+		{ "line": [Vector2(-430, 1100), Vector2(-465, 1100), Vector2(-500, 1100), Vector2(-535, 1100), Vector2(-570, 1100)], "x": -500.0, "to": "The Dunmarch", "kind": "zone" },
+		{ "line": [Vector2(430, 750), Vector2(465, 750), Vector2(500, 750), Vector2(535, 750), Vector2(570, 750)], "x": 500.0, "to": "Redcrag Hills", "kind": "zone" },
+		{ "line": [Vector2(0, 1130), Vector2(0, 1165), Vector2(0, 1200), Vector2(0, 1235), Vector2(0, 1270)], "z": 1200.0, "to": "Gloamwood", "kind": "zone" },
+		# Highpeak north to Anvilhold and east to Lake Brannoch.
+		{ "line": [Vector2(-400, -1330), Vector2(-400, -1365), Vector2(-400, -1400), Vector2(-400, -1435), Vector2(-400, -1470)], "z": -1400.0, "to": "Anvilhold", "kind": "city" },
+		{ "line": [Vector2(430, -950), Vector2(465, -950), Vector2(500, -950), Vector2(535, -950), Vector2(570, -950)], "x": 500.0, "to": "Lake Brannoch", "kind": "zone" },
+		# Duskmoor Glades north to the Ossuary, south to Ashpine Forest and
+		# east to the Withering.
+		{ "line": [Vector2(-1400, -4730), Vector2(-1400, -4765), Vector2(-1400, -4800), Vector2(-1400, -4835), Vector2(-1400, -4870)], "z": -4800.0, "to": "The Ossuary", "kind": "city" },
+		{ "line": [Vector2(-1700, -3670), Vector2(-1700, -3635), Vector2(-1700, -3600), Vector2(-1700, -3565), Vector2(-1700, -3530)], "z": -3600.0, "to": "Ashpine Forest", "kind": "zone" },
+		{ "line": [Vector2(-1170, -4650), Vector2(-1135, -4650), Vector2(-1100, -4650), Vector2(-1065, -4650), Vector2(-1030, -4650)], "x": -1100.0, "to": "The Withering", "kind": "zone" },
 	],
 	"kareth": [
 		# The Redsand Coast's road east up to Emberhollow.
@@ -33,6 +54,19 @@ const PASSES := {
 			Vector2(-538, 903), Vector2(-560, 875)], "z": 1000.0 },
 		# Mossglen's road south down the great tree's roots onto Eldergrove Isle.
 		{ "line": [Vector2(-2200, -4870), Vector2(-2203, -4835), Vector2(-2206, -4800), Vector2(-2209, -4765), Vector2(-2212, -4730)], "z": -4800.0 },
+		# Passes to zones not built yet, as Aldmark's.
+		# Eldergrove Isle west to Silverbough.
+		{ "line": [Vector2(-2530, -4200), Vector2(-2565, -4200), Vector2(-2600, -4200), Vector2(-2635, -4200), Vector2(-2670, -4200)], "x": -2600.0, "to": "Silverbough", "kind": "city" },
+		# The Redsand Coast east to Ironmaw Hold, west to the Sunburnt Steppe
+		# and south to Fogmarsh.
+		{ "line": [Vector2(2230, -2150), Vector2(2265, -2150), Vector2(2300, -2150), Vector2(2335, -2150), Vector2(2370, -2150)], "x": 2300.0, "to": "Ironmaw Hold", "kind": "city" },
+		{ "line": [Vector2(1370, -1500), Vector2(1335, -1500), Vector2(1300, -1500), Vector2(1265, -1500), Vector2(1230, -1500)], "x": 1300.0, "to": "The Sunburnt Steppe", "kind": "zone" },
+		{ "line": [Vector2(1800, -1470), Vector2(1800, -1435), Vector2(1800, -1400), Vector2(1800, -1365), Vector2(1800, -1330)], "z": -1400.0, "to": "Fogmarsh", "kind": "zone" },
+		# The Tallgrass south to Windspire Mesa, east to the Sunburnt Steppe
+		# and north to the Cragspire Peaks.
+		{ "line": [Vector2(-1000, 930), Vector2(-1000, 965), Vector2(-1000, 1000), Vector2(-1000, 1035), Vector2(-1000, 1070)], "z": 1000.0, "to": "Windspire Mesa", "kind": "city" },
+		{ "line": [Vector2(-370, 400), Vector2(-335, 400), Vector2(-300, 400), Vector2(-265, 400), Vector2(-230, 400)], "x": -300.0, "to": "The Sunburnt Steppe", "kind": "zone" },
+		{ "line": [Vector2(-900, -130), Vector2(-900, -165), Vector2(-900, -200), Vector2(-900, -235), Vector2(-900, -270)], "z": -200.0, "to": "Cragspire Peaks", "kind": "zone" },
 	],
 }
 ## Half the width of a pass's flat floor, and how far its sides run up.
@@ -67,6 +101,27 @@ static var EDGE_RISE := 45.0
 static var PASS_RIDGE := 60.0
 static var PASS_RIDGE_SPAN := 45.0
 
+# The coast (ZoneLand): where the world map's land runs on past a side of
+# the square, the edge mountains give way and the land goes on to its shore.
+
+## The sea's surface, the same in every zone so seas meet.
+static var SEA_LEVEL := 1.4
+## The sea's floor: shallow enough to wade, as everywhere in the game.
+static var SEA_FLOOR := -0.9
+## Yards of beach above the waterline, rising BEACH_RISE over them.
+static var BEACH_WIDTH := 12.0
+static var BEACH_RISE := 1.6
+## Yards past the beach over which the land eases down to it.
+static var SHORE_FADE := 30.0
+## Yards out from the waterline over which the sea floor falls to SEA_FLOOR.
+static var SEA_SLOPE := 18.0
+## Yards the open sea reaches past the built zones, to the horizon
+## (World._build_ocean).
+static var SEA_BEYOND := 2500.0
+## Yards along a side over which its mountains taper away where the map's
+## land runs on past it.
+static var COAST_TAPER := 70.0
+
 ## Ragged places (`ragged_distance`): a circle's rim wobbles in and out by up
 ## to this share of its radius.
 static var RAGGED := 0.3
@@ -97,6 +152,11 @@ var continent := "aldmark"
 var zone_name := ""
 var center := Vector2.ZERO
 var size := 400.0
+## The zone's land as the world map has it (ZoneLand: its square, the coastal
+## land past it and the sea), or null for a zone with none exported, which
+## is then its square alone. Read by zone_land().
+var land: ZoneLand
+var _land_read := false
 ## Where the dead of this zone come back, and the way they face.
 var graveyard := Vector3.ZERO
 var graveyard_facing := 0.0
@@ -194,6 +254,8 @@ func building_move(id: String) -> Transform3D:
 var building_pieces: Array[Dictionary] = []
 ## The rock texture of this land's ground (build_ground's rock_tex).
 var _rock_key := "rock"
+## The ground's layers function (build_ground), for what grows on new land.
+var _ground_weights := Callable()
 ## Yards of ground kept over a cave's ceiling (raised where the hill is thin),
 ## and how far round it the raising eases out.
 static var CAVE_COVER := 3.0
@@ -471,7 +533,9 @@ func _den_reachable(point: Vector2, out: Vector2, floor_y: float) -> bool:
 ## other; WILD_CAVES_PER_AREA for 400 by 400 yards, home to the creature
 ## whose spawn is nearest. Run once the hills are known.
 func _place_wild_caves() -> void:
-	var wanted := mini(roundi(WILD_CAVES_PER_AREA * size * size / (400.0 * 400.0)), 4)
+	var area := land.land_area() if land else size * size
+	var wanted := mini(roundi(WILD_CAVES_PER_AREA * area / (400.0 * 400.0)), 4)
+	var box := bounds_rect().grow(-50.0)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = absi(hash(zone_name + ":caves"))
 	var keep: Array = edge_keep()[0]
@@ -480,7 +544,9 @@ func _place_wild_caves() -> void:
 	for attempt in WILD_CAVE_SEARCH * 3:
 		if placed >= wanted:
 			break
-		var point := center + Vector2(rng.randf_range(-half + 50.0, half - 50.0), rng.randf_range(-half + 50.0, half - 50.0))
+		var point := box.position + Vector2(rng.randf_range(0.0, box.size.x), rng.randf_range(0.0, box.size.y))
+		if not on_land(point) or by_sea(point):
+			continue
 		if keep.any(func(circle: Array) -> bool: return point.distance_to(circle[0]) < float(circle[1]) + 25.0):
 			continue
 		if caves.any(func(other: Dictionary) -> bool: return point.distance_to(other.mouth) < 100.0):
@@ -507,7 +573,8 @@ func _place_wild_caves() -> void:
 			if c.z > -CAVE_MOUTH:
 				continue
 			var w := turn * c
-			if not Rect2(center - Vector2.ONE * (half - 30.0), Vector2.ONE * (size - 60.0)).has_point(Vector2(w.x, w.z)):
+			var spot := Vector2(w.x, w.z)
+			if not on_land(spot) or (land and land.border_near(spot, 30.0) < 30.0) or (not land and not Rect2(center - Vector2.ONE * (half - 30.0), Vector2.ONE * (size - 60.0)).has_point(spot)):
 				outside = true
 				break
 			counted += 1
@@ -1130,10 +1197,10 @@ func _window_cells(cave: Dictionary) -> Dictionary:
 		return cells
 	var origin := _ground._origin
 	var step := _ground._step
-	var count := _ground._cells
+	var count := Vector2i(_ground._cells_x, _ground._cells_z)
 	var rect: Rect2 = cave.rect
-	var low := Vector2i(clampi(floori((rect.position.x - origin.x) / step), 0, count - 1), clampi(floori((rect.position.y - origin.y) / step), 0, count - 1))
-	var high := Vector2i(clampi(ceili((rect.end.x - origin.x) / step), 0, count - 1), clampi(ceili((rect.end.y - origin.y) / step), 0, count - 1))
+	var low := Vector2i(clampi(floori((rect.position.x - origin.x) / step), 0, count.x - 1), clampi(floori((rect.position.y - origin.y) / step), 0, count.y - 1))
+	var high := Vector2i(clampi(ceili((rect.end.x - origin.x) / step), 0, count.x - 1), clampi(ceili((rect.end.y - origin.y) / step), 0, count.y - 1))
 	for row in range(low.y, high.y + 1):
 		for column in range(low.x, high.x + 1):
 			if _in_window(cave, _cave_local(cave, origin.x + (column + 0.5) * step, origin.y + (row + 0.5) * step)):
@@ -1206,7 +1273,7 @@ func _mouth(cave: Dictionary, segments: Array, noise: FastNoiseLite) -> Array:
 	# cancelled, chained round.
 	var origin := _ground._origin
 	var step := _ground._step
-	var width := _ground._cells + 1
+	var width := _ground._cells_x + 1
 	var heights: PackedFloat32Array = _ground._heights
 	var corner_at := func(at: Vector2i) -> Vector3:
 		return Vector3(origin.x + at.x * step, heights[at.y * width + at.x], origin.y + at.y * step)
@@ -1544,8 +1611,9 @@ func lift_npcs() -> void:
 ## Stamps hill_keep onto the level mask, once, before the ground is built
 ## (its worker threads only read it).
 func make_hill_mask() -> void:
-	_hill_origin = center - Vector2.ONE * size / 2.0 - Vector2.ONE * HILL_CELL
-	_hill_cells = Vector2i.ONE * (ceili(size / HILL_CELL) + 3)
+	var area := bounds_rect()
+	_hill_origin = area.position - Vector2.ONE * HILL_CELL
+	_hill_cells = Vector2i(ceili(area.size.x / HILL_CELL) + 3, ceili(area.size.y / HILL_CELL) + 3)
 	_hill_mask = PackedFloat32Array()
 	_hill_mask.resize(_hill_cells.x * _hill_cells.y)
 	_hill_mask.fill(1.0)
@@ -1612,10 +1680,55 @@ static func ragged_distance(point: Vector2, spot: Vector2, radius: float, grow :
 	return length / wobble
 
 
-## Whether a point (x, z) is in this zone's square.
+## Whether a point (x, z) is this zone's: its land or sea (ZoneLand), else
+## its square.
 func contains(point: Vector2) -> bool:
+	var own := zone_land()
+	if own:
+		return own.owns(point)
+	return in_square(point)
+
+
+## Whether a point (x, z) is in this zone's square (the world plan's rect).
+func in_square(point: Vector2) -> bool:
 	var half := size / 2.0
 	return absf(point.x - center.x) <= half and absf(point.y - center.y) <= half
+
+
+## The zone's land (ZoneLand), read the first time it's asked for.
+func zone_land() -> ZoneLand:
+	if not _land_read:
+		_land_read = true
+		land = ZoneLand.load_for(zone_name)
+	return land
+
+
+func square_rect() -> Rect2:
+	return Rect2(center - Vector2.ONE * size / 2.0, Vector2.ONE * size)
+
+
+## What the zone's ground covers: its land's grid, else its square.
+func bounds_rect() -> Rect2:
+	var own := zone_land()
+	return own.bounds if own else square_rect()
+
+
+## The square the minimap shows: round all the zone's ground.
+func map_center() -> Vector2:
+	return bounds_rect().get_center()
+
+
+func map_size() -> float:
+	var area := bounds_rect()
+	return maxf(area.size.x, area.size.y)
+
+
+## Whether a point is the zone's dry land (not its sea).
+func on_land(point: Vector2) -> bool:
+	var own := zone_land()
+	if own:
+		return own.owns(point) and not own.is_sea(point)
+	return in_square(point)
 
 
 ## The ground's height. Each zone gives its own.
@@ -1640,6 +1753,8 @@ static func mountain_height(x: float, z: float, ring: float) -> float:
 func edge_ring(point: Vector2) -> float:
 	if _edge_depths.is_empty():
 		make_edges()
+	if land and not in_square(point):
+		return _border_ring(point)
 	var local := point - center
 	var half := size / 2.0
 	var open := 1.0
@@ -1702,6 +1817,126 @@ func edge_keep() -> Array:
 	return [circles, lines]
 
 
+## The bodies of scattered nature the zones build (trees, boulders, cacti
+## and palms), which _spread_nature carries onto their land past the square.
+const NATURE_BODIES := ["Trees", "Rocks", "Cacti"]
+## Yards of the edge mountains' foot (edge_ring) nature keeps off on new land.
+static var NEW_LAND_RING := 0.25
+## Yards nature keeps from what the zone keeps clear (hill_keep) on new land.
+static var NEW_LAND_CLEAR := 8.0
+
+
+## Grows the zone's own nature (each kind of tree, rock and cactus its
+## builders scattered over its square) on its land past the square at the
+## same density, off the beach, the mountains and anything kept clear,
+## each with its kind's collision. Run once its builders are done.
+func _spread_nature(rng_seed: int) -> void:
+	if land == null:
+		return
+	var square := square_rect()
+	var square_land := 0.0
+	for r in land.rows:
+		for c in land.cols:
+			if land.code(c, r) == ZoneLand.OWN and square.has_point(land.origin + (Vector2(c, r) + Vector2(0.5, 0.5)) * land.step):
+				square_land += land.step * land.step
+	var outside := land.land_area() - square_land
+	if outside <= 0.0 or square_land <= 0.0:
+		return
+	var keep := hill_keep()
+	# Every place, however big, and the buildings added in the layout.
+	for place: Array in places:
+		keep[0].append([place[1], float(place[2]) * 0.6])
+	if layout:
+		for each in layout.placed:
+			keep[0].append([each.at, maxf(each.size.x, each.size.z) * each.scale])
+	var clear := func(point: Vector2) -> bool:
+		for circle: Array in keep[0]:
+			if point.distance_to(circle[0]) < float(circle[1]) + NEW_LAND_CLEAR:
+				return false
+		for line: Array in keep[1]:
+			if line.size() > 1 and distance_to_line(point, line) < NEW_LAND_CLEAR:
+				return false
+		return true
+	var rng := RandomNumberGenerator.new()
+	rng.seed = rng_seed + 977
+	var box := bounds_rect()
+	for body_name: String in NATURE_BODIES:
+		var body := get_node_or_null(body_name) as Node3D
+		if body == null:
+			continue
+		var shapes: Array[CollisionShape3D] = []
+		for child in body.get_children():
+			if child is CollisionShape3D:
+				shapes.append(child)
+		# Each kind (mesh): its count in the square and the shapes of its trees.
+		var kinds := {}
+		for child in body.get_children():
+			var view := child as MultiMeshInstance3D
+			if view == null or view.multimesh == null:
+				continue
+			var mesh := view.multimesh.mesh
+			if not kinds.has(mesh):
+				kinds[mesh] = {"count": 0, "bases": [], "view": view}
+			var kind: Dictionary = kinds[mesh]
+			kind.count += view.multimesh.instance_count
+			for i in mini(view.multimesh.instance_count, 8):
+				kind.bases.append(view.multimesh.get_instance_transform(i).basis)
+		if kinds.is_empty():
+			continue
+		# The collision under a thing: the first shape's offset from its nearest.
+		var template: CollisionShape3D = shapes[0] if not shapes.is_empty() else null
+		var offset := Vector3.ZERO
+		if template:
+			var nearest := INF
+			for child in body.get_children():
+				var view := child as MultiMeshInstance3D
+				if view == null:
+					continue
+				for i in view.multimesh.instance_count:
+					var origin := view.multimesh.get_instance_transform(i).origin
+					var d := Vector2(origin.x - template.position.x, origin.z - template.position.z).length()
+					if d < nearest:
+						nearest = d
+						offset = template.position - origin
+		var grown := StaticBody3D.new()
+		grown.name = body_name + "NewLand"
+		var placed := {}
+		for mesh: Mesh in kinds:
+			var kind: Dictionary = kinds[mesh]
+			var wanted := roundi(kind.count * outside / square_land)
+			var list: Array[Transform3D] = []
+			var tries := wanted * 8
+			while list.size() < wanted and tries > 0:
+				tries -= 1
+				var point := Vector2(rng.randf_range(box.position.x, box.end.x), rng.randf_range(box.position.y, box.end.y))
+				if square.has_point(point) or not on_land(point) or by_sea(point) or land.border_near(point, 30.0) < 30.0:
+					continue
+				if edge_ring(point) > NEW_LAND_RING or not clear.call(point):
+					continue
+				var y := height_at(point.x, point.y)
+				if _ground_weights.is_valid() and body_name != "Rocks" and shows_rock(point, y, _ground_weights):
+					continue
+				var basis: Basis = kind.bases[rng.randi() % kind.bases.size()]
+				var place := Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * basis, Vector3(point.x, y, point.y))
+				list.append(place)
+				if template:
+					var collision := CollisionShape3D.new()
+					collision.shape = template.shape
+					collision.position = place.origin + offset
+					collision.rotation = template.rotation
+					grown.add_child(collision)
+			placed[mesh] = list
+		# Added once its shapes are in, as the builders do.
+		add_child(grown)
+		for mesh: Mesh in placed:
+			var view: MultiMeshInstance3D = kinds[mesh].view
+			var made := Nature.scatter(grown, mesh, placed[mesh])
+			for each in made:
+				each.material_override = view.material_override
+				each.visibility_range_end = view.visibility_range_end
+				each.cast_shadow = view.cast_shadow
+
+
 ## A zone's own things the edge mountains keep clear of: [circles, lines].
 func edge_keep_more() -> Array:
 	return [[], []]
@@ -1715,6 +1950,8 @@ func make_edges() -> void:
 	noise.seed = hash(zone_name) & 0xFFFF
 	noise.frequency = 1.0 / 130.0
 	noise.fractal_octaves = 3
+	_edge_noise = noise
+	zone_land()
 	var far := EDGE_FAR if size > 500.0 else EDGE_FAR_SMALL
 	var keep := edge_keep()
 	# Nothing reaching into a pass's way counts (a place named for it, a
@@ -1808,13 +2045,163 @@ func make_edges() -> void:
 					if lateral < PASS_RIDGE_SPAN:
 						var ridge := PASS_RIDGE * _bump(lateral / PASS_RIDGE_SPAN * 0.5)
 						row[i] = maxf(row[i], minf(ridge, limit[i]))
+		# Where the map's land runs on past this side, no mountains: they
+		# taper away along the side to nothing there.
+		if land:
+			var outward: Vector2 = [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN][side]
+			var open: Array[int] = []
+			for i in count:
+				var along := i * EDGE_STEP - half
+				var edge: Vector2 = center + [Vector2(-half, along), Vector2(half, along), Vector2(along, -half), Vector2(along, half)][side]
+				if land.owns(edge + outward * 15.0):
+					open.append(i)
+			if not open.is_empty():
+				for i in count:
+					var nearest := INF
+					for j in open:
+						nearest = minf(nearest, absf(i - j) * EDGE_STEP)
+					if nearest < COAST_TAPER:
+						row[i] *= nearest / COAST_TAPER
 		depths.append(row)
 	_edge_depths = depths
+
+
+## How far up the edge mountains a point outside the square is: they stand
+## along land that isn't the zone's (another zone's or highland), starting
+## a winding depth in from it as along the square's sides, and never at sea.
+func _border_ring(point: Vector2) -> float:
+	var distance := land.border_distance(point)
+	var far := EDGE_FAR if size > 500.0 else EDGE_FAR_SMALL
+	if distance > far + 10.0:
+		return 0.0
+	var depth := lerpf(EDGE_NEAR, far, clampf((_edge_noise.get_noise_2dv(point) + 0.55) / 1.1, 0.0, 1.0))
+	if border_sea_slope > 0.0:
+		# Down to the zone's own sea, so a small bay hemmed in by another
+		# zone's land is open water rather than under the mountains.
+		depth = minf(depth, maxf(land.shore_distance(point), 0.0) * border_sea_slope)
+	var t := clampf((depth - distance) / minf(EDGE_RISE, maxf(depth - EDGE_FULL, 1.0)), 0.0, 1.0)
+	return t * t * (3.0 - 2.0 * t)
+
+
+var _edge_noise: FastNoiseLite
+## How the mountains along another zone's land (_border_ring) meet the
+## zone's own sea: 0 stands them in it as cliffs; above it they start no
+## further from that land than this times the distance to the shore, so they
+## come down to the water (the Redsand Coast's northern inlet).
+var border_sea_slope := 0.0
 
 
 ## This zone's continent's passes (PASSES).
 func passes() -> Array:
 	return PASSES.get(continent, [])
+
+
+## Whether a pass is shut: it leads to a zone not built yet ("to" with no
+## scene), so the edge walls stay closed across it and a gate stands shut at
+## the border (build_pass_gates). Building that zone opens it.
+static func shut(each: Dictionary) -> bool:
+	return each.has("to") and not World.zone_exists(String(each.to))
+
+
+## Where a pass crosses the border it names, and the way out across it.
+static func pass_crossing(each: Dictionary) -> Array:
+	var line: Array = each.line
+	for i in line.size() - 1:
+		var a: Vector2 = line[i]
+		var b: Vector2 = line[i + 1]
+		var t := -1.0
+		if each.has("x") and a.x != b.x:
+			t = (float(each.x) - a.x) / (b.x - a.x)
+		elif each.has("z") and a.y != b.y:
+			t = (float(each.z) - a.y) / (b.y - a.y)
+		if t >= 0.0 and t <= 1.0:
+			return [a.lerp(b, t), (b - a).normalized()]
+	return [line[line.size() / 2], ((line[-1] as Vector2) - (line[0] as Vector2)).normalized()]
+
+
+## How far inside the border a shut pass's gate stands.
+static var PASS_GATE_INSET := 4.0
+## How far either side of a shut pass's gate its wall runs, up the cut's
+## sides into the mountains.
+static var PASS_GATE_WALL := 30.0
+## How high a shut gate's wall stands over the pass's floor, for a city's
+## gate and for a zone's.
+static var PASS_GATE_CITY_HEIGHT := 13.0
+static var PASS_GATE_ZONE_HEIGHT := 8.0
+
+
+## The colours of this zone's shut gates: "stone" for the wall and towers,
+## "door", "roof" and "metal" for the doors' bands. Zones give their own.
+func pass_gate_look() -> Dictionary:
+	return { "stone": Color(0.55, 0.53, 0.5), "door": Color(0.36, 0.25, 0.16),
+		"roof": Color(0.32, 0.3, 0.32), "metal": Color(0.3, 0.3, 0.32) }
+
+
+## A shut gate across each shut pass that starts in this zone, at the
+## border: a city's between two tall towers with a lintel and braziers, a
+## zone's lower, with posts; the wall runs up the cut's sides either way,
+## standing on the ground at each step. The edge walls close the way too.
+func build_pass_gates() -> void:
+	var gates: Node3D = null
+	var kit: BuildingKit = null
+	var torches: Array[Vector3] = []
+	for each: Dictionary in passes():
+		if not shut(each) or not contains(each.line[0]):
+			continue
+		if gates == null:
+			gates = Node3D.new()
+			gates.name = "PassGates"
+			add_child(gates)
+			kit = BuildingKit.new(gates, "Buildings")
+		var crossing: Array = pass_crossing(each)
+		var inward: Vector2 = -(crossing[1] as Vector2)
+		var middle: Vector2 = (crossing[0] as Vector2) + inward * PASS_GATE_INSET
+		var floor_y := ground_height(middle.x, middle.y)
+		var yaw := atan2(inward.x, inward.y)
+		var basis := Basis(Vector3.UP, yaw)
+		var across := Vector2(basis.x.x, basis.x.z)
+		var look := pass_gate_look()
+		var city: bool = each.get("kind", "zone") == "city"
+		var top := floor_y + (PASS_GATE_CITY_HEIGHT if city else PASS_GATE_ZONE_HEIGHT)
+		var post := 9.0 if city else 7.5
+		var at := func(x: float, y: float, z := 0.0) -> Vector3:
+			return Vector3(middle.x, 0, middle.y) + basis * Vector3(x, 0, z) + Vector3(0, y, 0)
+		kit.begin("pass_gate", "to " + String(each.to))
+		kit.footprint(Vector3(middle.x, floor_y, middle.y), Vector3(PASS_GATE_WALL * 2.0, 1, 8), yaw)
+		# The wall, a block a step, each on the ground under it, and none
+		# where the mountain stands over its top.
+		var step := 3.0
+		var x := post + 2.5
+		while x < PASS_GATE_WALL:
+			for side in [-1.0, 1.0]:
+				var p: Vector2 = middle + across * side * (x + step / 2.0)
+				var ground := ground_height(p.x, p.y)
+				if ground < top - 0.5:
+					kit.block(Vector3(p.x, ground - 1.5, p.y), Vector3(step + 0.05, top - ground + 1.5, 2.4), look.stone, yaw, true)
+			x += step
+		# Its towers or posts, the doors between, and what's over them.
+		var width := post * 2.0 - (5.0 if city else 3.0)
+		for side in [-1.0, 1.0]:
+			if city:
+				kit.block(at.call(side * post, floor_y - 2.0), Vector3(5, top - floor_y + 5.0, 6), look.stone, yaw, true)
+				kit.frame = Transform3D(basis, at.call(side * post, top + 3.0))
+				kit.wedge(Vector3.ZERO, 6.0, 3.0, 7.0, look.roof)
+				kit.frame = Transform3D.IDENTITY
+				torches.append(at.call(side * (post + 4.0), floor_y + 1.3, 4.0))
+				kit.cylinder(at.call(side * (post + 4.0), floor_y - 0.3, 4.0), 0.7, 1.5, look.stone, 6, 0.9, true)
+			else:
+				kit.block(at.call(side * post, floor_y - 2.0), Vector3(3, top - floor_y + 3.5, 3), look.stone, yaw, true)
+				torches.append(at.call(side * post, top + 1.6, 1.8))
+		var door_top := top - (2.5 if city else 1.0)
+		kit.block(at.call(0, floor_y - 0.5, 0.3), Vector3(width, door_top - floor_y + 0.5, 1.0), look.door, yaw, true)
+		for band in [0.3, 0.65]:
+			kit.block(at.call(0, lerpf(floor_y, door_top, band), 0.85), Vector3(width, 0.35, 0.15), look.metal, yaw)
+		kit.block(at.call(0, door_top, 0.0), Vector3(width + 1.0, top - door_top + (0.5 if city else 0.6), 3.0 if city else 2.4), look.stone, yaw, true)
+		kit.end()
+	if kit:
+		kit.finish()
+		for point in torches:
+			torch(gates, point, 8.0)
 
 
 ## Cuts the passes into a height: a road-wide floor a little above the land
@@ -1833,8 +2220,15 @@ func carve_passes(x: float, z: float, height: float) -> float:
 	# every zone works out alike, so neighbours meet exactly whatever either
 	# has near its edge (a gate's flat, a raised upland). The passes are cut
 	# after, alike on both sides.
-	var local := point - center
-	var inward := size / 2.0 - maxf(absf(local.x), absf(local.y))
+	var inward: float
+	if land:
+		# The coast: the land eases down to its beach and the sea, but for
+		# the edge mountains, which stand into the sea as cliffs.
+		height = lerpf(_shore(point, height), height, edge_ring(point))
+		inward = land.border_near(point, EDGE_FULL)
+	else:
+		var local := point - center
+		inward = size / 2.0 - maxf(absf(local.x), absf(local.y))
 	if inward < EDGE_FULL:
 		var border := base_height(x, z) + mountain_height(x, z, 1.0)
 		height = lerpf(border, height, smoothstep(0.0, EDGE_FULL, inward))
@@ -1865,6 +2259,26 @@ func carve_passes(x: float, z: float, height: float) -> float:
 	if _edits != null and not _edits_off:
 		height += _edits.height(x, z)
 	return height
+
+
+## The ground by the sea (ZoneLand.shore_distance): a beach rising from the
+## waterline, the land easing down to it, and the sea floor falling away to
+## SEA_FLOOR.
+func _shore(point: Vector2, height: float) -> float:
+	var shore := land.shore_distance(point)
+	if shore > BEACH_WIDTH + SHORE_FADE:
+		return height
+	var waterline := SEA_LEVEL + 0.15
+	if shore < 0.0:
+		return lerpf(waterline, SEA_FLOOR, smoothstep(0.0, SEA_SLOPE, -shore))
+	var beach := lerpf(waterline, SEA_LEVEL + BEACH_RISE, clampf(shore / BEACH_WIDTH, 0.0, 1.0))
+	return lerpf(beach, height, smoothstep(BEACH_WIDTH, BEACH_WIDTH + SHORE_FADE, shore))
+
+
+## Whether a point is on the beach or in the sea (ZoneLand): nothing grows
+## or is placed there.
+func by_sea(point: Vector2) -> bool:
+	return land != null and land.shore_distance(point) < BEACH_WIDTH
 
 
 ## 1 at the middle, easing to 0 at t = 1.
@@ -2014,6 +2428,7 @@ func ground_point(x: float, z: float) -> Vector3:
 func build_ground(step: float, color: Callable, weights := Callable(), textures := {}) -> void:
 	# The hand edits first: every height asked for from here on has them.
 	_edits = ZoneEdits.load_for(zone_name)
+	zone_land()
 	var ground := Terrain.new()
 	ground.name = "Ground"
 	add_child(ground)
@@ -2033,6 +2448,7 @@ func build_ground(step: float, color: Callable, weights := Callable(), textures 
 	hill_size_noise()
 	hill_bump_noise()
 	_rock_key = str(textures.get("rock_tex", "rock"))
+	_ground_weights = weights
 	if _edge_depths.is_empty():
 		make_edges()
 	if _hill_mask.is_empty():
@@ -2054,10 +2470,13 @@ func build_ground(step: float, color: Callable, weights := Callable(), textures 
 		var layers := weights
 		weights = func(x: float, z: float, y: float, normal: Vector3) -> Color:
 			return layers.call(x, z, y - hill_estimate(x, z), normal)
-	ground.build(size, step, height_at, color, material, center, weights, _ground_across, cave_hole if not caves.is_empty() or (_edits != null and not _edits.cuts.is_empty()) else Callable())
+	ground.build(size, step, height_at, color, material, center, weights, _ground_across, cave_hole if not caves.is_empty() or (_edits != null and not _edits.cuts.is_empty()) else Callable(),
+		bounds_rect() if land else Rect2(), land.owns if land else Callable())
 	_ground = ground
 	_weights = weights
 	_ground_color = color
+	if land:
+		_build_sea()
 	lift_npcs()
 
 
@@ -2243,6 +2662,9 @@ func build_edges() -> void:
 	var walls := StaticBody3D.new()
 	walls.name = "Edges"
 	add_child(walls)
+	if zone_land():
+		_land_edges(walls)
+		return
 	var half := size / 2.0 - EDGE_INSET
 	# Each side as a line from one corner to the next.
 	var corners := [Vector2(-half, -half), Vector2(half, -half), Vector2(half, half), Vector2(-half, half)]
@@ -2251,6 +2673,8 @@ func build_edges() -> void:
 		var b: Vector2 = center + corners[(side + 1) % 4]
 		var gaps: Array[float] = []
 		for each: Dictionary in passes():
+			if shut(each):
+				continue
 			var line: Array = each.line
 			for i in line.size() - 1:
 				var hit: Variant = Geometry2D.segment_intersects_segment(a, b, line[i], line[i + 1])
@@ -2264,6 +2688,115 @@ func build_edges() -> void:
 			if end > start:
 				_wall(walls, a.lerp(b, (start + end) / 2.0 / length), end - start, b - a)
 			start = gap + PASS_GAP
+
+
+## With its land (ZoneLand): walls along the edge of everything the zone
+## owns, its land and sea, open where a pass crosses them.
+func _land_edges(walls: StaticBody3D) -> void:
+	var own := func(c: int, r: int) -> bool:
+		var v := land.code(c, r)
+		return v >= 0 and (v & 0x7F) == ZoneLand.OWN
+	# Cells another built zone has go on into it: no wall there.
+	var built: Array[String] = []
+	if World.current:
+		for zone in World.current.zones:
+			built.append(zone.zone_name)
+	var open := func(c: int, r: int) -> bool:
+		var v := land.code(c, r)
+		if v < 0 or (v & 0x7F) == 0:
+			return true
+		return (v & 0x7F) != ZoneLand.OWN and not land.zones[(v & 0x7F) - 1] in built
+	var edge_between := func(a: Vector2i, b: Vector2i) -> bool:
+		return (own.call(a.x, a.y) and open.call(b.x, b.y)) or (own.call(b.x, b.y) and open.call(a.x, a.y))
+	var lines: Array = []
+	# Runs along rows (between a cell and the one north of it), then columns.
+	for r in land.rows + 1:
+		var start := -1
+		for c in land.cols + 1:
+			var edge: bool = c < land.cols and edge_between.call(Vector2i(c, r), Vector2i(c, r - 1))
+			if edge and start < 0:
+				start = c
+			elif not edge and start >= 0:
+				lines.append([land.origin + Vector2(start, r) * land.step, land.origin + Vector2(c, r) * land.step])
+				start = -1
+	for c in land.cols + 1:
+		var start := -1
+		for r in land.rows + 1:
+			var edge: bool = r < land.rows and edge_between.call(Vector2i(c, r), Vector2i(c - 1, r))
+			if edge and start < 0:
+				start = r
+			elif not edge and start >= 0:
+				lines.append([land.origin + Vector2(c, start) * land.step, land.origin + Vector2(c, r) * land.step])
+				start = -1
+	for line: Array in lines:
+		var a: Vector2 = line[0]
+		var b: Vector2 = line[1]
+		var length := a.distance_to(b)
+		var gaps: Array[float] = []
+		for each: Dictionary in passes():
+			if shut(each):
+				continue
+			var points: Array = each.line
+			for i in points.size() - 1:
+				var hit: Variant = Geometry2D.segment_intersects_segment(a, b, points[i], points[i + 1])
+				if hit != null:
+					gaps.append((hit as Vector2).distance_to(a))
+		gaps.sort()
+		var from := 0.0
+		for gap in gaps + [length + PASS_GAP]:
+			var to: float = gap - PASS_GAP
+			if to > from:
+				_wall(walls, a.lerp(b, (from + to) / 2.0 / length), to - from, b - a)
+			from = gap + PASS_GAP
+
+
+## The sea's surface over the zone's sea and its shore (ZoneLand). The open
+## sea round the built zones is the World's (World._build_ocean).
+func _build_sea() -> void:
+	var points := PackedVector3Array()
+	var step := land.step
+	for r in land.rows:
+		for c in land.cols:
+			var v := land.code(c, r)
+			if (v & 0x7F) != ZoneLand.OWN:
+				continue
+			var low := land.origin + Vector2(c, r) * step
+			if v & ZoneLand.SEA_BIT == 0 and land.shore_distance(low + Vector2.ONE * step / 2.0) > BEACH_WIDTH + step:
+				continue
+			sea_quad(points, low, low + Vector2.ONE * step)
+	var view := sea_view(points)
+	if view:
+		add_child(view)
+
+
+## Two triangles of the sea's surface over a rectangle, from corner to corner.
+static func sea_quad(points: PackedVector3Array, a: Vector2, b: Vector2) -> void:
+	points.append_array([Vector3(a.x, SEA_LEVEL, a.y), Vector3(b.x, SEA_LEVEL, a.y), Vector3(a.x, SEA_LEVEL, b.y),
+		Vector3(b.x, SEA_LEVEL, a.y), Vector3(b.x, SEA_LEVEL, b.y), Vector3(a.x, SEA_LEVEL, b.y)])
+
+
+## The sea's surface drawn from its triangles, or null when there are none.
+static func sea_view(points: PackedVector3Array) -> MeshInstance3D:
+	if points.is_empty():
+		return null
+	var normals := PackedVector3Array()
+	normals.resize(points.size())
+	normals.fill(Vector3.UP)
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var shaded := ShaderMaterial.new()
+	shaded.shader = WATER_SHADER
+	shaded.set_shader_parameter("ripple_noise", patch_noise())
+	mesh.surface_set_material(0, shaded)
+	var view := MeshInstance3D.new()
+	view.name = "Sea"
+	view.mesh = mesh
+	view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return view
 
 
 func _wall(parent: StaticBody3D, at: Vector2, length: float, direction: Vector2) -> void:
@@ -2530,7 +3063,9 @@ func draw_rocks(parent: Node3D, rocks: Array, rng_seed: int, snowy := false, tex
 ## `snowy` puts snow on the bushes; `dry` makes them dead bushes, bare twigs;
 ## `leaves` is the bushes' leaf texture.
 func add_nature_clutter(grass: Callable, bush: Callable, rng_seed: int, snowy := false, dry := false, leaves := "leaves") -> void:
-	var square := Rect2(center - Vector2.ONE * size / 2.0, Vector2.ONE * size)
+	# All the zone's ground, its land past the square too (ClutterField
+	# keeps to the land, off the beach).
+	var square := bounds_rect()
 	var patches := patch_noise()
 	var clump := Nature.card_mesh(1.1, 0.45)
 	var cards := ClutterField.new()
@@ -2630,8 +3165,10 @@ var spawn_water := 0.0
 func spawn_creatures(rng_seed: int, prefix: String, passive_entries: Array, water_level: float) -> void:
 	spawn_seed = rng_seed
 	spawn_water = water_level
+	_spread_nature(rng_seed)
 	_add_mod_spawns()
 	build_placed()
+	build_pass_gates()
 	move_props()
 	build_caves()
 	_build_edit_additions()

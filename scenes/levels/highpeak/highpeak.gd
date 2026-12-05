@@ -6,12 +6,13 @@ extends Zone
 ## village of stone houses and the Thornbrew inn, stands in the middle;
 ## Steelgrip's Depot and its gnome pilots are east of it and the Amberfield
 ## ram ranch beyond, with the Grey Quarry of the Stonejaw troggs in the
-## south-east and the shut Southgate on the eastern edge. To the west the
+## south-east and the shut Southgate up the pass east to Lake Brannoch. To the west the
 ## Icemane trolls hold Icemane Hold, their seers pick shimmerweed on Shimmer
 ## Ridge south of it, and the wendigos lair in the Grizzled Den north-west of
 ## the village. The Icewater Tarn lies in the north with Barleyhall on its
 ## shore, the ruined Cogworks of the blighted gnomes in the north-west corner,
-## and the road north ends at the great gate of Anvilhold. Built in code, in
+## and the road north climbs to the great gate of Anvilhold, shut at the
+## border (Zone.build_pass_gates). Built in code, in
 ## world coordinates. -Z is north.
 
 const ZONE_NAME := "Highpeak"
@@ -138,7 +139,6 @@ func _ready() -> void:
 	_build_den()
 	_build_barleyhall()
 	_build_cogworks()
-	_build_gates()
 	_build_wreck()
 	_build_trees()
 	_build_rocks()
@@ -246,25 +246,6 @@ func _house(kit: BuildingKit, at: Vector3, size: Vector3, door_side: Vector2) ->
 
 
 ## A cave mouth: a dark opening framed in rough stone, facing `yaw` (0 faces north).
-
-
-
-## A great dwarven gate: two towers, a lintel and shut iron doors, facing `yaw`.
-func _great_gate(parent: Node3D, at: Vector3, yaw: float) -> void:
-	var gate := Node3D.new()
-	gate.position = at
-	gate.rotation.y = yaw
-	parent.add_child(gate)
-	for side in [-1, 1]:
-		Props.box(gate, Vector3(side * 8, 0, 0), Vector3(5, 14, 6), DARK_STONE)
-		Props.roof(gate, Vector3(side * 8, 14, 0), Vector3(6, 3, 7), SLATE)
-	Props.box(gate, Vector3(0, 10, 0), Vector3(11, 3, 5), DARK_STONE, 0.0, false)
-	Props.box(gate, Vector3(0, 0, 0.5), Vector3(11, 10, 1.0), IRON)
-	for brazier in [-12, 12]:
-		Props.cylinder(gate, Vector3(brazier, 0, -4), 0.7, 1.2, DARK_STONE, false, 0.9)
-		torch(gate, Vector3(brazier, 1.2, -4), 8.0)
-
-
 # Kettlefold: stone houses round a cobbled yard, open inside: the Thornbrew
 # inn to the north (its keeper behind the bar), the trainers' houses west,
 # east and south-west of the yard; a smithy, a well, braziers, and the
@@ -474,16 +455,6 @@ func _build_cogworks() -> void:
 	torch(works, _near(c, Vector2(0, 0), y + 0.5), 6.0)
 
 
-func _build_gates() -> void:
-	var gates := Node3D.new()
-	gates.name = "Gates"
-	add_child(gates)
-	var gate: Array = FLATS[GATE]
-	_great_gate(gates, _near(gate[0], Vector2(0, -8), gate[2]), 0.0)
-	var southgate: Array = FLATS[SOUTHGATE]
-	_great_gate(gates, _near(southgate[0], Vector2(6, 0), southgate[2]), -PI / 2)
-
-
 func _build_wreck() -> void:
 	var wreck := Node3D.new()
 	wreck.name = "Wreck"
@@ -611,3 +582,9 @@ func _clear_for_clutter(point: Vector2) -> bool:
 		if ragged_distance(point, flat[0], flat[1], true) < flat[1]:
 			return false
 	return true
+
+
+## The great dwarven gates shut across the passes north to Anvilhold and east
+## to Lake Brannoch (Zone.build_pass_gates).
+func pass_gate_look() -> Dictionary:
+	return { "stone": DARK_STONE, "door": IRON, "roof": SLATE, "metal": BRASS }

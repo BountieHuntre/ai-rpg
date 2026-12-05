@@ -1,0 +1,28 @@
+{
+	"name": "Sunfold Camp",
+	"plan_key": "sunfold",
+	"continent": "kareth",
+	"square": [
+		-700,
+		1000,
+		-300,
+		1400
+	],
+	"origin": [
+		-820,
+		880
+	],
+	"step": 10,
+	"cols": 65,
+	"rows": 93,
+	"zones": [
+		"Sunfold Camp",
+		"The Tallgrass",
+		"The Sunburnt Steppe",
+		"Windspire Mesa",
+		"The Hundred Spires",
+		"The Hiveland"
+	],
+	"land_yards": 235400,
+	"land_outside_square": 0.32
+}

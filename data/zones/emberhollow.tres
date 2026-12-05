@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ZoneLayout" format=3]
 
+[ext_resource type="Script" path="res://scripts/content/zone_building.gd" id="1_aiud7"]
 [ext_resource type="Script" path="res://scripts/content/zone_chest.gd" id="1_lowb2"]
 [ext_resource type="Script" path="res://scripts/content/zone_enclosure.gd" id="2_7hxk8"]
 [ext_resource type="Script" path="res://scripts/content/zone_area.gd" id="3_aiud7"]
 [ext_resource type="Script" path="res://scripts/content/zone_place.gd" id="4_w8vsb"]
 [ext_resource type="Script" path="res://scripts/content/zone_quest_object.gd" id="5_phrpi"]
+[ext_resource type="Script" path="res://scripts/content/zone_placed.gd" id="5_w8vsb"]
 [ext_resource type="Script" path="res://scripts/content/zone_road.gd" id="6_vdaw1"]
 [ext_resource type="Script" path="res://scripts/content/zone_layout.gd" id="7_2t3c0"]
 [ext_resource type="Script" path="res://scripts/content/zone_spawn.gd" id="8_oio7y"]
@@ -134,6 +136,66 @@ center = Vector2(2380, -1560)
 radius = 40.0
 height = 8.0
 
+[sub_resource type="Resource" id="Resource_phrpi"]
+resource_name = "the Cinder Shrine cylinder"
+script = ExtResource("5_w8vsb")
+name = "the Cinder Shrine cylinder"
+kind = "cylinder"
+style = "Logs and hides"
+at = Vector2(2939, -1355)
+turn = 0.0
+size = Vector3(1.3, 4, 1.3)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_vdaw1"]
+resource_name = "the Cinder Shrine cylinder"
+script = ExtResource("5_w8vsb")
+name = "the Cinder Shrine cylinder"
+kind = "cylinder"
+style = "Logs and hides"
+at = Vector2(2951, -1355)
+turn = 0.0
+size = Vector3(1.3, 4, 1.3)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_2t3c0"]
+resource_name = "the Cinder Shrine cylinder"
+script = ExtResource("5_w8vsb")
+name = "the Cinder Shrine cylinder"
+kind = "cylinder"
+style = "Logs and hides"
+at = Vector2(2945, -1361)
+turn = 0.0
+size = Vector3(1.2, 3.4, 1.2)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_oio7y"]
+resource_name = "the Cinder Shrine cylinder"
+script = ExtResource("5_w8vsb")
+name = "the Cinder Shrine cylinder"
+kind = "cylinder"
+style = "Logs and hides"
+at = Vector2(2945, -1349)
+turn = 0.0
+size = Vector3(1.2, 3.4, 1.2)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
 [sub_resource type="Resource" id="Resource_qdu7n"]
 resource_name = "the peons' camp"
 script = ExtResource("4_w8vsb")
@@ -202,6 +264,20 @@ name = "the west flats"
 center = Vector2(2410, -1625)
 radius = 60.0
 
+[sub_resource type="Resource" id="Resource_pnnrk"]
+resource_name = "the Ember Sands"
+script = ExtResource("4_w8vsb")
+name = "the Ember Sands"
+center = Vector2(2795, -1555)
+radius = 55.0
+
+[sub_resource type="Resource" id="Resource_2jw3e"]
+resource_name = "the Cinder Shrine"
+script = ExtResource("4_w8vsb")
+name = "the Cinder Shrine"
+center = Vector2(2945, -1355)
+radius = 20.485281
+
 [sub_resource type="Resource" id="Resource_ewuv1"]
 script = ExtResource("6_vdaw1")
 points = PackedVector2Array(2477, -1690, 2440, -1690, 2370, -1690)
@@ -217,6 +293,18 @@ points = PackedVector2Array(2538, -1792, 2580, -1790, 2601, -1795)
 [sub_resource type="Resource" id="Resource_n1qiq"]
 script = ExtResource("6_vdaw1")
 points = PackedVector2Array(2440, -1690, 2470, -1630, 2540, -1612, 2580, -1608)
+
+[sub_resource type="Resource" id="Resource_coc14"]
+resource_name = "to the Ember Sands"
+script = ExtResource("6_vdaw1")
+name = "to the Ember Sands"
+points = PackedVector2Array(2580, -1608, 2691.74, -1598.7, 2773.6394, -1560.2656)
+
+[sub_resource type="Resource" id="Resource_beagn"]
+resource_name = "to the Cinder Shrine"
+script = ExtResource("6_vdaw1")
+name = "to the Cinder Shrine"
+points = PackedVector2Array(2773.6394, -1560.2656, 2875.741, -1471.3417, 2939.7488, -1361.2903)
 
 [sub_resource type="Resource" id="Resource_ubja7"]
 resource_name = "Dustback Boar, the west flats (1-2)"
@@ -310,14 +398,48 @@ creature = "Vurrok Cinderhand"
 center = Vector2(2613, -1797)
 radius = 1.0
 
+[sub_resource type="Resource" id="Resource_5rv36"]
+script = ExtResource("8_oio7y")
+entry = 3124
+creature = "Sand Scorpion"
+center = Vector2(2795, -1555)
+radius = 35.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_xi1lj"]
+script = ExtResource("8_oio7y")
+entry = 3098
+creature = "Dustback Boar"
+center = Vector2(2815, -1540)
+radius = 30.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_aa70m"]
+script = ExtResource("8_oio7y")
+entry = 3101
+creature = "Ember Imp"
+center = Vector2(2945, -1355)
+radius = 15.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_3ibcs"]
+script = ExtResource("8_oio7y")
+entry = 3102
+creature = "Ashstalker"
+center = Vector2(2951, -1349)
+radius = 12.0
+count = 2
+
 [resource]
 script = ExtResource("7_2t3c0")
 zone_name = "Emberhollow"
-places = Array[ExtResource("4_w8vsb")]([SubResource("Resource_qdu7n"), SubResource("Resource_pun1m"), SubResource("Resource_k3llf"), SubResource("Resource_cpyct"), SubResource("Resource_da8i7"), SubResource("Resource_rj46b"), SubResource("Resource_2yxy1"), SubResource("Resource_kn5uw"), SubResource("Resource_gxwhy"), SubResource("Resource_d3c8s")])
+places = Array[ExtResource("4_w8vsb")]([SubResource("Resource_qdu7n"), SubResource("Resource_pun1m"), SubResource("Resource_k3llf"), SubResource("Resource_cpyct"), SubResource("Resource_da8i7"), SubResource("Resource_rj46b"), SubResource("Resource_2yxy1"), SubResource("Resource_kn5uw"), SubResource("Resource_gxwhy"), SubResource("Resource_d3c8s"), SubResource("Resource_pnnrk"), SubResource("Resource_2jw3e")])
 flats = Array[ExtResource("3_aiud7")]([SubResource("Resource_mwndh"), SubResource("Resource_ph8dc"), SubResource("Resource_u7rek")])
 hills = Array[ExtResource("3_aiud7")]([SubResource("Resource_rimu4"), SubResource("Resource_h741s"), SubResource("Resource_2dcrt"), SubResource("Resource_kicw6"), SubResource("Resource_a4dtp")])
 stream = PackedVector2Array()
-roads = Array[ExtResource("6_vdaw1")]([SubResource("Resource_ewuv1"), SubResource("Resource_s62ne"), SubResource("Resource_v4fhr"), SubResource("Resource_n1qiq")])
-spawns = Array[ExtResource("8_oio7y")]([SubResource("Resource_ubja7"), SubResource("Resource_eseb1"), SubResource("Resource_qsbvd"), SubResource("Resource_hwenp"), SubResource("Resource_4kk85"), SubResource("Resource_asrc0"), SubResource("Resource_bew8d"), SubResource("Resource_dg135"), SubResource("Resource_sa5gu"), SubResource("Resource_xuooq")])
+roads = Array[ExtResource("6_vdaw1")]([SubResource("Resource_ewuv1"), SubResource("Resource_s62ne"), SubResource("Resource_v4fhr"), SubResource("Resource_n1qiq"), SubResource("Resource_coc14"), SubResource("Resource_beagn")])
+spawns = Array[ExtResource("8_oio7y")]([SubResource("Resource_ubja7"), SubResource("Resource_eseb1"), SubResource("Resource_qsbvd"), SubResource("Resource_hwenp"), SubResource("Resource_4kk85"), SubResource("Resource_asrc0"), SubResource("Resource_bew8d"), SubResource("Resource_dg135"), SubResource("Resource_sa5gu"), SubResource("Resource_xuooq"), SubResource("Resource_5rv36"), SubResource("Resource_xi1lj"), SubResource("Resource_aa70m"), SubResource("Resource_3ibcs")])
 chests = Array[ExtResource("1_lowb2")]([SubResource("Resource_o2qu8"), SubResource("Resource_sawkm"), SubResource("Resource_pytxi")])
 enclosures = Array[ExtResource("2_7hxk8")]([SubResource("Resource_wj5re"), SubResource("Resource_71mcf"), SubResource("Resource_v16x1"), SubResource("Resource_jlait"), SubResource("Resource_r1jop"), SubResource("Resource_2rudh")])
+placed = Array[ExtResource("5_w8vsb")]([SubResource("Resource_phrpi"), SubResource("Resource_vdaw1"), SubResource("Resource_2t3c0"), SubResource("Resource_oio7y")])
+detached = PackedStringArray()

@@ -131,9 +131,9 @@ func _process(_delta: float) -> void:
 	if not _zone.contains(Vector2(_player.global_position.x, _player.global_position.z)) and not _capturing:
 		_show_zone()
 	var material := _map_rect.material as ShaderMaterial
-	var zone_size := _zone.size
+	var zone_size := _zone.map_size()
 	var p := _player.global_position
-	material.set_shader_parameter("center", Vector2((p.x - _zone.center.x) / zone_size + 0.5, (p.z - _zone.center.y) / zone_size + 0.5))
+	material.set_shader_parameter("center", Vector2((p.x - _zone.map_center().x) / zone_size + 0.5, (p.z - _zone.map_center().y) / zone_size + 0.5))
 	material.set_shader_parameter("radius", ZOOMS[_zoom] / zone_size)
 	_overlay.queue_redraw()
 	_update_hover()
@@ -371,14 +371,14 @@ func _next_capture() -> void:
 func _capture(zone: Zone, material: ShaderMaterial) -> void:
 	_capturing = true
 	var viewport := SubViewport.new()
-	var pixels := mini(roundi(MAP_PIXELS * zone.size / 400.0), MAX_MAP_PIXELS)
+	var pixels := mini(roundi(MAP_PIXELS * zone.map_size() / 400.0), MAX_MAP_PIXELS)
 	viewport.size = Vector2i(pixels, pixels)
 	viewport.world_3d = _world.get_world_3d()
 	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size = zone.size
-	camera.position = Vector3(zone.center.x, 150, zone.center.y)
+	camera.size = zone.map_size()
+	camera.position = Vector3(zone.map_center().x, 150, zone.map_center().y)
 	camera.rotation.x = -PI / 2.0
 	camera.far = 400.0
 	var environment := Environment.new()

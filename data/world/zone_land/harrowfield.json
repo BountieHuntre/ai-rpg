@@ -1,0 +1,30 @@
+{
+	"name": "Harrowfield",
+	"plan_key": "harrowfield",
+	"continent": "aldmark",
+	"square": [
+		-500,
+		200,
+		500,
+		1200
+	],
+	"origin": [
+		-620,
+		-80
+	],
+	"step": 10,
+	"cols": 125,
+	"rows": 141,
+	"zones": [
+		"Harrowfield",
+		"Highpeak",
+		"Ashford Vale",
+		"Cinderreach",
+		"Aldgate",
+		"Redcrag Hills",
+		"The Dunmarch",
+		"Gloamwood"
+	],
+	"land_yards": 1061200,
+	"land_outside_square": 0.058
+}

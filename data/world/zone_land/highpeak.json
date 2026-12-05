@@ -1,0 +1,31 @@
+{
+	"name": "Highpeak",
+	"plan_key": "highpeak",
+	"continent": "aldmark",
+	"square": [
+		-700,
+		-1400,
+		500,
+		-200
+	],
+	"origin": [
+		-980,
+		-1600
+	],
+	"step": 10,
+	"cols": 161,
+	"rows": 173,
+	"zones": [
+		"Highpeak",
+		"Anvilhold",
+		"Greymire Fens",
+		"Frosthollow",
+		"Lake Brannoch",
+		"Cinderreach",
+		"Ashford Vale",
+		"Aldgate",
+		"Harrowfield"
+	],
+	"land_yards": 1688400,
+	"land_outside_square": 0.147
+}

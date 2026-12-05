@@ -437,7 +437,7 @@
 		"title": "Saltmarch Betrayers",
 		"giver": "CommanderThrogg",
 		"ender": "CommanderThrogg",
-		"details": "Humans landed on our coast south of here, sailors and marines from Saltmarch, and they have built themselves a keep. They say they are stranded. I say they are spies, and their lieutenant, Harwick, is the worst of them.\n\nGo to the Stranded Keep. Kill ten sailors, eight marines, and Lieutenant Harwick himself.",
+		"details": "Humans landed on our coast north of here, at the inlet past the hills, sailors and marines from Saltmarch, and they have built themselves a keep. They say they are stranded. I say they are spies, and their lieutenant, Harwick, is the worst of them.\n\nGo to the Stranded Keep. Kill ten sailors, eight marines, and Lieutenant Harwick himself.",
 		"objectives": "Kill 10 Saltmarch Sailors, 8 Saltmarch Marines and Lieutenant Harwick at the Stranded Keep, then return to Commander Throgg.",
 		"progress": "The humans are still on our coast. Why are you here?",
 		"completion": "Harwick is dead? Good. Let Saltmarch learn what it costs to sail where it is not welcome.\n\nThe Horde pays its warriors. Here."
@@ -545,7 +545,7 @@
 		"title": "Lasher Eggs",
 		"giver": "CookGrunda",
 		"ender": "CookGrunda",
-		"details": "The redclaw lashers lay their eggs in nests along the coast, and a lasher egg makes the best breakfast on the coast. Just ask anyone who's had one.\n\nBring me three.",
+		"details": "The redclaw lashers lay their eggs in nests on the red flats south of Spikewall, and a lasher egg makes the best breakfast on the coast. Just ask anyone who's had one.\n\nBring me three.",
 		"objectives": "Bring 3 Lasher Eggs from the lashers' nests to Cook Grunda in Spikewall.",
 		"progress": "No eggs? No breakfast.",
 		"completion": "Three fine eggs! Here's your pay, and come by the inn in the morning."
@@ -554,7 +554,7 @@
 		"title": "Durn's Amulet",
 		"giver": "OldBreka",
 		"ender": "OldBreka",
-		"details": "My mate Durn went fishing on the river mouth south of here, and he never came back. The crocodiles took him. Mudjaws.\n\nHe wore an amulet I made him when we were young. If one of those mudjaws has it in its belly, bring it back to me.",
+		"details": "My mate Durn went fishing at the Redwater pools south of here, where the river ends, and he never came back. The crocodiles took him. Mudjaws.\n\nHe wore an amulet I made him when we were young. If one of those mudjaws has it in its belly, bring it back to me.",
 		"objectives": "Bring Durn's Amulet from the Mudjaw Crocodiles to Old Breka.",
 		"progress": "Have you found it? The amulet?",
 		"completion": "His amulet. I can lay him to rest now, in my heart.\n\nThank you. Take this, and remember him."

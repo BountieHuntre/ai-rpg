@@ -16,24 +16,54 @@ extends StaticBody3D
 ## alike and no outline is drawn along the border.
 ## With `hole` (f(x, z, y) -> bool) a cell whose middle is in a hole is left
 ## out, mesh and collision (a cave's mouth, Zone.cave_hole).
-func build(size: float, step: float, height: Callable, color: Callable, material: Material, center := Vector2.ZERO, weights := Callable(), across := Callable(), hole := Callable()) -> void:
-	var cells := roundi(size / step)
-	var width := cells + 1
-	var half := size / 2.0
-	var origin := center - Vector2(half, half)
+## `area`, if given, is the rectangle the grid covers in place of the square
+## (on the same world grid of `step`), and `keep` (f(point) -> bool) which
+## cells it builds, by their middles: a zone's own land and sea (ZoneLand).
+## Wherever a built cell meets one not built, its side takes the points of
+## every zone's grid (`_edge_points`), so a neighbour's ground meets it in one
+## piece.
+func build(size: float, step: float, height: Callable, color: Callable, material: Material, center := Vector2.ZERO, weights := Callable(), across := Callable(), hole := Callable(), area := Rect2(), keep := Callable()) -> void:
+	if area.size == Vector2.ZERO:
+		area = Rect2(center - Vector2.ONE * size / 2.0, Vector2.ONE * size)
+	var cells_x := roundi(area.size.x / step)
+	var cells_z := roundi(area.size.y / step)
+	var width := cells_x + 1
+	var depth := cells_z + 1
+	var origin := area.position
+	# Which cells are built, and so which points are needed.
+	var built := PackedByteArray()
+	built.resize(cells_x * cells_z)
+	built.fill(1)
+	if keep.is_valid():
+		for row in cells_z:
+			for column in cells_x:
+				if not keep.call(origin + Vector2(column + 0.5, row + 0.5) * step):
+					built[row * cells_x + column] = 0
+	var needed := PackedByteArray()
+	needed.resize(width * depth)
+	for row in cells_z:
+		for column in cells_x:
+			if built[row * cells_x + column]:
+				var a := row * width + column
+				needed[a] = 1
+				needed[a + 1] = 1
+				needed[a + width] = 1
+				needed[a + width + 1] = 1
 	# Heights, a row per task. Each task fills its own row: packed arrays are
 	# copied into lambdas, so the rows are kept in an Array.
 	var height_rows := []
-	height_rows.resize(width)
-	parallel(width, func(row: int) -> void:
+	height_rows.resize(depth)
+	parallel(depth, func(row: int) -> void:
 		var line := PackedFloat32Array()
 		line.resize(width)
 		var z := origin.y + row * step
 		for column in width:
-			line[column] = height.call(origin.x + column * step, z)
+			if needed[row * width + column]:
+				line[column] = height.call(origin.x + column * step, z)
 		height_rows[row] = line
 	)
-	_cells = cells
+	_cells_x = cells_x
+	_cells_z = cells_z
 	_step = step
 	_origin = origin
 	_heights = PackedFloat32Array()
@@ -41,9 +71,9 @@ func build(size: float, step: float, height: Callable, color: Callable, material
 		_heights.append_array(line)
 	# Points, normals and colors, a row per task.
 	var rows := []
-	rows.resize(width)
+	rows.resize(depth)
 	var heights := _heights
-	parallel(width, func(row: int) -> void:
+	parallel(depth, func(row: int) -> void:
 		var points := PackedVector3Array()
 		var normals := PackedVector3Array()
 		var colors := PackedColorArray()
@@ -59,12 +89,14 @@ func build(size: float, step: float, height: Callable, color: Callable, material
 		for column in width:
 			var y := heights[row * width + column]
 			var x := origin.x + column * step
-			var left := heights[row * width + maxi(column - 1, 0)]
-			var right := heights[row * width + mini(column + 1, cells)]
-			var up := heights[maxi(row - 1, 0) * width + column]
-			var down := heights[mini(row + 1, cells) * width + column]
-			var normal := Vector3(left - right, 2.0 * step, up - down).normalized()
 			points[column] = Vector3(x, y, z)
+			if not needed[row * width + column]:
+				continue
+			var left := heights[row * width + maxi(column - 1, 0)]
+			var right := heights[row * width + mini(column + 1, cells_x)]
+			var up := heights[maxi(row - 1, 0) * width + column]
+			var down := heights[mini(row + 1, cells_z) * width + column]
+			var normal := Vector3(left - right, 2.0 * step, up - down).normalized()
 			normals[column] = normal
 			colors[column] = color.call(x, z, y, normal)
 			if weights.is_valid():
@@ -84,30 +116,48 @@ func build(size: float, step: float, height: Callable, color: Callable, material
 		colors.append_array(row[2])
 		uvs.append_array(row[3])
 		uv2s.append_array(row[4])
-	# Two triangles a quad: a b c and b d c. Cells along the edges also take
-	# the points where a neighbouring zone's grid meets the edge (`_edge_points`),
-	# so both zones' ground shares the same points along their border and
-	# joins in one piece, with no cracks between grids of different steps.
+	var is_built := func(column: int, row: int) -> bool:
+		return column >= 0 and row >= 0 and column < cells_x and row < cells_z and built[row * cells_x + column] == 1
+	# Two triangles a quad: a b c and b d c. Cells on the edge of what's built
+	# also take the points where a neighbouring zone's grid meets that side
+	# (`_edge_points`), so both zones' ground shares the same points along
+	# their border and joins in one piece, with no cracks between grids of
+	# different steps.
 	var indices := PackedInt32Array()
-	indices.resize(cells * cells * 6)
+	indices.resize(cells_x * cells_z * 6)
 	var i := 0
 	# Packed arrays are copied into lambdas, so the extra points are listed
 	# in an Array and filled in after.
 	var extra: Array[Vector2] = []
 	var extra_indices := PackedInt32Array()
+	var edge: Array[int] = []
 	var add_point := func(x: float, z: float) -> int:
 		extra.append(Vector2(x, z))
-		return width * width + extra.size() - 1
-	for row in cells:
-		for column in cells:
+		return width * depth + extra.size() - 1
+	for row in cells_z:
+		for column in cells_x:
+			if not built[row * cells_x + column]:
+				continue
 			var a := row * width + column
 			var c := a + width
 			var x0 := origin.x + column * step
 			var z0 := origin.y + row * step
-			var top := _edge_points(x0, x0 + step) if row == 0 else []
-			var right := _edge_points(z0, z0 + step) if column == cells - 1 else []
-			var bottom := _edge_points(x0, x0 + step) if row == cells - 1 else []
-			var left := _edge_points(z0, z0 + step) if column == 0 else []
+			var top_open: bool = not is_built.call(column, row - 1)
+			var right_open: bool = not is_built.call(column + 1, row)
+			var bottom_open: bool = not is_built.call(column, row + 1)
+			var left_open: bool = not is_built.call(column - 1, row)
+			if top_open:
+				edge.append_array([a, a + 1])
+			if right_open:
+				edge.append_array([a + 1, c + 1])
+			if bottom_open:
+				edge.append_array([c, c + 1])
+			if left_open:
+				edge.append_array([a, c])
+			var top := _edge_points(x0, x0 + step) if top_open else []
+			var right := _edge_points(z0, z0 + step) if right_open else []
+			var bottom := _edge_points(x0, x0 + step) if bottom_open else []
+			var left := _edge_points(z0, z0 + step) if left_open else []
 			if top.is_empty() and right.is_empty() and bottom.is_empty() and left.is_empty():
 				if hole.is_valid() and hole.call(x0 + step / 2.0, z0 + step / 2.0, (_heights[a] + _heights[a + 1] + _heights[c] + _heights[c + 1]) / 4.0):
 					continue
@@ -139,18 +189,25 @@ func build(size: float, step: float, height: Callable, color: Callable, material
 			for z: float in left:
 				outline.append(add_point.call(x0, z))
 			# A fan from the corner whose sides have no extra points (the
-			# outline is convex, so any such corner will do).
-			var start := 0
-			if not (top.is_empty() and left.is_empty()):
-				if top.is_empty() and right.is_empty():
-					start = corner_b
-				elif right.is_empty() and bottom.is_empty():
-					start = corner_d
-				else:
-					start = corner_c
+			# outline is convex, so any such corner will do; with extra points
+			# on every side, from the cell's middle).
 			var count := outline.size()
-			for k in range(1, count - 1):
-				extra_indices.append_array([outline[start], outline[(start + k) % count], outline[(start + k + 1) % count]])
+			var start := -1
+			if top.is_empty() and left.is_empty():
+				start = 0
+			elif top.is_empty() and right.is_empty():
+				start = corner_b
+			elif right.is_empty() and bottom.is_empty():
+				start = corner_d
+			elif bottom.is_empty() and left.is_empty():
+				start = corner_c
+			if start >= 0:
+				for k in range(1, count - 1):
+					extra_indices.append_array([outline[start], outline[(start + k) % count], outline[(start + k + 1) % count]])
+			else:
+				var middle: int = add_point.call(x0 + step / 2.0, z0 + step / 2.0)
+				for k in count:
+					extra_indices.append_array([middle, outline[k], outline[(k + 1) % count]])
 	indices.resize(i)
 	indices.append_array(extra_indices)
 	var slope_of := across if across.is_valid() else height
@@ -163,12 +220,13 @@ func build(size: float, step: float, height: Callable, color: Callable, material
 			uv2s.append(Vector2.ZERO)
 	# Every point on the edges: its normal from the ground on both sides,
 	# and its color and layers again for it.
-	var edge: Array[int] = []
-	for k in width:
-		edge.append_array([k, cells * width + k, k * width, k * width + cells])
 	for k in extra.size():
-		edge.append(width * width + k)
+		edge.append(width * depth + k)
+	var done := {}
 	for index in edge:
+		if done.has(index):
+			continue
+		done[index] = true
 		var at := points[index]
 		var normal := _edge_normal(slope_of, at.x, at.z)
 		normals[index] = normal
@@ -238,7 +296,8 @@ static func _edge_points(from: float, to: float) -> Array:
 
 
 var _heights := PackedFloat32Array()
-var _cells := 0
+var _cells_x := 0
+var _cells_z := 0
 var _step := 1.0
 var _origin := Vector2.ZERO
 
@@ -247,13 +306,13 @@ var _origin := Vector2.ZERO
 ## triangles, so it is exactly the collision surface (and much cheaper than
 ## the height function). Points off the ground take its nearest edge.
 func sample(x: float, z: float) -> float:
-	var fx := clampf((x - _origin.x) / _step, 0.0, _cells - 0.0001)
-	var fz := clampf((z - _origin.y) / _step, 0.0, _cells - 0.0001)
+	var fx := clampf((x - _origin.x) / _step, 0.0, _cells_x - 0.0001)
+	var fz := clampf((z - _origin.y) / _step, 0.0, _cells_z - 0.0001)
 	var column := int(fx)
 	var row := int(fz)
 	fx -= column
 	fz -= row
-	var width := _cells + 1
+	var width := _cells_x + 1
 	var a := _heights[row * width + column]
 	var b := _heights[row * width + column + 1]
 	var c := _heights[(row + 1) * width + column]
@@ -265,4 +324,4 @@ func sample(x: float, z: float) -> float:
 
 
 func is_built() -> bool:
-	return _cells > 0
+	return _cells_x > 0

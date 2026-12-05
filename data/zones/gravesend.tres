@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ZoneLayout" format=3]
 
+[ext_resource type="Script" path="res://scripts/content/zone_building.gd" id="1_bj8wl"]
 [ext_resource type="Script" path="res://scripts/content/zone_chest.gd" id="1_hlh6k"]
 [ext_resource type="Script" path="res://scripts/content/zone_enclosure.gd" id="2_sxayk"]
 [ext_resource type="Script" path="res://scripts/content/zone_area.gd" id="3_bj8wl"]
 [ext_resource type="Script" path="res://scripts/content/zone_place.gd" id="4_k4r7f"]
 [ext_resource type="Script" path="res://scripts/content/zone_quest_object.gd" id="5_amel0"]
+[ext_resource type="Script" path="res://scripts/content/zone_placed.gd" id="5_k4r7f"]
 [ext_resource type="Script" path="res://scripts/content/zone_road.gd" id="6_bidb4"]
 [ext_resource type="Script" path="res://scripts/content/zone_layout.gd" id="7_bm4f2"]
 [ext_resource type="Script" path="res://scripts/content/zone_spawn.gd" id="8_a6lc7"]
@@ -92,6 +94,141 @@ center = Vector2(-2600, -4110)
 radius = 40.0
 height = 8.0
 
+[sub_resource type="Resource" id="Resource_amel0"]
+resource_name = "the Gravesend Barrows cylinder"
+script = ExtResource("5_k4r7f")
+name = "the Gravesend Barrows cylinder"
+kind = "cylinder"
+style = "Stone and slates"
+at = Vector2(-2867, -4161)
+turn = 0.0
+size = Vector3(1.4, 3.5, 1.4)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_bidb4"]
+resource_name = "the Gravesend Barrows cylinder"
+script = ExtResource("5_k4r7f")
+name = "the Gravesend Barrows cylinder"
+kind = "cylinder"
+style = "Stone and slates"
+at = Vector2(-2845, -4147)
+turn = 0.0
+size = Vector3(1.2, 2.8, 1.2)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_bm4f2"]
+resource_name = "the Gravesend Barrows cylinder"
+script = ExtResource("5_k4r7f")
+name = "the Gravesend Barrows cylinder"
+kind = "cylinder"
+style = "Stone and slates"
+at = Vector2(-2851, -4169)
+turn = 0.0
+size = Vector3(1.3, 3.2, 1.3)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_a6lc7"]
+resource_name = "the Gravesend Barrows box"
+script = ExtResource("5_k4r7f")
+name = "the Gravesend Barrows box"
+kind = "box"
+style = "Stone and slates"
+at = Vector2(-2859, -4143)
+turn = 15.0
+size = Vector3(1.2, 3, 0.7)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_fyfc1"]
+resource_name = "the Drowned Hamlet house"
+script = ExtResource("5_k4r7f")
+name = "the Drowned Hamlet house"
+kind = "house"
+style = "Dark plaster and slates"
+at = Vector2(-3055, -3815)
+turn = 90.0
+size = Vector3(8, 3.5, 6)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_u732v"]
+resource_name = "the Drowned Hamlet house"
+script = ExtResource("5_k4r7f")
+name = "the Drowned Hamlet house"
+kind = "house"
+style = "Dark plaster and slates"
+at = Vector2(-3037, -3823)
+turn = 20.0
+size = Vector3(7, 3.5, 6)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_wdg7y"]
+resource_name = "the Drowned Hamlet house"
+script = ExtResource("5_k4r7f")
+name = "the Drowned Hamlet house"
+kind = "house"
+style = "Dark plaster and slates"
+at = Vector2(-3039, -3805)
+turn = -30.0
+size = Vector3(8, 3.5, 6)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_ro5tr"]
+resource_name = "the Isle of Lanterns tower"
+script = ExtResource("5_k4r7f")
+name = "the Isle of Lanterns tower"
+kind = "tower"
+style = "Stone and slates"
+at = Vector2(-3085, -4805)
+turn = 0.0
+size = Vector3(6, 14, 6)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_xoeux"]
+resource_name = "the Isle of Lanterns tent"
+script = ExtResource("5_k4r7f")
+name = "the Isle of Lanterns tent"
+kind = "tent"
+style = "Plaster and thatch"
+at = Vector2(-3076, -4799)
+turn = 30.0
+size = Vector3(4, 2.4, 3.5)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
 [sub_resource type="Resource" id="Resource_pttx2"]
 resource_name = "the old crypts"
 script = ExtResource("4_k4r7f")
@@ -148,6 +285,41 @@ name = "the north glade"
 center = Vector2(-2450, -4310)
 radius = 60.0
 
+[sub_resource type="Resource" id="Resource_cb6sr"]
+resource_name = "the Gravesend Barrows"
+script = ExtResource("4_k4r7f")
+name = "the Gravesend Barrows"
+center = Vector2(-2855, -4155)
+radius = 35.0
+
+[sub_resource type="Resource" id="Resource_o2m5v"]
+resource_name = "the Drowned Hamlet"
+script = ExtResource("4_k4r7f")
+name = "the Drowned Hamlet"
+center = Vector2(-3045, -3815)
+radius = 22.0
+
+[sub_resource type="Resource" id="Resource_kftyu"]
+resource_name = "Scavenger's Strand"
+script = ExtResource("4_k4r7f")
+name = "Scavenger's Strand"
+center = Vector2(-3005, -4305)
+radius = 43.027756
+
+[sub_resource type="Resource" id="Resource_vj4mr"]
+resource_name = "the Webbed Thicket"
+script = ExtResource("4_k4r7f")
+name = "the Webbed Thicket"
+center = Vector2(-2805, -4455)
+radius = 36.970562
+
+[sub_resource type="Resource" id="Resource_xqbuh"]
+resource_name = "the Isle of Lanterns"
+script = ExtResource("4_k4r7f")
+name = "the Isle of Lanterns"
+center = Vector2(-3085, -4805)
+radius = 24.0
+
 [sub_resource type="Resource" id="Resource_xofjn"]
 script = ExtResource("6_bidb4")
 points = PackedVector2Array(-2478, -4205, -2420, -4202, -2370, -4200)
@@ -163,6 +335,30 @@ points = PackedVector2Array(-2512, -4237, -2530, -4290, -2556, -4328)
 [sub_resource type="Resource" id="Resource_jwr0g"]
 script = ExtResource("6_bidb4")
 points = PackedVector2Array(-2500, -4173, -2450, -4120, -2412, -4090)
+
+[sub_resource type="Resource" id="Resource_b03fs"]
+resource_name = "to the Gravesend Barrows"
+script = ExtResource("6_bidb4")
+name = "to the Gravesend Barrows"
+points = PackedVector2Array(-2610, -4258, -2724.26, -4186.9, -2842.0942, -4160.426)
+
+[sub_resource type="Resource" id="Resource_3bsvy"]
+resource_name = "to the Drowned Hamlet"
+script = ExtResource("6_bidb4")
+name = "to the Drowned Hamlet"
+points = PackedVector2Array(-2842.0942, -4160.426, -2921.991, -3975.0505, -3040.543, -3822.5876)
+
+[sub_resource type="Resource" id="Resource_hvr8e"]
+resource_name = "to Scavenger's Strand"
+script = ExtResource("6_bidb4")
+name = "to Scavenger's Strand"
+points = PackedVector2Array(-2842.0942, -4160.426, -2935.113, -4219.6807, -2992.1272, -4293.5757)
+
+[sub_resource type="Resource" id="Resource_objlo"]
+resource_name = "to the Webbed Thicket"
+script = ExtResource("6_bidb4")
+name = "to the Webbed Thicket"
+points = PackedVector2Array(-2992.1272, -4293.5757, -2911.4775, -4389.2583, -2816.1975, -4445.3403)
 
 [sub_resource type="Resource" id="Resource_akcq0"]
 resource_name = "Mindless Zombie, the old field (1-2)"
@@ -300,14 +496,80 @@ creature = "Samuel Pell"
 center = Vector2(-2455, -4235)
 radius = 16.0
 
+[sub_resource type="Resource" id="Resource_a58cq"]
+script = ExtResource("8_a6lc7")
+entry = 1890
+creature = "Rattlebone Skeleton"
+center = Vector2(-2855, -4155)
+radius = 35.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_pdhqn"]
+script = ExtResource("8_a6lc7")
+entry = 1502
+creature = "Wretched Zombie"
+center = Vector2(-3045, -3815)
+radius = 22.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_rovbf"]
+script = ExtResource("8_a6lc7")
+entry = 1508
+creature = "Young Scavenger"
+center = Vector2(-3005, -4305)
+radius = 30.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_wj5bs"]
+script = ExtResource("8_a6lc7")
+entry = 1509
+creature = "Ragged Scavenger"
+center = Vector2(-2990, -4295)
+radius = 25.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_58rmu"]
+script = ExtResource("8_a6lc7")
+entry = 1504
+creature = "Young Duskweb Spider"
+center = Vector2(-2805, -4455)
+radius = 28.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_7um5e"]
+script = ExtResource("8_a6lc7")
+entry = 1505
+creature = "Duskweb Spider"
+center = Vector2(-2793, -4443)
+radius = 20.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_qgm3i"]
+script = ExtResource("8_a6lc7")
+entry = 1506
+creature = "Sunward Convert"
+center = Vector2(-3085, -4805)
+radius = 20.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_es7x3"]
+script = ExtResource("8_a6lc7")
+entry = 1507
+creature = "Sunward Initiate"
+center = Vector2(-3077, -4811)
+radius = 14.0
+count = 3
+
 [resource]
 script = ExtResource("7_bm4f2")
 zone_name = "Gravesend"
-places = Array[ExtResource("4_k4r7f")]([SubResource("Resource_pttx2"), SubResource("Resource_2tnoj"), SubResource("Resource_5oofr"), SubResource("Resource_43anm"), SubResource("Resource_3jrm8"), SubResource("Resource_ngvge"), SubResource("Resource_wvmbl"), SubResource("Resource_qbxi5")])
+places = Array[ExtResource("4_k4r7f")]([SubResource("Resource_pttx2"), SubResource("Resource_2tnoj"), SubResource("Resource_5oofr"), SubResource("Resource_43anm"), SubResource("Resource_3jrm8"), SubResource("Resource_ngvge"), SubResource("Resource_wvmbl"), SubResource("Resource_qbxi5"), SubResource("Resource_cb6sr"), SubResource("Resource_o2m5v"), SubResource("Resource_kftyu"), SubResource("Resource_vj4mr"), SubResource("Resource_xqbuh")])
 flats = Array[ExtResource("3_bj8wl")]([SubResource("Resource_ra06e"), SubResource("Resource_amycf"), SubResource("Resource_aeou4")])
 hills = Array[ExtResource("3_bj8wl")]([SubResource("Resource_rd4e2"), SubResource("Resource_o83lx"), SubResource("Resource_qehgq"), SubResource("Resource_u56hn")])
 stream = PackedVector2Array()
-roads = Array[ExtResource("6_bidb4")]([SubResource("Resource_xofjn"), SubResource("Resource_dfqdl"), SubResource("Resource_y4ffq"), SubResource("Resource_jwr0g")])
-spawns = Array[ExtResource("8_a6lc7")]([SubResource("Resource_akcq0"), SubResource("Resource_wteyy"), SubResource("Resource_fs8j2"), SubResource("Resource_cluem"), SubResource("Resource_eq0pg"), SubResource("Resource_5h4dr"), SubResource("Resource_0lqnf"), SubResource("Resource_a548k"), SubResource("Resource_sitf0"), SubResource("Resource_ya13v"), SubResource("Resource_huqmb"), SubResource("Resource_0xgfe"), SubResource("Resource_mjoxw"), SubResource("Resource_56bk8")])
+roads = Array[ExtResource("6_bidb4")]([SubResource("Resource_xofjn"), SubResource("Resource_dfqdl"), SubResource("Resource_y4ffq"), SubResource("Resource_jwr0g"), SubResource("Resource_b03fs"), SubResource("Resource_3bsvy"), SubResource("Resource_hvr8e"), SubResource("Resource_objlo")])
+spawns = Array[ExtResource("8_a6lc7")]([SubResource("Resource_akcq0"), SubResource("Resource_wteyy"), SubResource("Resource_fs8j2"), SubResource("Resource_cluem"), SubResource("Resource_eq0pg"), SubResource("Resource_5h4dr"), SubResource("Resource_0lqnf"), SubResource("Resource_a548k"), SubResource("Resource_sitf0"), SubResource("Resource_ya13v"), SubResource("Resource_huqmb"), SubResource("Resource_0xgfe"), SubResource("Resource_mjoxw"), SubResource("Resource_56bk8"), SubResource("Resource_a58cq"), SubResource("Resource_pdhqn"), SubResource("Resource_rovbf"), SubResource("Resource_wj5bs"), SubResource("Resource_58rmu"), SubResource("Resource_7um5e"), SubResource("Resource_qgm3i"), SubResource("Resource_es7x3")])
 chests = Array[ExtResource("1_hlh6k")]([SubResource("Resource_e3nnd"), SubResource("Resource_pjp41")])
 enclosures = Array[ExtResource("2_sxayk")]([SubResource("Resource_1t25s"), SubResource("Resource_1wew1")])
+placed = Array[ExtResource("5_k4r7f")]([SubResource("Resource_amel0"), SubResource("Resource_bidb4"), SubResource("Resource_bm4f2"), SubResource("Resource_a6lc7"), SubResource("Resource_fyfc1"), SubResource("Resource_u732v"), SubResource("Resource_wdg7y"), SubResource("Resource_ro5tr"), SubResource("Resource_xoeux")])
+detached = PackedStringArray()

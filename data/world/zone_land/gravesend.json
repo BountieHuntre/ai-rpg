@@ -1,0 +1,25 @@
+{
+	"name": "Gravesend",
+	"plan_key": "gravesend",
+	"continent": "aldmark",
+	"square": [
+		-2700,
+		-4400,
+		-2300,
+		-4000
+	],
+	"origin": [
+		-3340,
+		-5080
+	],
+	"step": 10,
+	"cols": 117,
+	"rows": 153,
+	"zones": [
+		"Gravesend",
+		"Duskmoor Glades",
+		"Ashpine Forest"
+	],
+	"land_yards": 650000,
+	"land_outside_square": 0.754
+}

@@ -4,7 +4,11 @@ extends Control
 ## screen. It opens on the zone the player is in, showing the zone's map (the
 ## same top-down picture the minimap uses, Minimap.map_texture), the player's
 ## arrow and the party's dots, with the name of the place under the mouse
-## along the top. The dropdown picks another zone or the continent: the
+## along the top. A zone with a painted map (assets/textures/zone_maps/<zone>.png
+## and data/world_map/zones/<zone>.json, baked by tools/world/export_zone_maps.gd
+## and paint_zone_maps.py) shows that in place of the render, in world yards,
+## opening fitted to the window and zooming only in from there (panning
+## as the continent's map does), its passes named in ink. The dropdown picks another zone, a continent or World: a
 ## continent's painted map (assets/textures/world_map/<continent>.png and
 ## data/world_map/<continent>.json, baked by tools/world/draw_game_map.py),
 ## every zone of the world plan on it, the ones the character hasn't been in
@@ -13,11 +17,16 @@ extends Control
 ## baked table of where world points fall on it (the map bends the zones'
 ## squares). It shows at a whole number of pixels per map pixel once that
 ## fits; the wheel zooms by steps toward the mouse and dragging pans. Clicking
-## a built zone opens it; right-click goes back to the continent. Without a
+## a built zone on either continent opens its map, wherever the player is. Right-click goes back a step: from a zone to its
+## continent, from a continent to the World view: one sheet of ocean with
+## every continent on it (world.png, tools/world/draw_world_view.py), where
+## clicking one opens it. Without a
 ## continent map the World view lays the zones' pictures side by side. Every quest giver's "!" or "?" shows, with
 ## the objectives of quests underway: the spawn areas of creatures they need
-## (the minimap's), places to explore and chests holding what they need;
-## hover one for what it is. The game carries on behind it. Sizes are in HUD
+## (the minimap's), places to explore and chests holding what they need.
+## Only quests have tooltips: the givers' markers and the objectives (hover
+## one for what it is); the name of anything else under the mouse is along
+## the map's top. The game carries on behind it. Sizes are in HUD
 ## units, times ui_scale.
 
 const WORLD := "World"
@@ -39,16 +48,30 @@ const FACTION_INK := {
 	"contested": Color(0.29, 0.2, 0.07), "neutral": Color(0.17, 0.29, 0.16),
 }
 const UNEXPLORED_INK := Color(0.44, 0.37, 0.27)
+## Zones not built yet: drawn in grey (the picture's own greyscale, tinted by
+## this) and named in this ink, edged in grey rather than paper.
+const GREYED_TINT := Color(0.9, 0.9, 0.9)
+const GREYED_INK := Color(0.2, 0.2, 0.2)
+const GREYED_EDGE := Color(0.8, 0.8, 0.8)
 ## How thick the fog over unexplored zones lies on the continent map.
 static var FOG_ALPHA := 0.55
 ## The most screen pixels a map pixel is drawn at, zoomed all the way in.
 static var ZOOM_MOST := 4.0
+## A zone's map opens filling the window and zooms in only, by this much of
+## that each step, to this many times it.
+static var ZONE_ZOOM_STEP := 0.5
+static var ZONE_ZOOM_MOST := 4.0
+## Seconds between redraws of the map's names and markers while nothing they
+## show has changed (quests, chests); the player's arrow is drawn every frame.
+static var REDRAW_EVERY := 0.5
 ## Zone names' size in map yards (a fifth of the zone across, kept between these).
 static var NAME_YARDS_LEAST := 85.0
 static var NAME_YARDS_MOST := 150.0
 ## Zone names never smaller or bigger than these, in HUD units.
 static var NAME_LEAST := 4.5
 static var NAME_MOST := 12.0
+## The continents' names in the World view, in HUD units.
+static var CONTINENT_NAME := 16.0
 ## Seas' and coasts' names, in map yards.
 static var SEA_NAME_YARDS := 150.0
 static var COAST_NAME_YARDS := 95.0
@@ -67,19 +90,46 @@ var _map := Control.new()
 var _picker := OptionButton.new()
 ## Map side in HUD units.
 var _side := 200.0
-## What the mouse can point at: [[map position, radius, tooltip lines], ...].
-var _hotspots: Array = []
-var _hover_lines: Array = []
-## The continent's painted map: its data (data/world_map/<continent>.json),
-## picture, and each zone's outlines as polygons ([outer loops, holes]).
-var _chart: Dictionary = {}
-var _chart_picture: Texture2D
-var _chart_shapes: Dictionary = {}
-## The continent view's name in the dropdown: the continent's, else WORLD.
+## The continents' painted maps by key: { data (data/world_map/<key>.json),
+## picture, shapes (each zone's outlines as polygons, [outer loops, holes]),
+## name }, all in the one map frame the continents share, so the World view
+## lays them side by side as the world map concept has them.
+var _charts: Dictionary = {}
+## The World view's own picture, one sheet of ocean with every continent on it
+## (assets/textures/world_map/world.png and data/world_map/world.json, baked
+## by tools/world/draw_world_view.py): { picture, bounds }, or {} to lay the
+## continents' own maps side by side.
+var _world_sheet: Dictionary = {}
+## The continent the character is on (a key of _charts).
+var _home := ""
+## The continent view's name in the dropdown: the home continent's, else WORLD.
 var _world_view := WORLD
+## The continent under the mouse in the World view (a key of _charts), or "".
+var _hovered_key := ""
 ## The picture's own node (drawn crisp) and what's drawn over it.
 var _picture := Control.new()
 var _overlay := Control.new()
+## What the mouse points at: the gold outline and the name along the top, on
+## a layer of their own so pointing at something redraws only them.
+var _hover := Control.new()
+## The name along the top, and in the zones-side-by-side view the zone pointed at.
+var _caption := ""
+var _hovered_square := ""
+## What the hover layer was last drawn for.
+var _hover_drawn: Array = []
+## The quest markers and objectives on a zone's map that show a tooltip:
+## [[map position, radius, tooltip lines, or the quest giver's Npc], ...],
+## made as they're drawn; and the tooltip showing.
+var _hotspots: Array = []
+var _hover_lines: Array = []
+## The player's arrow and the party's dots, the only things redrawn every frame.
+var _units := Control.new()
+## What the map and overlay were last drawn for (_redraw_key), and how long
+## since then, so they're drawn again only when something they show changes.
+var _drawn_for: Array = []
+var _since_drawn := 0.0
+## What the hovered zone was last looked up for.
+var _hover_asked: Array = []
 ## Screen pixels per map pixel, and the map yards at the view's top left.
 var _zoom := 1.0
 var _origin := Vector2.ZERO
@@ -87,6 +137,8 @@ var _press_at := Vector2.ZERO
 var _pressed := false
 var _dragging := false
 var _hovered_zone: Dictionary = {}
+# Zones' painted maps by zone name: { picture, data }, or {} for none.
+var _sheets: Dictionary = {}
 
 
 func setup(player: Player, world: World, minimap: Minimap, ui_scale: float, screen: Vector2) -> void:
@@ -116,9 +168,20 @@ func setup(player: Player, world: World, minimap: Minimap, ui_scale: float, scre
 	_picker.get_popup().add_theme_font_size_override("font_size", roundi(6 * ui_scale))
 	_picker.focus_mode = Control.FOCUS_NONE
 	_load_chart()
-	_picker.add_item(_world_view)
+	if _charts.size() > 1 or _charts.is_empty():
+		_picker.add_item(WORLD)
+	if _charts.has(_home):
+		_picker.add_item(_charts[_home].name)
+	for key: String in _charts:
+		if key != _home:
+			_picker.add_item(_charts[key].name)
 	for zone in _world.zones:
 		_picker.add_item(zone.zone_name)
+	# Then every other built zone with a painted map, wherever it is.
+	for which: String in World.CONTINENTS:
+		for zone_name: String in World.CONTINENTS[which]:
+			if _world.zone_named(zone_name) == null and _has_map(zone_name):
+				_picker.add_item(zone_name)
 	_picker.item_selected.connect(func(index: int) -> void: show_view(_picker.get_item_text(index)))
 	panel.add_child(_picker)
 	UiStyle.close_button(panel, Vector2(panel_size.x - 11, 2), ui_scale, close)
@@ -129,25 +192,35 @@ func setup(player: Player, world: World, minimap: Minimap, ui_scale: float, scre
 	_map.draw.connect(_draw_map)
 	_map.gui_input.connect(_on_map_input)
 	panel.add_child(_map)
-	for layer: Control in [_picture, _overlay]:
+	for layer: Control in [_picture, _overlay, _hover, _units]:
 		layer.size = _map.size
 		layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_map.add_child(layer)
 	_picture.draw.connect(_draw_picture)
 	_overlay.draw.connect(_draw_overlay)
+	_hover.draw.connect(_draw_hover)
+	_units.draw.connect(_draw_units)
 
 
-## Reads the continent's painted map, if it has one.
+## Reads each continent's painted map, where it has one.
 func _load_chart() -> void:
-	var key := _world.continent
-	var data: Variant = Mods.read_json("res://data/world_map/%s.json" % key)
-	var picture_path := "res://assets/textures/world_map/%s.png" % key
-	if not data is Dictionary or not ResourceLoader.exists(picture_path):
-		return
-	_chart = data
-	_chart_picture = load(picture_path)
-	_world_view = str(_chart.continent)
-	for zone: Dictionary in _chart.zones:
+	_home = _world.continent
+	for key: String in World.CONTINENTS:
+		var data: Variant = Mods.read_json("res://data/world_map/%s.json" % key)
+		var picture_path := "res://assets/textures/world_map/%s.png" % key
+		if data is Dictionary and ResourceLoader.exists(picture_path):
+			_charts[key] = { "data": data, "picture": load(picture_path), "shapes": _shapes_of(data), "name": str(data.continent) }
+	if _charts.has(_home):
+		_world_view = _charts[_home].name
+	var world: Variant = Mods.read_json("res://data/world_map/world.json")
+	if world is Dictionary and ResourceLoader.exists("res://assets/textures/world_map/world.png"):
+		_world_sheet = { "picture": load("res://assets/textures/world_map/world.png"), "bounds": world.bounds, "yards": float(world.yards) }
+
+
+## Each zone's outlines on a continent's map as polygons: { key: [outer loops, holes, bounding box] }.
+func _shapes_of(chart: Dictionary) -> Dictionary:
+	var shapes := {}
+	for zone: Dictionary in chart.zones:
 		var outer: Array[PackedVector2Array] = []
 		var holes: Array[PackedVector2Array] = []
 		for i in zone.loops.size():
@@ -161,7 +234,44 @@ func _load_chart() -> void:
 				holes.append(loop)
 			elif not Geometry2D.triangulate_polygon(loop).is_empty():
 				outer.append(loop)
-		_chart_shapes[zone.key] = [outer, holes]
+		# Its bounding box, so pointing tests skip zones far from the mouse.
+		var box := Rect2()
+		for i in outer.size():
+			var around := Rect2(outer[i][0], Vector2.ZERO)
+			for p in outer[i]:
+				around = around.expand(p)
+			box = around if i == 0 else box.merge(around)
+		shapes[zone.key] = [outer, holes, box]
+	return shapes
+
+
+## A continent's coast: its zones' outlines merged into the land's outer loops,
+## worked out the first time it's asked for and kept.
+func _coast(key: String) -> Array:
+	var chart: Dictionary = _charts[key]
+	if chart.has("coast"):
+		return chart.coast
+	var land: Array[PackedVector2Array] = []
+	for shapes: Array in chart.shapes.values():
+		for loop: PackedVector2Array in shapes[0]:
+			var piece := loop
+			# Join it with every piece it touches, until it touches none.
+			var joined := true
+			while joined:
+				joined = false
+				for i in land.size():
+					var outers: Array[PackedVector2Array] = []
+					for each: PackedVector2Array in Geometry2D.merge_polygons(piece, land[i]):
+						if not Geometry2D.is_polygon_clockwise(each):
+							outers.append(each)
+					if outers.size() == 1:
+						piece = outers[0]
+						land.remove_at(i)
+						joined = true
+						break
+			land.append(piece)
+	chart.coast = land
+	return land
 
 
 func toggle() -> void:
@@ -192,16 +302,17 @@ func is_open() -> bool:
 
 
 func show_view(view: String) -> void:
-	if view == _world_view and _view != view:
-		_fit_chart()
+	var fit := _view != view
 	_view = view
+	if fit and (_on_chart() or not _sheet().is_empty()):
+		_fit_chart()
 	for i in _picker.item_count:
 		if _picker.get_item_text(i) == view:
 			_picker.select(i)
 	var zone := _world.zone_named(view)
 	if zone:
 		_minimap.map_texture(zone)
-	elif not _on_chart():
+	elif not _on_chart() and _sheet().is_empty():
 		for each in _world.zones:
 			_minimap.map_texture(each)
 	_hovered_zone = {}
@@ -217,21 +328,75 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(_delta: float) -> void:
 	if visible:
-		_map.queue_redraw()
-		_overlay.queue_redraw()
-		var lines := []
+		_units.queue_redraw()
 		var mouse := _map.get_local_mouse_position()
-		if _on_chart():
-			var over := Rect2(Vector2.ZERO, _map.size).has_point(mouse)
-			_hovered_zone = _chart_zone_at(_from_screen(mouse)) if over and not _dragging else {}
-			if not _hovered_zone.is_empty():
-				lines = _chart_zone_lines(_hovered_zone)
-		elif Rect2(Vector2.ZERO, _map.size).has_point(mouse):
-			for i in range(_hotspots.size() - 1, -1, -1):
-				if mouse.distance_to(_hotspots[i][0]) <= _hotspots[i][1]:
-					lines = _hotspots[i][2]
-					break
-		_show_tooltip(lines)
+		# What's pointed at, looked up again only when the mouse or the view moves.
+		var asked := [mouse, _view, _zoom, _origin, _dragging]
+		if asked != _hover_asked:
+			_hover_asked = asked
+			_look_under(mouse)
+		var pointed := [_view, _zoom, _origin, _hovered_key, _hovered_zone.get("key", ""), _hovered_square, _caption]
+		if pointed != _hover_drawn:
+			_hover_drawn = pointed
+			_hover.queue_redraw()
+		_since_drawn += _delta
+		var key := [_view, _zoom, _origin, _map.size]
+		if key != _drawn_for or _since_drawn >= REDRAW_EVERY:
+			_drawn_for = key
+			_since_drawn = 0.0
+			_map.queue_redraw()
+			_overlay.queue_redraw()
+
+
+## Finds what the mouse points at: the zone (and continent) on the painted
+## maps, the zone's square where the zones lie side by side, and the name
+## along the top (on a zone's map the place under the mouse, as classic names
+## the area you point at).
+func _look_under(mouse: Vector2) -> void:
+	var over := Rect2(Vector2.ZERO, _map.size).has_point(mouse) and not _dragging
+	_hovered_zone = {}
+	_hovered_key = ""
+	_hovered_square = ""
+	_caption = ""
+	_show_tooltip(_quest_lines_at(mouse) if over and not _on_chart() else [])
+	if not over:
+		return
+	if _on_chart():
+		_hovered_zone = _chart_zone_at(_from_screen(mouse))
+		if _view == WORLD and _hovered_key != "":
+			_caption = str(_charts[_hovered_key].name)
+		elif not _hovered_zone.is_empty():
+			_caption = str(_hovered_zone.name)
+		return
+	var zone := _world.zone_named(_view)
+	if zone == null and not _sheet().is_empty():
+		# A zone away from here: its own name.
+		_caption = _view
+		return
+	if zone == null:
+		for each in _world.zones:
+			if _square_of(each).has_point(mouse):
+				_hovered_square = each.zone_name
+				_caption = each.zone_name
+		return
+	_caption = zone.zone_name
+	var point := _to_world(mouse)
+	for place: Array in zone.places:
+		if point.distance_to(place[1]) <= float(place[2]):
+			_caption = str(place[0]).capitalize() if str(place[0]).begins_with("the ") else str(place[0])
+			break
+
+
+## The tooltip of the quest marker or objective under the mouse, or [].
+## The last drawn is on top, so the givers' markers win over the areas.
+func _quest_lines_at(mouse: Vector2) -> Array:
+	for i in range(_hotspots.size() - 1, -1, -1):
+		var spot: Array = _hotspots[i]
+		if mouse.distance_to(spot[0]) <= spot[1]:
+			if spot[2] is Array:
+				return spot[2]
+			return Minimap.npc_lines(spot[2]) if is_instance_valid(spot[2]) else []
+	return []
 
 
 func _show_tooltip(lines: Array) -> void:
@@ -240,29 +405,64 @@ func _show_tooltip(lines: Array) -> void:
 		_minimap.tooltip.show_lines(lines)
 
 
+## A zone's square on the map where the zones lie side by side.
+func _square_of(each: Zone) -> Rect2:
+	return Rect2(_to_map(each.center - Vector2.ONE * each.size / 2.0), Vector2.ONE * each.size / _bounds()[1] * _map.size.x)
+
+
+## The gold outline of what's pointed at, and its name along the top.
+func _draw_hover() -> void:
+	if _on_chart() and _hovered_key != "":
+		# In the World view the continent's coast, else the zone; drawn in
+		# map yards through a transform rather than point by point.
+		var loops: Array = _coast(_hovered_key) if _view == WORLD else \
+			(_charts[_hovered_key].shapes.get(str(_hovered_zone.key), [[], []])[0] if not _hovered_zone.is_empty() else [])
+		var per_yard := _per_yard()
+		_hover.draw_set_transform(-_origin * per_yard, 0.0, Vector2.ONE * per_yard)
+		var width := maxf(_ui_scale * 0.8, 1.5) / per_yard
+		for loop: PackedVector2Array in loops:
+			_hover.draw_polyline(loop + PackedVector2Array([loop[0]]), ZONE_EDGE, width)
+		_hover.draw_set_transform(Vector2.ZERO)
+	elif _hovered_square != "":
+		var each := _world.zone_named(_hovered_square)
+		if each:
+			_hover.draw_rect(_square_of(each), ZONE_EDGE, false, maxf(_ui_scale * 1.5, 1.0))
+	if _caption == "":
+		return
+	var font := UiStyle.title_font() if _on_chart() else _hover.get_theme_default_font()
+	var pixels := roundi(9 * _ui_scale)
+	var spot := Vector2((_map.size.x - font.get_string_size(_caption, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x) / 2.0, 10 * _ui_scale + pixels / 3.0)
+	_hover.draw_string_outline(font, spot, _caption, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, maxi(roundi(2 * _ui_scale), 2), Color.BLACK)
+	_hover.draw_string(font, spot, _caption, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, GOLD)
+
+
 # Where things are: world points (x, z) to pixels on the map and back.
 
 ## The world square the map shows: [top left (x, z), yards across].
 func _bounds() -> Array:
 	var zone := _world.zone_named(_view)
 	if zone:
-		return [zone.center - Vector2.ONE * zone.size / 2.0, zone.size]
+		return [zone.map_center() - Vector2.ONE * zone.map_size() / 2.0, zone.map_size()]
 	var low := Vector2.INF
 	var high := -Vector2.INF
 	for each in _world.zones:
-		low = low.min(each.center - Vector2.ONE * each.size / 2.0)
-		high = high.max(each.center + Vector2.ONE * each.size / 2.0)
+		low = low.min(each.map_center() - Vector2.ONE * each.map_size() / 2.0)
+		high = high.max(each.map_center() + Vector2.ONE * each.map_size() / 2.0)
 	var across := maxf(high.x - low.x, high.y - low.y)
 	# Centered in the square.
 	return [(low + high) / 2.0 - Vector2.ONE * across / 2.0, across]
 
 
 func _to_map(point: Vector2) -> Vector2:
+	if not _sheet().is_empty():
+		return _to_screen(point)
 	var bounds := _bounds()
 	return (point - bounds[0]) / bounds[1] * _map.size
 
 
 func _to_world(at: Vector2) -> Vector2:
+	if not _sheet().is_empty():
+		return _from_screen(at)
 	var bounds := _bounds()
 	return bounds[0] + at / _map.size * bounds[1]
 
@@ -273,60 +473,42 @@ func _draw_map() -> void:
 		return
 	_map.draw_rect(Rect2(Vector2.ZERO, _map.size), Minimap.OUTSIDE)
 	var font := _map.get_theme_default_font()
-	var mouse := _map.get_local_mouse_position()
-	var hovered := Rect2(Vector2.ZERO, _map.size).has_point(mouse)
 	var shown: Array[Zone] = []
 	var zone := _world.zone_named(_view)
 	if zone:
 		shown.append(zone)
 	else:
 		shown.assign(_world.zones)
-	var caption := ""
+	var sheet := _sheet()
+	if not sheet.is_empty():
+		_map.draw_rect(Rect2(Vector2.ZERO, _map.size), BACK)
+		var extent := _extent()
+		_map.draw_texture_rect(sheet.picture, Rect2(_to_screen(extent[0]), extent[1] * _per_yard()), false)
+		shown.clear()
 	for each in shown:
-		var rect := Rect2(_to_map(each.center - Vector2.ONE * each.size / 2.0), Vector2.ONE * each.size / _bounds()[1] * _map.size.x)
+		# The picture covers the zone's whole land (Minimap's render); the
+		# frame and name are its square.
+		var picture := Rect2(_to_map(each.map_center() - Vector2.ONE * each.map_size() / 2.0), Vector2.ONE * each.map_size() / _bounds()[1] * _map.size.x)
+		var rect := _square_of(each)
 		var texture := _minimap.map_texture(each)
 		if texture:
-			_map.draw_texture_rect(texture, rect, false)
+			_map.draw_texture_rect(texture, picture, false)
 		else:
 			_centered(font, rect.get_center(), "Drawing the map...", LOADING, 7)
 		if zone == null:
-			var over := hovered and rect.has_point(mouse)
-			_map.draw_rect(rect, ZONE_EDGE if over else Color(0, 0, 0, 0.6), false, maxf(_ui_scale * (1.5 if over else 1.0), 1.0))
+			_map.draw_rect(rect, Color(0, 0, 0, 0.6), false, maxf(_ui_scale, 1.0))
 			_centered(font, rect.get_center(), each.zone_name, GOLD, 9)
-			if over:
-				caption = each.zone_name
-	# The place under the mouse, as classic names the area you point at.
-	if zone and hovered:
-		caption = zone.zone_name
-		var point := _to_world(mouse)
-		for place: Array in zone.places:
-			if point.distance_to(place[1]) <= float(place[2]):
-				caption = str(place[0]).capitalize() if str(place[0]).begins_with("the ") else str(place[0])
-				break
-	if caption != "":
-		_centered(font, Vector2(_map.size.x / 2.0, 10 * _ui_scale), caption, GOLD, 9)
 	_draw_quests(font)
-	# The party's dots, then the player's arrow on top.
-	for bot in Party.members:
-		if is_instance_valid(bot) and _on_view(bot.global_position):
-			var at := _to_map(Vector2(bot.global_position.x, bot.global_position.z))
-			_map.draw_circle(at, 2.6 * _ui_scale, Color.BLACK)
-			_map.draw_circle(at, 2.0 * _ui_scale, Targeting.PLAYER_COLOR)
-	if _on_view(_player.global_position):
-		var center := _to_map(Vector2(_player.global_position.x, _player.global_position.z))
-		var forward := Vector2(-sin(_player.facing), -cos(_player.facing))
-		var side := Vector2(-forward.y, forward.x)
-		var tip := center + forward * 6.0 * _ui_scale
-		var back := center - forward * 3.5 * _ui_scale
-		var arrow := PackedVector2Array([tip, back + side * 4.0 * _ui_scale, center - forward * 1.5 * _ui_scale, back - side * 4.0 * _ui_scale])
-		_map.draw_colored_polygon(arrow, PLAYER_ARROW)
-		_map.draw_polyline(arrow + PackedVector2Array([tip]), Color.BLACK, maxf(_ui_scale * 0.7, 1.0))
+	if not sheet.is_empty():
+		_mark_passes(sheet.data)
 
 
 ## Quest objectives, then quest givers' markers over them, each a hotspot.
 func _draw_quests(font: Font) -> void:
 	_hotspots = []
-	var per_yard := _map.size.x / float(_bounds()[1])
+	# Looked up again under the mouse, as the markers may have moved.
+	_hover_asked = []
+	var per_yard := _per_yard() if not _sheet().is_empty() else _map.size.x / float(_bounds()[1])
 	# Spawn areas of creatures quests underway need.
 	for area: Array in _minimap.quest_areas():
 		var point: Vector2 = area[0]
@@ -362,10 +544,28 @@ func _draw_quests(font: Font) -> void:
 		var spot := at + Vector2(-2.5, 3.5) * _ui_scale
 		_map.draw_string_outline(font, spot, marker[0], HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, maxi(roundi(2 * _ui_scale), 2), Color.BLACK)
 		_map.draw_string(font, spot, marker[0], HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, marker[1])
-		_hotspots.append([at, 5.0 * _ui_scale, Minimap.npc_lines(npc)])
+		# Its lines are made only when it's pointed at.
+		_hotspots.append([at, 5.0 * _ui_scale, npc])
 
 
-## A shaded quest area (at least a few pixels across), as a hotspot.
+## Each pass on the painted map named in ink beside its arrow.
+func _mark_passes(data: Dictionary) -> void:
+	var title := UiStyle.title_font()
+	for mark: Array in data.get("marks", []):
+		if str(mark[0]) != "pass":
+			continue
+		var at := _to_map(Vector2(float(mark[1]), float(mark[2])))
+		var facing := float(mark[3])
+		var spot := at - Vector2(cos(facing), sin(facing)) * 8.0 * _ui_scale
+		var pixels := roundi(6 * _ui_scale)
+		var text := "To %s" % str(mark[4])
+		var width := title.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x
+		var place := (spot + Vector2(-width / 2.0, pixels / 3.0)).clamp(Vector2(2, pixels), _map.size - Vector2(width + 2, 2))
+		_map.draw_string_outline(title, place, text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, maxi(roundi(pixels / 4.0), 2), PAPER_EDGE)
+		_map.draw_string(title, place, text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, Color(0.55, 0.15, 0.1))
+
+
+## A shaded quest area, at least a few pixels across, as a hotspot.
 func _area(point: Vector2, radius: float, lines: Array) -> Array:
 	var at := _to_map(point)
 	var r := maxf(radius, 3.0 * _ui_scale)
@@ -374,10 +574,20 @@ func _area(point: Vector2, radius: float, lines: Array) -> Array:
 	return [at, r, lines]
 
 
-## Whether a point is on the zone shown (anywhere, on the world map).
+## Whether a point is on the zone shown (anywhere, where the zones lie side
+## by side; nowhere on the map of a zone away from here, as nothing of it is
+## loaded and its yards may be another continent's).
 func _on_view(point: Vector3) -> bool:
 	var zone := _world.zone_named(_view)
-	return zone == null or zone.contains(Vector2(point.x, point.z))
+	if zone == null:
+		return _sheet().is_empty()
+	return zone.contains(Vector2(point.x, point.z))
+
+
+## The continent view a zone's map goes back to: its own continent's.
+func _continent_view_of(zone_name: String) -> String:
+	var which := World.continent_of(zone_name)
+	return _charts[which].name if _charts.has(which) else _world_view
 
 
 func _centered(font: Font, at: Vector2, text: String, color: Color, font_size: int) -> void:
@@ -388,10 +598,18 @@ func _centered(font: Font, at: Vector2, text: String, color: Color, font_size: i
 	_map.draw_string(font, spot, text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, color)
 
 
-## Left-click a zone on the world map to open it; right-click zooms out. On
-## the continent's map the wheel zooms and dragging pans.
+## Left-click a zone on the world map to open it; right-click goes back out:
+## from a zone to its continent, from a continent to the World view of both.
+## On the painted maps the wheel zooms and dragging pans.
 func _on_map_input(event: InputEvent) -> void:
-	if _on_chart():
+	if _zoomable():
+		var right := event as InputEventMouseButton
+		if right and right.pressed and right.button_index == MOUSE_BUTTON_RIGHT:
+			if not _on_chart():
+				show_view(_continent_view_of(_view))
+			elif _view != WORLD and _charts.size() > 1:
+				show_view(WORLD)
+			return
 		_chart_input(event)
 		return
 	var button := event as InputEventMouseButton
@@ -418,15 +636,78 @@ func _text(parent: Control, at: Vector2, text: String, color: Color, font_size: 
 	return label
 
 
-# The continent's painted map.
+# The continent's painted map, and the zones' (both zoom and pan alike).
 
+## Whether a continent's painted map is shown, or the World view of them all.
 func _on_chart() -> bool:
-	return not _chart.is_empty() and _view == _world_view
+	return (_view == WORLD and not _charts.is_empty()) or _key_of(_view) != ""
+
+
+## The continent (a key of _charts) whose name a view is, or "".
+func _key_of(view: String) -> String:
+	for key: String in _charts:
+		if _charts[key].name == view:
+			return key
+	return ""
+
+
+## The continents' maps shown: every one in the World view, else the one named.
+func _shown_charts() -> Array:
+	if _view == WORLD:
+		return _charts.values()
+	var key := _key_of(_view)
+	return [_charts[key]] if key != "" else []
+
+
+## The painted map of the zone shown, { picture, data }, or {}.
+func _sheet() -> Dictionary:
+	if not _sheets.has(_view):
+		var sheet := {}
+		if _world.zone_named(_view) != null or _has_map(_view):
+			var key := ZoneEdits.key_for(_view)
+			var data: Variant = Mods.read_json("res://data/world_map/zones/%s.json" % key)
+			var picture_path := "res://assets/textures/zone_maps/%s.png" % key
+			if data is Dictionary and ResourceLoader.exists(picture_path):
+				sheet = { "picture": load(picture_path), "data": data }
+		_sheets[_view] = sheet
+	return _sheets[_view]
+
+
+## Whether a zone of the plan is built and has a painted map to open, from
+## anywhere: nothing of it needs to be loaded.
+func _has_map(zone_name: String) -> bool:
+	return World.zone_exists(zone_name) and ResourceLoader.exists("res://assets/textures/zone_maps/%s.png" % ZoneEdits.key_for(zone_name))
+
+
+## Whether the view zooms and pans: the continent's map or a painted zone.
+func _zoomable() -> bool:
+	return _on_chart() or not _sheet().is_empty()
+
+
+## What's shown, in map yards: [top left, size, yards a picture pixel].
+func _extent() -> Array:
+	var sheet := _sheet()
+	if not sheet.is_empty():
+		var data: Dictionary = sheet.data
+		var yards := float(data.yards)
+		return [Vector2(float(data.origin[0]), float(data.origin[1])), Vector2(float(data.cols), float(data.rows)) * yards, yards]
+	if _view == WORLD and not _world_sheet.is_empty():
+		var whole: Array = _world_sheet.bounds
+		return [Vector2(float(whole[0]), float(whole[1])), Vector2(float(whole[2]), float(whole[3])), _world_sheet.yards]
+	var low := Vector2.INF
+	var high := -Vector2.INF
+	var yards := 10.0
+	for chart: Dictionary in _shown_charts():
+		var bounds: Array = chart.data.bounds
+		low = low.min(Vector2(float(bounds[0]), float(bounds[1])))
+		high = high.max(Vector2(float(bounds[0]) + float(bounds[2]), float(bounds[1]) + float(bounds[3])))
+		yards = float(chart.data.yards)
+	return [low, high - low, yards]
 
 
 ## Screen pixels per map yard.
 func _per_yard() -> float:
-	return _zoom / float(_chart.yards)
+	return _zoom / float(_extent()[2])
 
 
 func _to_screen(point: Vector2) -> Vector2:
@@ -437,33 +718,42 @@ func _from_screen(at: Vector2) -> Vector2:
 	return _origin + at / _per_yard()
 
 
-## The zoom steps: the whole picture in view (at a whole number of pixels
-## once that fits), then each whole number up to ZOOM_MOST.
+## The zoom steps: the whole picture in view, then each whole number up to
+## ZOOM_MOST. A continent's fits at a whole number of pixels once that fits;
+## a zone's fills the window exactly, its least zoom (ZONE_ZOOM_MOST times
+## that at most, in ZONE_ZOOM_STEP steps).
 func _zoom_steps() -> Array[float]:
-	var bounds: Array = _chart.bounds
-	var pixels := Vector2(float(bounds[2]), float(bounds[3])) / float(_chart.yards)
+	var extent := _extent()
+	var pixels: Vector2 = extent[1] / float(extent[2])
 	var fit := minf(_map.size.x / pixels.x, _map.size.y / pixels.y)
-	var steps: Array[float] = [floorf(fit) if fit >= 1.0 else fit]
+	var steps: Array[float] = []
+	if not _sheet().is_empty():
+		var times := 1.0
+		while times <= ZONE_ZOOM_MOST + 0.001:
+			steps.append(fit * times)
+			times += ZONE_ZOOM_STEP
+		return steps
+	steps.append(floorf(fit) if fit >= 1.0 else fit)
 	for n in range(int(steps[0]) + 1, int(ZOOM_MOST) + 1):
 		steps.append(float(n))
 	return steps
 
 
 func _fit_chart() -> void:
-	if _chart.is_empty():
+	if not _zoomable():
 		return
 	_zoom = _zoom_steps()[0]
-	var bounds: Array = _chart.bounds
-	var middle := Vector2(float(bounds[0]) + float(bounds[2]) / 2.0, float(bounds[1]) + float(bounds[3]) / 2.0)
+	var extent := _extent()
+	var middle: Vector2 = extent[0] + extent[1] / 2.0
 	_origin = middle - _map.size / 2.0 / _per_yard()
 	_keep_in_view()
 
 
 ## Keeps the picture over the view, centred where it's smaller than it.
 func _keep_in_view() -> void:
-	var bounds: Array = _chart.bounds
-	var low := Vector2(float(bounds[0]), float(bounds[1]))
-	var across := Vector2(float(bounds[2]), float(bounds[3]))
+	var extent := _extent()
+	var low: Vector2 = extent[0]
+	var across: Vector2 = extent[1]
 	var seen := _map.size / _per_yard()
 	for axis in 2:
 		if seen[axis] >= across[axis]:
@@ -473,6 +763,7 @@ func _keep_in_view() -> void:
 	# Whole screen pixels, so the picture's pixels stay square.
 	_origin = (_origin * _per_yard()).round() / _per_yard()
 	_picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if _zoom >= 1.0 else CanvasItem.TEXTURE_FILTER_LINEAR
+	_map.texture_filter = _picture.texture_filter
 	_picture.queue_redraw()
 
 
@@ -480,9 +771,11 @@ func _chart_input(event: InputEvent) -> void:
 	var button := event as InputEventMouseButton
 	if button and button.pressed and button.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 		var steps := _zoom_steps()
-		var at := steps.find(_zoom)
-		if at < 0:
-			at = 0
+		# The step nearest the zoom (a zone's are fractions).
+		var at := 0
+		for i in steps.size():
+			if absf(steps[i] - _zoom) < absf(steps[at] - _zoom):
+				at = i
 		at = clampi(at + (1 if button.button_index == MOUSE_BUTTON_WHEEL_UP else -1), 0, steps.size() - 1)
 		var under := _from_screen(button.position)
 		_zoom = steps[at]
@@ -494,9 +787,12 @@ func _chart_input(event: InputEvent) -> void:
 			_dragging = false
 			_press_at = button.position
 		else:
-			if _pressed and not _dragging:
+			if _pressed and not _dragging and _on_chart():
 				var zone := _chart_zone_at(_from_screen(button.position))
-				if not zone.is_empty() and _world.zone_named(str(zone.name)):
+				if _view == WORLD:
+					if _hovered_key != "":
+						show_view(_charts[_hovered_key].name)
+				elif not zone.is_empty() and (_world.zone_named(str(zone.name)) or _has_map(str(zone.name))):
 					show_view(str(zone.name))
 			_pressed = false
 			_dragging = false
@@ -509,16 +805,25 @@ func _chart_input(event: InputEvent) -> void:
 			_keep_in_view()
 
 
-## The zone of the plan at a map point, or {}.
+## The zone of the plan at a map point, or {}, on the continents shown; its
+## continent becomes _hovered_key ("" for none).
 func _chart_zone_at(point: Vector2) -> Dictionary:
-	for zone: Dictionary in _chart.zones:
-		var shapes: Array = _chart_shapes.get(zone.key, [[], []])
-		for loop: PackedVector2Array in shapes[0]:
-			if Geometry2D.is_point_in_polygon(point, loop):
-				for hole: PackedVector2Array in shapes[1]:
-					if Geometry2D.is_point_in_polygon(point, hole):
-						return {}
-				return zone
+	_hovered_key = ""
+	for key: String in _charts:
+		var chart: Dictionary = _charts[key]
+		if _view != WORLD and _key_of(_view) != key:
+			continue
+		for zone: Dictionary in chart.data.zones:
+			var shapes: Array = chart.shapes.get(zone.key, [[], [], Rect2()])
+			if not (shapes[2] as Rect2).has_point(point):
+				continue
+			for loop: PackedVector2Array in shapes[0]:
+				if Geometry2D.is_point_in_polygon(point, loop):
+					for hole: PackedVector2Array in shapes[1]:
+						if Geometry2D.is_point_in_polygon(point, hole):
+							return {}
+					_hovered_key = key
+					return zone
 	return {}
 
 
@@ -526,22 +831,10 @@ func _explored(zone: Dictionary) -> bool:
 	return GameState.explored_zones.has(str(zone.name))
 
 
-func _chart_zone_lines(zone: Dictionary) -> Array:
-	var lines := [[str(zone.name), "", Color.WHITE]]
-	var levels: Variant = zone.levels
-	if levels is Array and not levels.is_empty():
-		lines.append(["Levels %d-%d" % [levels[0], levels[1]], "", QuestLog.YELLOW])
-	elif str(zone.kind) == "city":
-		lines.append(["Capital", "", QuestLog.YELLOW])
-	if not _explored(zone):
-		lines.append(["Unexplored", "", Minimap.GREY])
-	return lines
-
-
 ## Where a world point (x, z) is on the continent's map: the baked table's
 ## map points round it, mixed by how near each is.
 func _chart_point(point: Vector2) -> Vector2:
-	var place: Dictionary = _chart.place
+	var place: Dictionary = _charts[_home].data.place
 	var step := float(place.step)
 	var cols := int(place.cols)
 	var rows := int(place.rows)
@@ -562,21 +855,63 @@ func _chart_point(point: Vector2) -> Vector2:
 func _draw_picture() -> void:
 	if not _on_chart():
 		return
-	var bounds: Array = _chart.bounds
-	var low := Vector2(float(bounds[0]), float(bounds[1]))
-	var across := Vector2(float(bounds[2]), float(bounds[3]))
-	_picture.draw_texture_rect(_chart_picture, Rect2(_to_screen(low), across * _per_yard()), false)
-	_picture.draw_set_transform(-_origin * _per_yard(), 0.0, Vector2.ONE * _per_yard())
 	var fog := Color(FOG, FOG_ALPHA)
-	for zone: Dictionary in _chart.zones:
-		if _explored(zone):
-			continue
-		for loop: PackedVector2Array in _chart_shapes.get(zone.key, [[], []])[0]:
-			_picture.draw_colored_polygon(loop, fog)
+	# The picture the zones' grey is cut from, and where it lies in map yards.
+	var grey_of := {}
+	if _view == WORLD and not _world_sheet.is_empty():
+		var whole: Array = _world_sheet.bounds
+		for chart: Dictionary in _shown_charts():
+			grey_of[chart.name] = [_grey(_world_sheet), Rect2(float(whole[0]), float(whole[1]), float(whole[2]), float(whole[3]))]
+	else:
+		for chart: Dictionary in _shown_charts():
+			var bounds: Array = chart.data.bounds
+			grey_of[chart.name] = [_grey(chart), Rect2(float(bounds[0]), float(bounds[1]), float(bounds[2]), float(bounds[3]))]
+	if _view == WORLD and not _world_sheet.is_empty():
+		var whole: Array = _world_sheet.bounds
+		_picture.draw_texture_rect(_world_sheet.picture, Rect2(_to_screen(Vector2(float(whole[0]), float(whole[1]))), Vector2(float(whole[2]), float(whole[3])) * _per_yard()), false)
+	for chart: Dictionary in _shown_charts() if _view != WORLD or _world_sheet.is_empty() else []:
+		var bounds: Array = chart.data.bounds
+		var low := Vector2(float(bounds[0]), float(bounds[1]))
+		var across := Vector2(float(bounds[2]), float(bounds[3]))
+		_picture.draw_texture_rect(chart.picture, Rect2(_to_screen(low), across * _per_yard()), false)
+	_picture.draw_set_transform(-_origin * _per_yard(), 0.0, Vector2.ONE * _per_yard())
+	for chart: Dictionary in _shown_charts():
+		var grey: Texture2D = grey_of[chart.name][0]
+		var area: Rect2 = grey_of[chart.name][1]
+		# Map yards to the grey picture's 0-1 texture coordinates.
+		var to_uv := Transform2D(0.0, Vector2.ONE / area.size, 0.0, -area.position / area.size)
+		for zone: Dictionary in chart.data.zones:
+			var built := _is_built(zone)
+			if built and _explored(zone):
+				continue
+			for loop: PackedVector2Array in chart.shapes.get(zone.key, [[], []])[0]:
+				if built:
+					_picture.draw_colored_polygon(loop, fog)
+				else:
+					_picture.draw_colored_polygon(loop, GREYED_TINT, to_uv * loop, grey)
 	_picture.draw_set_transform(Vector2.ZERO)
 
 
-## Names, the hovered zone's outline, the compass, the party and the player.
+## Whether a zone of the plan is built yet (its scene is in the game), so not greyed.
+func _is_built(zone: Dictionary) -> bool:
+	if not zone.has("_built"):
+		zone["_built"] = World.zone_exists(str(zone.name))
+	return zone["_built"]
+
+
+## A painted map's picture in greyscale, made the first time it's needed and kept.
+func _grey(sheet: Dictionary) -> Texture2D:
+	if not sheet.has("grey"):
+		var image: Image = (sheet.picture as Texture2D).get_image()
+		if image.is_compressed():
+			image.decompress()
+		image.convert(Image.FORMAT_L8)
+		image.convert(Image.FORMAT_RGB8)
+		sheet["grey"] = ImageTexture.create_from_image(image)
+	return sheet.grey
+
+
+## The seas', zones' or continents' names and the compass.
 func _draw_overlay() -> void:
 	if not _on_chart():
 		return
@@ -584,16 +919,23 @@ func _draw_overlay() -> void:
 	var plain := _overlay.get_theme_default_font()
 	var per_yard := _per_yard()
 	var view := Rect2(Vector2.ZERO, _map.size)
-	# The hovered zone's outline in gold.
-	if not _hovered_zone.is_empty():
-		for loop: PackedVector2Array in _chart_shapes.get(_hovered_zone.key, [[], []])[0]:
-			var screen := PackedVector2Array()
-			for p in loop:
-				screen.append(_to_screen(p))
-			screen.append(screen[0])
-			_overlay.draw_polyline(screen, ZONE_EDGE, maxf(_ui_scale * 0.8, 1.5))
-	# Seas, capes and isles.
-	for water: Dictionary in _chart.waters:
+	var shown := _shown_charts()
+	# Seas, capes and isles; in the World view a sea both continents name once,
+	# between them.
+	var waters: Array = []
+	var seas := {}
+	for chart: Dictionary in shown:
+		for water: Dictionary in chart.data.waters:
+			if _view == WORLD and water.sea and seas.has(water.name):
+				var first: Dictionary = seas[water.name]
+				first.x = (float(first.x) + float(water.x)) / 2.0
+				first.z = (float(first.z) + float(water.z)) / 2.0
+				continue
+			water = water.duplicate()
+			if water.sea:
+				seas[water.name] = water
+			waters.append(water)
+	for water: Dictionary in waters:
 		var yards := SEA_NAME_YARDS if water.sea else COAST_NAME_YARDS
 		var pixels := roundi(yards * per_yard)
 		if pixels < roundi(3 * _ui_scale):
@@ -603,52 +945,73 @@ func _draw_overlay() -> void:
 		var width := plain.get_string_size(str(water.name), HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x
 		_overlay.draw_string(font, Vector2(-width / 2.0, pixels / 3.0), str(water.name), HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, WATER_INK)
 	_overlay.draw_set_transform(Vector2.ZERO)
-	# Zone names and levels, in ink by faction; faded for the unexplored.
-	for zone: Dictionary in _chart.zones:
-		var at := _to_screen(Vector2(float(zone.middle[0]), float(zone.middle[1])))
-		if not view.grow(60 * _ui_scale).has_point(at):
-			continue
-		var yards := clampf(float(zone.size) / 6.0, NAME_YARDS_LEAST, NAME_YARDS_MOST)
-		var pixels := roundi(clampf(yards * per_yard, NAME_LEAST * _ui_scale, NAME_MOST * _ui_scale))
-		var known := _explored(zone)
-		var ink: Color = FACTION_INK.get(str(zone.faction), INK) if known else UNEXPLORED_INK
-		_ink_text(font, at, str(zone.name), ink, pixels)
-		var levels: Variant = zone.levels
-		var line := ("%d-%d" % [levels[0], levels[1]]) if levels is Array and not levels.is_empty() else ("Capital" if str(zone.kind) == "city" else "")
-		if line != "":
-			_ink_text(plain, at + Vector2(0, pixels * 0.95), line, INK if known else UNEXPLORED_INK, roundi(pixels * 0.72))
+	if _view == WORLD:
+		# Each continent's name across its middle.
+		for chart: Dictionary in shown:
+			var bounds: Array = chart.data.bounds
+			var at := _to_screen(Vector2(float(bounds[0]) + float(bounds[2]) / 2.0, float(bounds[1]) + float(bounds[3]) / 2.0))
+			_ink_text(font, at, str(chart.name), INK, roundi(CONTINENT_NAME * _ui_scale))
+	else:
+		# Zone names and levels, in ink by faction; faded for the unexplored.
+		for chart: Dictionary in shown:
+			for zone: Dictionary in chart.data.zones:
+				var at := _to_screen(Vector2(float(zone.middle[0]), float(zone.middle[1])))
+				if not view.grow(60 * _ui_scale).has_point(at):
+					continue
+				var yards := clampf(float(zone.size) / 6.0, NAME_YARDS_LEAST, NAME_YARDS_MOST)
+				var pixels := roundi(clampf(yards * per_yard, NAME_LEAST * _ui_scale, NAME_MOST * _ui_scale))
+				var known := _explored(zone)
+				var built := _is_built(zone)
+				var ink: Color = GREYED_INK if not built else FACTION_INK.get(str(zone.faction), INK) if known else UNEXPLORED_INK
+				var edge := PAPER_EDGE if built else GREYED_EDGE
+				_ink_text(font, at, str(zone.name), ink, pixels, edge)
+				var levels: Variant = zone.levels
+				var line := ("%d-%d" % [levels[0], levels[1]]) if levels is Array and not levels.is_empty() else ("Capital" if str(zone.kind) == "city" else "")
+				if line != "":
+					_ink_text(plain, at + Vector2(0, pixels * 0.95), line, GREYED_INK if not built else INK if known else UNEXPLORED_INK, roundi(pixels * 0.72), edge)
 	# The compass in the picture's bottom right corner, or the view's.
-	var bounds: Array = _chart.bounds
-	var corner := _to_screen(Vector2(float(bounds[0]) + float(bounds[2]), float(bounds[1]) + float(bounds[3]))).min(_map.size)
+	var extent := _extent()
+	var corner := _to_screen(extent[0] + extent[1]).min(_map.size)
 	_draw_compass(corner - Vector2(1.2, 1.3) * COMPASS_SIZE * _ui_scale)
-	# The zone under the mouse, along the top.
-	if not _hovered_zone.is_empty():
-		var pixels := roundi(9 * _ui_scale)
-		var text := str(_hovered_zone.name)
-		var spot := Vector2((_map.size.x - font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x) / 2.0, 10 * _ui_scale + pixels / 3.0)
-		_overlay.draw_string_outline(font, spot, text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, maxi(roundi(2 * _ui_scale), 2), Color.BLACK)
-		_overlay.draw_string(font, spot, text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, GOLD)
-	# The party's dots, then the player's arrow.
+
+
+## The party's dots, then the player's arrow: on the zone maps where they
+## stand, on the painted maps of their own continent.
+func _draw_units() -> void:
+	var points: Array[Vector2] = []
+	var place := func(at: Vector3) -> Variant:
+		if _on_chart():
+			return _to_screen(_chart_point(Vector2(at.x, at.z))) if _shows_home() else null
+		return _to_map(Vector2(at.x, at.z)) if _on_view(at) else null
 	for bot in Party.members:
 		if is_instance_valid(bot):
-			var spot := _to_screen(_chart_point(Vector2(bot.global_position.x, bot.global_position.z)))
-			_overlay.draw_circle(spot, 2.6 * _ui_scale, Color.BLACK)
-			_overlay.draw_circle(spot, 2.0 * _ui_scale, Targeting.PLAYER_COLOR)
-	var center := _to_screen(_chart_point(Vector2(_player.global_position.x, _player.global_position.z)))
+			var spot: Variant = place.call(bot.global_position)
+			if spot != null:
+				_units.draw_circle(spot, 2.6 * _ui_scale, Color.BLACK)
+				_units.draw_circle(spot, 2.0 * _ui_scale, Targeting.PLAYER_COLOR)
+	var at: Variant = place.call(_player.global_position)
+	if at == null:
+		return
+	var center: Vector2 = at
 	var forward := Vector2(-sin(_player.facing), -cos(_player.facing))
 	var side := Vector2(-forward.y, forward.x)
 	var tip := center + forward * 6.0 * _ui_scale
 	var back := center - forward * 3.5 * _ui_scale
 	var arrow := PackedVector2Array([tip, back + side * 4.0 * _ui_scale, center - forward * 1.5 * _ui_scale, back - side * 4.0 * _ui_scale])
-	_overlay.draw_colored_polygon(arrow, PLAYER_ARROW)
-	_overlay.draw_polyline(arrow + PackedVector2Array([tip]), Color.BLACK, maxf(_ui_scale * 0.7, 1.0))
+	_units.draw_colored_polygon(arrow, PLAYER_ARROW)
+	_units.draw_polyline(arrow + PackedVector2Array([tip]), Color.BLACK, maxf(_ui_scale * 0.7, 1.0))
+
+
+## Whether the painted map shown includes the character's own continent.
+func _shows_home() -> bool:
+	return _charts.has(_home) and (_view == WORLD or _key_of(_view) == _home)
 
 
 ## Ink lettering edged with the paper's colour, centred on a point.
-func _ink_text(font: Font, at: Vector2, text: String, color: Color, pixels: int) -> void:
+func _ink_text(font: Font, at: Vector2, text: String, color: Color, pixels: int, edge := PAPER_EDGE) -> void:
 	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x
 	var spot := at + Vector2(-width / 2.0, pixels / 3.0)
-	_overlay.draw_string_outline(font, spot, text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, maxi(roundi(pixels / 4.0), 2), PAPER_EDGE)
+	_overlay.draw_string_outline(font, spot, text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, maxi(roundi(pixels / 4.0), 2), edge)
 	_overlay.draw_string(font, spot, text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, color)
 
 

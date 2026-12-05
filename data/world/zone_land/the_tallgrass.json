@@ -1,0 +1,30 @@
+{
+	"name": "The Tallgrass",
+	"plan_key": "tallgrass",
+	"continent": "kareth",
+	"square": [
+		-1500,
+		-200,
+		-300,
+		1000
+	],
+	"origin": [
+		-1700,
+		-320
+	],
+	"step": 10,
+	"cols": 153,
+	"rows": 153,
+	"zones": [
+		"The Tallgrass",
+		"Cragspire Peaks",
+		"The Sunburnt Steppe",
+		"The Bonewind Waste",
+		"Wyldwood",
+		"Windspire Mesa",
+		"Sunfold Camp",
+		"The Hundred Spires"
+	],
+	"land_yards": 1459800,
+	"land_outside_square": 0.014
+}

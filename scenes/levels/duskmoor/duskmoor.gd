@@ -508,3 +508,9 @@ func _clear_for_clutter(point: Vector2) -> bool:
 		if ragged_distance(point, flat[0], flat[1], true) < flat[1]:
 			return false
 	return true
+
+
+## The gates shut across the passes north to the Ossuary, south to Ashpine
+## Forest and east to the Withering (Zone.build_pass_gates): dark stone.
+func pass_gate_look() -> Dictionary:
+	return { "stone": DARK_STONE, "door": TIMBER, "roof": ROOF, "metal": ROCK }

@@ -1,0 +1,26 @@
+{
+	"name": "Emberhollow",
+	"plan_key": "emberhollow",
+	"continent": "kareth",
+	"square": [
+		2300,
+		-1900,
+		2700,
+		-1500
+	],
+	"origin": [
+		2180,
+		-2020
+	],
+	"step": 10,
+	"cols": 97,
+	"rows": 89,
+	"zones": [
+		"Emberhollow",
+		"Redsand Coast",
+		"Ironmaw Hold",
+		"Fogmarsh"
+	],
+	"land_yards": 341400,
+	"land_outside_square": 0.531
+}

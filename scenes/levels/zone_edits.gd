@@ -244,9 +244,10 @@ static func export(zone: Zone) -> String:
 	var ground: Terrain = zone._ground
 	if ground == null:
 		return "%s has no ground built." % zone.zone_name
-	var columns := ground._cells + 1
-	var origin := ground._origin
+	# The square's grid (the hand edits cover the zone's square).
 	var step := ground._step
+	var columns := roundi(zone.size / step) + 1
+	var origin := zone.center - Vector2.ONE * zone.size / 2.0
 	var base := PackedFloat32Array()
 	base.resize(columns * columns)
 	zone._edits_off = true

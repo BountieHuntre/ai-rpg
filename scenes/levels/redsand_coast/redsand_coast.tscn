@@ -129,7 +129,7 @@ appearance = {
 race = "orc"
 
 [node name="ElderRokaji" parent="." instance=ExtResource("2_npc")]
-position = Vector3(1470, 2.8, -1631)
+position = Vector3(2085, 4, -2446)
 rotation = Vector3(0, 3.14159, 0)
 npc_name = "Elder Rokaji"
 subname = ""
@@ -139,7 +139,7 @@ appearance = {
 race = "troll"
 
 [node name="HealerVashi" parent="." instance=ExtResource("2_npc")]
-position = Vector3(1476, 2.8, -1618)
+position = Vector3(2091, 4, -2433)
 rotation = Vector3(0, -1.57080, 0)
 npc_name = "Healer Vashi"
 subname = ""
@@ -149,7 +149,7 @@ appearance = {
 race = "troll"
 
 [node name="Tazgo" parent="." instance=ExtResource("2_npc")]
-position = Vector3(1464, 2.8, -1619)
+position = Vector3(2079, 4, -2434)
 rotation = Vector3(0, 1.57080, 0)
 npc_name = "Tazgo"
 subname = ""

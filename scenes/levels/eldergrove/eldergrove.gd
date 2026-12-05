@@ -473,3 +473,9 @@ func _clear_for_clutter(point: Vector2) -> bool:
 		if ragged_distance(point, flat[0], flat[1], true) < flat[1]:
 			return false
 	return true
+
+
+## The gate shut across the pass west to Silverbough (Zone.build_pass_gates):
+## pale wood, banded with moonwater blue.
+func pass_gate_look() -> Dictionary:
+	return { "stone": PALE_WOOD, "door": LOGS, "roof": ROCK, "metal": MOONWATER }

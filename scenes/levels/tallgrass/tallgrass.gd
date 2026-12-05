@@ -431,3 +431,10 @@ func _clear_for_clutter(point: Vector2) -> bool:
 		if ragged_distance(point, flat[0], flat[1], true) < flat[1]:
 			return false
 	return true
+
+
+## The gates shut across the passes south to Windspire Mesa, east to the
+## Sunburnt Steppe and north to the Cragspire Peaks (Zone.build_pass_gates):
+## stone and poles under hide.
+func pass_gate_look() -> Dictionary:
+	return { "stone": ROCK, "door": POLE, "roof": DARK_HIDE, "metal": IRON }

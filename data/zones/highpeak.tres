@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ZoneLayout" format=3]
 
+[ext_resource type="Script" path="res://scripts/content/zone_building.gd" id="1_0mpv2"]
 [ext_resource type="Script" path="res://scripts/content/zone_chest.gd" id="1_6q6xh"]
 [ext_resource type="Script" path="res://scripts/content/zone_enclosure.gd" id="2_4pyax"]
 [ext_resource type="Script" path="res://scripts/content/zone_area.gd" id="3_0mpv2"]
 [ext_resource type="Script" path="res://scripts/content/zone_place.gd" id="4_u4b1g"]
 [ext_resource type="Script" path="res://scripts/content/zone_quest_object.gd" id="5_ijy1v"]
+[ext_resource type="Script" path="res://scripts/content/zone_placed.gd" id="5_u4b1g"]
 [ext_resource type="Script" path="res://scripts/content/zone_road.gd" id="6_gvii3"]
 [ext_resource type="Script" path="res://scripts/content/zone_layout.gd" id="7_3iaob"]
 [ext_resource type="Script" path="res://scripts/content/zone_spawn.gd" id="8_7qcb8"]
@@ -214,6 +216,51 @@ center = Vector2(-60, -500)
 radius = 80.0
 height = 8.0
 
+[sub_resource type="Resource" id="Resource_ijy1v"]
+resource_name = "Coldwater Strand tent"
+script = ExtResource("5_u4b1g")
+name = "Coldwater Strand tent"
+kind = "tent"
+style = "Snowy slates"
+at = Vector2(-825, -295)
+turn = 10.0
+size = Vector3(4.5, 2.4, 3.5)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_gvii3"]
+resource_name = "Coldwater Strand tent"
+script = ExtResource("5_u4b1g")
+name = "Coldwater Strand tent"
+kind = "tent"
+style = "Snowy slates"
+at = Vector2(-832, -290)
+turn = 70.0
+size = Vector3(4, 2.2, 3)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_3iaob"]
+resource_name = "Coldwater Strand barrel"
+script = ExtResource("5_u4b1g")
+name = "Coldwater Strand barrel"
+kind = "barrel"
+style = "Snowy slates"
+at = Vector2(-822, -299)
+turn = 0.0
+size = Vector3(1, 1.2, 1)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
 [sub_resource type="Resource" id="Resource_1mbu8"]
 resource_name = "Old Rimebeard's cave"
 script = ExtResource("4_u4b1g")
@@ -224,15 +271,15 @@ center = Vector2(-268, -1098)
 resource_name = "the Southgate"
 script = ExtResource("4_u4b1g")
 name = "the Southgate"
-center = Vector2(452, -900)
-radius = 22.0
+center = Vector2(465, -950)
+radius = 30.0
 
 [sub_resource type="Resource" id="Resource_dccqi"]
 resource_name = "the Anvilhold Gate"
 script = ExtResource("4_u4b1g")
 name = "the Anvilhold Gate"
-center = Vector2(-330, -1360)
-radius = 24.0
+center = Vector2(-400, -1380)
+radius = 30.0
 
 [sub_resource type="Resource" id="Resource_2b44d"]
 resource_name = "Steelgrip's Depot"
@@ -332,6 +379,20 @@ name = "the western snows"
 center = Vector2(-400, -850)
 radius = 160.0
 
+[sub_resource type="Resource" id="Resource_7qcb8"]
+resource_name = "Coldwater Strand"
+script = ExtResource("4_u4b1g")
+name = "Coldwater Strand"
+center = Vector2(-825, -295)
+radius = 20.485281
+
+[sub_resource type="Resource" id="Resource_vhi0t"]
+resource_name = "the Leopard Shelf"
+script = ExtResource("4_u4b1g")
+name = "the Leopard Shelf"
+center = Vector2(-715, -605)
+radius = 35.0
+
 [sub_resource type="Resource" id="Resource_gh4kx"]
 script = ExtResource("5_ijy1v")
 entry = 2059
@@ -350,6 +411,14 @@ script = ExtResource("5_ijy1v")
 entry = 270
 node_name = "UnguardedBarrel"
 at = Vector2(-134, -808)
+
+[sub_resource type="Resource" id="Resource_p3lig"]
+script = ExtResource("6_gvii3")
+points = PackedVector2Array(-450, -1310, -425, -1322, -400, -1330)
+
+[sub_resource type="Resource" id="Resource_pkzwh"]
+script = ExtResource("6_gvii3")
+points = PackedVector2Array(438, -900, 440, -925, 430, -950)
 
 [sub_resource type="Resource" id="Resource_hx72c"]
 script = ExtResource("6_gvii3")
@@ -390,6 +459,18 @@ points = PackedVector2Array(-180, -750, -350, -650, -506, -580)
 [sub_resource type="Resource" id="Resource_hx2ng"]
 script = ExtResource("6_gvii3")
 points = PackedVector2Array(-350, -650, -380, -434)
+
+[sub_resource type="Resource" id="Resource_elikc"]
+resource_name = "to Coldwater Strand"
+script = ExtResource("6_gvii3")
+name = "to Coldwater Strand"
+points = PackedVector2Array(-506, -580, -648.8438, -418.85675, -818.8894, -300.45932)
+
+[sub_resource type="Resource" id="Resource_aa47i"]
+resource_name = "to the Leopard Shelf"
+script = ExtResource("6_gvii3")
+name = "to the Leopard Shelf"
+points = PackedVector2Array(-585.5543, -490.25415, -659.45685, -537.2714, -704.52356, -595.71326)
 
 [sub_resource type="Resource" id="Resource_ggby7"]
 resource_name = "Crag Boar (5-6)"
@@ -736,15 +817,73 @@ creature = "Rimeclaw"
 center = Vector2(120, -1220)
 radius = 60.0
 
+[sub_resource type="Resource" id="Resource_bya24"]
+script = ExtResource("8_7qcb8")
+entry = 1120
+creature = "Icemane Troll"
+center = Vector2(-825, -295)
+radius = 20.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_dxxu5"]
+script = ExtResource("8_7qcb8")
+entry = 1123
+creature = "Icemane Headhunter"
+center = Vector2(-819, -289)
+radius = 12.0
+count = 2
+
+[sub_resource type="Resource" id="Resource_brl4j"]
+script = ExtResource("8_7qcb8")
+entry = 1201
+creature = "Snow Leopard"
+center = Vector2(-715, -605)
+radius = 35.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_ue5uq"]
+script = ExtResource("8_7qcb8")
+entry = 1131
+creature = "Winter Wolf"
+center = Vector2(-705, -155)
+radius = 40.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_s62gc"]
+script = ExtResource("8_7qcb8")
+entry = 1125
+creature = "Crag Boar"
+center = Vector2(-745, -1325)
+radius = 25.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_e2ukv"]
+script = ExtResource("8_7qcb8")
+entry = 1126
+creature = "Large Crag Boar"
+center = Vector2(345, -155)
+radius = 25.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_sqd05"]
+script = ExtResource("8_7qcb8")
+entry = 1125
+creature = "Crag Boar"
+center = Vector2(-5, -1415)
+radius = 25.0
+count = 3
+
 [resource]
 script = ExtResource("7_3iaob")
 zone_name = "Highpeak"
-places = Array[ExtResource("4_u4b1g")]([SubResource("Resource_1mbu8"), SubResource("Resource_gi2g2"), SubResource("Resource_dccqi"), SubResource("Resource_2b44d"), SubResource("Resource_dhxyu"), SubResource("Resource_pib0v"), SubResource("Resource_jvpum"), SubResource("Resource_rtd41"), SubResource("Resource_fvoyl"), SubResource("Resource_lsdsa"), SubResource("Resource_1sojj"), SubResource("Resource_0ffo7"), SubResource("Resource_5d6yd"), SubResource("Resource_kr4u6"), SubResource("Resource_pe1q2"), SubResource("Resource_4ogou"), SubResource("Resource_c7uql")])
+places = Array[ExtResource("4_u4b1g")]([SubResource("Resource_1mbu8"), SubResource("Resource_gi2g2"), SubResource("Resource_dccqi"), SubResource("Resource_2b44d"), SubResource("Resource_dhxyu"), SubResource("Resource_pib0v"), SubResource("Resource_jvpum"), SubResource("Resource_rtd41"), SubResource("Resource_fvoyl"), SubResource("Resource_lsdsa"), SubResource("Resource_1sojj"), SubResource("Resource_0ffo7"), SubResource("Resource_5d6yd"), SubResource("Resource_kr4u6"), SubResource("Resource_pe1q2"), SubResource("Resource_4ogou"), SubResource("Resource_c7uql"), SubResource("Resource_7qcb8"), SubResource("Resource_vhi0t")])
 flats = Array[ExtResource("3_0mpv2")]([SubResource("Resource_dnm4w"), SubResource("Resource_vq3gt"), SubResource("Resource_n8k7a"), SubResource("Resource_aq1vb"), SubResource("Resource_xjbfb"), SubResource("Resource_85qi8"), SubResource("Resource_vx2gn"), SubResource("Resource_xu2qq"), SubResource("Resource_y8bx1"), SubResource("Resource_jq3bw"), SubResource("Resource_85rmr")])
 hills = Array[ExtResource("3_0mpv2")]([SubResource("Resource_jo5h7"), SubResource("Resource_t3ds1"), SubResource("Resource_7iioy"), SubResource("Resource_vsuvv"), SubResource("Resource_gk7g7"), SubResource("Resource_m8l4y"), SubResource("Resource_4mm4g")])
 stream = PackedVector2Array()
-roads = Array[ExtResource("6_gvii3")]([SubResource("Resource_hx72c"), SubResource("Resource_mpqyy"), SubResource("Resource_3owux"), SubResource("Resource_xbl6p"), SubResource("Resource_4x5oj"), SubResource("Resource_2lysk"), SubResource("Resource_0df8f"), SubResource("Resource_mwx20"), SubResource("Resource_ji08j"), SubResource("Resource_hx2ng")])
-spawns = Array[ExtResource("8_7qcb8")]([SubResource("Resource_ggby7"), SubResource("Resource_oqnh8"), SubResource("Resource_ojl2k"), SubResource("Resource_c16dn"), SubResource("Resource_q3nem"), SubResource("Resource_e5tnf"), SubResource("Resource_cggev"), SubResource("Resource_u622x"), SubResource("Resource_8kdw3"), SubResource("Resource_qdeng"), SubResource("Resource_kobn6"), SubResource("Resource_svm1n"), SubResource("Resource_kfdkc"), SubResource("Resource_7ckui"), SubResource("Resource_5a6nr"), SubResource("Resource_lhena"), SubResource("Resource_28p57"), SubResource("Resource_lhr8l"), SubResource("Resource_5rgen"), SubResource("Resource_4tc5x"), SubResource("Resource_3idha"), SubResource("Resource_hagjv"), SubResource("Resource_u0xyf"), SubResource("Resource_55yf1"), SubResource("Resource_tx10y"), SubResource("Resource_n8hcf"), SubResource("Resource_1d6uk"), SubResource("Resource_ehv2h"), SubResource("Resource_e5b12"), SubResource("Resource_uoh4s"), SubResource("Resource_wcbvw"), SubResource("Resource_c863h"), SubResource("Resource_hncev"), SubResource("Resource_np0mn"), SubResource("Resource_khd8t"), SubResource("Resource_5ylkv")])
+roads = Array[ExtResource("6_gvii3")]([SubResource("Resource_hx72c"), SubResource("Resource_mpqyy"), SubResource("Resource_3owux"), SubResource("Resource_xbl6p"), SubResource("Resource_4x5oj"), SubResource("Resource_2lysk"), SubResource("Resource_0df8f"), SubResource("Resource_mwx20"), SubResource("Resource_ji08j"), SubResource("Resource_hx2ng"), SubResource("Resource_elikc"), SubResource("Resource_aa47i"), SubResource("Resource_p3lig"), SubResource("Resource_pkzwh")])
+spawns = Array[ExtResource("8_7qcb8")]([SubResource("Resource_ggby7"), SubResource("Resource_oqnh8"), SubResource("Resource_ojl2k"), SubResource("Resource_c16dn"), SubResource("Resource_q3nem"), SubResource("Resource_e5tnf"), SubResource("Resource_cggev"), SubResource("Resource_u622x"), SubResource("Resource_8kdw3"), SubResource("Resource_qdeng"), SubResource("Resource_kobn6"), SubResource("Resource_svm1n"), SubResource("Resource_kfdkc"), SubResource("Resource_7ckui"), SubResource("Resource_5a6nr"), SubResource("Resource_lhena"), SubResource("Resource_28p57"), SubResource("Resource_lhr8l"), SubResource("Resource_5rgen"), SubResource("Resource_4tc5x"), SubResource("Resource_3idha"), SubResource("Resource_hagjv"), SubResource("Resource_u0xyf"), SubResource("Resource_55yf1"), SubResource("Resource_tx10y"), SubResource("Resource_n8hcf"), SubResource("Resource_1d6uk"), SubResource("Resource_ehv2h"), SubResource("Resource_e5b12"), SubResource("Resource_uoh4s"), SubResource("Resource_wcbvw"), SubResource("Resource_c863h"), SubResource("Resource_hncev"), SubResource("Resource_np0mn"), SubResource("Resource_khd8t"), SubResource("Resource_5ylkv"), SubResource("Resource_bya24"), SubResource("Resource_dxxu5"), SubResource("Resource_brl4j"), SubResource("Resource_ue5uq"), SubResource("Resource_s62gc"), SubResource("Resource_e2ukv"), SubResource("Resource_sqd05")])
 chests = Array[ExtResource("1_6q6xh")]([SubResource("Resource_tpx8s"), SubResource("Resource_t1woj"), SubResource("Resource_at2er")])
 quest_objects = Array[ExtResource("5_ijy1v")]([SubResource("Resource_gh4kx"), SubResource("Resource_oxvdd"), SubResource("Resource_3lpwn")])
 enclosures = Array[ExtResource("2_4pyax")]([SubResource("Resource_y8lpd"), SubResource("Resource_v2naf"), SubResource("Resource_t1ieh"), SubResource("Resource_vyler")])
+placed = Array[ExtResource("5_u4b1g")]([SubResource("Resource_ijy1v"), SubResource("Resource_gvii3"), SubResource("Resource_3iaob")])
+detached = PackedStringArray()

@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ZoneLayout" format=3]
 
+[ext_resource type="Script" path="res://scripts/content/zone_building.gd" id="1_57ckl"]
 [ext_resource type="Script" path="res://scripts/content/zone_chest.gd" id="1_k4ipk"]
 [ext_resource type="Script" path="res://scripts/content/zone_enclosure.gd" id="2_habqm"]
 [ext_resource type="Script" path="res://scripts/content/zone_area.gd" id="3_57ckl"]
 [ext_resource type="Script" path="res://scripts/content/zone_place.gd" id="4_3foqw"]
 [ext_resource type="Script" path="res://scripts/content/zone_quest_object.gd" id="5_2yj5u"]
+[ext_resource type="Script" path="res://scripts/content/zone_placed.gd" id="5_3foqw"]
 [ext_resource type="Script" path="res://scripts/content/zone_road.gd" id="6_bisfw"]
 [ext_resource type="Script" path="res://scripts/content/zone_layout.gd" id="7_tf6yn"]
 [ext_resource type="Script" path="res://scripts/content/zone_spawn.gd" id="8_6v3lt"]
@@ -79,6 +81,36 @@ center = Vector2(-2120, -5120)
 radius = 40.0
 height = 8.0
 
+[sub_resource type="Resource" id="Resource_2yj5u"]
+resource_name = "Fenhollow tent"
+script = ExtResource("5_3foqw")
+name = "Fenhollow tent"
+kind = "tent"
+style = "Logs and hides"
+at = Vector2(-2455, -5005)
+turn = 0.0
+size = Vector3(4, 2.2, 3.5)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
+[sub_resource type="Resource" id="Resource_bisfw"]
+resource_name = "Fenhollow tent"
+script = ExtResource("5_3foqw")
+name = "Fenhollow tent"
+kind = "tent"
+style = "Logs and hides"
+at = Vector2(-2461, -5000)
+turn = 60.0
+size = Vector3(3.5, 2, 3)
+scale = 1.0
+hollow = false
+furnish = "none"
+storeys = 1
+lift = 0.0
+
 [sub_resource type="Resource" id="Resource_3ln47"]
 resource_name = "the moonwell"
 script = ExtResource("4_3foqw")
@@ -149,6 +181,27 @@ name = "the western glades"
 center = Vector2(-2280, -5080)
 radius = 50.0
 
+[sub_resource type="Resource" id="Resource_tf6yn"]
+resource_name = "the Starwater Strand"
+script = ExtResource("4_3foqw")
+name = "the Starwater Strand"
+center = Vector2(-2215, -5315)
+radius = 43.027756
+
+[sub_resource type="Resource" id="Resource_6v3lt"]
+resource_name = "Fenhollow"
+script = ExtResource("4_3foqw")
+name = "Fenhollow"
+center = Vector2(-2455, -5005)
+radius = 22.485281
+
+[sub_resource type="Resource" id="Resource_q4c47"]
+resource_name = "the Webbed Grove"
+script = ExtResource("4_3foqw")
+name = "the Webbed Grove"
+center = Vector2(-1905, -5105)
+radius = 28.0
+
 [sub_resource type="Resource" id="Resource_y065v"]
 script = ExtResource("6_bisfw")
 points = PackedVector2Array(-2186, -5040, -2170, -5080, -2160, -5120)
@@ -168,6 +221,24 @@ points = PackedVector2Array(-2220, -4985, -2270, -4965, -2312, -4950)
 [sub_resource type="Resource" id="Resource_qxqvr"]
 script = ExtResource("6_bisfw")
 points = PackedVector2Array(-2230, -5012, -2282, -5020)
+
+[sub_resource type="Resource" id="Resource_ytjp4"]
+resource_name = "to the Starwater Strand"
+script = ExtResource("6_bisfw")
+name = "to the Starwater Strand"
+points = PackedVector2Array(-2160, -5120, -2203.1, -5213.1, -2210.328, -5298.435)
+
+[sub_resource type="Resource" id="Resource_afoqp"]
+resource_name = "to Fenhollow"
+script = ExtResource("6_bisfw")
+name = "to Fenhollow"
+points = PackedVector2Array(-2312, -4950, -2387.9, -4966.06, -2446.6055, -5001.7715)
+
+[sub_resource type="Resource" id="Resource_qggme"]
+resource_name = "to the Webbed Grove"
+script = ExtResource("6_bisfw")
+name = "to the Webbed Grove"
+points = PackedVector2Array(-2160, -5120, -2031.3, -5132.9, -1916.1807, -5105.6577)
 
 [sub_resource type="Resource" id="Resource_u7c2i"]
 resource_name = "Young Shadecat (1-2)"
@@ -256,13 +327,55 @@ creature = "Sissith the Vile"
 center = Vector2(-2078, -4888)
 radius = 1.0
 
+[sub_resource type="Resource" id="Resource_o1lr1"]
+script = ExtResource("8_6v3lt")
+entry = 2031
+creature = "Young Shadecat"
+center = Vector2(-2215, -5315)
+radius = 30.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_pqm4u"]
+script = ExtResource("8_6v3lt")
+entry = 1985
+creature = "Thistle Boar"
+center = Vector2(-2200, -5305)
+radius = 25.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_tjp6g"]
+script = ExtResource("8_6v3lt")
+entry = 1988
+creature = "Fenling"
+center = Vector2(-2455, -5005)
+radius = 20.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_860m5"]
+script = ExtResource("8_6v3lt")
+entry = 1989
+creature = "Fenkin"
+center = Vector2(-2449, -4999)
+radius = 14.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_yfbqy"]
+script = ExtResource("8_6v3lt")
+entry = 1986
+creature = "Silkwood Spider"
+center = Vector2(-1905, -5105)
+radius = 28.0
+count = 5
+
 [resource]
 script = ExtResource("7_tf6yn")
 zone_name = "Mossglen"
-places = Array[ExtResource("4_3foqw")]([SubResource("Resource_3ln47"), SubResource("Resource_3yb65"), SubResource("Resource_2t2tq"), SubResource("Resource_ggobj"), SubResource("Resource_cva3v"), SubResource("Resource_dnal6"), SubResource("Resource_eyxmh"), SubResource("Resource_ixgs8"), SubResource("Resource_1ffwb"), SubResource("Resource_jt5nb")])
+places = Array[ExtResource("4_3foqw")]([SubResource("Resource_3ln47"), SubResource("Resource_3yb65"), SubResource("Resource_2t2tq"), SubResource("Resource_ggobj"), SubResource("Resource_cva3v"), SubResource("Resource_dnal6"), SubResource("Resource_eyxmh"), SubResource("Resource_ixgs8"), SubResource("Resource_1ffwb"), SubResource("Resource_jt5nb"), SubResource("Resource_tf6yn"), SubResource("Resource_6v3lt"), SubResource("Resource_q4c47")])
 flats = Array[ExtResource("3_57ckl")]([SubResource("Resource_jcsj6"), SubResource("Resource_j114b"), SubResource("Resource_iuu34")])
 hills = Array[ExtResource("3_57ckl")]([SubResource("Resource_huo7n"), SubResource("Resource_aec3a"), SubResource("Resource_q6sh1")])
 stream = PackedVector2Array()
-roads = Array[ExtResource("6_bisfw")]([SubResource("Resource_y065v"), SubResource("Resource_khh3n"), SubResource("Resource_40t5f"), SubResource("Resource_3yw2h"), SubResource("Resource_qxqvr")])
-spawns = Array[ExtResource("8_6v3lt")]([SubResource("Resource_u7c2i"), SubResource("Resource_4btrc"), SubResource("Resource_0m58x"), SubResource("Resource_82s6f"), SubResource("Resource_k1l3x"), SubResource("Resource_tar18"), SubResource("Resource_mgh3n"), SubResource("Resource_xw61c"), SubResource("Resource_uh3ku")])
+roads = Array[ExtResource("6_bisfw")]([SubResource("Resource_y065v"), SubResource("Resource_khh3n"), SubResource("Resource_40t5f"), SubResource("Resource_3yw2h"), SubResource("Resource_qxqvr"), SubResource("Resource_ytjp4"), SubResource("Resource_afoqp"), SubResource("Resource_qggme")])
+spawns = Array[ExtResource("8_6v3lt")]([SubResource("Resource_u7c2i"), SubResource("Resource_4btrc"), SubResource("Resource_0m58x"), SubResource("Resource_82s6f"), SubResource("Resource_k1l3x"), SubResource("Resource_tar18"), SubResource("Resource_mgh3n"), SubResource("Resource_xw61c"), SubResource("Resource_uh3ku"), SubResource("Resource_o1lr1"), SubResource("Resource_pqm4u"), SubResource("Resource_tjp6g"), SubResource("Resource_860m5"), SubResource("Resource_yfbqy")])
 chests = Array[ExtResource("1_k4ipk")]([SubResource("Resource_ibdk0"), SubResource("Resource_ifud5"), SubResource("Resource_6shge")])
+placed = Array[ExtResource("5_3foqw")]([SubResource("Resource_2yj5u"), SubResource("Resource_bisfw")])
+detached = PackedStringArray()

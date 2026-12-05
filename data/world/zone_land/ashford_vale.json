@@ -1,0 +1,26 @@
+{
+	"name": "Ashford Vale",
+	"plan_key": "ashford_vale",
+	"continent": "aldmark",
+	"square": [
+		-200,
+		-200,
+		200,
+		200
+	],
+	"origin": [
+		-480,
+		-320
+	],
+	"step": 10,
+	"cols": 93,
+	"rows": 65,
+	"zones": [
+		"Ashford Vale",
+		"Highpeak",
+		"Cinderreach",
+		"Harrowfield"
+	],
+	"land_yards": 236400,
+	"land_outside_square": 0.323
+}

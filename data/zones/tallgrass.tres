@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ZoneLayout" format=3]
 
 [ext_resource type="Script" path="res://scripts/content/zone_chest.gd" id="1_ewxu0"]
+[ext_resource type="Script" path="res://scripts/content/zone_building.gd" id="1_ugd6m"]
 [ext_resource type="Script" path="res://scripts/content/zone_enclosure.gd" id="2_wlu4j"]
 [ext_resource type="Script" path="res://scripts/content/zone_area.gd" id="3_ugd6m"]
 [ext_resource type="Script" path="res://scripts/content/zone_place.gd" id="4_qvqa2"]
 [ext_resource type="Script" path="res://scripts/content/zone_quest_object.gd" id="5_d2kp3"]
+[ext_resource type="Script" path="res://scripts/content/zone_placed.gd" id="5_qvqa2"]
 [ext_resource type="Script" path="res://scripts/content/zone_road.gd" id="6_q5q8m"]
 [ext_resource type="Script" path="res://scripts/content/zone_layout.gd" id="7_46bfd"]
 [ext_resource type="Script" path="res://scripts/content/zone_spawn.gd" id="8_o360i"]
@@ -243,6 +245,18 @@ script = ExtResource("4_qvqa2")
 name = "the western plains"
 center = Vector2(-1050, 450)
 radius = 160.0
+
+[sub_resource type="Resource" id="Resource_p2hbx"]
+script = ExtResource("6_q5q8m")
+points = PackedVector2Array(-1000, 720, -1000, 830, -1000, 930)
+
+[sub_resource type="Resource" id="Resource_p0xkn"]
+script = ExtResource("6_q5q8m")
+points = PackedVector2Array(-446, 282, -410, 330, -370, 400)
+
+[sub_resource type="Resource" id="Resource_prryi"]
+script = ExtResource("6_q5q8m")
+points = PackedVector2Array(-890, 175, -895, 30, -900, -130)
 
 [sub_resource type="Resource" id="Resource_lygpo"]
 script = ExtResource("6_q5q8m")
@@ -484,6 +498,22 @@ creature = "Pale Howler"
 center = Vector2(-800, 100)
 radius = 100.0
 
+[sub_resource type="Resource" id="Resource_d2kp3"]
+script = ExtResource("8_o360i")
+entry = 2958
+creature = "Prairie Wolf"
+center = Vector2(-1515, -105)
+radius = 20.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_q5q8m"]
+script = ExtResource("8_o360i")
+entry = 2958
+creature = "Prairie Wolf"
+center = Vector2(-1395, 1025)
+radius = 20.0
+count = 3
+
 [sub_resource type="Resource" id="Resource_4lwjf"]
 script = ExtResource("9_7277l")
 entry = 2913
@@ -506,8 +536,9 @@ places = Array[ExtResource("4_qvqa2")]([SubResource("Resource_2hy03"), SubResour
 flats = Array[ExtResource("3_ugd6m")]([SubResource("Resource_25hxb"), SubResource("Resource_ha4gh"), SubResource("Resource_i122n"), SubResource("Resource_hy3ky"), SubResource("Resource_armtq"), SubResource("Resource_ssski"), SubResource("Resource_5qnj2"), SubResource("Resource_8hjp4")])
 hills = Array[ExtResource("3_ugd6m")]([SubResource("Resource_3jdem"), SubResource("Resource_kvp4k"), SubResource("Resource_c41mn"), SubResource("Resource_cw7pf")])
 stream = PackedVector2Array()
-roads = Array[ExtResource("6_q5q8m")]([SubResource("Resource_lygpo"), SubResource("Resource_evix2"), SubResource("Resource_j0ohw"), SubResource("Resource_pumv3"), SubResource("Resource_3th2y"), SubResource("Resource_mditc")])
-spawns = Array[ExtResource("8_o360i")]([SubResource("Resource_8vmt4"), SubResource("Resource_neqxr"), SubResource("Resource_thti0"), SubResource("Resource_tr1sy"), SubResource("Resource_7ffv2"), SubResource("Resource_5vxpc"), SubResource("Resource_2y41a"), SubResource("Resource_g8doi"), SubResource("Resource_20bsv"), SubResource("Resource_ndda1"), SubResource("Resource_bui5d"), SubResource("Resource_oy51g"), SubResource("Resource_s28uv"), SubResource("Resource_003q5"), SubResource("Resource_acgsr"), SubResource("Resource_6np7y"), SubResource("Resource_ib8qp"), SubResource("Resource_y0eq3"), SubResource("Resource_gpxos"), SubResource("Resource_e73pv"), SubResource("Resource_qpn5d"), SubResource("Resource_pmfku")])
+roads = Array[ExtResource("6_q5q8m")]([SubResource("Resource_lygpo"), SubResource("Resource_evix2"), SubResource("Resource_j0ohw"), SubResource("Resource_pumv3"), SubResource("Resource_3th2y"), SubResource("Resource_mditc"), SubResource("Resource_p2hbx"), SubResource("Resource_p0xkn"), SubResource("Resource_prryi")])
+spawns = Array[ExtResource("8_o360i")]([SubResource("Resource_8vmt4"), SubResource("Resource_neqxr"), SubResource("Resource_thti0"), SubResource("Resource_tr1sy"), SubResource("Resource_7ffv2"), SubResource("Resource_5vxpc"), SubResource("Resource_2y41a"), SubResource("Resource_g8doi"), SubResource("Resource_20bsv"), SubResource("Resource_ndda1"), SubResource("Resource_bui5d"), SubResource("Resource_oy51g"), SubResource("Resource_s28uv"), SubResource("Resource_003q5"), SubResource("Resource_acgsr"), SubResource("Resource_6np7y"), SubResource("Resource_ib8qp"), SubResource("Resource_y0eq3"), SubResource("Resource_gpxos"), SubResource("Resource_e73pv"), SubResource("Resource_qpn5d"), SubResource("Resource_pmfku"), SubResource("Resource_d2kp3"), SubResource("Resource_q5q8m")])
 chests = Array[ExtResource("1_ewxu0")]([SubResource("Resource_3kyhs"), SubResource("Resource_wxunn")])
 enclosures = Array[ExtResource("2_wlu4j")]([SubResource("Resource_jhnq6"), SubResource("Resource_a41nm"), SubResource("Resource_refxu")])
 spell_focuses = Array[ExtResource("9_7277l")]([SubResource("Resource_4lwjf"), SubResource("Resource_0wq5r"), SubResource("Resource_o6i6u")])
+detached = PackedStringArray()

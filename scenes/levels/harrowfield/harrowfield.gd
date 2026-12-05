@@ -793,3 +793,10 @@ func _clear_for_clutter(point: Vector2, y: float) -> bool:
 		if ragged_distance(point, flat[0], flat[1], true) < flat[1]:
 			return false
 	return true
+
+
+## The gates shut across the passes west to Aldgate, south-west to the
+## Dunmarch, east to the Redcrag Hills and south to Gloamwood
+## (Zone.build_pass_gates): grey stone and oak.
+func pass_gate_look() -> Dictionary:
+	return { "stone": STONE, "door": DARK_WOOD, "roof": ROOF, "metal": DARK_STONE }

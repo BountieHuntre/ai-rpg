@@ -1,0 +1,26 @@
+{
+	"name": "Eldergrove Isle",
+	"plan_key": "eldergrove",
+	"continent": "kareth",
+	"square": [
+		-2600,
+		-4800,
+		-1400,
+		-3600
+	],
+	"origin": [
+		-2800,
+		-5200
+	],
+	"step": 10,
+	"cols": 173,
+	"rows": 189,
+	"zones": [
+		"Eldergrove Isle",
+		"Mossglen",
+		"Moonshore",
+		"Silverbough"
+	],
+	"land_yards": 1927100,
+	"land_outside_square": 0.253
+}

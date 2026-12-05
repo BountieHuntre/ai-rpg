@@ -3,11 +3,13 @@ extends Zone
 ## The Horde's second zone on Kareth, standing in for classic's Durotar: red
 ## coastland a thousand yards across, for levels 6 to 12, west of Emberhollow
 ## over the pass. Spikewall, the Horde's palisade town, stands where the pass
-## road comes down; the sea fills a bay along the south, with the Tidebone
-## trolls' village on its western shore and Vazzar's Tidebone Isles offshore,
-## and the Saltmarch humans' Stranded Keep on the eastern shore with their
-## wrecked ship on the beach below it. The Redwater runs down from the north
-## hills to the sea west of Spikewall. Inland: the tuskfolk's dry gulch and
+## road comes down. As the world map has it, its only sea is a small inlet
+## past its northern edge: the Tidebone trolls' village on the inlet's
+## eastern shore, Vazzar's Tidebone Isles in it, and the Saltmarch humans'
+## Stranded Keep on the rise behind with their wrecked ship on the beach. The
+## Redwater runs down from the north hills, west of Spikewall, to the
+## Redwater pools on the red flats in the south (the Redclaw raptors' and the
+## salt flats). Inland: the tuskfolk's dry gulch and
 ## the Dunestride centaurs' camp in the west, the harpies' cliffs in the
 ## northwest, Stormcrag Ridge (lizards and an Ember Cult camp) in the north,
 ## the tigers' hills between, and the Ember Cult's Skull Rock cave in the
@@ -19,8 +21,15 @@ const CENTER := Vector2(1800, -1900)
 static var SIZE := 1000.0
 static var STEP := 2.5
 static var WATER_LEVEL := 1.4
-## The sea's floor: shallow enough to wade, as everywhere in the game.
-static var SEA_BED := -0.9
+## The Redwater pools' floor, where the river ends on the flats.
+static var POOL_BED := -0.9
+## The Redwater pools: where they lie, and how far they spread.
+const POOLS := Vector2(1890, -1565)
+static var POOL_RADIUS := 34.0
+## How the border mountains come down to the inlet (Zone.border_sea_slope).
+static var INLET_SLOPE := 0.6
+## The Saltmarch ship, keel up on the inlet's eastern beach.
+const WRECK := Vector2(2050, -2482)
 static var STREAM_BED := 0.2
 static var STREAM_WIDTH := 4.0
 static var ROAD_WIDTH := 2.6
@@ -32,12 +41,6 @@ static var TOWN_FLAT := 38.0
 ## Spikewall's graveyard, by the north palisade.
 const GRAVEYARD := Vector3(2050, TOWN_HEIGHT, -1815)
 const GRAVEYARD_FACING := PI
-
-## The shore, west to east: the sea is south of it.
-const COAST := [
-	Vector2(1250, -1590), Vector2(1450, -1600), Vector2(1600, -1575), Vector2(1750, -1555),
-	Vector2(1900, -1580), Vector2(2050, -1600), Vector2(2200, -1590), Vector2(2350, -1595),
-]
 
 ## Named places: [name, center, radius], smallest first.
 var PLACES: Array = []
@@ -54,8 +57,8 @@ var WAGON := 6
 var BREKA := 7
 var RIDGE_CAMP := 8
 var ISLE_HUT := 9
-var IRONMAW_GATE := 10
-## Rounded hills: [center, radius, height]. The isles are hills in the sea.
+## Rounded hills: [center, radius, height]. Those under 5 high are the
+## isles, rising out of the inlet's sea.
 var HILLS: Array = []
 var STREAM: Array = []
 ## The pass east to Emberhollow (Zone.PASSES["kareth"]) starts here.
@@ -101,6 +104,7 @@ func _init() -> void:
 			var b: Vector2 = line[i + 1]
 			_road_segments.append([a, b, Rect2(a, Vector2.ZERO).expand(b)])
 	continent = "kareth"
+	border_sea_slope = INLET_SLOPE
 	zone_name = ZONE_NAME
 	center = CENTER
 	size = SIZE
@@ -149,7 +153,6 @@ func _ready() -> void:
 	_build_wreck()
 	_build_skull_rock()
 	_build_camps()
-	_build_ironmaw_gate()
 	_build_bridge()
 	_build_cacti()
 	_build_rocks()
@@ -177,13 +180,9 @@ func height_at(x: float, z: float) -> float:
 			continue
 		height += hill[2] * _bump(ragged_distance(point, hill[0], hill[1]) / hill[1])
 	var ring := edge_ring(point)
-	# The sea south of the shore, the isles rising out of it; none under the
-	# mountains at the edges, so at the border the ground is Emberhollow's.
-	var sea := smoothstep(-8.0, 26.0, z - _coast_z(x)) * (1.0 - ring)
-	height = lerpf(height, SEA_BED, sea)
-	for hill: Array in HILLS:
-		if hill[2] < 5.0:
-			height = maxf(height, lerpf(SEA_BED, hill[2], _bump(ragged_distance(point, hill[0], hill[1]) / hill[1])))
+	# The Redwater pools where the river ends on the flats.
+	var pool := 1.0 - smoothstep(POOL_RADIUS * 0.4, POOL_RADIUS, ragged_distance(point, POOLS, POOL_RADIUS))
+	height = lerpf(height, POOL_BED, pool * (1.0 - ring))
 	height = lerpf(TOWN_HEIGHT, height, smoothstep(TOWN_FLAT, TOWN_FLAT + 18.0, ragged_distance(point, TOWN, TOWN_FLAT, true)))
 	for flat: Array in FLATS:
 		height = lerpf(flat[2], height, smoothstep(flat[1], flat[1] + 14.0, ragged_distance(point, flat[0], flat[1], true)))
@@ -192,18 +191,18 @@ func height_at(x: float, z: float) -> float:
 	# Mountains round the edges last, as deep as every zone's, so the ground
 	# joins at the borders whatever is near them.
 	height += mountain_height(x, z, ring)
-	return carve_passes(x, z, height)
-
-
-## The shore's z at an x (COAST).
-func _coast_z(x: float) -> float:
-	for i in COAST.size() - 1:
-		var a: Vector2 = COAST[i]
-		var b: Vector2 = COAST[i + 1]
-		if x <= b.x or i == COAST.size() - 2:
-			var t := clampf((x - a.x) / (b.x - a.x), 0.0, 1.0)
-			return lerpf(a.y, b.y, smoothstep(0.0, 1.0, t))
-	return COAST[0].y
+	height = carve_passes(x, z, height)
+	# The isles rise out of the inlet's sea (Zone._shore), Vazzar's hut on a
+	# level top.
+	var isle := false
+	for hill: Array in HILLS:
+		if hill[2] < 5.0 and point.distance_to(hill[0]) < hill[1] * 1.4:
+			height = maxf(height, lerpf(Zone.SEA_FLOOR, hill[2], _bump(ragged_distance(point, hill[0], hill[1]) / hill[1])))
+			isle = true
+	if isle:
+		var hut: Array = FLATS[ISLE_HUT]
+		height = lerpf(hut[2], height, smoothstep(hut[1], hut[1] + 4.0, point.distance_to(hut[0])))
+	return height
 
 
 func _road_distance(point: Vector2, limit: float) -> float:
@@ -303,7 +302,7 @@ func _build_town() -> void:
 		torch(town, _near(t, torch_at, y + 2.4))
 
 
-# The Tidebone trolls' village on the western shore: stilt huts of bamboo and
+# The Tidebone trolls' village on the inlet's eastern shore: stilt huts of bamboo and
 # thatch, a totem, and the healer's drying racks.
 
 func _build_village() -> void:
@@ -353,7 +352,7 @@ func _build_isles() -> void:
 
 
 # The Saltmarch humans' Stranded Keep: a stone tower inside a low wall on
-# the eastern shore.
+# the rise above the inlet.
 
 func _build_keep() -> void:
 	var keep := Node3D.new()
@@ -388,7 +387,7 @@ func _build_wreck() -> void:
 	var wreck := Node3D.new()
 	wreck.name = "Wreck"
 	add_child(wreck)
-	var at := Vector2(2150, -1580)
+	var at := WRECK
 	var y := WATER_LEVEL - 0.6
 	Props.box(wreck, Vector3(at.x, y, at.y), Vector3(18, 3.2, 5), LOG, 0.35)
 	Props.roof(wreck, Vector3(at.x, y + 3.2, at.y), Vector3(18, 1.6, 5.4), DARK_HIDE, 0.35)
@@ -461,26 +460,6 @@ func _build_camps() -> void:
 		var at: Vector2 = ridge[0] + Vector2(cos(angle), sin(angle)) * 7.0
 		Props.roof(camps, Vector3(at.x, ridge[2], at.y), Vector3(4, 2.6, 3.4), Color(0.35, 0.12, 0.1), -angle)
 	torch(camps, _near(ridge[0], Vector2.ZERO, ridge[2] + 0.5), 7.0)
-
-
-# The gate of Ironmaw Hold, shut in the northeastern mountains: the capital
-# itself is still to come.
-
-func _build_ironmaw_gate() -> void:
-	var gate := Node3D.new()
-	gate.name = "IronmawGate"
-	add_child(gate)
-	var flat: Array = FLATS[IRONMAW_GATE]
-	var at: Vector2 = flat[0] + Vector2(6, -9)
-	var y: float = flat[2]
-	var yaw := -0.8
-	for side in [-1, 1]:
-		var tower := at + Vector2(side * 9, 0).rotated(-yaw)
-		Props.box(gate, Vector3(tower.x, y, tower.y), Vector3(5, 16, 5), DARK_ROCK, yaw)
-		Props.roof(gate, Vector3(tower.x, y + 16, tower.y), Vector3(5.6, 3, 5.6), DARK_HIDE, yaw)
-	Props.box(gate, Vector3(at.x, y, at.y), Vector3(13, 11, 1.6), IRON, yaw)
-	Props.box(gate, Vector3(at.x, y + 11, at.y), Vector3(14, 2, 2.4), DARK_ROCK, yaw)
-	torch(gate, Vector3(at.x + 2, y + 6, at.y + 3), 8.0)
 
 
 # A plank bridge where the Spikewall road crosses the Redwater.
@@ -626,3 +605,10 @@ func _clear_for_clutter(point: Vector2) -> bool:
 		if ragged_distance(point, flat[0], flat[1], true) < flat[1]:
 			return false
 	return true
+
+
+## The gates shut across the passes east to Ironmaw Hold, west to the
+## Sunburnt Steppe and south to Fogmarsh (Zone.build_pass_gates): dark rock
+## under hide, with iron doors.
+func pass_gate_look() -> Dictionary:
+	return { "stone": DARK_ROCK, "door": IRON, "roof": DARK_HIDE, "metal": BONE }

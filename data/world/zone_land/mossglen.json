@@ -1,0 +1,24 @@
+{
+	"name": "Mossglen",
+	"plan_key": "mossglen",
+	"continent": "kareth",
+	"square": [
+		-2400,
+		-5200,
+		-2000,
+		-4800
+	],
+	"origin": [
+		-2640,
+		-5480
+	],
+	"step": 10,
+	"cols": 93,
+	"rows": 81,
+	"zones": [
+		"Mossglen",
+		"Eldergrove Isle"
+	],
+	"land_yards": 353700,
+	"land_outside_square": 0.548
+}

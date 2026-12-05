@@ -1,0 +1,29 @@
+{
+	"name": "Redsand Coast",
+	"plan_key": "redsand",
+	"continent": "kareth",
+	"square": [
+		1300,
+		-2400,
+		2300,
+		-1400
+	],
+	"origin": [
+		900,
+		-2880
+	],
+	"step": 10,
+	"cols": 153,
+	"rows": 161,
+	"zones": [
+		"Redsand Coast",
+		"The Shattered Coast",
+		"Ironmaw Hold",
+		"Dimwood",
+		"The Sunburnt Steppe",
+		"Emberhollow",
+		"Fogmarsh"
+	],
+	"land_yards": 1227600,
+	"land_outside_square": 0.185
+}

@@ -58,7 +58,7 @@ static func populate(owner: Zone, rng_seed: int, water_level: float) -> GatherNo
 	field.zone = owner
 	field._rng.seed = rng_seed
 	owner.add_child(field)
-	var area := owner.size * owner.size / (400.0 * 400.0)
+	var area := (owner.zone_land().land_area() if owner.zone_land() else owner.size * owner.size) / (400.0 * 400.0)
 	for kind: String in ["herb", "ore"]:
 		var count := roundi((HERBS_PER_AREA if kind == "herb" else ORE_PER_AREA) * area)
 		if (owner.gather_kinds().get(kind, {}) as Dictionary).is_empty():
@@ -108,7 +108,9 @@ func _clear(space: PhysicsDirectSpaceState3D, spot: Vector3) -> bool:
 
 func _find_spots(kind: String, wanted: int, water_level: float) -> Array:
 	var found: Array = []
-	var half := zone.size / 2.0 - 20.0
+	var box := zone.bounds_rect().grow(-20.0)
+	var anywhere := func() -> Vector2:
+		return box.position + Vector2(_rng.randf() * box.size.x, _rng.randf() * box.size.y)
 	if kind == "ore":
 		# The feet of slopes in mines and rocky places first, then anywhere.
 		for place: Array in zone.places:
@@ -124,7 +126,7 @@ func _find_spots(kind: String, wanted: int, water_level: float) -> Array:
 		for attempt in wanted * 80:
 			if found.size() >= wanted:
 				break
-			var p := zone.center + Vector2(_rng.randf_range(-half, half), _rng.randf_range(-half, half))
+			var p: Vector2 = anywhere.call()
 			var spot := _ore_foot(p, water_level, found)
 			if spot != Vector3.INF:
 				found.append(spot)
@@ -132,7 +134,7 @@ func _find_spots(kind: String, wanted: int, water_level: float) -> Array:
 	for attempt in wanted * 40:
 		if found.size() >= wanted:
 			break
-		var p := zone.center + Vector2(_rng.randf_range(-half, half), _rng.randf_range(-half, half))
+		var p: Vector2 = anywhere.call()
 		var spot := _try(p, kind, water_level, found, true)
 		if spot != Vector3.INF:
 			found.append(spot)
@@ -144,7 +146,7 @@ func _find_spots(kind: String, wanted: int, water_level: float) -> Array:
 ## (FOOT_RISE within FOOT_NEAR, FOOT_HIGH by twice as far) the way it faces
 ## most; set FOOT_SET into the rise, facing out of it (`facings`).
 func _ore_foot(p: Vector2, water_level: float, found: Array) -> Vector3:
-	if not zone.contains(p) or zone.is_cleared(p) or p.distance_to(zone.hub) < HUB_CLEAR:
+	if not zone.on_land(p) or zone.by_sea(p) or zone.is_cleared(p) or p.distance_to(zone.hub) < HUB_CLEAR:
 		return Vector3.INF
 	# The foot of the edge mountains is fine; not up them.
 	if zone.edge_ring(p) > 0.35:
@@ -197,7 +199,7 @@ func _ore_foot(p: Vector2, water_level: float, found: Array) -> Vector3:
 ## A spot for a node of `kind` at `p`, or Vector3.INF. `by_ground` asks the
 ## ground to show the right thing (rock for ore, grass for herbs).
 func _try(p: Vector2, kind: String, water_level: float, found: Array, by_ground: bool) -> Vector3:
-	if not zone.contains(p) or zone.is_cleared(p) or p.distance_to(zone.hub) < HUB_CLEAR:
+	if not zone.on_land(p) or zone.by_sea(p) or zone.is_cleared(p) or p.distance_to(zone.hub) < HUB_CLEAR:
 		return Vector3.INF
 	# Not up the edge mountains, which can't be climbed.
 	if zone.edge_ring(p) > EDGE_LIMIT:

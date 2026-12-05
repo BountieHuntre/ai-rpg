@@ -1,0 +1,29 @@
+{
+	"name": "Duskmoor Glades",
+	"plan_key": "duskmoor",
+	"continent": "aldmark",
+	"square": [
+		-2300,
+		-4800,
+		-1100,
+		-3600
+	],
+	"origin": [
+		-2740,
+		-5160
+	],
+	"step": 10,
+	"cols": 177,
+	"rows": 169,
+	"zones": [
+		"Duskmoor Glades",
+		"The Ossuary",
+		"The Withering",
+		"Gravesend",
+		"Wolfcrag Peaks",
+		"Ashpine Forest",
+		"Hallowbrook Foothills"
+	],
+	"land_yards": 1732900,
+	"land_outside_square": 0.169
+}

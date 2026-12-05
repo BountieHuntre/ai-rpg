@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ZoneLayout" format=3]
 
+[ext_resource type="Script" path="res://scripts/content/zone_building.gd" id="1_jnmbn"]
 [ext_resource type="Script" path="res://scripts/content/zone_chest.gd" id="1_nre8n"]
 [ext_resource type="Script" path="res://scripts/content/zone_enclosure.gd" id="2_t6n6l"]
 [ext_resource type="Script" path="res://scripts/content/zone_area.gd" id="3_jnmbn"]
 [ext_resource type="Script" path="res://scripts/content/zone_place.gd" id="4_x5328"]
 [ext_resource type="Script" path="res://scripts/content/zone_quest_object.gd" id="5_t24ah"]
+[ext_resource type="Script" path="res://scripts/content/zone_placed.gd" id="5_x5328"]
 [ext_resource type="Script" path="res://scripts/content/zone_road.gd" id="6_bre4h"]
 [ext_resource type="Script" path="res://scripts/content/zone_layout.gd" id="7_ylnh8"]
 [ext_resource type="Script" path="res://scripts/content/zone_spawn.gd" id="8_eubxf"]
@@ -374,6 +376,20 @@ name = "the southeast woods"
 center = Vector2(300, 880)
 radius = 120.0
 
+[sub_resource type="Resource" id="Resource_t24ah"]
+resource_name = "the Fallow Downs"
+script = ExtResource("4_x5328")
+name = "the Fallow Downs"
+center = Vector2(-395, 105)
+radius = 50.0
+
+[sub_resource type="Resource" id="Resource_bre4h"]
+resource_name = "Ridgewood Copse"
+script = ExtResource("4_x5328")
+name = "Ridgewood Copse"
+center = Vector2(345, 135)
+radius = 33.027756
+
 [sub_resource type="Resource" id="Resource_iw47m"]
 script = ExtResource("5_t24ah")
 entry = 55
@@ -387,6 +403,22 @@ entry = 56
 node_name = "AldousCorpse"
 at = Vector2(338, 594)
 facing = 2.2
+
+[sub_resource type="Resource" id="Resource_punqq"]
+script = ExtResource("6_bre4h")
+points = PackedVector2Array(-415, 520, -440, 560, -430, 600)
+
+[sub_resource type="Resource" id="Resource_pdxt4"]
+script = ExtResource("6_bre4h")
+points = PackedVector2Array(-255, 772, -320, 880, -390, 1000, -430, 1100)
+
+[sub_resource type="Resource" id="Resource_pp2ne"]
+script = ExtResource("6_bre4h")
+points = PackedVector2Array(380, 690, 410, 725, 430, 750)
+
+[sub_resource type="Resource" id="Resource_pvvml"]
+script = ExtResource("6_bre4h")
+points = PackedVector2Array(-20, 880, -15, 980, 0, 1060, 0, 1130)
 
 [sub_resource type="Resource" id="Resource_jhsrv"]
 script = ExtResource("6_bre4h")
@@ -439,6 +471,18 @@ points = PackedVector2Array(5, 600, 120, 632)
 [sub_resource type="Resource" id="Resource_okkx8"]
 script = ExtResource("6_bre4h")
 points = PackedVector2Array(8, 700, -100, 720, -255, 772)
+
+[sub_resource type="Resource" id="Resource_ylnh8"]
+resource_name = "to the Fallow Downs"
+script = ExtResource("6_bre4h")
+name = "to the Fallow Downs"
+points = PackedVector2Array(-296, 345, -364.7, 232.92, -387.37338, 123.48877)
+
+[sub_resource type="Resource" id="Resource_eubxf"]
+resource_name = "to Ridgewood Copse"
+script = ExtResource("6_bre4h")
+name = "to Ridgewood Copse"
+points = PackedVector2Array(155, 302, 236.64, 203.3, 335.07706, 143.72174)
 
 [sub_resource type="Resource" id="Resource_d5846"]
 resource_name = "Mangy Wolf, north of Wexford (5-6)"
@@ -804,6 +848,37 @@ creature = "Odo the Collector"
 center = Vector2(380, 457)
 radius = 1.0
 
+[sub_resource type="Resource" id="Resource_36ono"]
+script = ExtResource("8_eubxf")
+entry = 524
+creature = "Flintback Boar"
+center = Vector2(-405, 105)
+radius = 30.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_mr6rg"]
+script = ExtResource("8_eubxf")
+entry = 525
+creature = "Mangy Wolf"
+center = Vector2(-375, 120)
+radius = 25.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_4s7hk"]
+script = ExtResource("8_eubxf")
+entry = 30
+creature = "Forest Spider"
+center = Vector2(345, 135)
+radius = 25.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_vcv78"]
+script = ExtResource("8_eubxf")
+entry = 822
+creature = "Young Forest Bear"
+center = Vector2(360, 125)
+radius = 15.0
+
 [sub_resource type="Resource" id="Resource_tic84"]
 script = ExtResource("4_x5328")
 center = Vector2(330, 330)
@@ -847,13 +922,14 @@ radius = 60.0
 [resource]
 script = ExtResource("7_ylnh8")
 zone_name = "Harrowfield"
-places = Array[ExtResource("4_x5328")]([SubResource("Resource_cp1jc"), SubResource("Resource_dbu1x"), SubResource("Resource_dsjl6"), SubResource("Resource_ca414"), SubResource("Resource_yqh8c"), SubResource("Resource_iwklo"), SubResource("Resource_v5spn"), SubResource("Resource_myvlr"), SubResource("Resource_s40yc"), SubResource("Resource_oygi5"), SubResource("Resource_shcel"), SubResource("Resource_p6xcx"), SubResource("Resource_fqnfj"), SubResource("Resource_d0uwk"), SubResource("Resource_b46cu"), SubResource("Resource_hnkea"), SubResource("Resource_kea32"), SubResource("Resource_ve5ry"), SubResource("Resource_bkwod"), SubResource("Resource_t1mqh"), SubResource("Resource_e5sv0"), SubResource("Resource_lexav")])
+places = Array[ExtResource("4_x5328")]([SubResource("Resource_cp1jc"), SubResource("Resource_dbu1x"), SubResource("Resource_dsjl6"), SubResource("Resource_ca414"), SubResource("Resource_yqh8c"), SubResource("Resource_iwklo"), SubResource("Resource_v5spn"), SubResource("Resource_myvlr"), SubResource("Resource_s40yc"), SubResource("Resource_oygi5"), SubResource("Resource_shcel"), SubResource("Resource_p6xcx"), SubResource("Resource_fqnfj"), SubResource("Resource_d0uwk"), SubResource("Resource_b46cu"), SubResource("Resource_hnkea"), SubResource("Resource_kea32"), SubResource("Resource_ve5ry"), SubResource("Resource_bkwod"), SubResource("Resource_t1mqh"), SubResource("Resource_e5sv0"), SubResource("Resource_lexav"), SubResource("Resource_t24ah"), SubResource("Resource_bre4h")])
 flats = Array[ExtResource("3_jnmbn")]([SubResource("Resource_mjvye"), SubResource("Resource_02qnm"), SubResource("Resource_i2ims"), SubResource("Resource_rtkya"), SubResource("Resource_levt1"), SubResource("Resource_kcdfd"), SubResource("Resource_r588m"), SubResource("Resource_2li8m"), SubResource("Resource_oy74s"), SubResource("Resource_714pi"), SubResource("Resource_hxr58"), SubResource("Resource_c1mh3"), SubResource("Resource_37s1i"), SubResource("Resource_2fg85"), SubResource("Resource_uxii8")])
 hills = Array[ExtResource("3_jnmbn")]([SubResource("Resource_jaqge"), SubResource("Resource_g87ys"), SubResource("Resource_oda8v"), SubResource("Resource_60t2w"), SubResource("Resource_gmms4"), SubResource("Resource_6wg84"), SubResource("Resource_cur1p"), SubResource("Resource_otare")])
 stream = PackedVector2Array(250, 612, 190, 690, 90, 745, 0, 760, -120, 755, -250, 790, -380, 800, -510, 830)
-roads = Array[ExtResource("6_bre4h")]([SubResource("Resource_jhsrv"), SubResource("Resource_1373j"), SubResource("Resource_rbxqs"), SubResource("Resource_l125h"), SubResource("Resource_10v5q"), SubResource("Resource_f4kcf"), SubResource("Resource_pbnam"), SubResource("Resource_mo1cj"), SubResource("Resource_71tfu"), SubResource("Resource_x7bgy"), SubResource("Resource_lxp5u"), SubResource("Resource_fm5j5"), SubResource("Resource_okkx8")])
+roads = Array[ExtResource("6_bre4h")]([SubResource("Resource_jhsrv"), SubResource("Resource_1373j"), SubResource("Resource_rbxqs"), SubResource("Resource_l125h"), SubResource("Resource_10v5q"), SubResource("Resource_f4kcf"), SubResource("Resource_pbnam"), SubResource("Resource_mo1cj"), SubResource("Resource_71tfu"), SubResource("Resource_x7bgy"), SubResource("Resource_lxp5u"), SubResource("Resource_fm5j5"), SubResource("Resource_okkx8"), SubResource("Resource_ylnh8"), SubResource("Resource_eubxf"), SubResource("Resource_punqq"), SubResource("Resource_pdxt4"), SubResource("Resource_pp2ne"), SubResource("Resource_pvvml")])
 woods = Array[ExtResource("4_x5328")]([SubResource("Resource_tic84"), SubResource("Resource_h27w7"), SubResource("Resource_5i1g1"), SubResource("Resource_jpkfi"), SubResource("Resource_4j7ya"), SubResource("Resource_jprca"), SubResource("Resource_xl4vr"), SubResource("Resource_ltg2n")])
-spawns = Array[ExtResource("8_eubxf")]([SubResource("Resource_d5846"), SubResource("Resource_ksf0h"), SubResource("Resource_b4ope"), SubResource("Resource_r5x0h"), SubResource("Resource_wn34i"), SubResource("Resource_ph6ly"), SubResource("Resource_pa4po"), SubResource("Resource_i2f4s"), SubResource("Resource_ppsoy"), SubResource("Resource_ptgfq"), SubResource("Resource_743oy"), SubResource("Resource_vbiv3"), SubResource("Resource_o00ww"), SubResource("Resource_4boou"), SubResource("Resource_tdwlc"), SubResource("Resource_eujkp"), SubResource("Resource_dgbo7"), SubResource("Resource_f8mtp"), SubResource("Resource_dnar8"), SubResource("Resource_1jmsk"), SubResource("Resource_20wbg"), SubResource("Resource_hy1ev"), SubResource("Resource_atyu0"), SubResource("Resource_dqk7i"), SubResource("Resource_ke8kv"), SubResource("Resource_22ygb"), SubResource("Resource_yt27h"), SubResource("Resource_rrqq7"), SubResource("Resource_1hqny"), SubResource("Resource_p065b"), SubResource("Resource_04k0j"), SubResource("Resource_yvxyu"), SubResource("Resource_nyee3"), SubResource("Resource_gvrtl"), SubResource("Resource_8gtca"), SubResource("Resource_g7du0"), SubResource("Resource_epkwa")])
+spawns = Array[ExtResource("8_eubxf")]([SubResource("Resource_d5846"), SubResource("Resource_ksf0h"), SubResource("Resource_b4ope"), SubResource("Resource_r5x0h"), SubResource("Resource_wn34i"), SubResource("Resource_ph6ly"), SubResource("Resource_pa4po"), SubResource("Resource_i2f4s"), SubResource("Resource_ppsoy"), SubResource("Resource_ptgfq"), SubResource("Resource_743oy"), SubResource("Resource_vbiv3"), SubResource("Resource_o00ww"), SubResource("Resource_4boou"), SubResource("Resource_tdwlc"), SubResource("Resource_eujkp"), SubResource("Resource_dgbo7"), SubResource("Resource_f8mtp"), SubResource("Resource_dnar8"), SubResource("Resource_1jmsk"), SubResource("Resource_20wbg"), SubResource("Resource_hy1ev"), SubResource("Resource_atyu0"), SubResource("Resource_dqk7i"), SubResource("Resource_ke8kv"), SubResource("Resource_22ygb"), SubResource("Resource_yt27h"), SubResource("Resource_rrqq7"), SubResource("Resource_1hqny"), SubResource("Resource_p065b"), SubResource("Resource_04k0j"), SubResource("Resource_yvxyu"), SubResource("Resource_nyee3"), SubResource("Resource_gvrtl"), SubResource("Resource_8gtca"), SubResource("Resource_g7du0"), SubResource("Resource_epkwa"), SubResource("Resource_36ono"), SubResource("Resource_mr6rg"), SubResource("Resource_4s7hk"), SubResource("Resource_vcv78")])
 chests = Array[ExtResource("1_nre8n")]([SubResource("Resource_rgijd")])
 quest_objects = Array[ExtResource("5_t24ah")]([SubResource("Resource_iw47m"), SubResource("Resource_g0puw")])
 enclosures = Array[ExtResource("2_t6n6l")]([SubResource("Resource_lhgf4"), SubResource("Resource_4dn3x")])
+detached = PackedStringArray()

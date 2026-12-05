@@ -50,6 +50,10 @@ const START_ZONES := {
 const FALLBACK_START := "Ashford Vale"
 
 var zones: Array[Zone] = []
+## Yards across the open sea's tiles past the built zones (_build_ocean).
+static var OCEAN_TILE := 100.0
+## The open sea's floor (_build_ocean).
+static var OCEAN_FLOOR_COLOR := Color(0.36, 0.34, 0.27)
 ## A zone was built again in place (rebuild_zone): what kept its parts (the
 ## minimap's picture, bots' path cells) works them out again.
 signal zone_rebuilt(zone: Zone)
@@ -281,6 +285,117 @@ func start_zone_here(race: int) -> Zone:
 func _exit_tree() -> void:
 	if current == self:
 		current = null
+
+
+func _ready() -> void:
+	_build_ocean()
+
+
+## The open sea round the built zones: out SEA_BEYOND yards past them, and
+## within their grids the sea no built zone has (a zone not built here, or
+## none). Each built zone draws its own sea (Zone._build_sea).
+func _build_ocean() -> void:
+	var points := PackedVector3Array()
+	var built: Array[String] = []
+	var boxes: Array[Rect2] = []
+	for zone in zones:
+		built.append(zone.zone_name)
+		boxes.append(zone.bounds_rect())
+	if boxes.is_empty():
+		return
+	var all := boxes[0]
+	for box in boxes:
+		all = all.merge(box)
+	var outer := all.grow(Zone.SEA_BEYOND)
+	# Outside every zone's box: the plane cut along the boxes' edges.
+	var xs: Array[float] = [outer.position.x, outer.end.x]
+	var zs: Array[float] = [outer.position.y, outer.end.y]
+	for box in boxes:
+		xs.append_array([box.position.x, box.end.x])
+		zs.append_array([box.position.y, box.end.y])
+	xs.sort()
+	zs.sort()
+	for i in xs.size() - 1:
+		for j in zs.size() - 1:
+			var a := Vector2(xs[i], zs[j])
+			var b := Vector2(xs[i + 1], zs[j + 1])
+			if b.x - a.x < 0.01 or b.y - a.y < 0.01:
+				continue
+			var middle := (a + b) / 2.0
+			if not boxes.all(func(box: Rect2) -> bool: return not box.has_point(middle)):
+				continue
+			# In tiles, each sea only where the nearest edge of a zone's grid
+			# is sea (inland zones' sides stay as they were).
+			var across := ceili((b.x - a.x) / OCEAN_TILE)
+			var down := ceili((b.y - a.y) / OCEAN_TILE)
+			for ti in across:
+				for tj in down:
+					var low := a + (b - a) * Vector2(float(ti) / across, float(tj) / down)
+					var high := a + (b - a) * Vector2(float(ti + 1) / across, float(tj + 1) / down)
+					if _sea_beyond((low + high) / 2.0):
+						Zone.sea_quad(points, low, high)
+	# Within the boxes: sea cells belonging to no built zone, once each.
+	var done := {}
+	for zone in zones:
+		var land: ZoneLand = zone.land
+		if land == null:
+			continue
+		for r in land.rows:
+			for c in land.cols:
+				var v := land.code(c, r)
+				if v & ZoneLand.SEA_BIT == 0:
+					continue
+				var owner := v & 0x7F
+				if owner != 0 and land.zones[owner - 1] in built:
+					continue
+				var low := land.origin + Vector2(c, r) * land.step
+				var key := Vector2i(roundi(low.x), roundi(low.y))
+				if done.has(key):
+					continue
+				done[key] = true
+				Zone.sea_quad(points, low, low + Vector2.ONE * land.step)
+	var view := Zone.sea_view(points)
+	if view == null:
+		return
+	view.name = "Ocean"
+	add_child(view)
+	# Its floor, as deep as the zones' sea floor, so the water looks the same.
+	var bed := points.duplicate()
+	for i in bed.size():
+		bed[i].y = Zone.SEA_FLOOR
+	var normals := PackedVector3Array()
+	normals.resize(bed.size())
+	normals.fill(Vector3.UP)
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = bed
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var floor_view := MeshInstance3D.new()
+	floor_view.name = "OceanFloor"
+	floor_view.mesh = mesh
+	floor_view.material_override = Props.material(OCEAN_FLOOR_COLOR)
+	floor_view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(floor_view)
+
+
+## Whether the open sea goes on at a point outside the built zones: the
+## nearest edge of a zone's land grid is sea there.
+func _sea_beyond(point: Vector2) -> bool:
+	var best: Zone = null
+	var best_distance := INF
+	for zone in zones:
+		var box := zone.bounds_rect()
+		var inside := point.clamp(box.position, box.end)
+		var distance := inside.distance_to(point)
+		if distance < best_distance:
+			best_distance = distance
+			best = zone
+	if best == null or best.land == null:
+		return false
+	var box := best.bounds_rect().grow(-best.land.step / 2.0)
+	return best.land.is_sea(point.clamp(box.position, box.end))
 
 
 func _init() -> void:

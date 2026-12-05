@@ -1,0 +1,25 @@
+{
+	"name": "Frosthollow",
+	"plan_key": "frosthollow",
+	"continent": "aldmark",
+	"square": [
+		-1100,
+		-1200,
+		-700,
+		-800
+	],
+	"origin": [
+		-1460,
+		-1560
+	],
+	"step": 10,
+	"cols": 89,
+	"rows": 105,
+	"zones": [
+		"Frosthollow",
+		"Anvilhold",
+		"Highpeak"
+	],
+	"land_yards": 419500,
+	"land_outside_square": 0.619
+}
