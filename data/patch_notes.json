@@ -1,5 +1,27 @@
 [
 	{
+		"version": "0.30.0",
+		"date": "12-05-2026",
+		"notes": [
+			"The old classes are gone. The game now has three classes of its own, open to every race: the Spellsword, the Falconer and the Gravecaller. Characters of the old classes were moved to the Recycle Bin.",
+			"New class, the Falconer: a bowman with a falcon at their side from level 1. The falcon has its own abilities on the pet bar: Harry, Stoop, Screech, an interrupt, a taunt and Hood. Learn traps and shots from Falconer trainers in every start and second town.",
+			"New class, the Gravecaller: a cloth caster who raises a skeletal thrall to fight beside them. Gravecallers lay curses and drains, and gather Grave Dust from the dying to spend on Deathknell and Corpse Burst.",
+			"Every class now has a new ability or rank to train every 2 levels from 2 to 60.",
+			"Arrows and bullets now fly to their targets, and casting a harmful spell starts auto-attack.",
+			"Pets teleport back to you when they're left behind, as party members do.",
+			"A target of target frame sits right of the target frame. Click it to target whoever your target is fighting or helping.",
+			"Bots answering an emote turn to you and play it back. Bots also take the quests their kills' items begin.",
+			"The game has its own icon.",
+			"Every zone now takes all the land the world map gives it: coasts, beaches, isles and the sea, with new places and creatures on the new land.",
+			"The Redsand Coast's sea now lies off its north-east, with the Tidebone village, isles, wreck and keep moved there.",
+			"Passes to zones that aren't built yet end at a shut gate.",
+			"The world map has a painted map of each zone. A zone's map fits the window and zooms in from there.",
+			"Right-click the world map to go back from a zone to its continent, then to a view of both continents on one sea. Click a continent or a zone to open it.",
+			"Click any built zone on the world map to open its map, wherever you are. Zones not built yet are greyed.",
+			"The world map no longer slows the game, and its tooltips now show only quest givers and quest objectives."
+		]
+	},
+	{
 		"version": "0.29.0",
 		"date": "12-03-2026",
 		"notes": [
