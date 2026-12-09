@@ -1,5 +1,16 @@
 [
 	{
+		"version": "0.31.0",
+		"date": "12-09-2026",
+		"notes": [
+			"Zone maps are redrawn as hand-painted parchment: the land in its own colours, shaded hills, inked ridges, ranges of mountains, the roads and a burnt edge.",
+			"Towns, camps, towers, mines and caves show as small gold drawings of the place, with their names in gold.",
+			"Each zone's map now shows the zones around it, with the roads running on into them and their names in ink.",
+			"Each second zone's map holds its starting area: hover its marker to see its levels and click it to open its map. Right-click a starting area's map to go back to its second zone.",
+			"On the continent maps, each starting area and capital is drawn as part of its second zone."
+		]
+	},
+	{
 		"version": "0.30.0",
 		"date": "12-05-2026",
 		"notes": [
