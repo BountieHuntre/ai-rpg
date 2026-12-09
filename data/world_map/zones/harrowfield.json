@@ -3,11 +3,11 @@
 	"key": "harrowfield",
 	"style": "parchment",
 	"origin": [
-		-830.0,
+		-1170.0,
 		-360.0
 	],
 	"yards": 2.0,
-	"cols": 825,
+	"cols": 995,
 	"rows": 940,
 	"layers": [
 		"ridges",
@@ -86,14 +86,14 @@
 			600.0,
 			3.14,
 			"Aldgate",
-			"shut"
+			""
 		],
 		[
 			"pass",
 			-500.0,
 			1100.0,
 			3.14,
-			"The Dunmarch",
+			"Aldgate",
 			"shut"
 		],
 		[
@@ -237,13 +237,22 @@
 				1,
 				6
 			]
+		],
+		[
+			"Aldgate",
+			-930.0,
+			530.0,
+			82.7,
+			"aldgate/0.png",
+			"Aldgate",
+			"Capital"
 		]
 	],
 	"neighbours": [
 		[
 			"Highpeak",
-			-261.2,
-			-228.3
+			-288.6,
+			-227.7
 		],
 		[
 			"Cinderreach",
@@ -256,14 +265,9 @@
 			720.2
 		],
 		[
-			"Aldgate",
-			-726.9,
-			599.1
-		],
-		[
 			"The Dunmarch",
-			-699.9,
-			1291.4
+			-858.1,
+			1295.7
 		],
 		[
 			"Gloamwood",

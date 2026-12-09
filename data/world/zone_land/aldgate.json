@@ -1,0 +1,27 @@
+{
+	"name": "Aldgate",
+	"plan_key": "aldgate",
+	"continent": "aldmark",
+	"square": [
+		-1300,
+		200,
+		-500,
+		1000
+	],
+	"origin": [
+		-1620,
+		-120
+	],
+	"step": 10,
+	"cols": 125,
+	"rows": 125,
+	"zones": [
+		"Aldgate",
+		"Highpeak",
+		"Ashford Vale",
+		"Harrowfield",
+		"The Dunmarch"
+	],
+	"land_yards": 874300,
+	"land_outside_square": 0.268
+}

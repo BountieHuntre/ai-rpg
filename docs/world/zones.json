@@ -98,8 +98,7 @@
 					],
 					"theme": "The kingdom's walled capital on the western harbour: trainers of every class, the bank and the ships.",
 					"links": [
-						"harrowfield",
-						"dunmarch"
+						"harrowfield"
 					],
 					"map_group": "harrowfield",
 					"map_part": "capital"
@@ -133,7 +132,6 @@
 					"theme": "Abandoned coastal farms where the brigand brotherhood gathers an army of the dispossessed.",
 					"links": [
 						"harrowfield",
-						"aldgate",
 						"gloamwood",
 						"thornwild"
 					]

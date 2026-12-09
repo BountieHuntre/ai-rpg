@@ -17,6 +17,19 @@ signal skin_requested(corpse: Node3D)
 signal skin_refused(why: String)
 
 static var UNIT_LAYER := 2
+## Clicks and the hover pick what the mouse is on by the thing's own model:
+## this far along the ray at most, testing what lies within PICK_WIDTH yards
+## of it (up to PICK_MOST things).
+static var PICK_REACH := 200.0
+static var PICK_WIDTH := 3.0
+static var PICK_MOST := 48
+## Seconds a model's pose is kept for the hover tooltip before it's worked
+## out again (clicks always work it out afresh).
+static var HOVER_REFRESH := 0.1
+## Models' triangles kept for picking at most, before the store is emptied.
+static var PICK_CACHE_MOST := 400
+## Each mesh's triangles for picking: id -> [time, mesh, physics frame, TriangleMesh].
+static var _triangles: Dictionary = {}
 ## Render layer bit for units' meshes (the player, bots, creatures, NPCs),
 ## which the ring isn't projected onto.
 const UNIT_RENDER_LAYER := 1 << 1
@@ -178,13 +191,103 @@ func cycle() -> void:
 ## The creature, corpse or NPC under a point of the game view, or null.
 ## Every corpse catches it, looted or not, so each can be hovered for its
 ## tooltip and clicked to target it.
-func unit_at(screen_position: Vector2) -> Node3D:
+## What's under the cursor: the unit, corpse or thing whose own model the
+## mouse is on (its mesh as posed now, not its click shape), the nearest
+## where several are, and nothing hidden behind the world. `fresh` works out
+## the models' poses now; the hover tooltip lets them be HOVER_REFRESH old.
+func unit_at(screen_position: Vector2, fresh := true) -> Node3D:
 	var camera := _player.get_viewport().get_camera_3d()
+	if camera == null:
+		return null
 	var from := camera.project_ray_origin(screen_position)
-	var to := from + camera.project_ray_normal(screen_position) * camera.far
-	var query := PhysicsRayQueryParameters3D.create(from, to, UNIT_LAYER | Enemy.CORPSE_LAYER)
+	var way := camera.project_ray_normal(screen_position)
+	var space := _player.get_world_3d().direct_space_state
+	# Nothing behind a wall, a roof or the ground.
+	var reach := PICK_REACH
+	var wall := space.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + way * PICK_REACH, WORLD_LAYER))
+	if not wall.is_empty():
+		reach = from.distance_to(wall.position)
+	# Everything whose click shape lies near the ray is tested by its model.
+	var shape := CapsuleShape3D.new()
+	shape.radius = PICK_WIDTH
+	shape.height = reach + PICK_WIDTH * 2.0
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = shape
+	query.collision_mask = UNIT_LAYER | Enemy.CORPSE_LAYER
 	query.exclude = [_player.get_rid()]
-	return _player.get_world_3d().direct_space_state.intersect_ray(query).get("collider") as Node3D
+	var up := Vector3.RIGHT if absf(way.y) > 0.99 else Vector3.UP
+	# The capsule lies along the ray (its own axis is y).
+	var side := up.cross(way).normalized()
+	query.transform = Transform3D(Basis(side, way, side.cross(way).normalized()), from + way * reach / 2.0)
+	var best: Node3D = null
+	var nearest := reach
+	var seen := {}
+	for hit: Dictionary in space.intersect_shape(query, PICK_MOST):
+		var body := hit.collider as Node3D
+		if body == null or seen.has(body):
+			continue
+		seen[body] = true
+		var at := _model_hit(body, from, way, fresh)
+		if at < nearest:
+			nearest = at
+			best = body
+	return best
+
+
+## How far along the ray it meets the body's model (INF if it misses): its
+## visible meshes, a unit's only those on the units' render layer (so no
+## spell effect on it counts), skinned ones as posed now. A body with no
+## meshes at all is met where its click shape is.
+func _model_hit(body: Node3D, from: Vector3, way: Vector3, fresh: bool) -> float:
+	var meshes: Array[MeshInstance3D] = []
+	var unit_meshes: Array[MeshInstance3D] = []
+	for node in body.find_children("*", "MeshInstance3D", true, false):
+		var mesh := node as MeshInstance3D
+		if mesh.mesh == null or not mesh.is_visible_in_tree():
+			continue
+		meshes.append(mesh)
+		if mesh.layers & UNIT_RENDER_LAYER:
+			unit_meshes.append(mesh)
+	if not unit_meshes.is_empty():
+		meshes = unit_meshes
+	if meshes.is_empty():
+		var query := PhysicsRayQueryParameters3D.create(from, from + way * PICK_REACH, UNIT_LAYER | Enemy.CORPSE_LAYER)
+		query.exclude = [_player.get_rid()]
+		var hit := _player.get_world_3d().direct_space_state.intersect_ray(query)
+		return from.distance_to(hit.position) if hit.get("collider") == body else INF
+	var nearest := INF
+	for mesh in meshes:
+		var inverse := mesh.global_transform.affine_inverse()
+		var local_from := inverse * from
+		var local_way := inverse.basis * way
+		var skinned := mesh.skin != null and mesh.get_node_or_null(mesh.skeleton) is Skeleton3D
+		# A still mesh's box first: most rays miss it.
+		if not skinned and mesh.get_aabb().grow(0.05).intersects_ray(local_from, local_way) == null:
+			continue
+		var triangles := _posed_triangles(mesh, skinned, fresh)
+		if triangles == null:
+			continue
+		var hit := triangles.intersect_ray(local_from, local_way)
+		if hit.is_empty():
+			continue
+		nearest = minf(nearest, from.distance_to(mesh.global_transform * Vector3(hit.position)))
+	return nearest
+
+
+## A mesh's triangles for ray tests: a skinned one's in its pose now (baked
+## at most every HOVER_REFRESH seconds unless `fresh`), a still one's once.
+static func _posed_triangles(mesh: MeshInstance3D, skinned: bool, fresh: bool) -> TriangleMesh:
+	var key := mesh.get_instance_id()
+	var now := Time.get_ticks_msec() / 1000.0
+	var kept: Array = _triangles.get(key, [])
+	if not kept.is_empty() and kept[1] == mesh.mesh and (not skinned or (not fresh and now - float(kept[0]) < HOVER_REFRESH) or int(kept[2]) == Engine.get_physics_frames()):
+		return kept[3]
+	var source: Mesh = mesh.bake_mesh_from_current_skeleton_pose() if skinned else mesh.mesh
+	var triangles: TriangleMesh = source.generate_triangle_mesh() if source else null
+	if _triangles.size() > PICK_CACHE_MOST:
+		_triangles.clear()
+	_triangles[key] = [now, mesh.mesh, Engine.get_physics_frames(), triangles]
+	return triangles
 
 
 ## As in classic: left click selects the creature or NPC under the cursor.

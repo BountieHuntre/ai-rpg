@@ -147,7 +147,7 @@ func reward_kill(enemy: Enemy, tapper: Combatant) -> bool:
 		QuestLog.on_kill(enemy.creature_entry)
 	# A bot on its own counts the kill for its own quests.
 	if not players_group and not near.is_empty() and near[0] is Bot:
-		(near[0] as Bot).quests.on_kill(enemy.creature_entry)
+		(near[0] as Bot).quests.on_kill(enemy.creature_entry, enemy)
 		(near[0] as Bot).quests.on_kill_starters(enemy.creature_entry, (near[0] as Bot).profile.level, (near[0] as Bot).profile.race)
 		(near[0] as Bot).last_kill = enemy.creature_entry
 		(near[0] as Bot).kills += 1
@@ -163,6 +163,36 @@ func share_quest_xp(amount: int) -> void:
 	for bot in members:
 		if is_instance_valid(bot):
 			bot.progression.add_xp(amount)
+
+
+## The quest's rewards for every bot in the party too (unlike classic): the
+## fixed ones it can use, and of the choices the one that suits it
+## (BotRewards), put on when they beat what it wears. Each says what it took.
+func share_quest_rewards(quest: Dictionary) -> void:
+	var manager := get_tree().get_first_node_in_group("bot_manager") as BotManager
+	for bot in members:
+		if not is_instance_valid(bot):
+			continue
+		var got: Array[String] = []
+		var wore: Array[String] = []
+		var gifts: Array = []
+		for reward: Array in quest.get("reward_items", []):
+			if BotRewards.suits(int(reward[0]), bot.profile):
+				gifts.append(reward)
+		var choices: Array = quest.get("reward_choices", [])
+		var choice: int = BotRewards.pick(choices, bot.profile)
+		if choice >= 0:
+			gifts.append(choices[choice])
+		for gift: Array in gifts:
+			var link := "[%s]" % ItemDB.get_item(int(gift[0])).name
+			if BotRewards.give(bot, int(gift[0]), int(gift[1])):
+				wore.append(link)
+			else:
+				got.append(link)
+		if manager and not wore.is_empty():
+			manager.party_say(bot, "Putting on %s." % " and ".join(wore))
+		if manager and not got.is_empty():
+			manager.party_say(bot, "I'll take %s." % " and ".join(got))
 
 
 static func _progression(unit: PlayerUnit) -> Progression:

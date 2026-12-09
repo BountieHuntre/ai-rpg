@@ -1127,6 +1127,13 @@ func _teleport_to(leader: Player) -> void:
 	_has_destination = false
 
 
+## Brought beside the leader at once (the party bar's Summon), leaving any
+## fight or way it was on, and following again.
+func summon_to(leader: Player) -> void:
+	_teleport_to(leader)
+	command = Command.FOLLOW
+
+
 func stay() -> void:
 	command = Command.STAY
 	_stay_at = global_position

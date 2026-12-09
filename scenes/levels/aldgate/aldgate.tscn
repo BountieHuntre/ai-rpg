@@ -1,0 +1,182 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/aldgate/aldgate.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/npc.tscn" id="2_npc"]
+
+[node name="Aldgate" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="KingEdmundAldane" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-930, 3, 530)
+npc_name = "King Edmund Aldane"
+subname = "King of Aldmark"
+
+[node name="StewardCorwynBask" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-929, 3, 530)
+npc_name = "Steward Corwyn Bask"
+subname = "Royal Steward"
+
+[node name="HeraldLisbetCrane" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-928, 3, 530)
+npc_name = "Herald Lisbet Crane"
+subname = "Royal Herald"
+
+[node name="RoyalGuardAmsel" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-927, 3, 530)
+npc_name = "Royal Guard Amsel"
+subname = "King's Guard"
+
+[node name="RoyalGuardTrent" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-926, 3, 530)
+npc_name = "Royal Guard Trent"
+subname = "King's Guard"
+
+[node name="ArchbishopOswinHale" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-925, 3, 530)
+npc_name = "Archbishop Oswin Hale"
+subname = "Cathedral of the Dawn"
+
+[node name="SisterMaudeLinden" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-924, 3, 530)
+npc_name = "Sister Maude Linden"
+subname = "Cathedral of the Dawn"
+
+[node name="MartaGull" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-923, 3, 530)
+npc_name = "Marta Gull"
+subname = "Innkeeper"
+vendor = 295
+
+[node name="SerAlysHardwin" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-922, 3, 530)
+npc_name = "Ser Alys Hardwin"
+subname = "Spellsword Trainer"
+trainer = "spellsword"
+
+[node name="WystanHawke" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-921, 3, 530)
+npc_name = "Wystan Hawke"
+subname = "Falconer Trainer"
+trainer = "falconer"
+
+[node name="MorrowQuell" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-920, 3, 530)
+npc_name = "Morrow Quell"
+subname = "Gravecaller Trainer"
+trainer = "gravecaller"
+
+[node name="HugoLarch" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-919, 3, 530)
+npc_name = "Hugo Larch"
+subname = "Provisioner"
+vendor = 1691
+
+[node name="MabelCorrick" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-918, 3, 530)
+npc_name = "Mabel Corrick"
+subname = "Trade Supplies"
+vendor = 1286
+
+[node name="OsricMallory" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-917, 3, 530)
+npc_name = "Osric Mallory"
+subname = "Armourer"
+vendor = 1240
+
+[node name="TobiasWren" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-916, 3, 530)
+npc_name = "Tobias Wren"
+subname = "Weaponsmith"
+vendor = 945
+
+[node name="RowenaThatch" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-915, 3, 530)
+npc_name = "Rowena Thatch"
+subname = "Clothier & Leatherworker"
+vendor = 1238
+
+[node name="AldricVane" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-914, 3, 530)
+npc_name = "Aldric Vane"
+subname = "Weapon Master"
+trainer = "weapons"
+
+[node name="MirabelSedge" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-913, 3, 530)
+npc_name = "Mirabel Sedge"
+subname = "Herbalism Trainer"
+trainer = "herbalism"
+
+[node name="BramIronside" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-912, 3, 530)
+npc_name = "Bram Ironside"
+subname = "Mining Trainer"
+trainer = "mining"
+
+[node name="HalBrack" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-911, 3, 530)
+npc_name = "Hal Brack"
+subname = "Skinning Trainer"
+trainer = "skinning"
+
+[node name="MagisterElowenFairfax" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-910, 3, 530)
+npc_name = "Magister Elowen Fairfax"
+subname = "Enchanting Trainer"
+trainer = "enchanting"
+
+[node name="CorinVell" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-909, 3, 530)
+npc_name = "Corin Vell"
+subname = "Enchanting Supplies"
+vendor = 15419
+
+[node name="CaptainRolandAshe" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-908, 3, 530)
+npc_name = "Captain Roland Ashe"
+subname = "Captain of the Gate"
+
+[node name="GuardEmmetFrost" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-907, 3, 530)
+npc_name = "Guard Emmet Frost"
+subname = "Aldgate Guard"
+
+[node name="GuardJossLark" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-906, 3, 530)
+npc_name = "Guard Joss Lark"
+subname = "Aldgate Guard"
+
+[node name="GuardWillaReed" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-905, 3, 530)
+npc_name = "Guard Willa Reed"
+subname = "Aldgate Guard"
+
+[node name="GuardPerrinMoss" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-904, 3, 530)
+npc_name = "Guard Perrin Moss"
+subname = "Aldgate Guard"
+
+[node name="GuardHettyCole" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-903, 3, 530)
+npc_name = "Guard Hetty Cole"
+subname = "Aldgate Guard"
+
+[node name="GuardAlbanReeve" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-902, 3, 530)
+npc_name = "Guard Alban Reeve"
+subname = "Aldgate Guard"
+
+[node name="GuardMilesBrook" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-901, 3, 530)
+npc_name = "Guard Miles Brook"
+subname = "Aldgate Guard"
+
+[node name="HarbourmasterWennaPike" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-900, 3, 530)
+npc_name = "Harbourmaster Wenna Pike"
+subname = "The Harbour"
+
+[node name="DockhandTomSaltry" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-899, 3, 530)
+npc_name = "Tom Saltry"
+subname = "Dockhand"

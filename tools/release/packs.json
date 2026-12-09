@@ -13,10 +13,13 @@
 			"paths": [
 				"scenes/levels/ashford_vale/*", "scenes/levels/harrowfield/*", "scenes/levels/gravesend/*",
 				"scenes/levels/duskmoor/*", "scenes/levels/frosthollow/*", "scenes/levels/highpeak/*",
+				"scenes/levels/aldgate/*",
 				"data/zones/ashford_vale.tres*", "data/zones/harrowfield.tres*", "data/zones/gravesend.tres*",
 				"data/zones/duskmoor.tres*", "data/zones/frosthollow.tres*", "data/zones/highpeak.tres*",
+				"data/zones/aldgate.tres*",
 				"data/zone_edits/ashford_vale/*", "data/zone_edits/harrowfield/*", "data/zone_edits/gravesend/*",
 				"data/zone_edits/duskmoor_glades/*", "data/zone_edits/frosthollow/*", "data/zone_edits/highpeak/*",
+				"data/zone_edits/aldgate/*",
 				"assets/models/bat/*", "assets/models/bear/*", "assets/models/burrowling/*", "assets/models/mirefin/*"
 			]
 		},

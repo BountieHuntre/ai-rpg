@@ -16,7 +16,19 @@ extends RefCounted
 ## it's finished, with its collision, lights, fires, dust, footprint and its
 ## rooms' furniture (loose, but drawn for it: loose(room.owner)).
 
-var frame := Transform3D.IDENTITY
+var frame := Transform3D.IDENTITY:
+	set(value):
+		frame = value
+		_drawn = Transform3D(value.basis, value.origin + lift)
+## Added to everything drawn, after `frame`: a place built in its own yards
+## standing on ground at another height (Aldgate's city, drawn as if its
+## streets were at 0). `frame` reads back as it was set, without it.
+var lift := Vector3.ZERO:
+	set(value):
+		lift = value
+		_drawn = Transform3D(frame.basis, frame.origin + lift)
+## `frame` with `lift`: where shapes are drawn.
+var _drawn := Transform3D.IDENTITY
 var _parent: Node3D
 var _name: String
 ## The buildings: { kind, surfaces: { color: Surface }, shapes: [CollisionShape3D] }.
@@ -61,7 +73,7 @@ static var _dust_material: FogMaterial
 
 ## A room's dusty air: a box `size` round `center`, in `frame`.
 func dust(center: Vector3, size: Vector3) -> void:
-	_dust.append([frame * Transform3D(Basis(), center), size, _owner()])
+	_dust.append([_drawn * Transform3D(Basis(), center), size, _owner()])
 
 
 ## Ground the buildings stand on, where no grass grows: [corners (x, z), the
@@ -141,8 +153,8 @@ func _add_shape(collision: CollisionShape3D) -> void:
 ## A box by its center, in `frame`, turned by `turn`; `solid` gives it a
 ## collision box too.
 func box(center: Vector3, size: Vector3, color: Color, turn := Basis(), solid := false) -> void:
-	var basis := frame.basis * turn
-	var at := frame * center
+	var basis := _drawn.basis * turn
+	var at := _drawn * center
 	var half := size / 2.0
 	var faces := [
 		[Vector3.RIGHT, Vector3.UP, Vector3.BACK], [Vector3.LEFT, Vector3.UP, Vector3.FORWARD],
@@ -177,7 +189,7 @@ func collider(center: Vector3, size: Vector3, turn := Basis()) -> void:
 	shape.size = size
 	var collision := CollisionShape3D.new()
 	collision.shape = shape
-	collision.transform = Transform3D((frame.basis * turn).orthonormalized(), frame * center)
+	collision.transform = Transform3D((_drawn.basis * turn).orthonormalized(), _drawn * center)
 	_add_shape(collision)
 
 
@@ -208,10 +220,10 @@ func wedge(base: Vector3, width: float, height: float, depth: float, color: Colo
 	var world_a: Array[Vector3] = []
 	var world_b: Array[Vector3] = []
 	for p: Vector3 in a:
-		world_a.append(frame * p)
+		world_a.append(_drawn * p)
 	for p: Vector3 in b:
-		world_b.append(frame * p)
-	var front := (frame.basis * Vector3.BACK).normalized()
+		world_b.append(_drawn * p)
+	var front := (_drawn.basis * Vector3.BACK).normalized()
 	_tri(color, world_a[0], world_a[1], world_a[2], front)
 	_tri(color, world_b[1], world_b[0], world_b[2], -front)
 	# The two sloping sides and the bottom.
@@ -239,13 +251,13 @@ func wedge(base: Vector3, width: float, height: float, depth: float, color: Colo
 ## A warm light (a lantern, candles, a room's glow), in `frame`, flickering
 ## as a flame's does.
 func light(at: Vector3, color: Color, light_range: float, energy: float) -> void:
-	_lights.append([frame * at, color, light_range, energy, _owner()])
+	_lights.append([_drawn * at, color, light_range, energy, _owner()])
 
 
 ## A fire burning at `at` (its base, in `frame`) `size` yards across, with its
 ## light (Fire: flames, embers, smoke over big ones, a flickering light).
 func fire(at: Vector3, size: float, color: Color, light_range: float, energy: float) -> void:
-	_fires.append([frame * at, size, color, light_range, energy, _owner()])
+	_fires.append([_drawn * at, size, color, light_range, energy, _owner()])
 
 
 ## A cylinder (or cone, or frustum) standing on `base`.
@@ -259,19 +271,19 @@ func cylinder(base: Vector3, radius: float, height: float, color: Color, sides :
 		var p := [base + d0 * radius, base + d1 * radius, base + d1 * top + Vector3.UP * height, base + d0 * top + Vector3.UP * height]
 		var world: Array[Vector3] = []
 		for q: Vector3 in p:
-			world.append(frame * q)
+			world.append(_drawn * q)
 		var mid := (d0 + d1).normalized()
 		var slope := Vector3(mid.x, (radius - top) / maxf(height, 0.001), mid.z).normalized()
-		_quad(color, world, (frame.basis * slope).normalized())
+		_quad(color, world, (_drawn.basis * slope).normalized())
 		if top > 0.0:
-			_tri(color, frame * (base + Vector3.UP * height), frame * (base + d1 * top + Vector3.UP * height), frame * (base + d0 * top + Vector3.UP * height), (frame.basis * Vector3.UP).normalized())
+			_tri(color, _drawn * (base + Vector3.UP * height), _drawn * (base + d1 * top + Vector3.UP * height), _drawn * (base + d0 * top + Vector3.UP * height), (_drawn.basis * Vector3.UP).normalized())
 	if solid:
 		var shape := CylinderShape3D.new()
 		shape.radius = radius
 		shape.height = height
 		var collision := CollisionShape3D.new()
 		collision.shape = shape
-		collision.position = frame * (base + Vector3.UP * height / 2.0)
+		collision.position = _drawn * (base + Vector3.UP * height / 2.0)
 		_add_shape(collision)
 
 

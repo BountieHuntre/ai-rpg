@@ -1571,7 +1571,7 @@ func _update_unit_tooltip() -> void:
 	var lines := []
 	var mouse := get_viewport().get_mouse_position()
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not is_over_ui(mouse):
-		var unit := _player.targeting.unit_at(mouse / _game_view.stretch_shrink)
+		var unit := _player.targeting.unit_at(mouse / _game_view.stretch_shrink, false)
 		if unit:
 			lines = unit_tooltip(unit)
 	if lines != _unit_lines:
@@ -1643,7 +1643,7 @@ func unit_tooltip(unit: Node3D) -> Array:
 			if known and color != "red":
 				color = Professions.gather_color(skill, Skinning.skill_up_level(enemy.level))
 			lines.append(["Skinnable", "", DIFFICULTY_COLORS[color]])
-	for quest: Array in QuestLog.objectives_for_creature(enemy.creature_entry, int(data.get("LootId", 0))):
+	for quest: Array in QuestLog.objectives_for_creature(enemy.creature_entry, int(data.get("LootId", 0)), enemy):
 		lines.append([quest[0], "", Color.WHITE])
 		for objective: Array in quest[1]:
 			lines.append([" - " + objective[0], "", QUEST_DONE if objective[1] else GREY])

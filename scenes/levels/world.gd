@@ -18,6 +18,7 @@ const CONTINENTS := {
 		"Duskmoor Glades": "res://scenes/levels/duskmoor/duskmoor.tscn",
 		"Frosthollow": "res://scenes/levels/frosthollow/frosthollow.tscn",
 		"Highpeak": "res://scenes/levels/highpeak/highpeak.tscn",
+		"Aldgate": "res://scenes/levels/aldgate/aldgate.tscn",
 	},
 	"kareth": {
 		"Emberhollow": "res://scenes/levels/emberhollow/emberhollow.tscn",
@@ -34,7 +35,7 @@ const DEFAULT_CONTINENT := "aldmark"
 ## other zones can't be walked to until the zones between are built (the
 ## dev console's tele reloads the game to reach them).
 const LINKS := [
-	["Ashford Vale", "Harrowfield"], ["Gravesend", "Duskmoor Glades"], ["Frosthollow", "Highpeak"],
+	["Ashford Vale", "Harrowfield"], ["Harrowfield", "Aldgate"], ["Gravesend", "Duskmoor Glades"], ["Frosthollow", "Highpeak"],
 	["Emberhollow", "Redsand Coast"], ["Sunfold Camp", "The Tallgrass"], ["Mossglen", "Eldergrove Isle"],
 ]
 ## Where each race begins: Humans in Ashford Vale, Dwarves and Gnomes in

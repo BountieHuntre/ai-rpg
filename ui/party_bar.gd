@@ -8,7 +8,7 @@ extends Control
 ##   target, Bot.order_attack), how it fights (click to go through Assist,
 ##   Defend and Passive, Bot.behavior), Sell to a vendor near you (click:
 ##   junk, right-click: everything in its bag), Train at its trainer near you,
-##   Bag (its BotBagWindow), Rest;
+##   Bag (its BotBagWindow), Rest, Summon (Bot.summon_to: beside you at once);
 ##   its buffs, a slot per category of its class (Bot.BUFF_CATEGORIES) showing
 ##   the spell it keeps up: click for the choices (Auto, each it knows, None)
 ##   in a column above, right-click for Auto;
@@ -203,6 +203,12 @@ func _rebuild() -> void:
 		for bot in _targets():
 			if not bot.rest():
 				message.emit("%s can't rest in a fight." % bot.profile.char_name, true))
+	x = _slot(x, y, "blink", false, true, ["Summon", "Bring %s to your side at once." % (one.profile.char_name if one else "everyone")], func(_right_click: bool) -> void:
+		var leader := Party._player()
+		if leader == null:
+			return
+		for bot in _targets():
+			bot.summon_to(leader))
 	# Buffs, for one member.
 	if one and Bot.BUFF_CATEGORIES.has(one.profile.char_class):
 		y -= SLOT + ROW_GAP

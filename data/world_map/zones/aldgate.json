@@ -1,0 +1,73 @@
+{
+	"name": "Aldgate",
+	"key": "aldgate",
+	"style": "parchment",
+	"origin": [
+		-1933.6,
+		-413.6
+	],
+	"yards": 1.75,
+	"cols": 998,
+	"rows": 986,
+	"layers": [
+		"ridges",
+		"mountains",
+		"roads",
+		"edge"
+	],
+	"marks": [
+		[
+			"graveyard",
+			-912.0,
+			548.0,
+			0.0,
+			""
+		],
+		[
+			"forge",
+			-1047.5,
+			653.1,
+			0.0,
+			""
+		],
+		[
+			"pass",
+			-500.0,
+			600.0,
+			0.0,
+			"Harrowfield",
+			""
+		]
+	],
+	"markers": [],
+	"neighbours": [
+		[
+			"Highpeak",
+			-554.2,
+			-237.3
+		],
+		[
+			"Ashford Vale",
+			-238.0,
+			1.1
+		],
+		[
+			"Harrowfield",
+			-318.6,
+			627.3
+		],
+		[
+			"The Dunmarch",
+			-1206.8,
+			1153.9
+		],
+		[
+			"Gloamwood",
+			-308.2,
+			1270.9
+		]
+	],
+	"group": "harrowfield",
+	"parent": "Harrowfield",
+	"start": ""
+}

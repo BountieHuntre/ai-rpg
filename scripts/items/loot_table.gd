@@ -8,8 +8,11 @@ extends RefCounted
 ##   entries is picked evenly.
 ## - A reference (negative min count) rolls its chance, then processes the
 ##   referenced table max-count times.
-## - Negative chances are quest drops: they roll at that chance only while an
-##   active quest still needs the item (QuestLog.needs_item).
+## - Negative chances are quest drops: they drop only while an active quest
+##   still needs the item (QuestLog.needs_item).
+## - Unlike classic, an item a quest underway still needs always drops from a
+##   creature whose loot can hold it (behind references and in groups too),
+##   once a kill, whatever its chance; the rest is rolled without it.
 
 const LOOT_PATH := "res://data/classic/loot_tables.json"
 
@@ -20,8 +23,29 @@ static var _tables: Dictionary
 static func roll_creature(loot_id: int) -> Array[Dictionary]:
 	var drops: Array[Dictionary] = []
 	var entries: Array = _get_tables().creature.get(str(loot_id), [])
-	_process(entries, drops)
+	var sure := _needed_entries(entries)
+	for item: int in sure:
+		_add(sure[item], drops)
+	_process(entries, drops, sure)
 	return drops
+
+
+## The entries of items a quest underway still needs that the loot can hold,
+## by item: through references, the first entry found for each.
+static func _needed_entries(entries: Array) -> Dictionary:
+	var found := {}
+	var pending: Array = entries.duplicate()
+	var seen := {}
+	while not pending.is_empty():
+		var entry: Dictionary = pending.pop_front()
+		var ref := -int(entry.min_or_ref)
+		if ref > 0:
+			if not seen.has(ref):
+				seen[ref] = true
+				pending.append_array(_get_tables().reference.get(str(ref), []))
+		elif not found.has(int(entry.item)) and QuestLog.needs_item(int(entry.item)):
+			found[int(entry.item)] = entry
+	return found
 
 
 ## What a game object (a chest, a Bundle of Wood) holds when opened, from
@@ -113,25 +137,28 @@ static func roll_money(min_copper: int, max_copper: int) -> int:
 	return randi_range(min_copper, max_copper)
 
 
-static func _process(entries: Array, drops: Array[Dictionary]) -> void:
+## `skip`: items already dropped for a quest, left out of the rolls.
+static func _process(entries: Array, drops: Array[Dictionary], skip: Dictionary = {}) -> void:
 	var groups := {}
 	for entry: Dictionary in entries:
+		if int(entry.min_or_ref) >= 0 and skip.has(int(entry.item)):
+			continue
 		if entry.chance < 0.0:
 			if QuestLog.needs_item(int(entry.item)):
 				var quest_entry := entry.duplicate()
 				quest_entry.chance = -entry.chance
 				if _roll_entry(quest_entry):
-					_add(quest_entry, drops)
+					_add(quest_entry, drops, skip)
 			continue
 		if int(entry.group) == 0:
 			if _roll_entry(entry):
-				_add(entry, drops)
+				_add(entry, drops, skip)
 		else:
 			groups.get_or_add(int(entry.group), []).append(entry)
 	for group: Array in groups.values():
 		var picked := _roll_group(group, drops)
 		if not picked.is_empty():
-			_add(picked, drops)
+			_add(picked, drops, skip)
 
 
 static func _roll_entry(entry: Dictionary) -> bool:
@@ -159,12 +186,12 @@ static func _roll_group(group: Array, drops: Array[Dictionary]) -> Dictionary:
 	return {}
 
 
-static func _add(entry: Dictionary, drops: Array[Dictionary]) -> void:
+static func _add(entry: Dictionary, drops: Array[Dictionary], skip: Dictionary = {}) -> void:
 	var min_or_ref := int(entry.min_or_ref)
 	if min_or_ref < 0:
 		var reference: Array = _get_tables().reference.get(str(-min_or_ref), [])
 		for i in maxi(int(entry.max), 1):
-			_process(reference, drops)
+			_process(reference, drops, skip)
 	else:
 		drops.append({ "id": int(entry.item), "count": randi_range(min_or_ref, maxi(min_or_ref, int(entry.max))) })
 

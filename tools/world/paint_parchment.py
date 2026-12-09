@@ -67,6 +67,10 @@ SOFT = 16
 BUFFER = 10
 # A neighbour's own edge mountains: this many yards deep, winding in and out.
 NEIGHBOUR_RIDGE = 80
+# How far a city map's roofs are faded toward the parchment.
+ROOF_PAPER = 0.3
+# Yards round a built capital's hub its 6-12 zone's map takes in, for its marker.
+CAPITAL_ROOM = 240
 # A capital's clearing: this far past its pass, this wide.
 CITY_IN = 230
 CITY_RADIUS = 110
@@ -287,6 +291,8 @@ def paint(key, read, pictures, data_dir):
 
 	# The group this zone heads, if any: its starting area painted as its own land.
 	start = next((zid for zid, z in zones.items() if z.get("map_group") == me and z.get("map_part") == "start"), None)
+	# And its capital, once built: its marker opens the capital's map.
+	capital = next((zid for zid, z in zones.items() if z.get("map_group") == me and z.get("map_part") == "capital"), None)
 	# The canvas: the zone's land with its neighbours round it, and its starting area.
 	ox, oz = head["origin"]
 	# The zone's own land (not the export's whole square of sea and highland).
@@ -310,6 +316,12 @@ def paint(key, read, pictures, data_dir):
 		bx1, bz1 = bx0 + bh["cols"] * bh["yards"], bz0 + bh["rows"] * bh["yards"]
 		if zid == start:
 			x0, z0, x1, z1 = min(x0, bx0 - 40), min(z0, bz0 - 40), max(x1, bx1 + 40), max(z1, bz1 + 40)
+		if zid == capital:
+			# Room for the capital's own marker, its city, round its hub.
+			for m in bh.get("markers", []):
+				if m[0] == bh["name"]:
+					x0, z0 = min(x0, m[1] - CAPITAL_ROOM), min(z0, m[2] - CAPITAL_ROOM)
+					x1, z1 = max(x1, m[1] + CAPITAL_ROOM), max(z1, m[2] + CAPITAL_ROOM)
 		lenders.append((zid, bh, bs, (bx0, bz0, bx1, bz1)))
 	yards = max(MIN_YARDS, math.ceil(max(x1 - x0, z1 - z0) / PIXELS * 4) / 4)
 	w, h = int((x1 - x0) / yards), int((z1 - z0) / yards)
@@ -584,6 +596,25 @@ def paint(key, read, pictures, data_dir):
 				col = dm.mix(col, g, 0.88 * amount)
 		pix[k] = col
 
+	# A city's map draws its buildings and objects from above, as the export
+	# saw their roofs: muted toward the parchment, inked round, with a shadow.
+	if head.get("draw_buildings"):
+		def roof_at(k):
+			c = cells[k]
+			return c is not None and whose[k] == me and c[10] in (1, 2)
+		for k in range(n):
+			if not roof_at(k):
+				continue
+			i, j = k % w, k // w
+			c = cells[k]
+			edge = any(not (0 <= i + di < w and 0 <= j + dj < h) or not roof_at((j + dj) * w + i + di)
+				for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+			pix[k] = dm.mix(RIDGE_INK, pix[k], 0.25) if edge else dm.mix(tuple(c[7:10]), PAPER, ROOF_PAPER)
+			for d in (1, 2):
+				m = (j + d) * w + i + d
+				if 0 <= i + d < w and 0 <= j + d < h and not roof_at(m):
+					pix[m] = dm.mix(pix[m], RIDGE_INK, 0.18)
+
 	ridges = Layer(w, h)
 	mountains = Layer(w, h)
 	roads = Layer(w, h)
@@ -711,13 +742,21 @@ def paint(key, read, pictures, data_dir):
 	# that zone's map), and the neighbours' names over their land.
 	markers = [list(m) + [""] for m in head.get("markers", []) if m[0] != head["name"]]
 	for m in head.get("markers", []):
-		if m[0] == head["name"] and not any(math.hypot(o[1] - m[1], o[2] - m[2]) < HUB_NEAREST for o in markers):
+		if m[0] == head["name"] and not head.get("draw_buildings") and not any(math.hypot(o[1] - m[1], o[2] - m[2]) < HUB_NEAREST for o in markers):
 			markers.append(list(m) + [""])
 	if start and start in keys:
 		sh, _ = read(keys[start])
 		for m in sh.get("markers", []):
 			if m[0] == sh["name"]:
 				markers.append(list(m) + [sh["name"], zones[start]["levels"]])
+	if capital and capital in keys:
+		try:
+			ch, _ = read(keys[capital])
+		except OSError:
+			ch = {}
+		for m in ch.get("markers", []):
+			if m[0] == ch["name"]:
+				markers.append(list(m) + [ch["name"], "Capital"])
 	shown = {}
 	for k in range(n):
 		o = owner[k]
@@ -725,7 +764,7 @@ def paint(key, read, pictures, data_dir):
 			shown.setdefault(o, []).append(k)
 	neighbours = []
 	for o, ks in shown.items():
-		if len(ks) < 400:
+		if len(ks) < 400 or o == capital:
 			continue
 		neighbours.append([zones[o]["name"], round(x0 + (sum(k % w for k in ks) / len(ks) + 0.5) * yards, 1),
 			round(z0 + (sum(k // w for k in ks) / len(ks) + 0.5) * yards, 1)])
@@ -734,6 +773,6 @@ def paint(key, read, pictures, data_dir):
 		json.dump({"name": head["name"], "key": key, "style": "parchment", "origin": [x0, z0], "yards": yards,
 			"cols": w, "rows": h, "layers": [name for name, _ in layers], "marks": head.get("marks", []),
 			"markers": markers, "neighbours": neighbours,
-			"group": me if start else zones[me].get("map_group", ""), "parent": zones[zones[me]["map_group"]]["name"] if zones[me].get("map_part") == "start" else "", "start": zones[start]["name"] if start else ""}, f, indent="\t")
+			"group": me if start else zones[me].get("map_group", ""), "parent": zones[zones[me]["map_group"]]["name"] if zones[me].get("map_part") in ("start", "capital") else "", "start": zones[start]["name"] if start else ""}, f, indent="\t")
 		f.write("\n")
 	print("%s, parchment: %dx%d at %.2f yards a pixel" % (head["name"], w, h, yards))

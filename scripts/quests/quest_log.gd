@@ -355,6 +355,8 @@ static func complete(id: int, choice: int, progression: Progression) -> String:
 		progression.add_xp(xp)
 	# Unlike classic, the party's bots get the same XP.
 	Party.share_quest_xp(xp)
+	# And their own rewards (BotRewards).
+	Party.share_quest_rewards(quest)
 	GameState.quest_turned_in.emit(id)
 	GameState.quests_changed.emit()
 	return ""
@@ -419,8 +421,7 @@ static func marker(npc_id: String) -> Array:
 
 ## Objectives of quests underway that a creature counts toward, by killing it
 ## or by what it drops: [[quest title, [[objective text, done], ...]], ...].
-static func objectives_for_creature(creature_entry: int, loot_id: int) -> Array:
-	var drops := LootTable.quest_items(loot_id)
+static func objectives_for_creature(creature_entry: int, loot_id: int, enemy: Enemy = null) -> Array:
 	var result := []
 	for id: int in GameState.quests:
 		var quest := QuestDB.get_quest(id)
@@ -430,7 +431,9 @@ static func objectives_for_creature(creature_entry: int, loot_id: int) -> Array:
 			if int(quest.kills[i][0]) == creature_entry:
 				lines.append(all_lines[i])
 		for i in quest.items.size():
-			if int(quest.items[i][0]) in drops:
+			# Any item its loot can hold, or its kin carry (QuestDrops).
+			var item := int(quest.items[i][0])
+			if LootTable.drop_chance(loot_id, item) > 0.0 or (enemy != null and QuestDrops.kin_drops(enemy, item)):
 				lines.append(all_lines[quest.kills.size() + i])
 		if not lines.is_empty():
 			result.append([quest.title, lines])

@@ -1,5 +1,18 @@
 [
 	{
+		"version": "0.32.0",
+		"date": "12-09-2026",
+		"notes": [
+			"New zone, Aldgate: the Humans' capital, west of Harrowfield over its pass. A walled city by a bay, with the Gate of Kings, the Cathedral of the Dawn, the King's Keep and its throne hall, the Harbour, the Old Town and Lower Town, the canal and the Magisters' Quarter.",
+			"Aldgate has an inn, every class trainer, the Weapon Master, shops, a forge for crafters and Enchanting in the Starward Spire. Its map shows the city's buildings from above.",
+			"Clicking to target, attack or loot now picks what your mouse is actually over, by its model, so it's much easier to loot the right corpse in a crowd.",
+			"Party bots now get their own quest rewards when you hand in a quest: the reward that suits them (cloth, leather or mail for their armour, weapons they can use, mana drinks only for mana users), and they put it on if it's better.",
+			"Items a quest needs now always drop from creatures that carry them, and from similar creatures of about the same level nearby (both kinds of brigand at a camp, say).",
+			"Party members near a kill get its full experience, whoever made the kill.",
+			"The party bar has a Summon button that brings a bot (or everyone) to your side at once."
+		]
+	},
+	{
 		"version": "0.31.0",
 		"date": "12-09-2026",
 		"notes": [

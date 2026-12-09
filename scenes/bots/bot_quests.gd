@@ -114,7 +114,9 @@ func turn_in(id: int, level: int) -> int:
 
 
 ## Kill credit and quest drops for a creature the bot killed.
-func on_kill(creature_entry: int) -> void:
+## Quest items always drop for it, as for the player (LootTable), from the
+## creature's own loot or as kin of those that carry them (QuestDrops).
+func on_kill(creature_entry: int, enemy: Enemy = null) -> void:
 	var loot_id := int(Enemy.creature_data(creature_entry).get("LootId", 0))
 	for id: int in active:
 		var quest := QuestDB.get_quest(id)
@@ -124,7 +126,7 @@ func on_kill(creature_entry: int) -> void:
 				progress.kills[i] = mini(int(progress.kills[i]) + 1, int(quest.kills[i][1]))
 		for i in quest.items.size():
 			var item := int(quest.items[i][0])
-			if int(progress.items[i]) < int(quest.items[i][1]) and randf() * 100.0 < LootTable.drop_chance(loot_id, item):
+			if int(progress.items[i]) < int(quest.items[i][1]) and (LootTable.drop_chance(loot_id, item) > 0.0 or (enemy != null and QuestDrops.kin_drops(enemy, item))):
 				progress.items[i] = int(progress.items[i]) + 1
 
 

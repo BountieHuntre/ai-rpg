@@ -2484,6 +2484,12 @@ func ground_weights() -> Callable:
 	return _weights
 
 
+## Whether the zone's painted map draws its buildings and objects from
+## above in place of its places' markers (paint_parchment): a city's.
+func map_draws_buildings() -> bool:
+	return false
+
+
 ## The herbs and ore that grow here, by kind ("herb", "ore"): node entry ->
 ## weight. Starting zones have the first herbs (Pale Sageleaf, Meadow
 ## Blossom, Earthroot) and copper; the zones past them add Mageblossom,

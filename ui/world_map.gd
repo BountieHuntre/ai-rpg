@@ -626,11 +626,15 @@ func _draw_quests(font: Font) -> void:
 ## Each pass on the painted map named in ink beside its arrow.
 func _mark_passes(data: Dictionary) -> void:
 	var title := UiStyle.title_font()
-	# Zones named on the map already (its neighbours, its starting area and
-	# the zone it's part of) need no "To ..." beside their passes.
+	# Zones named on the map already (its neighbours, its starting area, its
+	# capital and the zone it's part of) need no "To ..." beside their passes.
 	var named := [str(data.get("start", "")), str(data.get("parent", ""))]
 	for neighbour: Array in data.get("neighbours", []):
 		named.append(str(neighbour[0]))
+	# And the parts whose markers open their maps (its capital).
+	for marker: Array in data.get("markers", []):
+		if marker.size() > 5:
+			named.append(str(marker[5]))
 	for mark: Array in data.get("marks", []):
 		if str(mark[0]) != "pass" or str(mark[4]) in named:
 			continue
@@ -772,9 +776,17 @@ func _sheet() -> Dictionary:
 					var path := "res://assets/textures/zone_maps/markers/%s" % marker[4]
 					if ResourceLoader.exists(path):
 						sheet.markers.append([str(marker[0]), Vector2(float(marker[1]), float(marker[2])), float(marker[3]), load(path), str(marker[5]) if marker.size() > 5 else "",
-							str(marker[5]) + (" (%d-%d)" % [int(marker[6][0]), int(marker[6][1])] if marker.size() > 6 else "") if marker.size() > 5 else ""])
+							str(marker[5]) + _marker_levels(marker[6] if marker.size() > 6 else null) if marker.size() > 5 else ""])
 		_sheets[_view] = sheet
 	return _sheets[_view]
+
+
+## What follows a part's name under the mouse: its levels (" (1-6)"), or
+## what it is (" (Capital)").
+static func _marker_levels(levels: Variant) -> String:
+	if levels is Array and (levels as Array).size() > 1:
+		return " (%d-%d)" % [int(levels[0]), int(levels[1])]
+	return " (%s)" % levels if levels is String and levels != "" else ""
 
 
 ## Whether a zone of the plan is built and has a painted map to open, from

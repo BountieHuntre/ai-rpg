@@ -152,7 +152,7 @@ func _export(zone: Zone, world: World) -> void:
 		"origin": [area.position.x, area.position.y], "yards": yards, "cols": cols, "rows": rows,
 		"square": [square.position.x, square.position.y, square.size.x, square.size.y],
 		"water_level": water_level if water_level > -INF else null, "sea_level": Zone.SEA_LEVEL,
-		"trees": trees, "buildings": buildings, "marks": marks, "places": places, "hub": [zone.hub.x, zone.hub.y],
+		"trees": trees, "buildings": buildings, "draw_buildings": zone.map_draws_buildings(), "marks": marks, "places": places, "hub": [zone.hub.x, zone.hub.y],
 	}
 	var base := ProjectSettings.globalize_path(OUT_DIR + key)
 	var file := FileAccess.open(base + ".json", FileAccess.WRITE)
@@ -222,8 +222,11 @@ func _markers(zone: Zone, world: World, key: String) -> Array:
 		if str(cave.get("name", "")) != "":
 			caves.append(cave)
 	var spots: Array = []
-	for place: Array in zone.places:
-		spots.append([str(place[0]), place[1], float(place[2])])
+	# A map that draws its buildings (a city's) needs no places' markers: only
+	# the hub's, which its 6-12 zone's map shows.
+	if not zone.map_draws_buildings():
+		for place: Array in zone.places:
+			spots.append([str(place[0]), place[1], float(place[2])])
 	spots.append([zone.zone_name, zone.hub, 32.0])
 	for spot: Array in spots:
 		var at: Vector2 = spot[1]

@@ -30,8 +30,8 @@ The scene holds, in the game's world yards (Blender's Z is the game's up):
     code's, with collision from its faces; its room's lights, furniture and
     dust stay as the code makes them.
 
-Edits save themselves a couple of seconds after each change (and on
-Ctrl+S); "Save Edits" in the sidebar (N, the AI RPG tab) saves at once. It
+Edits save on Ctrl+S and with "Save Edits" in the sidebar (N, the AI RPG
+tab); nothing saves by itself, as saving while editing made Blender lag. It
 writes the edit layers to data/zone_edits/<zone>/ (heights, caves, additions, cuts,
 rocks, buildings); a running editor or debug game rebuilds the zone with
 them at once (ContentWatch), else Reload Game. Only the differences from the code's zone are
@@ -704,7 +704,7 @@ class AIRPG_PT_zone(bpy.types.Panel):
     def draw(self, context):
         meta = STATE.get("meta") or {}
         self.layout.label(text=meta.get("zone", "No zone loaded"))
-        self.layout.label(text=STATE.get("last_saved", "Edits save themselves."))
+        self.layout.label(text=STATE.get("last_saved", "Ctrl+S or Save Edits to save."))
         self.layout.operator("airpg.save_edits")
         col = self.layout.column()
         for line in ("Ground: move vertices, no adding.", "Locked group: border, kept.",
@@ -713,10 +713,9 @@ class AIRPG_PT_zone(bpy.types.Panel):
             col.label(text=line)
 
 
-# Edits save themselves: a change marks the scene changed, and a few
-# seconds after the last one the edit layers are written (AUTOSAVE_WAIT);
-# Ctrl+S writes them too.
-AUTOSAVE_WAIT = 2.0
+# Edits are written on Ctrl+S and by Save Edits only (saving by itself
+# after each change made Blender lag). A change marks what to look at
+# again on the next save.
 
 
 def on_change(scene, depsgraph) -> None:
@@ -731,12 +730,6 @@ def on_change(scene, depsgraph) -> None:
                 if isinstance(update.id, bpy.types.Material):
                     STATE["building_cache"] = {}
                 dirty.add(update.id.original.name)
-
-
-def autosave():
-    if STATE.get("dirty") and time.monotonic() - STATE.get("changed_at", 0.0) >= AUTOSAVE_WAIT:
-        write_now()
-    return 1.0
 
 
 def write_now() -> None:
@@ -762,8 +755,6 @@ def watch() -> None:
         bpy.app.handlers.depsgraph_update_post.append(on_change)
     if on_blend_saved not in bpy.app.handlers.save_post:
         bpy.app.handlers.save_post.append(on_blend_saved)
-    if not bpy.app.timers.is_registered(autosave):
-        bpy.app.timers.register(autosave, first_interval=AUTOSAVE_WAIT, persistent=True)
 
 
 def main() -> None:

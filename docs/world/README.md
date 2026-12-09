@@ -95,7 +95,7 @@ The old kingdoms of men and dwarves, and the Undead's grey north: classic's East
 | **Harrowfield** | 6-12 | alliance | Elwynn Forest | Wexford | Ashford Vale, Aldgate, The Dunmarch, Redcrag Hills, Gloamwood |
 | **Highpeak** | 6-12 | alliance | Dun Morogh | Kettlefold | Frosthollow, Anvilhold, Lake Brannoch |
 | **Duskmoor Glades** | 6-12 | horde | Tirisfal Glades | Gallowfield | Gravesend, The Ossuary, Ashpine Forest, The Withering |
-| **The Dunmarch** | 10-20 | alliance | Westfall | Saltmere Watch | Harrowfield, Aldgate, Gloamwood, The Thornwild |
+| **The Dunmarch** | 10-20 | alliance | Westfall | Saltmere Watch | Harrowfield, Gloamwood, The Thornwild |
 | **Lake Brannoch** | 10-20 | alliance | Loch Modan | Brannoch Hold | Highpeak, Greymire Fens, The Ochre Waste |
 | **Ashpine Forest** | 10-20 | horde | Silverpine Forest | the Grave Watch | Duskmoor Glades, Hallowbrook Foothills |
 | **Redcrag Hills** | 15-25 | alliance | Redridge Mountains | Tarnbridge | Harrowfield, Cinderreach, Sorrowmire |
@@ -114,7 +114,7 @@ The old kingdoms of men and dwarves, and the Undead's grey north: classic's East
 | **The Withering** | 51-58 | contested | Western Plaguelands | Mourncross Camp | Duskmoor Glades, Wolfcrag Peaks, The Blightmarch |
 | **The Blightmarch** | 53-60 | contested | Eastern Plaguelands | Dawnvigil Chapel | The Withering, The Wildreaches |
 | **Hollowpass** | 55-60 | contested | Deadwind Pass | none | Gloamwood, The Scar |
-| **Aldgate** | city | alliance | Stormwind City | Aldgate | Harrowfield, The Dunmarch |
+| **Aldgate** | city | alliance | Stormwind City | Aldgate | Harrowfield |
 | **Anvilhold** | city | alliance | Ironforge | Anvilhold | Highpeak |
 | **The Ossuary** | city | horde | Undercity | the Ossuary | Duskmoor Glades |
 

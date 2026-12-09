@@ -855,6 +855,10 @@ func _on_died() -> void:
 	# player's group: bots don't loot.
 	if Party.reward_kill(self, tapped_by if tapped_by and is_instance_valid(tapped_by) else null):
 		loot = LootTable.roll_creature(int(_data.LootId))
+		# What its kin carry for the player's quests (QuestDrops).
+		for item: int in QuestDrops.kin_items(self):
+			if not loot.any(func(stack: Dictionary) -> bool: return int(stack.id) == item):
+				loot.append({ "id": item, "count": 1 })
 		# The game's own world drops: bags (WorldDrops).
 		loot.append_array(WorldDrops.roll(level, rank_override if rank_override >= 0 else int(_data.Rank)))
 		loot_money = LootTable.roll_money(int(_data.MinLootGold), int(_data.MaxLootGold))

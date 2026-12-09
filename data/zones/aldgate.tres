@@ -1,0 +1,127 @@
+[gd_resource type="Resource" script_class="ZoneLayout" load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/content/zone_place.gd" id="1_place"]
+[ext_resource type="Script" path="res://scripts/content/zone_road.gd" id="2_road"]
+[ext_resource type="Script" path="res://scripts/content/zone_layout.gd" id="3_layout"]
+
+[sub_resource type="Resource" id="Place_0"]
+resource_name = "the Gate of Kings"
+script = ExtResource("1_place")
+name = "the Gate of Kings"
+center = Vector2(-790, 560)
+radius = 20.0
+
+[sub_resource type="Resource" id="Place_1"]
+resource_name = "the Kings' Walk"
+script = ExtResource("1_place")
+name = "the Kings' Walk"
+center = Vector2(-860, 560)
+radius = 40.0
+
+[sub_resource type="Resource" id="Place_2"]
+resource_name = "the Trade Row"
+script = ExtResource("1_place")
+name = "the Trade Row"
+center = Vector2(-850, 594)
+radius = 25.0
+
+[sub_resource type="Resource" id="Place_3"]
+resource_name = "the King's Keep"
+script = ExtResource("1_place")
+name = "the King's Keep"
+center = Vector2(-852, 430)
+radius = 80.0
+
+[sub_resource type="Resource" id="Place_4"]
+resource_name = "the Cathedral of the Dawn"
+script = ExtResource("1_place")
+name = "the Cathedral of the Dawn"
+center = Vector2(-1000, 560)
+radius = 45.0
+
+[sub_resource type="Resource" id="Place_5"]
+resource_name = "Cathedral Square"
+script = ExtResource("1_place")
+name = "Cathedral Square"
+center = Vector2(-925, 560)
+radius = 25.0
+
+[sub_resource type="Resource" id="Place_6"]
+resource_name = "the Old Town"
+script = ExtResource("1_place")
+name = "the Old Town"
+center = Vector2(-1020, 440)
+radius = 70.0
+
+[sub_resource type="Resource" id="Place_7"]
+resource_name = "the Gilded Gull"
+script = ExtResource("1_place")
+name = "the Gilded Gull"
+center = Vector2(-1043, 494)
+radius = 14.0
+
+[sub_resource type="Resource" id="Place_8"]
+resource_name = "the Lower Town"
+script = ExtResource("1_place")
+name = "the Lower Town"
+center = Vector2(-990, 650)
+radius = 60.0
+
+[sub_resource type="Resource" id="Place_9"]
+resource_name = "Crafters' Lane"
+script = ExtResource("1_place")
+name = "Crafters' Lane"
+center = Vector2(-1055, 662)
+radius = 25.0
+
+[sub_resource type="Resource" id="Place_10"]
+resource_name = "the Magisters' Quarter"
+script = ExtResource("1_place")
+name = "the Magisters' Quarter"
+center = Vector2(-855, 655)
+radius = 55.0
+
+[sub_resource type="Resource" id="Place_11"]
+resource_name = "the Starward Spire"
+script = ExtResource("1_place")
+name = "the Starward Spire"
+center = Vector2(-842, 674)
+radius = 20.0
+
+[sub_resource type="Resource" id="Place_12"]
+resource_name = "the Harbour"
+script = ExtResource("1_place")
+name = "the Harbour"
+center = Vector2(-1150, 420)
+radius = 70.0
+
+[sub_resource type="Resource" id="Place_13"]
+resource_name = "the Harbour Gate"
+script = ExtResource("1_place")
+name = "the Harbour Gate"
+center = Vector2(-1100, 420)
+radius = 18.0
+
+[sub_resource type="Resource" id="Place_14"]
+resource_name = "the Kings' Road"
+script = ExtResource("1_place")
+name = "the Kings' Road"
+center = Vector2(-650, 590)
+radius = 60.0
+
+[sub_resource type="Resource" id="Place_15"]
+resource_name = "the Aldwater"
+script = ExtResource("1_place")
+name = "the Aldwater"
+center = Vector2(-650, 820)
+radius = 60.0
+
+[sub_resource type="Resource" id="Road_0"]
+script = ExtResource("2_road")
+name = "the Kings' Road"
+points = PackedVector2Array(-480, 600, -570, 600, -640, 590, -720, 575, -768, 560)
+
+[resource]
+script = ExtResource("3_layout")
+places = Array[ExtResource("1_place")]([SubResource("Place_0"), SubResource("Place_1"), SubResource("Place_2"), SubResource("Place_3"), SubResource("Place_4"), SubResource("Place_5"), SubResource("Place_6"), SubResource("Place_7"), SubResource("Place_8"), SubResource("Place_9"), SubResource("Place_10"), SubResource("Place_11"), SubResource("Place_12"), SubResource("Place_13"), SubResource("Place_14"), SubResource("Place_15")])
+roads = Array[ExtResource("2_road")]([SubResource("Road_0")])
