@@ -1,13 +1,20 @@
 {
 	"name": "Duskmoor Glades",
 	"key": "duskmoor_glades",
+	"style": "parchment",
 	"origin": [
-		-2740.0,
-		-5160.0
+		-3380.0,
+		-5480.0
 	],
 	"yards": 2.5,
-	"cols": 708,
-	"rows": 676,
+	"cols": 1040,
+	"rows": 932,
+	"layers": [
+		"ridges",
+		"mountains",
+		"roads",
+		"edge"
+	],
 	"marks": [
 		[
 			"den",
@@ -83,5 +90,145 @@
 			"The Withering",
 			"shut"
 		]
-	]
+	],
+	"markers": [
+		[
+			"the Gallows Point",
+			-2375.0,
+			-4975.0,
+			51.7,
+			"duskmoor_glades/0.png",
+			""
+		],
+		[
+			"the Ashworth manor",
+			-2050.0,
+			-4650.0,
+			26.0,
+			"duskmoor_glades/1.png",
+			""
+		],
+		[
+			"the Zealot Abbey",
+			-1250.0,
+			-4650.0,
+			38.5,
+			"duskmoor_glades/2.png",
+			""
+		],
+		[
+			"the Ashworth crypt",
+			-2180.0,
+			-4700.0,
+			26.0,
+			"duskmoor_glades/3.png",
+			""
+		],
+		[
+			"Gallowfield",
+			-1760.0,
+			-4180.0,
+			70.7,
+			"duskmoor_glades/4.png",
+			""
+		],
+		[
+			"the Brannick farm",
+			-2150.0,
+			-3720.0,
+			26.0,
+			"duskmoor_glades/5.png",
+			""
+		],
+		[
+			"the Ashworth mills",
+			-1950.0,
+			-4550.0,
+			30.9,
+			"duskmoor_glades/6.png",
+			""
+		],
+		[
+			"the Sunward mission",
+			-2050.0,
+			-3800.0,
+			26.0,
+			"duskmoor_glades/7.png",
+			""
+		],
+		[
+			"the east watch",
+			-1300.0,
+			-4100.0,
+			26.0,
+			"duskmoor_glades/8.png",
+			""
+		],
+		[
+			"the Grimhide camp",
+			-1310.0,
+			-4380.0,
+			26.0,
+			"duskmoor_glades/9.png",
+			""
+		],
+		[
+			"the Sunward watch",
+			-2100.0,
+			-4320.0,
+			26.0,
+			"duskmoor_glades/10.png",
+			""
+		],
+		[
+			"the Plaguewood farms",
+			-1720.0,
+			-3800.0,
+			47.9,
+			"duskmoor_glades/11.png",
+			""
+		],
+		[
+			"Gravesend",
+			-2510.0,
+			-4205.0,
+			81.0,
+			"gravesend/5.png",
+			"Gravesend",
+			[
+				1,
+				6
+			]
+		]
+	],
+	"neighbours": [
+		[
+			"The Withering",
+			-935.0,
+			-5073.5
+		],
+		[
+			"The Ossuary",
+			-1398.3,
+			-5042.0
+		],
+		[
+			"Wolfcrag Peaks",
+			-923.3,
+			-4068.5
+		],
+		[
+			"Ashpine Forest",
+			-1907.5,
+			-3333.0
+		],
+		[
+			"Hallowbrook Foothills",
+			-886.5,
+			-3340.7
+		]
+	],
+	"group": "duskmoor",
+	"parent": "",
+	"start": "Gravesend"
 }

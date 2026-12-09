@@ -1,13 +1,20 @@
 {
 	"name": "Sunfold Camp",
 	"key": "sunfold_camp",
+	"style": "parchment",
 	"origin": [
-		-820.0,
-		880.0
+		-906.64,
+		803.86
 	],
-	"yards": 2.5,
-	"cols": 260,
-	"rows": 372,
+	"yards": 1.5,
+	"cols": 535,
+	"rows": 728,
+	"layers": [
+		"ridges",
+		"mountains",
+		"roads",
+		"edge"
+	],
 	"marks": [
 		[
 			"den",
@@ -42,7 +49,43 @@
 			-510.0,
 			1000.0,
 			-1.95,
-			"The Tallgrass"
+			"The Tallgrass",
+			""
 		]
-	]
+	],
+	"markers": [
+		[
+			"the Thornback Ravine",
+			-400.0,
+			1332.0,
+			26.1,
+			"sunfold_camp/0.png",
+			""
+		]
+	],
+	"neighbours": [
+		[
+			"The Tallgrass",
+			-655.2,
+			867.3
+		],
+		[
+			"The Sunburnt Steppe",
+			-199.9,
+			878.0
+		],
+		[
+			"The Hundred Spires",
+			-250.3,
+			1529.6
+		],
+		[
+			"The Hiveland",
+			-670.9,
+			1842.7
+		]
+	],
+	"group": "tallgrass",
+	"parent": "The Tallgrass",
+	"start": ""
 }

@@ -33,7 +33,9 @@
 					"theme": "A walled valley of vineyards round the priory, where the kingdom's recruits begin.",
 					"links": [
 						"harrowfield"
-					]
+					],
+					"map_group": "harrowfield",
+					"map_part": "start"
 				},
 				"harrowfield": {
 					"name": "Harrowfield",
@@ -98,7 +100,9 @@
 					"links": [
 						"harrowfield",
 						"dunmarch"
-					]
+					],
+					"map_group": "harrowfield",
+					"map_part": "capital"
 				},
 				"dunmarch": {
 					"name": "The Dunmarch",
@@ -230,7 +234,9 @@
 					"theme": "A snowbound valley below the dwarven halls, where Dwarves and Gnomes begin.",
 					"links": [
 						"highpeak"
-					]
+					],
+					"map_group": "highpeak",
+					"map_part": "start"
 				},
 				"highpeak": {
 					"name": "Highpeak",
@@ -290,7 +296,9 @@
 					"theme": "The dwarven capital hewn round a forge in the mountain's heart; its Undertram runs under the mountains to Aldgate.",
 					"links": [
 						"highpeak"
-					]
+					],
+					"map_group": "highpeak",
+					"map_part": "capital"
 				},
 				"brannoch": {
 					"name": "Lake Brannoch",
@@ -353,7 +361,9 @@
 					"theme": "A ruined chapel yard where the risen dead wake to their second life.",
 					"links": [
 						"duskmoor"
-					]
+					],
+					"map_group": "duskmoor",
+					"map_part": "start"
 				},
 				"duskmoor": {
 					"name": "Duskmoor Glades",
@@ -414,7 +424,9 @@
 					"theme": "The Undead's capital, in the catacombs beneath a fallen royal city.",
 					"links": [
 						"duskmoor"
-					]
+					],
+					"map_group": "duskmoor",
+					"map_part": "capital"
 				},
 				"ashpine": {
 					"name": "Ashpine Forest",
@@ -936,7 +948,9 @@
 					"theme": "A moonlit glen at the foot of the great tree, where Wood Elves begin.",
 					"links": [
 						"eldergrove"
-					]
+					],
+					"map_group": "eldergrove",
+					"map_part": "start"
 				},
 				"eldergrove": {
 					"name": "Eldergrove Isle",
@@ -995,7 +1009,9 @@
 					"theme": "The Wood Elves' capital high in the world-tree.",
 					"links": [
 						"eldergrove"
-					]
+					],
+					"map_group": "eldergrove",
+					"map_part": "capital"
 				},
 				"moonshore": {
 					"name": "Moonshore",
@@ -1057,7 +1073,9 @@
 					"theme": "A dry canyon of scorpids and boars, where Orcs and Trolls begin.",
 					"links": [
 						"redsand"
-					]
+					],
+					"map_group": "redsand",
+					"map_part": "start"
 				},
 				"redsand": {
 					"name": "Redsand Coast",
@@ -1118,7 +1136,9 @@
 					"theme": "The Orcs' capital in a canyon fortress; airships leave its tower for Aldmark.",
 					"links": [
 						"redsand"
-					]
+					],
+					"map_group": "redsand",
+					"map_part": "capital"
 				},
 				"sunfold": {
 					"name": "Sunfold Camp",
@@ -1148,7 +1168,9 @@
 					"theme": "A plains camp of the Hornkin tribes, where their young begin.",
 					"links": [
 						"tallgrass"
-					]
+					],
+					"map_group": "tallgrass",
+					"map_part": "start"
 				},
 				"tallgrass": {
 					"name": "The Tallgrass",
@@ -1209,7 +1231,9 @@
 					"theme": "The Hornkin's capital on high mesas joined by rope bridges and lifts.",
 					"links": [
 						"tallgrass"
-					]
+					],
+					"map_group": "tallgrass",
+					"map_part": "capital"
 				},
 				"steppe": {
 					"name": "The Sunburnt Steppe",

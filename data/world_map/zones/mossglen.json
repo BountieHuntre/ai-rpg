@@ -1,13 +1,20 @@
 {
 	"name": "Mossglen",
 	"key": "mossglen",
+	"style": "parchment",
 	"origin": [
-		-2640.0,
-		-5480.0
+		-2850.48,
+		-5630.48
 	],
-	"yards": 2.5,
-	"cols": 372,
-	"rows": 324,
+	"yards": 1.5,
+	"cols": 887,
+	"rows": 712,
+	"layers": [
+		"ridges",
+		"mountains",
+		"roads",
+		"edge"
+	],
 	"marks": [
 		[
 			"lair",
@@ -70,7 +77,44 @@
 			-2206.0,
 			-4800.0,
 			1.66,
-			"Eldergrove Isle"
+			"Eldergrove Isle",
+			""
 		]
-	]
+	],
+	"markers": [
+		[
+			"the Elderbough",
+			-2200.0,
+			-5010.0,
+			59.4,
+			"mossglen/0.png",
+			""
+		],
+		[
+			"the Silkhollow",
+			-2082.0,
+			-4892.0,
+			32.0,
+			"mossglen/2.png",
+			""
+		],
+		[
+			"the Shadowrock",
+			-2328.0,
+			-4937.0,
+			32.0,
+			"mossglen/3.png",
+			""
+		]
+	],
+	"neighbours": [
+		[
+			"Eldergrove Isle",
+			-2017.4,
+			-4731.2
+		]
+	],
+	"group": "eldergrove",
+	"parent": "Eldergrove Isle",
+	"start": ""
 }

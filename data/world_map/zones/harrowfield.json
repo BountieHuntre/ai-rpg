@@ -1,13 +1,20 @@
 {
 	"name": "Harrowfield",
 	"key": "harrowfield",
+	"style": "parchment",
 	"origin": [
-		-620.0,
-		-80.0
+		-830.0,
+		-360.0
 	],
-	"yards": 2.5,
-	"cols": 500,
-	"rows": 564,
+	"yards": 2.0,
+	"cols": 825,
+	"rows": 940,
+	"layers": [
+		"ridges",
+		"mountains",
+		"roads",
+		"edge"
+	],
 	"marks": [
 		[
 			"lair",
@@ -105,5 +112,171 @@
 			"Gloamwood",
 			"shut"
 		]
-	]
+	],
+	"markers": [
+		[
+			"Wexford",
+			0.0,
+			440.0,
+			63.6,
+			"harrowfield/0.png",
+			""
+		],
+		[
+			"Thornwick Tower",
+			380.0,
+			450.0,
+			26.0,
+			"harrowfield/1.png",
+			""
+		],
+		[
+			"the Coombe farm",
+			-190.0,
+			470.0,
+			26.0,
+			"harrowfield/2.png",
+			""
+		],
+		[
+			"the Pellow vineyard",
+			140.0,
+			640.0,
+			40.4,
+			"harrowfield/3.png",
+			""
+		],
+		[
+			"the Reedford landing",
+			-260.0,
+			778.0,
+			26.0,
+			"harrowfield/4.png",
+			""
+		],
+		[
+			"the west garrison",
+			-420.0,
+			520.0,
+			26.0,
+			"harrowfield/5.png",
+			""
+		],
+		[
+			"the south watch",
+			22.0,
+			735.0,
+			26.0,
+			"harrowfield/6.png",
+			""
+		],
+		[
+			"the brigand farmstead",
+			-300.0,
+			690.0,
+			26.0,
+			"harrowfield/7.png",
+			""
+		],
+		[
+			"the Ashwood lumber camp",
+			380.0,
+			700.0,
+			33.4,
+			"harrowfield/8.png",
+			""
+		],
+		[
+			"Grunmaw's camp",
+			-175.0,
+			935.0,
+			26.0,
+			"harrowfield/9.png",
+			""
+		],
+		[
+			"the pumpkin patch",
+			-200.0,
+			525.0,
+			27.5,
+			"harrowfield/10.png",
+			""
+		],
+		[
+			"the mirefin village",
+			332.0,
+			592.0,
+			26.0,
+			"harrowfield/11.png",
+			""
+		],
+		[
+			"the Old Delve",
+			-324.0,
+			335.0,
+			32.0,
+			"harrowfield/13.png",
+			""
+		],
+		[
+			"Copperhollow",
+			182.0,
+			300.0,
+			32.0,
+			"harrowfield/14.png",
+			""
+		],
+		[
+			"Ashford Vale",
+			0.0,
+			0.0,
+			64.1,
+			"ashford_vale/4.png",
+			"Ashford Vale",
+			[
+				1,
+				6
+			]
+		]
+	],
+	"neighbours": [
+		[
+			"Highpeak",
+			-261.2,
+			-228.3
+		],
+		[
+			"Cinderreach",
+			656.6,
+			-47.1
+		],
+		[
+			"Redcrag Hills",
+			704.9,
+			720.2
+		],
+		[
+			"Aldgate",
+			-726.9,
+			599.1
+		],
+		[
+			"The Dunmarch",
+			-699.9,
+			1291.4
+		],
+		[
+			"Gloamwood",
+			50.3,
+			1386.6
+		],
+		[
+			"Sorrowmire",
+			780.0,
+			1386.8
+		]
+	],
+	"group": "harrowfield",
+	"parent": "",
+	"start": "Ashford Vale"
 }

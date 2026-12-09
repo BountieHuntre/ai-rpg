@@ -15,12 +15,15 @@ Styles (concepts; docs/concepts/ui/zone_maps/):
   painted  a painted relief: strong light and shade, woods as deep green
            washes, few glyphs.
 
+  parchment the game's (the default): see paint_parchment.py, which writes
+           the picture in layers with its markers and neighbours.
+
 Writes assets/textures/zone_maps/<zone key>.png and data/world_map/zones/
 <zone key>.json (the picture's corner in world yards and yards a pixel; the
 picture is in world yards, unbent, so units sit on it exactly):
 
-    <console exe> --headless --path C:/ai-rpg res://tools/world/export_zone_maps.tscn
-    python tools/world/paint_zone_maps.py [--style=atlas|all] [--out=<folder>] [zone key ...]
+    <console exe> --path C:/ai-rpg res://tools/world/export_zone_maps.tscn
+    python tools/world/paint_zone_maps.py [--style=parchment|chart|all] [--out=<folder>] [zone key ...]
 """
 import json
 import math
@@ -46,7 +49,10 @@ STYLES = {
 	# The one the game uses: the sepia survey in colour, with markers.
 	"chart":   dict(yards=2.5, shade=0.0, contour=5.0, layers=True, trees="dots", buildings="roof", roads="lines", hatch=True, sepia=True, colour=True, marks=True),
 }
-DEFAULT_STYLE = "chart"
+# The game's own: the parchment style (paint_parchment.py), in layers, with
+# the neighbours round each zone and the places' gold markers.
+STYLES["parchment"] = dict(yards=2.0)
+DEFAULT_STYLE = "parchment"
 
 SEPIA_INK = (92, 62, 38)
 SEPIA_WASH = (176, 140, 96)
@@ -164,15 +170,28 @@ def plan_key(key):
 		return json.load(f)["plan_key"]
 
 
+_READ = {}
+
+
 def read(key):
+	"""A zone's export (build/zone_maps): its header and cells, read once a run."""
+	if key not in _READ:
+		_READ[key] = _read(key)
+	return _READ[key]
+
+
+def _read(key):
 	with open(os.path.join(SOURCE, key + ".json"), encoding="utf-8") as f:
 		head = json.load(f)
 	with open(os.path.join(SOURCE, key + ".bin"), "rb") as f:
 		raw = f.read()
 	cells = []
+	size = head.get("cell_bytes", 14)
 	for k in range(head["cols"] * head["rows"]):
-		i = k * 14
-		cells.append((struct.unpack_from("<f", raw, i)[0],) + tuple(raw[i + 4:i + 14]))
+		i = k * size
+		# Height, then land, water, dirt, cobbles, rock, forest, roof r, g, b,
+		# under a building, and the distance to a road in tenths (255 if unknown).
+		cells.append((struct.unpack_from("<f", raw, i)[0],) + tuple(raw[i + 4:i + 14]) + ((raw[i + 14],) if size > 14 else (255,)))
 	return head, cells
 
 
@@ -208,6 +227,10 @@ def bfs(n, w, h, seeds, passable):
 
 
 def paint(key, style_name, out_dir=None):
+	if style_name == "parchment":
+		import paint_parchment
+		paint_parchment.paint(key, read, out_dir or PICTURES, DATA if out_dir is None else out_dir)
+		return
 	st = STYLES[style_name]
 	head, src = read(key)
 	sw, sh = head["cols"], head["rows"]

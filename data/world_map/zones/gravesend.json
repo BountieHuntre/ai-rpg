@@ -1,13 +1,20 @@
 {
 	"name": "Gravesend",
 	"key": "gravesend",
+	"style": "parchment",
 	"origin": [
-		-3340.0,
-		-5080.0
+		-3562.5,
+		-5300.0
 	],
-	"yards": 2.5,
-	"cols": 468,
-	"rows": 612,
+	"yards": 2.0,
+	"cols": 791,
+	"rows": 981,
+	"layers": [
+		"ridges",
+		"mountains",
+		"roads",
+		"edge"
+	],
 	"marks": [
 		[
 			"lair",
@@ -56,7 +63,73 @@
 			-2300.0,
 			-4190.0,
 			0.14,
-			"Duskmoor Glades"
+			"Duskmoor Glades",
+			""
 		]
-	]
+	],
+	"markers": [
+		[
+			"the Gravesend Chapel",
+			-2510.0,
+			-4205.0,
+			83.9,
+			"gravesend/0.png",
+			""
+		],
+		[
+			"the old crypts",
+			-2618.0,
+			-4262.0,
+			26.0,
+			"gravesend/1.png",
+			""
+		],
+		[
+			"the Isle of Lanterns",
+			-3085.0,
+			-4805.0,
+			26.0,
+			"gravesend/2.png",
+			""
+		],
+		[
+			"the Sunward camp",
+			-2400.0,
+			-4082.0,
+			26.0,
+			"gravesend/3.png",
+			""
+		],
+		[
+			"the ruined hamlet",
+			-2450.0,
+			-4225.0,
+			62.3,
+			"gravesend/4.png",
+			""
+		],
+		[
+			"the Webbed Vault",
+			-2562.0,
+			-4344.0,
+			32.0,
+			"gravesend/6.png",
+			""
+		]
+	],
+	"neighbours": [
+		[
+			"Duskmoor Glades",
+			-2181.9,
+			-4393.0
+		],
+		[
+			"Ashpine Forest",
+			-2300.0,
+			-3429.5
+		]
+	],
+	"group": "duskmoor",
+	"parent": "Duskmoor Glades",
+	"start": ""
 }

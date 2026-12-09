@@ -1,13 +1,20 @@
 {
 	"name": "Redsand Coast",
 	"key": "redsand_coast",
+	"style": "parchment",
 	"origin": [
-		900.0,
-		-2880.0
+		680.0,
+		-3110.0
 	],
 	"yards": 2.5,
-	"cols": 612,
-	"rows": 644,
+	"cols": 1004,
+	"rows": 812,
+	"layers": [
+		"ridges",
+		"mountains",
+		"roads",
+		"edge"
+	],
 	"marks": [
 		[
 			"den",
@@ -83,5 +90,124 @@
 			"Fogmarsh",
 			"shut"
 		]
-	]
+	],
+	"markers": [
+		[
+			"the Tidebone Isles",
+			1975.0,
+			-2505.0,
+			90.0,
+			"redsand_coast/0.png",
+			""
+		],
+		[
+			"the wreck",
+			2050.0,
+			-2480.0,
+			73.4,
+			"redsand_coast/1.png",
+			""
+		],
+		[
+			"the Stranded Keep",
+			2160.0,
+			-2466.0,
+			34.6,
+			"redsand_coast/2.png",
+			""
+		],
+		[
+			"Spikewall",
+			2060.0,
+			-1790.0,
+			79.9,
+			"redsand_coast/3.png",
+			""
+		],
+		[
+			"Old Ruzga's hut",
+			2020.0,
+			-2020.0,
+			26.0,
+			"redsand_coast/4.png",
+			""
+		],
+		[
+			"Old Breka's hut",
+			1850.0,
+			-1612.0,
+			26.0,
+			"redsand_coast/5.png",
+			""
+		],
+		[
+			"the Skull Rock cave",
+			2110.0,
+			-2245.0,
+			26.0,
+			"redsand_coast/6.png",
+			""
+		],
+		[
+			"the Dunestride camp",
+			1400.0,
+			-1880.0,
+			26.0,
+			"redsand_coast/7.png",
+			""
+		],
+		[
+			"Rezzik's wagon",
+			1620.0,
+			-2060.0,
+			26.0,
+			"redsand_coast/8.png",
+			""
+		],
+		[
+			"the dry gulch",
+			1560.0,
+			-1760.0,
+			30.3,
+			"redsand_coast/9.png",
+			""
+		],
+		[
+			"Emberhollow",
+			2510.0,
+			-1690.0,
+			66.6,
+			"emberhollow/3.png",
+			"Emberhollow",
+			[
+				1,
+				6
+			]
+		]
+	],
+	"neighbours": [
+		[
+			"The Shattered Coast",
+			1374.6,
+			-2819.8
+		],
+		[
+			"Dimwood",
+			789.6,
+			-1992.2
+		],
+		[
+			"The Sunburnt Steppe",
+			964.5,
+			-1388.7
+		],
+		[
+			"Fogmarsh",
+			2055.4,
+			-1212.3
+		]
+	],
+	"group": "redsand",
+	"parent": "",
+	"start": "Emberhollow"
 }

@@ -288,6 +288,20 @@ CONTINENTS = {
 }
 
 
+# Each 6-12 zone's map holds its starting area and its capital, as classic's
+# Elwynn holds Northshire and Stormwind: on the zone maps the starting area is
+# a marker and the capital a drawing, and the continent map draws each group as
+# one zone. 6-12 zone: (starting area, capital).
+MAP_GROUPS = {
+	"harrowfield": ("ashford_vale", "aldgate"),
+	"highpeak": ("frosthollow", "anvilhold"),
+	"duskmoor": ("gravesend", "ossuary"),
+	"eldergrove": ("mossglen", "silverbough"),
+	"redsand": ("emberhollow", "ironmaw"),
+	"tallgrass": ("sunfold", "windspire"),
+}
+
+
 def touches(a, b):
 	"""Whether two rectangles share a stretch of edge (not just a corner)."""
 	x_overlap = min(a[2], b[2]) - max(a[0], b[0])
@@ -313,6 +327,10 @@ def main():
 				"rect": rect, "size": [rect[2] - rect[0], rect[3] - rect[1]],
 				"hub": hub, "places": places, "theme": theme, "links": links,
 			}
+			for group, (start, capital) in MAP_GROUPS.items():
+				if zid in (start, capital):
+					listed[zid]["map_group"] = group
+					listed[zid]["map_part"] = "start" if zid == start else "capital"
 			for other in links:
 				if other not in zones:
 					problems.append(f"{zid} links to {other}, which isn't on {cid}")
@@ -326,6 +344,10 @@ def main():
 				if overlaps(zones[a][4], zones[b][4]):
 					problems.append(f"{a} overlaps {b}")
 		out["continents"][cid] = {"name": name, "about": about, "zones": listed}
+	for group, members in MAP_GROUPS.items():
+		for zid in (group,) + members:
+			if zid not in zone_of:
+				problems.append(f"map group {group}: {zid} isn't a zone")
 	for dname, classic, levels, zone in DUNGEONS:
 		if zone not in zone_of:
 			problems.append(f"{dname} is in {zone}, which isn't a zone")

@@ -5,13 +5,19 @@ extends Node
 ## ground's layers (dirt, cobbles, rock, forest floor), and the buildings seen
 ## from above (each building's highest triangle's colour); with its trees,
 ## rocks and cacti, its places and its square. One region of zones joined by
-## passes is built at a time, as the game builds them.
-##   <console exe> --headless --path C:/ai-rpg res://tools/world/export_zone_maps.tscn [-- --zone=ashford_vale,harrowfield]
+## passes is built at a time, as the game builds them. Run with a window (not
+## --headless), it also renders each place's marker (ZoneMarkers): a small gold
+## drawing of the place, into assets/textures/zone_maps/markers/<zone key>/.
+##   <console exe> --path C:/ai-rpg res://tools/world/export_zone_maps.tscn [-- --zone=ashford_vale,harrowfield]
 ## Writes build/zone_maps/<zone key>.json and .bin (per pixel: f32 height,
-## then bytes: land, water, dirt, cobbles, rock, forest, building r, g, b, and
-## 1 under a building, 2 under a small prop such as a crate or a stall).
+## then bytes: land, water, dirt, cobbles, rock, forest, building r, g, b,
+## 1 under a building or 2 under a small prop such as a crate or a stall, and
+## the distance to the nearest road or pass in tenths of a yard, up to 25.5).
 
 const OUT_DIR := "res://build/zone_maps/"
+const MARKER_DIR := "res://assets/textures/zone_maps/markers/"
+## Bytes a cell in the .bin.
+const CELL_BYTES := 15
 ## The picture's pixels along its longer side, near enough: the yards a pixel
 ## are rounded up to a half yard.
 static var PICTURE_PIXELS := 720.0
@@ -51,13 +57,18 @@ func _ready() -> void:
 			for zone: Zone in world.zones:
 				done[zone.zone_name] = true
 				if only.is_empty() or ZoneEdits.key_for(zone.zone_name) in only:
-					_export(zone)
+					await _export(zone, world)
 			world.queue_free()
 			await get_tree().process_frame
 	get_tree().quit()
 
 
-func _export(zone: Zone) -> void:
+## Whether this run can render (has a window), and so makes the markers.
+static func _shooting() -> bool:
+	return DisplayServer.get_name() != "headless"
+
+
+func _export(zone: Zone, world: World) -> void:
 	var started := Time.get_ticks_msec()
 	var key := ZoneEdits.key_for(zone.zone_name)
 	var area := zone.bounds_rect()
@@ -71,12 +82,14 @@ func _export(zone: Zone) -> void:
 		water_level = water_node.position.y
 	var square := Rect2(zone.center - Vector2.ONE * zone.size / 2.0, Vector2.ONE * zone.size)
 	var roofs := _roofs(zone, area.position, yards, cols, rows)
+	var roads := _road_distance(world, area.position, yards, cols, rows)
 	var bytes := PackedByteArray()
-	bytes.resize(cols * rows * 14)
+	bytes.resize(cols * rows * CELL_BYTES)
 	for r in rows:
 		for c in cols:
 			var point := area.position + Vector2(c + 0.5, r + 0.5) * yards
-			var i := (r * cols + c) * 14
+			var i := (r * cols + c) * CELL_BYTES
+			bytes[i + 14] = mini(255, int(roads[r * cols + c] * 10.0))
 			var y := zone.ground_height(point.x, point.y)
 			bytes.encode_float(i, y)
 			var code := OWN
@@ -133,8 +146,9 @@ func _export(zone: Zone) -> void:
 	for place: Array in zone.places:
 		var at: Vector2 = place[1]
 		places.append([place[0], at.x, at.y, place[2]])
+	var markers: Array = await _markers(zone, world, key) if _shooting() else _old_markers(key)
 	var header := {
-		"name": zone.zone_name, "key": key, "continent": zone.continent,
+		"name": zone.zone_name, "key": key, "continent": zone.continent, "cell_bytes": CELL_BYTES, "markers": markers,
 		"origin": [area.position.x, area.position.y], "yards": yards, "cols": cols, "rows": rows,
 		"square": [square.position.x, square.position.y, square.size.x, square.size.y],
 		"water_level": water_level if water_level > -INF else null, "sea_level": Zone.SEA_LEVEL,
@@ -148,6 +162,125 @@ func _export(zone: Zone) -> void:
 	file.store_buffer(bytes)
 	file.close()
 	print("export_zone_maps: %s %dx%d at %.1f yards, %d trees, %d ms" % [zone.zone_name, cols, rows, yards, trees.size(), Time.get_ticks_msec() - started])
+
+
+## Each cell's distance in yards to the nearest road of any zone's layout or
+## any pass (the line the pass's road takes), capped at 25.5.
+func _road_distance(world: World, origin: Vector2, yards: float, cols: int, rows: int) -> PackedFloat32Array:
+	var d := PackedFloat32Array()
+	d.resize(cols * rows)
+	d.fill(25.5)
+	var lines: Array = []
+	for each: Zone in world.zones:
+		if "ROADS" in each:
+			lines.append_array(each.get("ROADS"))
+		for pass_data: Dictionary in each.passes():
+			lines.append(pass_data.line)
+	for line: Array in lines:
+		for i in line.size() - 1:
+			var a: Vector2 = line[i]
+			var b: Vector2 = line[i + 1]
+			var box := Rect2(a, Vector2.ZERO).expand(b).grow(26.0)
+			var c0 := maxi(0, int((box.position.x - origin.x) / yards))
+			var c1 := mini(cols - 1, int((box.end.x - origin.x) / yards))
+			var r0 := maxi(0, int((box.position.y - origin.y) / yards))
+			var r1 := mini(rows - 1, int((box.end.y - origin.y) / yards))
+			for r in range(r0, r1 + 1):
+				for c in range(c0, c1 + 1):
+					var p := origin + Vector2(c + 0.5, r + 0.5) * yards
+					var k := r * cols + c
+					d[k] = minf(d[k], p.distance_to(Geometry2D.get_closest_point_to_segment(p, a, b)))
+	return d
+
+
+## Each place's marker, rendered and gilded (ZoneMarkers), and each named
+## cave's drawn one: [name, x, z, yards wide, file under MARKER_DIR]. Places
+## with nothing built get none; a place at a cave's mouth takes the cave's.
+## The zone's hub gets one named for the zone, for the map of the zone whose
+## starting area it is.
+func _markers(zone: Zone, world: World, key: String) -> Array:
+	var folder := MARKER_DIR + key + "/"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
+	for old in DirAccess.get_files_at(folder):
+		if old.ends_with(".png"):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(folder + old))
+	var env := ZoneMarkers.render_environment(world)
+	var all: Array[GeometryInstance3D] = []
+	for g: GeometryInstance3D in world.find_children("*", "GeometryInstance3D", true, false):
+		all.append(g)
+	var was: Dictionary = {}
+	for g in all:
+		was[g] = g.visible
+		var home: Node = g
+		while home != null and not home is Zone:
+			home = home.get_parent()
+		g.visible = home != null and ZoneMarkers.shown_in_render(home, g)
+	var made: Array = []   # [cover, entry, picture]
+	var hub_marker: Array = []
+	var caves: Array = []
+	for cave: Dictionary in zone.caves:
+		if str(cave.get("name", "")) != "":
+			caves.append(cave)
+	var spots: Array = []
+	for place: Array in zone.places:
+		spots.append([str(place[0]), place[1], float(place[2])])
+	spots.append([zone.zone_name, zone.hub, 32.0])
+	for spot: Array in spots:
+		var at: Vector2 = spot[1]
+		var by_cave := false
+		for cave: Dictionary in caves:
+			if at.distance_to(cave.mouth) < 40.0:
+				by_cave = true
+		if by_cave:
+			continue
+		var radius: float = maxf(spot[2], 14.0)
+		var raw: Image = await ZoneMarkers.shoot(self, Vector3(at.x, zone.height_at(at.x, at.y), at.y), radius, env)
+		var cover := ZoneMarkers.cover(raw)
+		if cover < ZoneMarkers.LEAST_COVER or not ZoneMarkers.centred(raw):
+			continue
+		var marker := ZoneMarkers.gild(raw)
+		if marker == null:
+			continue
+		var entry := [spot[0], snappedf(at.x, 0.1), snappedf(at.y, 0.1), snappedf(ZoneMarkers.drawn_yards(raw, radius), 0.1)]
+		if spot[0] == zone.zone_name:
+			hub_marker = [entry, marker]
+		else:
+			made.append([cover, entry, marker])
+	# The fuller of two markers close together.
+	made.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
+	var out: Array = []
+	var kept: Array = []
+	for each: Array in made:
+		var at := Vector2(each[1][1], each[1][2])
+		if kept.any(func(other: Vector2) -> bool: return other.distance_to(at) < ZoneMarkers.NEAREST):
+			continue
+		kept.append(at)
+		var file := "%d.png" % out.size()
+		(each[2] as Image).save_png(ProjectSettings.globalize_path(folder + file))
+		out.append(each[1] + [key + "/" + file])
+	if not hub_marker.is_empty():
+		var file := "%d.png" % out.size()
+		(hub_marker[1] as Image).save_png(ProjectSettings.globalize_path(folder + file))
+		out.append(hub_marker[0] + [key + "/" + file])
+	for cave: Dictionary in caves:
+		var marker: Image = await ZoneMarkers.cave(self, str(cave.kind) == "lair")
+		var file := "%d.png" % out.size()
+		marker.save_png(ProjectSettings.globalize_path(folder + file))
+		var mouth: Vector2 = cave.mouth
+		out.append([str(cave.name), snappedf(mouth.x, 0.1), snappedf(mouth.y, 0.1), 32.0, key + "/" + file])
+	for g in all:
+		if is_instance_valid(g):
+			g.visible = was[g]
+	return out
+
+
+## A headless run keeps the markers the last windowed run made.
+func _old_markers(key: String) -> Array:
+	var path := ProjectSettings.globalize_path(OUT_DIR + key + ".json")
+	if not FileAccess.file_exists(path):
+		return []
+	var old: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	return old.get("markers", []) if old is Dictionary else []
 
 
 ## Each pixel's building seen from above: [height, colour] of the highest

@@ -1,13 +1,20 @@
 {
 	"name": "Highpeak",
 	"key": "highpeak",
+	"style": "parchment",
 	"origin": [
-		-980.0,
-		-1600.0
+		-1500.0,
+		-1820.0
 	],
-	"yards": 2.5,
-	"cols": 644,
-	"rows": 692,
+	"yards": 2.25,
+	"cols": 1031,
+	"rows": 960,
+	"layers": [
+		"ridges",
+		"mountains",
+		"roads",
+		"edge"
+	],
 	"marks": [
 		[
 			"lair",
@@ -96,5 +103,121 @@
 			"Lake Brannoch",
 			"shut"
 		]
-	]
+	],
+	"markers": [
+		[
+			"Barleyhall",
+			-330.0,
+			-1215.0,
+			33.2,
+			"highpeak/0.png",
+			""
+		],
+		[
+			"Kettlefold",
+			-150.0,
+			-780.0,
+			73.6,
+			"highpeak/1.png",
+			""
+		],
+		[
+			"Steelgrip's Depot",
+			60.0,
+			-830.0,
+			26.0,
+			"highpeak/2.png",
+			""
+		],
+		[
+			"Amberfield Ranch",
+			230.0,
+			-650.0,
+			33.4,
+			"highpeak/3.png",
+			""
+		],
+		[
+			"the Cogworks",
+			-600.0,
+			-1300.0,
+			38.6,
+			"highpeak/4.png",
+			""
+		],
+		[
+			"Coldwater Strand",
+			-825.0,
+			-295.0,
+			30.8,
+			"highpeak/5.png",
+			""
+		],
+		[
+			"the Grey Quarry",
+			312.0,
+			-342.0,
+			32.0,
+			"highpeak/7.png",
+			""
+		],
+		[
+			"Icemane Hold",
+			-544.0,
+			-556.0,
+			32.0,
+			"highpeak/8.png",
+			""
+		],
+		[
+			"the Grizzled Den",
+			-268.0,
+			-1099.0,
+			32.0,
+			"highpeak/9.png",
+			""
+		],
+		[
+			"Frosthollow",
+			-890.0,
+			-1000.0,
+			57.0,
+			"frosthollow/3.png",
+			"Frosthollow",
+			[
+				1,
+				6
+			]
+		]
+	],
+	"neighbours": [
+		[
+			"Greymire Fens",
+			440.9,
+			-1636.1
+		],
+		[
+			"Lake Brannoch",
+			706.0,
+			-910.9
+		],
+		[
+			"Cinderreach",
+			660.7,
+			-82.5
+		],
+		[
+			"Ashford Vale",
+			-7.1,
+			2.3
+		],
+		[
+			"Harrowfield",
+			-37.6,
+			264.1
+		]
+	],
+	"group": "highpeak",
+	"parent": "",
+	"start": "Frosthollow"
 }

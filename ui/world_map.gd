@@ -53,6 +53,9 @@ const UNEXPLORED_INK := Color(0.44, 0.37, 0.27)
 const GREYED_TINT := Color(0.9, 0.9, 0.9)
 const GREYED_INK := Color(0.2, 0.2, 0.2)
 const GREYED_EDGE := Color(0.8, 0.8, 0.8)
+const PLACE_GOLD := Color(1.0, 0.86, 0.45)
+const PLACE_EDGE := Color(0.2, 0.12, 0.04)
+const GLOW := Color(1.0, 0.9, 0.5)
 ## How thick the fog over unexplored zones lies on the continent map.
 static var FOG_ALPHA := 0.55
 ## The most screen pixels a map pixel is drawn at, zoomed all the way in.
@@ -79,6 +82,19 @@ static var COAST_NAME_YARDS := 95.0
 static var COMPASS_SIZE := 14.0
 ## Screen pixels the mouse moves before a press becomes a drag.
 static var DRAG_START := 4.0
+## A place's gold marker on a zone's painted map: this many times the yards it
+## was drawn over, at least MARKER_LEAST and at most MARKER_MOST pixels wide
+## (in HUD units, at the zoom the map opens at, growing with zooming).
+static var MARKER_SIZE := 1.0
+static var MARKER_LEAST := 14.0
+static var MARKER_MOST := 34.0
+## Place names under the markers, and the neighbouring zones' names, in HUD units.
+static var PLACE_NAME := 5.0
+static var NEIGHBOUR_NAME := 8.0
+## The glow round a starting area's marker under the mouse: its reach in HUD
+## units and its strength.
+static var GLOW_REACH := 1.5
+static var GLOW_ALPHA := 0.35
 
 var _player: Player
 var _world: World
@@ -139,6 +155,9 @@ var _dragging := false
 var _hovered_zone: Dictionary = {}
 # Zones' painted maps by zone name: { picture, data }, or {} for none.
 var _sheets: Dictionary = {}
+## The marker under the mouse that opens a map (a starting area's), as
+## [screen rect, texture, view it opens], or [].
+var _hovered_marker: Array = []
 
 
 func setup(player: Player, world: World, minimap: Minimap, ui_scale: float, screen: Vector2) -> void:
@@ -335,7 +354,7 @@ func _process(_delta: float) -> void:
 		if asked != _hover_asked:
 			_hover_asked = asked
 			_look_under(mouse)
-		var pointed := [_view, _zoom, _origin, _hovered_key, _hovered_zone.get("key", ""), _hovered_square, _caption]
+		var pointed := [_view, _zoom, _origin, _hovered_key, _hovered_zone.get("key", ""), _hovered_square, _caption, _hovered_marker.size()]
 		if pointed != _hover_drawn:
 			_hover_drawn = pointed
 			_hover.queue_redraw()
@@ -357,10 +376,18 @@ func _look_under(mouse: Vector2) -> void:
 	_hovered_zone = {}
 	_hovered_key = ""
 	_hovered_square = ""
+	_hovered_marker = []
 	_caption = ""
 	_show_tooltip(_quest_lines_at(mouse) if over and not _on_chart() else [])
 	if not over:
 		return
+	# A starting area's marker on its zone's map: it opens its own map.
+	var sheet := _sheet() if not _on_chart() else {}
+	for marker: Array in sheet.get("markers", []):
+		if marker[4] != "" and _marker_rect(marker).has_point(mouse):
+			_hovered_marker = [_marker_rect(marker), marker[3], marker[4]]
+			_caption = marker[5]
+			return
 	if _on_chart():
 		_hovered_zone = _chart_zone_at(_from_screen(mouse))
 		if _view == WORLD and _hovered_key != "":
@@ -423,6 +450,14 @@ func _draw_hover() -> void:
 		for loop: PackedVector2Array in loops:
 			_hover.draw_polyline(loop + PackedVector2Array([loop[0]]), ZONE_EDGE, width)
 		_hover.draw_set_transform(Vector2.ZERO)
+	elif not _hovered_marker.is_empty():
+		# The marker's own shape, offset all round in gold under a copy of it.
+		var rect: Rect2 = _hovered_marker[0]
+		var reach := GLOW_REACH * _ui_scale
+		for i in 16:
+			var step := Vector2.from_angle(TAU * i / 16.0) * reach
+			_hover.draw_texture_rect(_hovered_marker[1], Rect2(rect.position + step, rect.size), false, Color(GLOW, GLOW_ALPHA))
+		_hover.draw_texture_rect(_hovered_marker[1], rect, false, Color(1.25, 1.2, 1.05))
 	elif _hovered_square != "":
 		var each := _world.zone_named(_hovered_square)
 		if each:
@@ -483,7 +518,11 @@ func _draw_map() -> void:
 	if not sheet.is_empty():
 		_map.draw_rect(Rect2(Vector2.ZERO, _map.size), BACK)
 		var extent := _extent()
-		_map.draw_texture_rect(sheet.picture, Rect2(_to_screen(extent[0]), extent[1] * _per_yard()), false)
+		var whole := Rect2(_to_screen(extent[0]), extent[1] * _per_yard())
+		_map.draw_texture_rect(sheet.picture, whole, false)
+		for layer: Texture2D in sheet.layers:
+			_map.draw_texture_rect(layer, whole, false)
+		_draw_markers(sheet)
 		shown.clear()
 	for each in shown:
 		# The picture covers the zone's whole land (Minimap's render); the
@@ -501,6 +540,42 @@ func _draw_map() -> void:
 	_draw_quests(font)
 	if not sheet.is_empty():
 		_mark_passes(sheet.data)
+
+
+## The places' gold markers with their names under them, and the
+## neighbouring zones' names in ink over their land.
+func _draw_markers(sheet: Dictionary) -> void:
+	var title := UiStyle.title_font()
+	for marker: Array in sheet.markers:
+		var rect := _marker_rect(marker)
+		_map.draw_texture_rect(marker[3], rect, false)
+		var text: String = marker[0]
+		if text.begins_with("the "):
+			text = text.capitalize()
+		var pixels := roundi(PLACE_NAME * _ui_scale * (1.25 if marker[4] != "" else 1.0))
+		var width := title.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x
+		var spot := Vector2(rect.get_center().x - width / 2.0, rect.end.y + pixels * 0.7)
+		_map.draw_string_outline(title, spot, text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, maxi(roundi(pixels / 3.0), 2), PLACE_EDGE)
+		_map.draw_string(title, spot, text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, PLACE_GOLD)
+	for neighbour: Array in sheet.data.get("neighbours", []):
+		var pixels := roundi(NEIGHBOUR_NAME * _ui_scale)
+		var text := str(neighbour[0])
+		var width := title.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels).x
+		var at := _to_screen(Vector2(float(neighbour[1]), float(neighbour[2])))
+		var spot := (at + Vector2(-width / 2.0, pixels / 3.0)).clamp(Vector2(4, pixels + 4), _map.size - Vector2(width + 4, 4))
+		_map.draw_string_outline(title, spot, text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, maxi(roundi(pixels / 4.0), 2), PAPER_EDGE)
+		_map.draw_string(title, spot, text, HORIZONTAL_ALIGNMENT_LEFT, -1, pixels, INK)
+
+
+## Where a marker is drawn on the screen: centred on its place, as wide as the
+## yards it was drawn over (MARKER_SIZE), kept between MARKER_LEAST and
+## MARKER_MOST at the zoom the map opens at.
+func _marker_rect(marker: Array) -> Rect2:
+	var texture: Texture2D = marker[3]
+	var grown := _zoom / maxf(_zoom_steps()[0], 0.001)
+	var width := clampf(float(marker[2]) * MARKER_SIZE * _per_yard() / grown, MARKER_LEAST * _ui_scale, MARKER_MOST * _ui_scale) * grown
+	var size := Vector2(width, width * texture.get_height() / maxf(texture.get_width(), 1.0))
+	return Rect2(_to_screen(marker[1]) - size / 2.0, size)
 
 
 ## Quest objectives, then quest givers' markers over them, each a hotspot.
@@ -551,8 +626,13 @@ func _draw_quests(font: Font) -> void:
 ## Each pass on the painted map named in ink beside its arrow.
 func _mark_passes(data: Dictionary) -> void:
 	var title := UiStyle.title_font()
+	# Zones named on the map already (its neighbours, its starting area and
+	# the zone it's part of) need no "To ..." beside their passes.
+	var named := [str(data.get("start", "")), str(data.get("parent", ""))]
+	for neighbour: Array in data.get("neighbours", []):
+		named.append(str(neighbour[0]))
 	for mark: Array in data.get("marks", []):
-		if str(mark[0]) != "pass":
+		if str(mark[0]) != "pass" or str(mark[4]) in named:
 			continue
 		var at := _to_map(Vector2(float(mark[1]), float(mark[2])))
 		var facing := float(mark[3])
@@ -584,6 +664,15 @@ func _on_view(point: Vector3) -> bool:
 	return zone.contains(Vector2(point.x, point.z))
 
 
+## The view a zone's map goes back to: a starting area's goes to the zone
+## whose map holds it (its map group's), any other to its continent's.
+func _parent_view_of(zone_name: String) -> String:
+	var parent := str(_sheet().get("data", {}).get("parent", ""))
+	if parent != "" and _has_map(parent):
+		return parent
+	return _continent_view_of(zone_name)
+
+
 ## The continent view a zone's map goes back to: its own continent's.
 func _continent_view_of(zone_name: String) -> String:
 	var which := World.continent_of(zone_name)
@@ -604,9 +693,12 @@ func _centered(font: Font, at: Vector2, text: String, color: Color, font_size: i
 func _on_map_input(event: InputEvent) -> void:
 	if _zoomable():
 		var right := event as InputEventMouseButton
+		if right and right.pressed and right.button_index == MOUSE_BUTTON_LEFT and not _hovered_marker.is_empty():
+			show_view(_hovered_marker[2])
+			return
 		if right and right.pressed and right.button_index == MOUSE_BUTTON_RIGHT:
 			if not _on_chart():
-				show_view(_continent_view_of(_view))
+				show_view(_parent_view_of(_view))
 			elif _view != WORLD and _charts.size() > 1:
 				show_view(WORLD)
 			return
@@ -668,7 +760,19 @@ func _sheet() -> Dictionary:
 			var data: Variant = Mods.read_json("res://data/world_map/zones/%s.json" % key)
 			var picture_path := "res://assets/textures/zone_maps/%s.png" % key
 			if data is Dictionary and ResourceLoader.exists(picture_path):
-				sheet = { "picture": load(picture_path), "data": data }
+				sheet = { "picture": load(picture_path), "data": data, "layers": [], "markers": [] }
+				# The layers over the ground (ridges, mountains, roads, edge), in order.
+				for layer in data.get("layers", []):
+					var path := "res://assets/textures/zone_maps/%s_%s.png" % [key, layer]
+					if ResourceLoader.exists(path):
+						sheet.layers.append(load(path))
+				# The places' markers: [name, x, z, yards wide, texture, view it
+				# opens, what's shown under the mouse ("Ashford Vale (1-6)")].
+				for marker: Array in data.get("markers", []):
+					var path := "res://assets/textures/zone_maps/markers/%s" % marker[4]
+					if ResourceLoader.exists(path):
+						sheet.markers.append([str(marker[0]), Vector2(float(marker[1]), float(marker[2])), float(marker[3]), load(path), str(marker[5]) if marker.size() > 5 else "",
+							str(marker[5]) + (" (%d-%d)" % [int(marker[6][0]), int(marker[6][1])] if marker.size() > 6 else "") if marker.size() > 5 else ""])
 		_sheets[_view] = sheet
 	return _sheets[_view]
 
@@ -827,8 +931,15 @@ func _chart_zone_at(point: Vector2) -> Dictionary:
 	return {}
 
 
+## Whether the character has been in a zone of the continent's map, or in any
+## zone drawn as part of it (its starting area, its capital).
 func _explored(zone: Dictionary) -> bool:
-	return GameState.explored_zones.has(str(zone.name))
+	if GameState.explored_zones.has(str(zone.name)):
+		return true
+	for part in zone.get("parts", []):
+		if GameState.explored_zones.has(str(part)):
+			return true
+	return false
 
 
 ## Where a world point (x, z) is on the continent's map: the baked table's

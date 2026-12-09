@@ -1,13 +1,20 @@
 {
 	"name": "Emberhollow",
 	"key": "emberhollow",
+	"style": "parchment",
 	"origin": [
-		2180.0,
-		-2020.0
+		2061.86,
+		-2138.14
 	],
-	"yards": 2.5,
-	"cols": 388,
-	"rows": 356,
+	"yards": 1.5,
+	"cols": 884,
+	"rows": 831,
+	"layers": [
+		"ridges",
+		"mountains",
+		"roads",
+		"edge"
+	],
 	"marks": [
 		[
 			"lair",
@@ -56,7 +63,57 @@
 			2300.0,
 			-1735.0,
 			-2.99,
-			"Redsand Coast"
+			"Redsand Coast",
+			""
 		]
-	]
+	],
+	"markers": [
+		[
+			"the Proving Ground",
+			2510.0,
+			-1690.0,
+			64.2,
+			"emberhollow/0.png",
+			""
+		],
+		[
+			"the peons' camp",
+			2462.0,
+			-1716.0,
+			26.0,
+			"emberhollow/1.png",
+			""
+		],
+		[
+			"Tazula's camp",
+			2530.0,
+			-1792.0,
+			26.0,
+			"emberhollow/2.png",
+			""
+		],
+		[
+			"the Ember Cult Cave",
+			2620.0,
+			-1796.0,
+			32.0,
+			"emberhollow/4.png",
+			""
+		]
+	],
+	"neighbours": [
+		[
+			"Redsand Coast",
+			2150.0,
+			-1806.7
+		],
+		[
+			"Fogmarsh",
+			2345.8,
+			-1201.2
+		]
+	],
+	"group": "redsand",
+	"parent": "Redsand Coast",
+	"start": ""
 }

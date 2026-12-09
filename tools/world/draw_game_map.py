@@ -166,6 +166,10 @@ def draw(continent):
 	w, h = land["w"], land["h"]
 	x0, z0 = land["x0"], land["z0"]
 	owner, sea, ridge = land["owner"], land["sea"], land["ridge"]
+	# A starting area and a capital are drawn as part of their 6-12 zone (the
+	# plan's map groups): one border round them all, one name.
+	groups = {k: z["map_group"] for k, z in zones.items() if z.get("map_group")}
+	grouped = [groups.get(o, o) for o in owner]
 	far = dm.sea_depth(land)
 	# How far in from the sea each land pixel is.
 	inland = [0 if sea[k] else 1 << 30 for k in range(w * h)]
@@ -239,12 +243,12 @@ def draw(continent):
 
 	# Zone borders in dashed ink.
 	for k in range(w * h):
-		o = owner[k]
+		o = grouped[k]
 		if sea[k] or not o or o.startswith("isle:"):
 			continue
 		i, j = k % w, k // w
-		if (i < w - 1 and not sea[k + 1] and owner[k + 1] and owner[k + 1] != o and not owner[k + 1].startswith("isle:")) \
-				or (j < h - 1 and not sea[k + w] and owner[k + w] and owner[k + w] != o and not owner[k + w].startswith("isle:")):
+		if (i < w - 1 and not sea[k + 1] and grouped[k + 1] and grouped[k + 1] != o and not grouped[k + 1].startswith("isle:")) \
+				or (j < h - 1 and not sea[k + w] and grouped[k + w] and grouped[k + w] != o and not grouped[k + w].startswith("isle:")):
 			if (i + j) % 5 < 3:
 				put(i, j, BORDER_INK, 0.85)
 
@@ -342,13 +346,16 @@ def draw(continent):
 	os.makedirs(PICTURES, exist_ok=True)
 	os.makedirs(DATA, exist_ok=True)
 	dm.write_png(os.path.join(PICTURES, continent + ".png"), w, h, pixels)
-	loops = dm.outline_loops(land)
+	loops = dm.outline_loops(dict(land, owner=grouped))
 	ox, oz = dm.OFFSETS[continent]
 	data = {"continent": plan["continents"][continent]["name"], "key": continent,
 		"bounds": [x0, z0, w * YARDS, h * YARDS], "yards": YARDS, "offset": [ox, oz], "zones": [], "waters": []}
 	for k, z in zones.items():
+		if k in groups:
+			continue
 		zl = loops.get(k, [])
 		data["zones"].append({"key": k, "name": z["name"], "levels": z["levels"], "faction": z["faction"],
+			"parts": [zones[m]["name"] for m, g in groups.items() if g == k],
 			"kind": z["kind"], "planned": k not in dm.BUILT, "middle": [round(v) for v in dm.middle(z)],
 			"size": min(z["rect"][2] - z["rect"][0], z["rect"][3] - z["rect"][1]),
 			"loops": [[round(v) for p in loop for v in p] for loop in zl],

@@ -1,13 +1,20 @@
 {
 	"name": "Frosthollow",
 	"key": "frosthollow",
+	"style": "parchment",
 	"origin": [
-		-1460.0,
-		-1560.0
+		-1643.48,
+		-1851.48
 	],
-	"yards": 2.5,
-	"cols": 356,
-	"rows": 420,
+	"yards": 1.75,
+	"cols": 705,
+	"rows": 927,
+	"layers": [
+		"ridges",
+		"mountains",
+		"roads",
+		"edge"
+	],
 	"marks": [
 		[
 			"lair",
@@ -70,7 +77,60 @@
 			-700.0,
 			-962.0,
 			-0.11,
-			"Highpeak"
+			"Highpeak",
+			""
 		]
-	]
+	],
+	"markers": [
+		[
+			"the Hollow Hall",
+			-890.0,
+			-1000.0,
+			57.0,
+			"frosthollow/0.png",
+			""
+		],
+		[
+			"Tavin's camp",
+			-1010.0,
+			-990.0,
+			26.0,
+			"frosthollow/1.png",
+			""
+		],
+		[
+			"Gerrin's camp",
+			-960.0,
+			-1105.0,
+			26.0,
+			"frosthollow/2.png",
+			""
+		],
+		[
+			"the Troll Caves",
+			-1016.0,
+			-1164.0,
+			32.0,
+			"frosthollow/4.png",
+			""
+		],
+		[
+			"the Stonejaw diggings",
+			-797.0,
+			-1080.0,
+			32.0,
+			"frosthollow/5.png",
+			""
+		]
+	],
+	"neighbours": [
+		[
+			"Highpeak",
+			-609.5,
+			-749.5
+		]
+	],
+	"group": "highpeak",
+	"parent": "Highpeak",
+	"start": ""
 }

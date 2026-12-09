@@ -1,13 +1,20 @@
 {
 	"name": "The Tallgrass",
 	"key": "the_tallgrass",
+	"style": "parchment",
 	"origin": [
-		-1700.0,
-		-320.0
+		-1920.0,
+		-520.0
 	],
 	"yards": 2.5,
-	"cols": 612,
-	"rows": 612,
+	"cols": 776,
+	"rows": 948,
+	"layers": [
+		"ridges",
+		"mountains",
+		"roads",
+		"edge"
+	],
 	"marks": [
 		[
 			"den",
@@ -104,5 +111,126 @@
 			"Cragspire Peaks",
 			"shut"
 		]
-	]
+	],
+	"markers": [
+		[
+			"Longhorn Village",
+			-760.0,
+			640.0,
+			65.7,
+			"the_tallgrass/0.png",
+			""
+		],
+		[
+			"the Goldtooth Derrick",
+			-450.0,
+			-60.0,
+			27.8,
+			"the_tallgrass/1.png",
+			""
+		],
+		[
+			"the Ochre Stones",
+			-430.0,
+			270.0,
+			29.2,
+			"the_tallgrass/2.png",
+			""
+		],
+		[
+			"the Seers' wells",
+			-900.0,
+			185.0,
+			26.0,
+			"the_tallgrass/3.png",
+			""
+		],
+		[
+			"Ashmane Rock",
+			-1300.0,
+			820.0,
+			26.0,
+			"the_tallgrass/4.png",
+			""
+		],
+		[
+			"Coldhoof Well",
+			-640.0,
+			700.0,
+			26.0,
+			"the_tallgrass/5.png",
+			""
+		],
+		[
+			"Stormhide Well",
+			-1080.0,
+			560.0,
+			26.0,
+			"the_tallgrass/6.png",
+			""
+		],
+		[
+			"the Tallmane Water Pump",
+			-620.0,
+			260.0,
+			26.0,
+			"the_tallgrass/7.png",
+			""
+		],
+		[
+			"the Windspire lifts",
+			-1200.0,
+			-40.0,
+			26.0,
+			"the_tallgrass/8.png",
+			""
+		],
+		[
+			"Sunfold Camp",
+			-490.0,
+			1190.0,
+			44.6,
+			"sunfold_camp/1.png",
+			"Sunfold Camp",
+			[
+				1,
+				6
+			]
+		]
+	],
+	"neighbours": [
+		[
+			"The Bonewind Waste",
+			-1830.3,
+			-270.2
+		],
+		[
+			"Cragspire Peaks",
+			-1013.3,
+			-384.7
+		],
+		[
+			"The Sunburnt Steppe",
+			-106.3,
+			204.1
+		],
+		[
+			"Wyldwood",
+			-1710.5,
+			1047.7
+		],
+		[
+			"The Hundred Spires",
+			-179.4,
+			1517.3
+		],
+		[
+			"The Hiveland",
+			-746.1,
+			1811.3
+		]
+	],
+	"group": "tallgrass",
+	"parent": "",
+	"start": "Sunfold Camp"
 }
