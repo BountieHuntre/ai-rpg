@@ -78,6 +78,11 @@ NEIGHBOUR_STEEP = 1.7
 # The peaks' grid in pixels (across, down) and how far a neighbour's take its land's colour.
 PEAK_SPACING = (28, 13)
 PEAK_TINT = 0.4
+# Yards over which the world map's sea coast (in 10-yard steps) is rounded off.
+SEA_ROUNDING = 14
+# A marker named for the zone (its hub's, or a place of that name) shows on the
+# zone's own map unless another marker is within this many yards.
+HUB_NEAREST = 35
 # A road's half-width in yards.
 ROAD_WIDTH = 2.6
 
@@ -392,6 +397,7 @@ def paint(key, read, pictures, data_dir):
 	squares = {zid: (z["rect"][0] - ofs[0], z["rect"][1] - ofs[1], z["rect"][2] - ofs[0], z["rect"][3] - ofs[1]) for zid, z in world_zones.items()}
 	built = set(keys)
 	owner = [None] * n
+	world_sea = [False] * n
 	cache = {}
 	for k in range(n):
 		x, z = x0 + (k % w + 0.5) * yards, z0 + (k // w + 0.5) * yards
@@ -402,9 +408,21 @@ def paint(key, read, pictures, data_dir):
 			got = next((zid for zid, r_ in squares.items() if zid in built and r_[0] <= wx < r_[2] and r_[1] <= wz < r_[3]), False)
 			cache[(cx, cz)] = (got if got is not False else at, at is None)
 		owner[k] = whose[k] or cache[(cx, cz)][0]
-		# The sea past what the exports cover, as the world map has it.
-		if cells[k] is None and cache[(cx, cz)][1] and kinds[k] == "m":
+		world_sea[k] = cache[(cx, cz)][1]
+	# The sea past what the exports cover, as the world map has it, its coast
+	# rounded off (the world map's land is in 10-yard steps): the world's sea
+	# and the exports' own blurred together, so the two meet without a step.
+	seaish = [1.0 if (cells[k] is None and world_sea[k]) or (cells[k] is not None and cells[k][1] != 1 and cells[k][2] == 1) else 0.0 for k in range(n)]
+	seaish = blur(seaish, w, h, max(2, int(round(SEA_ROUNDING / yards / 2))))
+	# Lakes and rivers (water on a zone's own land) keep their shapes.
+	for k in range(n):
+		lake = cells[k] is not None and cells[k][1] == 1 and cells[k][2] == 1
+		if lake:
+			continue
+		if seaish[k] > 0.5:
 			kinds[k] = "w"
+		elif kinds[k] == "w":
+			kinds[k] = "m" if cells[k] is None else ("l" if whose[k] in (me, start) else "n")
 
 	# Passes out of the zone: the roads go on into unbuilt neighbours, and a
 	# capital's clearing lies past its pass.
@@ -692,6 +710,9 @@ def paint(key, read, pictures, data_dir):
 	# The places' markers (this zone's, and its starting area's, which opens
 	# that zone's map), and the neighbours' names over their land.
 	markers = [list(m) + [""] for m in head.get("markers", []) if m[0] != head["name"]]
+	for m in head.get("markers", []):
+		if m[0] == head["name"] and not any(math.hypot(o[1] - m[1], o[2] - m[2]) < HUB_NEAREST for o in markers):
+			markers.append(list(m) + [""])
 	if start and start in keys:
 		sh, _ = read(keys[start])
 		for m in sh.get("markers", []):

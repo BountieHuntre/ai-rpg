@@ -61,6 +61,14 @@
 			26.1,
 			"sunfold_camp/0.png",
 			""
+		],
+		[
+			"Sunfold Camp",
+			-490.0,
+			1190.0,
+			44.6,
+			"sunfold_camp/1.png",
+			""
 		]
 	],
 	"neighbours": [
