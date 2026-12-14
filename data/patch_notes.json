@@ -1,5 +1,24 @@
 [
 	{
+		"version": "0.33.0",
+		"date": "12-14-2026",
+		"notes": [
+			"Weather: every land now has its own. Rain, thunderstorms, snow, blizzards, sandstorms and mist come and go, with fog, lightning and sound.",
+			"Day and night: a whole day takes an hour of play, with a sun, a moon that goes through its phases, and glowing stars. The galaxy stretches right across the night sky. A small clock by the minimap shows the time.",
+			"Lights at night: every town and camp has its own street lamps, and windows glow warm after dark.",
+			"Clouds drift overhead at different heights and cast shade on the ground.",
+			"View distance is now unlimited by default, so you can see all the land around you.",
+			"Names over characters are sharp, and walls and hills hide them.",
+			"Nothing fights through walls any more: swings, shots and creatures noticing you need a clear line, and bots and pets walk round to reach their enemy.",
+			"Harmful spells and abilities now start your auto-attack.",
+			"Party bots set to Defend fight whatever hits you or them.",
+			"The glow of an enchanted weapon stays on the blade as you move.",
+			"All of Aldgate is drawn on Harrowfield's map.",
+			"The game runs more smoothly with many bots.",
+			"New options for weather, clouds, day and night, and night brightness."
+		]
+	},
+	{
 		"version": "0.32.0",
 		"date": "12-09-2026",
 		"notes": [
