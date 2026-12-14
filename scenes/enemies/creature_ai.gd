@@ -209,7 +209,8 @@ func _physics_process(delta: float) -> void:
 		_cast_left -= delta
 		if _cast_left <= 0.0:
 			var spell := casting
-			var target := _cast_target
+			# Its target may have left the world (a pet put away, a bot gone).
+			var target := _cast_target if is_instance_valid(_cast_target) else null
 			_stop_cast()
 			_finish(spell, target)
 	var fighting := _enemy.state == Enemy.State.CHASE
@@ -521,8 +522,8 @@ func _fly_missiles(delta: float) -> void:
 		if missile.left > 0.0:
 			continue
 		_missiles.erase(missile)
-		var target: Combatant = missile.target
-		if not is_instance_valid(target) or not target.is_alive():
+		var target: Combatant = missile.target if is_instance_valid(missile.target) else null
+		if target == null or not target.is_alive():
 			continue
 		var spell: Dictionary = missile.spell
 		Sfx.play_at("bolt_hit", target.body.global_position)

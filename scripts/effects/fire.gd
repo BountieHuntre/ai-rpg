@@ -177,7 +177,7 @@ static func _gradient(kind: String) -> Gradient:
 				gradient.colors = PackedColorArray([Color(1.6, 1.0, 0.4), Color(1.3, 0.5, 0.12), Color(0.6, 0.15, 0.05)])
 			_:
 				gradient.offsets = PackedFloat32Array([0.0, 1.0])
-				gradient.colors = PackedColorArray([Color(0.4, 0.38, 0.36), Color(0.55, 0.53, 0.5)])
+				gradient.colors = PackedColorArray([Color(0.12, 0.11, 0.1), Color(0.2, 0.19, 0.18)])
 		_gradients[kind] = gradient
 		_solid_colors[kind] = gradient.colors.duplicate()
 		_applied_opacity = []

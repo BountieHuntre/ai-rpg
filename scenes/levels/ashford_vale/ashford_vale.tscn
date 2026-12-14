@@ -1,59 +1,52 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://brcw7v7ph5kn0"]
 
-[ext_resource type="Script" path="res://scenes/levels/ashford_vale/ashford_vale.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cc01udi6tdebo" path="res://scenes/levels/ashford_vale/ashford_vale.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/npcs/npc.tscn" id="2_npc"]
 
-[node name="AshfordVale" type="Node3D"]
+[node name="AshfordVale" type="Node3D" unique_id=750615867]
 script = ExtResource("1_script")
 
-[node name="IlsabetRhee" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-7.5, 4.5, -14.5)
-rotation = Vector3(0, -1.5708, 0)
+[node name="IlsabetRhee" parent="." unique_id=850823780 instance=ExtResource("2_npc")]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -7.5, 4.5, -14.5)
 npc_name = "Magister Ilsabet Rhee"
 subname = "Spellsword Trainer"
 trainer = "spellsword"
 
-[node name="GodricVane" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-11.5, 4.5, 2.5)
-rotation = Vector3(0, -1.5708, 0)
+[node name="GodricVane" parent="." unique_id=1429287973 instance=ExtResource("2_npc")]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -11, 4.5, 8.5)
 npc_name = "Godric Vane"
 subname = "Weapon Master"
 trainer = "weapons"
 
-[node name="FriarOsric" parent="." instance=ExtResource("2_npc")]
-position = Vector3(10.4, 4.5, 6)
-rotation = Vector3(0, 1.5708, 0)
+[node name="FriarOsric" parent="." unique_id=2143921200 instance=ExtResource("2_npc")]
+transform = Transform3D(0.707104, 0, 0.7071094, 0, 1, 0, -0.7071094, 0, 0.707104, 7.251032, 4.5, 13.652533)
 npc_name = "Friar Osric"
 subname = "Provisioner"
 vendor = 152
 
-[node name="HughStannard" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-11.5, 4.5, 6)
-rotation = Vector3(0, -1.5708, 0)
+[node name="HughStannard" parent="." unique_id=1915116737 instance=ExtResource("2_npc")]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -11, 4.5, 12)
 npc_name = "Hugh Stannard"
 subname = "Armorer"
 vendor = 1213
 
-[node name="WardenHale" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-2.5, 4.5, 17)
+[node name="WardenHale" parent="." unique_id=773559182 instance=ExtResource("2_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 4.5, 17)
 npc_name = "Warden Tobin Hale"
 subname = "Priory Warden"
 
-[node name="PriorAnselm" parent="." instance=ExtResource("2_npc")]
-position = Vector3(2.3, 4.5, -16.4)
-rotation = Vector3(0, 3.14159, 0)
+[node name="PriorAnselm" parent="." unique_id=674980155 instance=ExtResource("2_npc")]
+transform = Transform3D(-1, 0, 2.5351817e-06, 0, 1, 0, -2.5351817e-06, 0, -1, 2.3, 4.5, -16.4)
 npc_name = "Prior Anselm"
 subname = "Prior of Ashford"
 
-[node name="WatCobbe" parent="." instance=ExtResource("2_npc")]
-position = Vector3(7, 4.5, 30)
-rotation = Vector3(0, 1.5708, 0)
+[node name="WatCobbe" parent="." unique_id=1119602560 instance=ExtResource("2_npc")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 7, 4.5, 30)
 npc_name = "Wat Cobbe"
 subname = "Huntsman"
 
-[node name="WrenHollis" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-7.5, 4.5, -12.0)
-rotation = Vector3(0, -1.5708, 0)
+[node name="WrenHollis" parent="." unique_id=1606154671 instance=ExtResource("2_npc")]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -7.5, 4.5, -12)
 npc_name = "Wren Hollis"
 subname = "Falconer Trainer"
 trainer = "falconer"
@@ -61,9 +54,8 @@ appearance = {
 "body": 1
 }
 
-[node name="MorwynAshgrave" parent="." instance=ExtResource("2_npc")]
-position = Vector3(-7.5, 4.5, -9.8)
-rotation = Vector3(0, -1.5708, 0)
+[node name="MorwynAshgrave" parent="." unique_id=328766627 instance=ExtResource("2_npc")]
+transform = Transform3D(-3.6199901e-06, 0, -1, 0, 1, 0, 1, 0, -3.6199901e-06, -7.5, 4.5, -9.8)
 npc_name = "Morwyn Ashgrave"
 subname = "Gravecaller Trainer"
 trainer = "gravecaller"

@@ -15,6 +15,8 @@ const RESET_KEY := KEY_F12
 @onready var _game_view: SubViewportContainer = $GameView
 @onready var _world: World = $GameView/GameViewport/World
 @onready var _player: Player = $GameView/GameViewport/Player
+## Characters drawn in pixels of their own.
+var _unit_pixels: UnitPixels
 @onready var _camera: Camera3D = $GameView/GameViewport/GameCamera
 @onready var _hud: CombatHud = $CombatHud
 
@@ -26,6 +28,8 @@ var _drag_shield := Control.new()
 var _menu := GameMenu.new()
 var _console := DevConsole.new()
 var _bots := BotManager.new()
+## The clouds, their shadows and how cloudy it is.
+var clouds := Clouds.new()
 
 
 ## Runs before the player and HUD are ready. Started straight from the editor,
@@ -52,6 +56,9 @@ func _ready() -> void:
 		_camera.clicked.connect(_on_camera_clicked)
 	get_viewport().size_changed.connect(_fit_game_view)
 	_fit_game_view()
+	clouds.name = "Clouds"
+	_world.add_child(clouds)
+	clouds.setup(_camera, _world)
 	Settings.changed.connect(_apply_setting)
 	for key in Settings.WORLD_OPTIONS:
 		_apply_setting(key)
@@ -67,6 +74,9 @@ func _ready() -> void:
 	_hud.menu_open = func() -> bool: return _menu.visible
 	_hud.main_menu_requested.connect(func() -> void: _menu.toggle())
 	_hud.setup(_player, _camera, _game_view)
+	_unit_pixels = UnitPixels.new()
+	add_child(_unit_pixels)
+	_unit_pixels.setup(_camera)
 	_bots.bots_changed.connect(_hud.refresh_units)
 	_player.targeting.loot_requested.connect(_hud.open_loot)
 	_player.targeting.npc_clicked.connect(_hud.open_npc)
@@ -74,7 +84,7 @@ func _ready() -> void:
 	_player.targeting.skin_requested.connect(_hud.skin)
 	_player.targeting.skin_refused.connect(_hud.show_error)
 	_player.combatant.died.connect(_on_player_died)
-	_player.progression.leveled_up.connect(func(_level: int) -> void: save_game())
+	_player.progression.leveled_up.connect(func(_level: int) -> void: save_game(false))
 	GameState.inventory_changed.connect(_queue_save)
 	GameState.money_changed.connect(_queue_save)
 	GameState.friends_changed.connect(_queue_save)
@@ -88,6 +98,7 @@ func _ready() -> void:
 	add_child(console_layer)
 	console_layer.add_child(_console)
 	_console.setup(_player, _world, save_game, _bots)
+	_console.clouds = clouds
 	_menu.set_console(_console)
 	_menu.log_out_requested.connect(_log_out)
 	_menu.exit_requested.connect(func() -> void:
@@ -103,12 +114,14 @@ func _ready() -> void:
 	shield_layer.add_child(_drag_shield)
 	var autosave := Timer.new()
 	autosave.wait_time = AUTOSAVE_INTERVAL
-	autosave.timeout.connect(save_game)
+	autosave.timeout.connect(save_game.bind(false))
 	add_child(autosave)
 	autosave.start()
 
 
-func save_game() -> void:
+## Saves the character and the bots: the bots at once, or, for the saves
+## during play, over the next moments (`at_once` false, BotManager.save_roster_soon).
+func save_game(at_once := true) -> void:
 	var c := _player.combatant
 	if c.is_alive():
 		var p := _player.global_position
@@ -118,7 +131,10 @@ func save_game() -> void:
 			"item_cooldowns": _player.spells.saved_item_cooldowns(),
 		}
 	_store_corpses()
-	_bots.save_roster()
+	if at_once:
+		_bots.save_roster()
+	else:
+		_bots.save_roster_soon()
 	GameState.save_to_disk()
 
 
@@ -183,7 +199,7 @@ func _queue_save() -> void:
 		_save_queued = true
 		get_tree().create_timer(1.0).timeout.connect(func() -> void:
 			_save_queued = false
-			save_game()
+			save_game(false)
 		)
 
 
@@ -210,31 +226,40 @@ var _shafts_left := 0.0
 ## the camera is inside a room (INDOOR_AMBIENT), so rooms are lit by their
 ## windows, door and lanterns.
 func _update_shafts(delta: float) -> void:
-	var environment := (_world.find_child("WorldEnvironment", true, false) as WorldEnvironment).environment
-	if _outdoor_ambient < 0.0:
-		_outdoor_ambient = environment.ambient_light_energy
-	var goal := _outdoor_ambient * (INDOOR_AMBIENT if _indoors else 1.0)
-	if environment.ambient_light_energy != goal:
-		environment.ambient_light_energy = move_toward(environment.ambient_light_energy, goal,
-			_outdoor_ambient * delta / AMBIENT_FADE)
+	if _sky_holder == null:
+		_sky_holder = _world.find_child("WorldEnvironment", true, false)
+	var environment := _sky_holder.environment
+	_sky_light = move_toward(_sky_light, INDOOR_AMBIENT if _indoors else 1.0, delta / maxf(AMBIENT_FADE, 0.01))
+	# All the ambient light comes from the sky, whatever its energy says, so it's
+	# dimmed by the sky's share of it; the rest is the plain light of eyes used
+	# to a cloud's shade (Clouds.ease), none of it in the sun or indoors.
+	var sky_share := clampf(_sky_light * (1.0 - clouds.ease), 0.0, 1.0)
+	if environment.ambient_light_sky_contribution != sky_share:
+		environment.ambient_light_sky_contribution = sky_share
+		environment.ambient_light_color = Clouds.EASED_LIGHT
+		environment.ambient_light_energy = EASED_ENERGY * _sky_light * clouds.ease / maxf(1.0 - sky_share, 0.001)
 	_shafts_left -= delta
 	if _shafts_left > 0.0:
 		return
 	_shafts_left = 0.1
+	Props.update_windows()
 	var near := false
 	_indoors = false
 	var eye := _camera.global_position
 	for air: FogVolume in get_tree().get_nodes_in_group(BuildingKit.DUST_GROUP):
 		var local := air.global_transform.affine_inverse() * eye
 		var half := air.size / 2.0
-		if absf(local.x) < half.x and absf(local.y) < half.y and absf(local.z) < half.z:
+		var inside := absf(local.x) < half.x and absf(local.y) < half.y and absf(local.z) < half.z
+		if inside and air.shape == RenderingServer.FOG_VOLUME_SHAPE_CYLINDER:
+			inside = Vector2(local.x, local.z).length() < half.x
+		if inside:
 			_indoors = true
 		var reach := half + Vector3.ONE * SHAFT_REACH
 		if absf(local.x) < reach.x and absf(local.y) < reach.y and absf(local.z) < reach.z:
 			near = true
 			if _indoors:
 				break
-	# In a cave: indoors for the dark, with no light shafts' fog.
+	# In a cave (or a longhouse): indoors for the dark, with no light shafts' fog.
 	if not _indoors:
 		for air: Node3D in get_tree().get_nodes_in_group(Zone.CAVE_AIR_GROUP):
 			var local := air.global_transform.affine_inverse() * eye
@@ -242,6 +267,7 @@ func _update_shafts(delta: float) -> void:
 			if absf(local.x) < half.x and absf(local.y) < half.y and absf(local.z) < half.z:
 				_indoors = true
 				break
+	clouds.indoors = _indoors
 	near = near and not _shaft_grid.is_empty()
 	if environment.volumetric_fog_enabled != near:
 		environment.volumetric_fog_enabled = near
@@ -251,8 +277,13 @@ func _update_shafts(delta: float) -> void:
 static var INDOOR_AMBIENT := 0.25
 ## Seconds the ambient light takes to fade between outdoors and in.
 static var AMBIENT_FADE := 0.6
-var _outdoor_ambient := -1.0
+## How bright the plain light is that comes up in a cloud's shade.
+static var EASED_ENERGY := 0.8
+## The sky's ambient light now, as a share of outdoors'.
+var _sky_light := 1.0
 var _indoors := false
+## The world's environment node, looked up once (the world's tree is big).
+var _sky_holder: WorldEnvironment
 
 
 ## Video options that live in the world: shadows, view distance, field of
@@ -280,9 +311,8 @@ func _apply_setting(key: String) -> void:
 		"render_resolution":
 			min_game_height = RENDER_ROWS.get(Settings.get_value(key), 405)
 			_fit_game_view()
-		"animation_quality", "character_detail", "character_shadows", "cloak_physics":
-			HumanoidModel.set_graphics(Settings.get_value("animation_quality"), Settings.get_value("character_detail"),
-				Settings.get_value("character_shadows"), Settings.get_value("cloak_physics"))
+		"character_shadows", "cloak_physics":
+			HumanoidModel.set_graphics(Settings.get_value("character_shadows"), Settings.get_value("cloak_physics"))
 		"spell_effects":
 			Vfx.quality = Settings.get_value(key)
 		"light_shafts":
@@ -295,8 +325,10 @@ func _apply_setting(key: String) -> void:
 			if not _shaft_grid.is_empty():
 				RenderingServer.environment_set_volumetric_fog_volume_size(_shaft_grid[0], _shaft_grid[1])
 			_shafts_left = 0.0
-		"unit_detail_distance":
-			Bot.FAR = UNIT_DETAIL.get(Settings.get_value(key), 45.0)
+		"clouds":
+			clouds.quality = Settings.get_value(key)
+		"bot_draw_distance":
+			BotManager.DRAW_DISTANCE = BOT_DRAW.get(Settings.get_value(key), 70.0)
 		"distant_unit_updates":
 			BotManager.FAR_BUDGET = DISTANT_UPDATES.get(Settings.get_value(key), 3000)
 		"ambient_occlusion":
@@ -336,10 +368,11 @@ static func gamma_curve(gamma: float) -> GradientTexture1D:
 ## Render Resolution: the rows of pixels the 3D view is at least drawn with
 ## (it keeps a whole pixel scale, so the window may give a few more).
 const RENDER_ROWS := { "Low": 270, "Medium": 405, "High": 540, "Ultra": 720 }
-## Unit Detail Distance: yards from the player within which bots and
-## creatures do their own per-frame work (Bot.FAR); beyond, the BotManager
-## ticks them in turn.
-const UNIT_DETAIL := { "Near": 30.0, "Normal": 45.0, "Far": 70.0 }
+## Draw Distance: yards from the player within which bots, creatures and NPCs
+## are drawn, animated and updated in full; past it they aren't drawn, and
+## bots and creatures are ticked only every few seconds
+## (BotManager.DRAW_DISTANCE).
+const BOT_DRAW := { "Near": 45.0, "Normal": 70.0, "Far": 100.0 }
 ## Distant Unit Updates: microseconds a frame the BotManager gives far units
 ## (BotManager.FAR_BUDGET): more is livelier far off and costs frame time.
 const DISTANT_UPDATES := { "Low": 1500, "Normal": 3000, "High": 6000 }

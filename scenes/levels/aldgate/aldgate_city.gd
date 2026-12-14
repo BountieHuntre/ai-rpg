@@ -21,7 +21,7 @@ const TRIM := Color(0.96, 0.92, 0.8)
 const SLATE := Color(0.24, 0.34, 0.62)
 const GOLD := Color(0.92, 0.72, 0.26)
 const MARBLE := Color(0.95, 0.94, 0.9)
-const GLASS := Color(0.3, 0.42, 0.75)
+const GLASS := Props.BLUE_GLASS
 const ROSE := Color(0.55, 0.3, 0.6)
 const DARK := Color(0.12, 0.11, 0.12)
 const BANNER := Color(0.16, 0.26, 0.6)
@@ -205,13 +205,11 @@ func world(at: Vector3) -> Vector3:
 
 
 func _flat(points: Array, y: float, color: Color) -> void:
-	var poly := PackedVector2Array(points)
-	var tris := Geometry2D.triangulate_polygon(poly)
-	for t in range(0, tris.size(), 3):
-		var a := Vector3(poly[tris[t]].x, y, poly[tris[t]].y)
-		var b := Vector3(poly[tris[t + 1]].x, y, poly[tris[t + 1]].y)
-		var c := Vector3(poly[tris[t + 2]].x, y, poly[tris[t + 2]].y)
-		kit._tri(color, a + kit.lift, b + kit.lift, c + kit.lift, Vector3.UP)
+	# A thin slab, its top at `y`, so it's a closed solid like the rest.
+	var keep := kit.frame
+	kit.frame = Transform3D.IDENTITY
+	kit.prism(PackedVector2Array(points), y - 0.1, y, color)
+	kit.frame = keep
 
 
 ## A strip along a line, `width` wide, its top at `y`, `depth` deep.
@@ -1731,6 +1729,7 @@ func spire(at: Vector3, yaw: float) -> void:
 			if f > 0 and i % 2 == 1:
 				kit.box(mid + Vector3(0, y0 + 1.0, 0), Vector3(width, 2.0, THICK), STONE, turn, true)
 				kit.box(mid + Vector3(0, y0 + 7.0, 0), Vector3(width, 4.0, THICK), STONE, turn, true)
+				kit.pane(mid + Vector3(0, y0 + 3.5, 0), Vector3(width, 3.0, 0.08), turn, GLASS)
 				kit.box(mid + Vector3(0, y0 + 2.05, 0) + Vector3(sin(a), 0, -cos(a)) * 0.6, Vector3(width, 0.15, 0.6), GOLD, turn)
 				continue
 			kit.box(mid + Vector3(0, y0 + FLOOR / 2.0, 0), Vector3(width, FLOOR, THICK), STONE, turn, true)
@@ -1765,6 +1764,8 @@ func spire(at: Vector3, yaw: float) -> void:
 	for i in 5:
 		var a := TAU * i / 5.0 + 1.0
 		_bookcase(Vector3(sin(a), 0, -cos(a)) * (R - THICK - 0.6) + Vector3(0, 1.5, 0), a)
+	# Its air, all the floors up: dim, with the sun slanting in.
+	kit.dust(Vector3(0, 1.5 + FLOOR * FLOORS / 2.0, 0), Vector3((R - THICK) * 2.0, FLOOR * FLOORS, (R - THICK) * 2.0), true)
 	var steps := int(FLOOR / 0.5) * (FLOORS - 1)
 	for k in steps:
 		var a := k * TAU / 18.0

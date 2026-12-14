@@ -26,6 +26,8 @@ var walking := false
 var typing := false
 ## Run speed multiplier, for the dev console's speed command.
 var speed_scale := 1.0
+## Climbing and sinking speed while flying, before the speed command's scale.
+static var FLY_CLIMB_SPEED := 7.0
 
 @onready var progression: Progression = $Progression
 @onready var stats: CharacterStats = $CharacterStats
@@ -80,7 +82,8 @@ func handle_action(event: InputEvent) -> void:
 	elif Settings.pressed(event, "autorun"):
 		autorunning = not autorunning
 	elif Settings.pressed(event, "sit"):
-		sitting = not sitting
+		if not flying:
+			sitting = not sitting
 	elif Settings.pressed(event, "toggle_sheath"):
 		toggle_sheath()
 	elif Settings.pressed(event, "toggle_walk"):
@@ -104,6 +107,9 @@ func _physics_process(delta: float) -> void:
 		direction = _move_direction(camera, delta)
 	_visual.rotation.y = facing
 
+	if flying:
+		_fly(camera, direction, alive)
+		return
 	if sitting and (direction != Vector3.ZERO or (not typing and Input.is_action_just_pressed("jump") and Settings.held("jump"))):
 		sitting = false
 	if is_on_floor():
@@ -117,6 +123,28 @@ func _physics_process(delta: float) -> void:
 		if combatant.has_aura_type(SpellDB.AURA_FEATHER_FALL):
 			velocity.y = maxf(velocity.y, -FEATHER_FALL_SPEED)
 	slide_stepping(self, delta)
+
+
+## Flying: the movement keys as on the ground, tilted by the camera's pitch
+## while steering with the mouse, Space climbing and Sit (X) sinking; no
+## gravity, and still stopped by the world.
+func _fly(camera: OrbitCamera, direction: Vector3, alive: bool) -> void:
+	sitting = false
+	var moving := direction
+	if camera and camera.is_steering() and direction != Vector3.ZERO:
+		var ahead := Basis(Vector3.UP, facing) * Vector3.FORWARD
+		var along := direction.dot(ahead)
+		if absf(along) > 0.01:
+			moving += Vector3.UP * along * tan(clampf(camera.pitch, -1.3, 1.3))
+	var climb := 0.0
+	if alive and not typing:
+		if Settings.held("jump"):
+			climb += 1.0
+		if Settings.held("sit"):
+			climb -= 1.0
+	moving.y += climb * FLY_CLIMB_SPEED * speed_scale
+	velocity = moving
+	move_and_slide()
 
 
 ## Velocity from the movement keys, already scaled to the right speed.

@@ -419,7 +419,8 @@ func route(from: Vector3, to: Vector3) -> Array[Vector3]:
 func _route_in_zone(from: Vector3, to: Vector3) -> Array[Vector3]:
 	var leaving := []
 	var entering := []
-	for walls: Array in _world.enclosures():
+	var walled := _walled()
+	for walls: Array in walled:
 		var inside_from := _within(walls, from)
 		if inside_from == _within(walls, to):
 			continue
@@ -437,14 +438,16 @@ func _route_in_zone(from: Vector3, to: Vector3) -> Array[Vector3]:
 	for i in range(1, flat.size()):
 		var a := flat[i - 1]
 		var b := flat[i]
-		for walls: Array in _world.enclosures():
+		for walls: Array in walled:
+			if b != walls[4] and a != walls[4]:
+				continue
 			if _within(walls, Vector3(a.x, 0, a.y)) or _within(walls, Vector3(b.x, 0, b.y)):
 				continue
 			var corners: Array[Vector2] = []
 			if b == walls[4]:
-				corners = _around(walls, a, b)
+				corners = _round_walls(walls, a, b)
 			elif a == walls[4]:
-				corners = _around(walls, b, a)
+				corners = _round_walls(walls, b, a)
 				corners.reverse()
 			for point in corners:
 				points.append(Vector3(point.x, _world.height_at(point.x, point.y, from.y), point.y))
@@ -452,6 +455,68 @@ func _route_in_zone(from: Vector3, to: Vector3) -> Array[Vector3]:
 			points.append(Vector3(b.x, _world.height_at(b.x, b.y, from.y), b.y))
 	points.append(to)
 	return points
+
+
+## Yards from a room's door its way in and out starts outside, and ends inside.
+static var DOOR_OUTSIDE := 2.5
+static var DOOR_INSIDE := 2.0
+var _walled_places: Array = []
+
+
+## Every walled place with a way in: the zones' enclosures, and the rooms
+## buildings made of themselves (Zone.rooms) that no enclosure is already for,
+## as enclosures with the room itself after them.
+func _walled() -> Array:
+	if not _walled_places.is_empty():
+		return _walled_places
+	var enclosures := _world.enclosures()
+	_walled_places = enclosures.duplicate()
+	for zone: Zone in _world.zones:
+		for room: Array in zone.rooms:
+			var place: Transform3D = room[0]
+			var half: Vector2 = room[1]
+			var middle := place.origin
+			if enclosures.any(func(walls: Array) -> bool:
+					return _within(walls, middle) and (walls[2] - walls[0]) * (walls[3] - walls[1]) < half.x * half.y * 4.0 * 2.5):
+				continue
+			var low := Vector2(INF, INF)
+			var high := -low
+			for corner: Vector3 in [Vector3(-half.x, 0, -half.y), Vector3(half.x, 0, -half.y), Vector3(half.x, 0, half.y), Vector3(-half.x, 0, half.y)]:
+				var at := place * corner
+				low = low.min(Vector2(at.x, at.z))
+				high = high.max(Vector2(at.x, at.z))
+			var outside := place * Vector3(room[2], 0, half.y + DOOR_OUTSIDE)
+			var inside := place * Vector3(room[2], 0, maxf(half.y - DOOR_INSIDE, 0.0))
+			_walled_places.append([low.x, low.y, high.x, high.y, Vector2(outside.x, outside.z), Vector2(inside.x, inside.z), room])
+	return _walled_places
+
+
+## Whether a bot here is in a room (or a walled place) that the next point of
+## its way is outside of, or the other way about, without that being the step
+## through its door: its way was worked out somewhere else.
+func misses_door(from: Vector3, next: Vector3) -> bool:
+	var flat := Vector2(next.x, next.z)
+	for walls: Array in _walled():
+		if _within(walls, from) != _within(walls, next) and not flat.is_equal_approx(walls[4]) and not flat.is_equal_approx(walls[5]):
+			return true
+	return false
+
+
+## _around, for a room in its own terms (its door to +z), as it may stand at
+## any angle.
+func _round_walls(walls: Array, from: Vector2, gate: Vector2) -> Array[Vector2]:
+	if walls.size() <= 6:
+		return _around(walls, from, gate)
+	var place: Transform3D = walls[6][0]
+	var half: Vector2 = walls[6][1]
+	var back := place.affine_inverse()
+	var a := back * Vector3(from.x, place.origin.y, from.y)
+	var b := back * Vector3(gate.x, place.origin.y, gate.y)
+	var corners: Array[Vector2] = []
+	for corner in _around([-half.x, -half.y, half.x, half.y], Vector2(a.x, a.z), Vector2(b.x, b.z)):
+		var at := place * Vector3(corner.x, 0, corner.y)
+		corners.append(Vector2(at.x, at.z))
+	return corners
 
 
 ## Yards kept clear of the walls when going round them.
@@ -490,6 +555,11 @@ static func _crosses(walls: Array, a: Vector2, b: Vector2) -> bool:
 
 
 static func _within(walls: Array, point: Vector3) -> bool:
+	if walls.size() > 6:
+		var room: Array = walls[6]
+		var at := (room[0] as Transform3D).affine_inverse() * point
+		var half: Vector2 = room[1]
+		return Vector2(at.x, at.z).length() < half.x if room[3] else absf(at.x) < half.x and absf(at.z) < half.y
 	return point.x > walls[0] and point.z > walls[1] and point.x < walls[2] and point.z < walls[3]
 
 
@@ -498,7 +568,7 @@ static func _within(walls: Array, point: Vector3) -> bool:
 func _on_zone_rebuilt(_zone: Zone) -> void:
 	_creatures.clear()
 	_far_units.clear()
-	_far_cursor = 0
+	_walled_places.clear()
 	_creature_grid.clear()
 	_spawn_entries.clear()
 	paths.forget()
@@ -512,32 +582,88 @@ func creatures() -> Array:
 	return _creatures
 
 
-## Far bots and creatures (more than Bot.FAR from the player, bots not in
-## the party or a trade) are ticked here instead of every frame: in turn,
-## each at most FAR_RATE times a second, until FAR_BUDGET microseconds of
-## the frame are used. However many there are, they cost about the same
-## frame time; with more of them each is ticked less often (its step is
-## capped at FAR_MAX_STEP seconds, so a crowded world's far side runs slow).
+## Far bots and creatures (past DRAW_DISTANCE, bots not in the party or a
+## trade) aren't drawn, and are ticked here instead of every frame: in turn,
+## each every HIDDEN_EVERY seconds, until FAR_BUDGET microseconds of the
+## physics step are used. With more of them than that allows each is ticked
+## less often (its step is capped at HIDDEN_MAX_STEP seconds, so a crowded
+## world's far side runs slow).
 static var FAR_BUDGET := 3000
-static var FAR_RATE := 10.0
-static var FAR_MAX_STEP := 0.5
+## Bots, creatures and NPCs within this many yards of the player are drawn,
+## animated and updated in full; past it they aren't drawn (the Draw Distance
+## option).
+static var DRAW_DISTANCE := 70.0
+## Yards over which units fade out before the draw distance.
+static var FADE_YARDS := 8.0
+## Seconds between ticks for units past the draw distance.
+static var HIDDEN_EVERY := 2.5
+## The longest step a unit past the draw distance takes at once (seconds).
+static var HIDDEN_MAX_STEP := 3.0
 var _clock := 0.0
-var _far_units: Array[Node] = []
+## The far units, whose turn it is, and the part of a turn left over from the
+## last step.
+var _far_units: Array = []
 var _far_cursor := 0
+var _far_carry := 0.0
+## The same being gathered by the look under way.
+var _far_found: Array = []
+
+
+## Seconds between looks at who's near, far and past the Draw Distance (each
+## unit's own work switched on or off, its fade, the creature grid).
+static var LOOK_EVERY := 0.1
+var _look_left := 0.0
+## The part of the look due next (bots, creatures, NPCs: one a physics step),
+## or 3 for none.
+var _look_part := 3
+## Each unit's fade as last set, so a model's shader is only told on a change.
+var _fades: Dictionary = {}
 
 
 func _physics_process(delta: float) -> void:
 	if _player:
 		_player_at = _player.global_position
 	_clock += delta
-	_far_units.clear()
+	_look_left -= delta
+	if _look_left <= 0.0:
+		_look_left = LOOK_EVERY
+		_look_part = 0
+	# Far units' turns add up over the steps that look, and are taken in the
+	# ones that don't, so the two never land together.
+	_far_carry = minf(_far_carry + _far_units.size() * delta / HIDDEN_EVERY, _far_units.size())
+	match _look_part:
+		0: _look_at_bots()
+		1: _look_at_creatures()
+		2: _look_at_npcs()
+		_: far_schedule()
+	_look_part = mini(_look_part + 1, 3)
+	if not _save_queue.is_empty():
+		_save_some()
+
+
+## Sorts every bot, creature and NPC by its distance from the player.
+func _look_at_bots() -> void:
+	_far_found = []
+	# Units gone since are left in _fades; start afresh now and then.
+	if _fades.size() > 4000:
+		_fades.clear()
 	for bot: Bot in _bots.values():
 		var was_far := bot._far
-		bot.set_far(far_from_player(bot.global_position) and not Party.is_member(bot) and not bot.trading)
+		var keep := Party.is_member(bot) or bot.trading
+		bot.set_far(far_from_player(bot.global_position) and not keep)
+		var bot_fade := 1.0 if keep else fade_at(bot.global_position)
+		if _faded(bot, bot_fade):
+			bot.set_hidden(bot_fade <= 0.0)
+			_fade_model(bot.model, bot_fade)
+			if bot.pet and is_instance_valid(bot.pet):
+				_fade_model(bot.pet.get("_model"), bot_fade)
 		if bot._far:
 			if not was_far:
 				bot.far_clock = _clock
-			_far_units.append(bot)
+			_far_found.append(bot)
+
+
+func _look_at_creatures() -> void:
 	_creature_grid.clear()
 	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
 		var key := Vector2i(floori(enemy.global_position.x / GRID), floori(enemy.global_position.z / GRID))
@@ -546,16 +672,28 @@ func _physics_process(delta: float) -> void:
 		_creature_grid[key].append(enemy)
 		var was_far := enemy.is_far()
 		enemy.set_far(far_from_player(enemy.global_position))
+		var enemy_fade := fade_at(enemy.global_position)
+		if _faded(enemy, enemy_fade):
+			enemy.set_hidden(enemy_fade <= 0.0)
+			_fade_model(enemy.model, enemy_fade)
 		if enemy.is_far():
 			if not was_far:
 				enemy.far_clock = _clock
 			if enemy.state != Enemy.State.DEAD:
-				_far_units.append(enemy)
-	far_schedule()
+				_far_found.append(enemy)
+	_far_units = _far_found
 
 
-## Creatures by square of the world, GRID yards on a side, made once a
-## physics frame, for bots looking for something to fight.
+func _look_at_npcs() -> void:
+	for npc: Node3D in get_tree().get_nodes_in_group("npcs"):
+		var npc_fade := fade_at(npc.global_position)
+		if _faded(npc, npc_fade):
+			npc.visible = npc_fade > 0.0
+			_fade_model(npc.get("_model"), npc_fade)
+
+
+## Creatures by square of the world, GRID yards on a side, made every
+## LOOK_EVERY seconds, for bots looking for something to fight.
 static var GRID := 50.0
 var _creature_grid: Dictionary = {}
 
@@ -573,26 +711,51 @@ func creatures_near(point: Vector3, radius: float) -> Array:
 	return near
 
 
-## Ticks far units in turn within the frame's budget.
+## Ticks far units in turn within the step's budget, from where the last one
+## stopped; turns not reached in time are taken in the next.
 func far_schedule() -> void:
 	var count := _far_units.size()
 	if count == 0:
 		return
 	var start := Time.get_ticks_usec()
-	for k in count:
+	while _far_carry >= 1.0:
 		if Time.get_ticks_usec() - start > FAR_BUDGET:
-			break
+			return
+		_far_carry -= 1.0
 		_far_cursor = (_far_cursor + 1) % count
-		var unit: Node = _far_units[_far_cursor]
-		var waited: float = _clock - unit.far_clock
-		if waited < 1.0 / FAR_RATE:
+		var held: Variant = _far_units[_far_cursor]
+		# Gone, or come near since the last look.
+		if not is_instance_valid(held) or held.is_queued_for_deletion() or not held._far:
 			continue
-		unit.far_clock = _clock
-		unit.far_tick(minf(waited, FAR_MAX_STEP))
+		var waited: float = _clock - held.far_clock
+		held.far_clock = _clock
+		held.far_tick(minf(waited, HIDDEN_MAX_STEP))
 
 
+## How much of a unit is drawn at a point: 1 within the draw distance less
+## FADE_YARDS, falling to 0 at it, in sixteenths (the shader's dither steps).
+func fade_at(point: Vector3) -> float:
+	var distance := point.distance_to(_player_at)
+	return clampf(roundf((DRAW_DISTANCE - distance) / FADE_YARDS * 16.0) / 16.0, 0.0, 1.0)
+
+
+## Whether a unit's fade changed since it was last set (and notes the new one).
+func _faded(unit: Node, amount: float) -> bool:
+	var id := unit.get_instance_id()
+	if _fades.get(id, -1.0) == amount:
+		return false
+	_fades[id] = amount
+	return true
+
+
+func _fade_model(model: Variant, amount: float) -> void:
+	if model is Node and is_instance_valid(model) and model.has_method("set_fade"):
+		model.set_fade(amount)
+
+
+## Past the draw distance: not drawn, and ticked by far_schedule.
 func far_from_player(point: Vector3) -> bool:
-	return point.distance_squared_to(_player_at) > Bot.FAR * Bot.FAR
+	return point.distance_squared_to(_player_at) > DRAW_DISTANCE * DRAW_DISTANCE
 
 
 ## The ground's height at a point.
@@ -775,6 +938,9 @@ func hunting_spot(level: int, wanted: Array[int] = [], near := Vector3.INF) -> V
 func _load_roster() -> void:
 	_roster.clear()
 	var path := Settings.folder().path_join(FILE_NAME)
+	# Stopped between taking the old file away and naming the new one.
+	if not FileAccess.file_exists(path):
+		path += ".new"
 	if not FileAccess.file_exists(path):
 		return
 	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -810,17 +976,85 @@ func _load_roster() -> void:
 		save_roster()
 
 
+## Microseconds a physics step spent gathering the roster for a save during
+## play (save_roster_soon); at least one bot is done a step.
+static var SAVE_BUDGET := 600
+## The roster entries a save during play has still to gather, last first, and
+## the ones gathered, as JSON.
+var _save_queue: Array[Dictionary] = []
+var _save_parts := PackedStringArray()
+## The worker thread's write under way, or -1.
+var _save_task := -1
+
+
+## Saves the roster at once: for quitting, logging out and dying.
 func save_roster() -> void:
-	for bot: Bot in _bots.values():
-		_store(bot)
-	var saved := []
+	_save_queue.clear()
+	_finish_writing()
+	var parts := PackedStringArray()
 	for entry in _roster:
-		var out: Dictionary = Mods.names_in(entry)
-		out.race = Mods.saved_race(int(entry.race)) if int(entry.race) > 0 else entry.get("saved_race", 0)
-		out["class"] = Mods.saved_class(int(entry["class"])) if int(entry["class"]) > 0 else entry.get("saved_class", 0)
-		out.erase("saved_race")
-		out.erase("saved_class")
-		saved.append(out)
-	var file := FileAccess.open(Settings.folder().path_join(FILE_NAME), FileAccess.WRITE)
-	if file:
-		file.store_string(JSON.stringify(saved, "\t"))
+		parts.append(_saved_entry(entry))
+	_write_roster(Settings.folder().path_join(FILE_NAME), parts)
+
+
+## Saves the roster without holding up play: a few bots a physics step, then
+## the file on a worker thread. One already under way carries on instead.
+func save_roster_soon() -> void:
+	if not _save_queue.is_empty():
+		return
+	_save_queue = _roster.duplicate()
+	_save_queue.reverse()
+	_save_parts = PackedStringArray()
+
+
+func _save_some() -> void:
+	var start := Time.get_ticks_usec()
+	while not _save_queue.is_empty():
+		# The last one waits for an earlier file to be done.
+		if _save_queue.size() == 1 and _save_task != -1:
+			if not WorkerThreadPool.is_task_completed(_save_task):
+				return
+			_finish_writing()
+		_save_parts.append(_saved_entry(_save_queue.pop_back()))
+		if Time.get_ticks_usec() - start > SAVE_BUDGET:
+			break
+	if _save_queue.is_empty():
+		_save_task = WorkerThreadPool.add_task(_write_roster.bind(Settings.folder().path_join(FILE_NAME), _save_parts), false, "Saving the bots")
+
+
+## A bot's roster entry brought up to date, as it's saved.
+func _saved_entry(entry: Dictionary) -> String:
+	var bot: Variant = _bots.get(entry.name)
+	if is_instance_valid(bot):
+		_store(bot)
+	# A copy: without mods names_in gives the entry itself.
+	var out: Dictionary = Mods.names_in(entry).duplicate()
+	out.race = Mods.saved_race(int(entry.race)) if int(entry.race) > 0 else entry.get("saved_race", 0)
+	out["class"] = Mods.saved_class(int(entry["class"])) if int(entry["class"]) > 0 else entry.get("saved_class", 0)
+	out.erase("saved_race")
+	out.erase("saved_class")
+	return JSON.stringify(out, "\t")
+
+
+## Writes the roster beside the old file, then puts it in its place, so a
+## crash while writing leaves the old one. Runs on a worker thread too.
+static func _write_roster(path: String, parts: PackedStringArray) -> void:
+	var file := FileAccess.open(path + ".new", FileAccess.WRITE)
+	if file == null:
+		push_warning("Can't save the bots to %s" % path)
+		return
+	file.store_string("[\n" + ",\n".join(parts) + "\n]\n")
+	var written := file.get_error() == OK
+	file.close()
+	if written:
+		DirAccess.rename_absolute(path + ".new", path)
+
+
+func _finish_writing() -> void:
+	if _save_task != -1:
+		WorkerThreadPool.wait_for_task_completion(_save_task)
+		_save_task = -1
+
+
+func _exit_tree() -> void:
+	_finish_writing()

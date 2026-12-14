@@ -19,6 +19,7 @@ const COMMANDS := {
 	"xp": ["<amount>", "Gain experience."],
 	"heal": ["", "Full health and mana."],
 	"god": ["", "Toggle taking no damage."],
+	"fly": ["", "Toggle flying: Space climbs, X sinks, and right-drag the camera to fly where it looks."],
 	"kill": ["", "Kill your target."],
 	"learn": ["<id or name>", "Learn a spell (the highest rank for a name)."],
 	"trainall": ["", "Learn every spell your class trainer teaches at your level, for free (party bots too)."],
@@ -27,6 +28,7 @@ const COMMANDS := {
 	"reset": ["confirm", "Start this character over at level 1 (keeps name, race and class)."],
 	"speed": ["<multiplier>", "Scale your run speed (1 is normal)."],
 	"tele": ["<x> <z> | spawn | <zone>", "Teleport to a map point, your race's start, or a zone's graveyard (ashford, harrowfield, gravesend, duskmoor, emberhollow, redsand, sunfold, tallgrass); a zone on the other continent reloads the game there."],
+	"clouds": ["[0-1 | auto]", "Set how cloudy it is, 0 clear, 0.35 fair, 0.65 cloudy, 0.85 overcast, 1 a storm; auto lets the sky wander on its own again."],
 	"pos": ["", "Show your position."],
 	"editmodel": ["<model>", "Open a character or creature model in Blender with the AI RPG panel (sliders, Rebuild and Export)."],
 	"rebuildzone": ["", "Build the zone you're in again in place, from its scripts and layout on disk."],
@@ -64,6 +66,8 @@ var _spawned := 0
 const SPAWN_RANKS := { "normal": Enemy.RANK_NORMAL, "elite": Enemy.RANK_ELITE, "boss": Enemy.RANK_BOSS }
 var _save: Callable
 var _bots: BotManager
+## The sky's clouds (main.gd), for the `clouds` command.
+var clouds: Clouds
 var _ui_scale := 1.0
 var _log := RichTextLabel.new()
 var _entry := LineEdit.new()
@@ -300,6 +304,12 @@ func _cmd_heal(_args: PackedStringArray) -> String:
 func _cmd_god(_args: PackedStringArray) -> String:
 	_player.combatant.invulnerable = not _player.combatant.invulnerable
 	return "God mode %s." % ("on" if _player.combatant.invulnerable else "off")
+
+
+func _cmd_fly(_args: PackedStringArray) -> String:
+	_player.flying = not _player.flying
+	_player.velocity = Vector3.ZERO
+	return "Flying %s." % ("on: Space climbs, X sinks" if _player.flying else "off")
 
 
 func _cmd_kill(_args: PackedStringArray) -> String:
@@ -596,6 +606,16 @@ func _cmd_speed(args: PackedStringArray) -> String:
 		return "Speed is x%.2f." % _player.speed_scale
 	_player.speed_scale = clampf(float(args[0]), 0.1, 20.0)
 	return "Speed is x%.2f." % _player.speed_scale
+
+
+func _cmd_clouds(args: PackedStringArray) -> String:
+	if clouds == null:
+		return "There's no sky here."
+	if not args.is_empty() and args[0] == "auto":
+		clouds.hold(-1.0)
+	elif not args.is_empty() and args[0].is_valid_float():
+		clouds.hold(clampf(float(args[0]), 0.0, 1.0), true)
+	return "Cloudiness %.2f (%s)." % [clouds.cloudiness, "held" if clouds.is_held() else "wandering on its own"]
 
 
 func _cmd_tele(args: PackedStringArray) -> String:

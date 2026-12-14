@@ -121,9 +121,10 @@ func _on_swing(target: Combatant) -> bool:
 
 func _physics_process(delta: float) -> void:
 	if _rush.is_empty():
+		set_physics_process(false)
 		return
-	var target: Combatant = _rush.target
-	if not is_instance_valid(target) or not target.is_alive() or not _combatant.is_alive():
+	var target: Combatant = _rush.target if is_instance_valid(_rush.target) else null
+	if target == null or not target.is_alive() or not _combatant.is_alive():
 		_rush = {}
 		return
 	var to := target.body.global_position - _unit.global_position
@@ -174,6 +175,7 @@ func cast(spell: Dictionary, target: Combatant) -> bool:
 		if target.body is Enemy:
 			(target.body as Enemy).provoke(_combatant)
 		_rush = { "spell": spell, "target": target }
+		set_physics_process(true)
 		return true
 	return _melee_ability(spell, target)
 

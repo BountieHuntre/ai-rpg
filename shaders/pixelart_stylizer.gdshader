@@ -118,5 +118,7 @@ void fragment() {
 
 	float alpha_mask = depth_diff * float(shadows_enabled) + normal_diff * float(highlights_enabled);
 	// Above 1, every pixel must be drawn so the scene itself gets pixelated.
-	ALPHA = pixel_size > 1 ? 1.0 : clamp((alpha_mask) * 5., 0., 1.);
+	// Units drawn in their own pixels have an outline of their own.
+	bool own_pixels = abs(texture(NORMAL_TEXTURE, uv).a * 127.0 - 3.0) < 0.5;
+	ALPHA = own_pixels ? 0.0 : pixel_size > 1 ? 1.0 : clamp((alpha_mask) * 5., 0., 1.);
 }

@@ -18,17 +18,59 @@ func _ready() -> void:
 		set_process(false)
 		return
 	_watched = { CreatureLooks.DIR: _creature_saved, CharacterLooks.DIR: _looks_saved, ZoneLayouts.DIR: _zone_saved, "res://data/": _data_saved }
+	_look_at_files()
 	_scan(true)
 	_scan_edits(true)
 
 
 func _process(delta: float) -> void:
-	_wait -= delta
-	if _wait > 0.0:
+	# The dates are read on a worker thread: reading them all here held up a
+	# frame by about 14 ms.
+	if _task != -1:
+		if WorkerThreadPool.is_task_completed(_task):
+			WorkerThreadPool.wait_for_task_completion(_task)
+			_task = -1
+			_scan(false)
+			_scan_edits(false)
 		return
-	_wait = CHECK_EVERY
-	_scan(false)
-	_scan_edits(false)
+	_wait -= delta
+	if _wait <= 0.0:
+		_wait = CHECK_EVERY
+		_task = WorkerThreadPool.add_task(_look_at_files, false, "Checking content files")
+
+
+func _exit_tree() -> void:
+	if _task != -1:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+
+
+## The look at the files under way, or -1, and when each file was last changed:
+## content by folder then path, zone edits by zone then path. Written by the
+## look only, read once it's done.
+var _task := -1
+var _found := {}
+var _found_edits := {}
+
+
+func _look_at_files() -> void:
+	var found := {}
+	for dir: String in _watched:
+		found[dir] = {}
+		for file in DirAccess.get_files_at(dir):
+			if file.ends_with(".tres"):
+				found[dir][dir + file] = FileAccess.get_modified_time(dir + file)
+	_found = found
+	var edits := {}
+	var root := ZoneEdits.EDITS_DIR
+	if DirAccess.dir_exists_absolute(root):
+		for key in DirAccess.get_directories_at(root):
+			edits[key] = {}
+			var dir := root.path_join(key)
+			for file in DirAccess.get_files_at(dir):
+				if file.ends_with(".json") or file.ends_with(".bin"):
+					edits[key][dir.path_join(file)] = FileAccess.get_modified_time(dir.path_join(file))
+	_found_edits = edits
 
 
 ## Zone edits' files (ZoneEdits.EDITS_DIR/<zone>/: heights, caves, rocks,
@@ -42,17 +84,10 @@ var _edits_pending := {}
 
 
 func _scan_edits(first: bool) -> void:
-	var root := ZoneEdits.EDITS_DIR
-	if not DirAccess.dir_exists_absolute(root):
-		return
 	var changed := {}
-	for key in DirAccess.get_directories_at(root):
-		var dir := root.path_join(key)
-		for file in DirAccess.get_files_at(dir):
-			if not (file.ends_with(".json") or file.ends_with(".bin")):
-				continue
-			var path := dir.path_join(file)
-			var time := FileAccess.get_modified_time(path)
+	for key: String in _found_edits:
+		for path: String in _found_edits[key]:
+			var time: int = _found_edits[key][path]
 			if _edit_times.get(path, -1) == time:
 				continue
 			_edit_times[path] = time
@@ -86,11 +121,8 @@ func _zone_edits_saved(key: String) -> void:
 
 func _scan(first: bool) -> void:
 	for dir: String in _watched:
-		for file in DirAccess.get_files_at(dir):
-			if not file.ends_with(".tres"):
-				continue
-			var path := dir + file
-			var time := FileAccess.get_modified_time(path)
+		for path: String in _found[dir]:
+			var time: int = _found[dir][path]
 			if not first and _times.get(path, -1) != time:
 				(_watched[dir] as Callable).call(path)
 			_times[path] = time

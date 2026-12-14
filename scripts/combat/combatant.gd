@@ -1035,7 +1035,7 @@ func launch_shot_flight(target: Combatant, on_hit := Callable()) -> void:
 	body.get_parent().add_child(flight)
 	flight.launch(body.global_position + Vector3.UP * 1.3, target, SHOT_SPEED, on_hit if on_hit.is_valid() else func() -> void: pass)
 	if flight.point_along:
-		flight.look_at(target.body.global_position + Vector3.UP * Projectile.AIM_HEIGHT)
+		flight.point_at(target.body.global_position + Vector3.UP * Projectile.AIM_HEIGHT)
 
 
 ## Ranged weapon subclasses that shoot arrows (bows, crossbows) and bullets
@@ -1189,8 +1189,8 @@ func _triggered(spell: Dictionary) -> void:
 		return
 	var kind := int(spell.get("EffectMiscValue1", 0))
 	for aura in auras:
-		var caster: Combatant = aura.caster
-		var from_creature := caster == null or not is_instance_valid(caster) or not caster.is_player
+		var caster: Combatant = aura.caster if is_instance_valid(aura.caster) else null
+		var from_creature := caster == null or not caster.is_player
 		if from_creature and int(aura.spell.get("Dispel", 0)) == kind:
 			remove_aura(int(aura.spell.Id))
 			return

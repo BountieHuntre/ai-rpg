@@ -597,6 +597,7 @@ func _on_absorbed(amount: int, source: Combatant) -> void:
 
 func _physics_process(delta: float) -> void:
 	if not _is_spellsword():
+		set_physics_process(false)
 		return
 	var me := _combatant
 	# Resonance fades out of combat.

@@ -215,34 +215,17 @@ const EMOTES := {
 ## Speeds the walk and run cycles were made for, in yards per second.
 static var WALK_SPEED := 2.5
 static var RUN_SPEED := 7.0
-## Animation steps by distance from the camera: [beyond yards, seconds], in
-## rising order; nearer than the first animates every frame.
-const ANIM_STEPS: Array[Vector2] = [Vector2(15, 1.0 / 30.0), Vector2(25, 1.0 / 15.0), Vector2(35, 0.1)]
 ## Out of view: just enough to keep the pose right when turned to.
 static var OFF_SCREEN_STEP := 0.5
-## Yards from the camera past which parts other than the body aren't drawn.
-static var PART_RANGE := 35.0
-## The graphics options (set_graphics): animation steps by Animation Quality,
-## part range by Character Detail Distance, Character Shadows ("Off", "Normal":
+## The graphics options (set_graphics): Character Shadows ("Off", "Normal":
 ## not weapons, hair or beards, "Full") and Cloak Physics ("Off", "Player
-## Only", "Everyone"). Beasts follow the same steps and shadows.
-const ANIM_QUALITY := {
-	"Low": [Vector2(8, 1.0 / 20.0), Vector2(16, 1.0 / 10.0), Vector2(25, 1.0 / 6.0)],
-	"Medium": [Vector2(12, 1.0 / 30.0), Vector2(20, 1.0 / 15.0), Vector2(30, 0.1)],
-	"High": [Vector2(15, 1.0 / 30.0), Vector2(25, 1.0 / 15.0), Vector2(35, 0.1)],
-	"Ultra": [Vector2(35, 1.0 / 30.0), Vector2(60, 1.0 / 15.0)],
-}
-const DETAIL_RANGE := { "Low": 15.0, "Medium": 25.0, "High": 35.0, "Ultra": 70.0 }
-static var anim_steps: Array = ANIM_QUALITY.High
-static var part_range := PART_RANGE
+## Only", "Everyone"). Beasts follow the same shadows.
 static var character_shadows := "Normal"
 static var cloak_physics := "Everyone"
 
 
 ## Applies the graphics options to every character and beast model.
-static func set_graphics(animation: String, detail: String, shadows: String, cloaks: String) -> void:
-	anim_steps = ANIM_QUALITY.get(animation, ANIM_QUALITY.High)
-	part_range = DETAIL_RANGE.get(detail, PART_RANGE)
+static func set_graphics(shadows: String, cloaks: String) -> void:
 	character_shadows = shadows
 	cloak_physics = cloaks
 	var tree := Engine.get_main_loop() as SceneTree
@@ -334,9 +317,24 @@ var _weapon_time := 0.0
 var _cast_school := 0
 var _glow_time := 0.0
 var _hands_lit := false
-## The cape's springs (see _cape_springs) take their stiffness, drag and
-## weight, and its wind (_update_cape) its strength and smoothing, from the
-## cape_ options (Settings, the Developer tab's sliders).
+## Cape stiffness: how hard the cape springs back to its resting shape (0 to about 2; 0 is loose cloth).
+static var CAPE_STIFFNESS := 0.0
+## Cape drag: how quickly its swinging dies away (0 to 1; higher settles sooner).
+static var CAPE_DRAG := 0.15
+## Cape weight: how strongly it hangs down (0 to about 10).
+static var CAPE_WEIGHT := 0.5
+## Cape wind from running: how far moving blows it back, for each yard a second.
+static var CAPE_WIND := 0.1
+## Cape wind from turning: how far turning swings it sideways.
+static var CAPE_TURN_WIND := 0.15
+## Cape wind smoothing: how fast the wind on it catches up with a change of pace or direction (higher is quicker).
+static var CAPE_WIND_SMOOTHING := 8.0
+## Cape flutter: how strong the flapping is, as a share of the wind.
+static var CAPE_FLUTTER := 0.15
+## Cape flaps a second.
+static var CAPE_FLUTTER_RATE := 2.0
+## The stiffness, drag and weight its springs last took (_update_cape).
+var _cape_set := Vector3.ZERO
 ## The body the cape can't pass through, as capsules on its bones: [bone,
 ## the bone it reaches to, how far along it the capsule's middle is, radius,
 ## half its length (to the end of a cap), and "across" (lying left to right:
@@ -1322,11 +1320,10 @@ func set_animating(on: bool) -> void:
 	set_process(on)
 
 
-## Small parts are a pixel or two far off: not drawn past part_range, and
-## weapons, hair and beards cast no shadow at Normal character shadows (each
-## is its own draw); none at Off, all at Full.
+## Weapons, hair and beards cast no shadow at Normal character shadows (each is
+## its own draw); none at Off, all at Full. Every part is drawn as far as the
+## body is (the Draw Distance).
 func _part_graphics(part: String, mesh: MeshInstance3D) -> void:
-	mesh.visibility_range_end = 0.0 if part.begins_with("Body") or part.begins_with("Head") else part_range
 	var small := part.begins_with("Main_") or part.begins_with("Off_") or part.begins_with("Ranged_") \
 		or part.begins_with("Hair") or part.begins_with("Beard") or part.begins_with("Mane")
 	var casts := character_shadows == "Full" or (character_shadows == "Normal" and not small)
@@ -1392,9 +1389,7 @@ func _cape_springs(on: bool) -> void:
 		springs.set_center_node(0, springs.get_path_to(self))
 		springs.active = is_processing()
 		_springs.append(springs)
-	_apply_cape_settings()
-	if not Settings.changed.is_connected(_on_setting_changed):
-		Settings.changed.connect(_on_setting_changed)
+	_set_cape_springs()
 	_cape_wind = Vector3.ZERO
 	_last_yaw = global_rotation.y
 
@@ -1440,18 +1435,13 @@ func _cape_collider(collider: Array, width: float) -> SpringBoneCollisionCapsule
 	return capsule
 
 
-## The springs' stiffness, drag and weight from the options (the Developer
-## tab's cape sliders).
-func _apply_cape_settings() -> void:
+## The springs' stiffness, drag and weight.
+func _set_cape_springs() -> void:
+	_cape_set = Vector3(CAPE_STIFFNESS, CAPE_DRAG, CAPE_WEIGHT)
 	for springs in _springs:
-		springs.set_stiffness(0, float(Settings.get_value("cape_stiffness")))
-		springs.set_drag(0, float(Settings.get_value("cape_drag")))
-		springs.set_gravity(0, float(Settings.get_value("cape_gravity")))
-
-
-func _on_setting_changed(key: String) -> void:
-	if key.begins_with("cape_"):
-		_apply_cape_settings()
+		springs.set_stiffness(0, CAPE_STIFFNESS)
+		springs.set_drag(0, CAPE_DRAG)
+		springs.set_gravity(0, CAPE_WEIGHT)
 
 
 ## The wind on the cape from moving and turning, smoothed: it blows back
@@ -1459,22 +1449,25 @@ func _on_setting_changed(key: String) -> void:
 func _update_cape(delta: float) -> void:
 	if _springs.is_empty() or not _body or delta <= 0.0:
 		return
+	# Changed on the Tuning tab.
+	if _cape_set != Vector3(CAPE_STIFFNESS, CAPE_DRAG, CAPE_WEIGHT):
+		_set_cape_springs()
 	var yaw := global_rotation.y
 	var turn := angle_difference(_last_yaw, yaw) / delta
 	_last_yaw = yaw
 	var local := global_basis.orthonormalized().inverse() * _body.velocity
-	var wind := Vector3(local.x, 0.0, local.z) * -float(Settings.get_value("cape_wind")) 		+ Vector3(turn * float(Settings.get_value("cape_turn_wind")), 0.0, 0.0)
+	var wind := Vector3(local.x, 0.0, local.z) * -CAPE_WIND + Vector3(turn * CAPE_TURN_WIND, 0.0, 0.0)
 	# Never forward (the model faces -Z): backing up, a cloak just hangs; blown
 	# forward, its edges wrapped round the hips and through the legs.
 	wind.z = maxf(wind.z, 0.0)
-	_cape_wind = _cape_wind.lerp(wind, 1.0 - exp(-float(Settings.get_value("cape_wind_smoothing")) * delta))
+	_cape_wind = _cape_wind.lerp(wind, 1.0 - exp(-CAPE_WIND_SMOOTHING * delta))
 	# Flapping: gusts rising and falling on top of the wind, mostly up and
 	# down with a little side to side and back, at frequencies that don't
 	# line up (so it never looks mechanical), as strong as the wind is, so
 	# it billows running, ripples walking and stops standing still. Each
 	# chain is a little out of step with the next, so waves run across it.
-	_flutter_time += delta * TAU * float(Settings.get_value("cape_flutter_rate"))
-	var gust := _cape_wind.length() * float(Settings.get_value("cape_flutter"))
+	_flutter_time += delta * TAU * CAPE_FLUTTER_RATE
+	var gust := _cape_wind.length() * CAPE_FLUTTER
 	for i in _springs.size():
 		var t := _flutter_time + i * CAPE_PHASE_STEP
 		var flutter := Vector3(sin(t * 0.63 + 1.0) * 0.4, sin(t), sin(t * 1.37 + 2.0) * 0.3) * gust
@@ -1492,9 +1485,25 @@ func _process(delta: float) -> void:
 	_advance(delta)
 
 
-## Plays the animations on: every frame close to the camera, and less often
-## further off or out of view (each step covering the time since the last),
-## so a crowd costs little. The player's own model always runs every frame.
+
+var _fade := 1.0
+
+
+## Fading out at the Draw Distance: 1 drawn, 0 gone (the shader's dither).
+func set_fade(amount: float) -> void:
+	if amount != _fade:
+		_fade = amount
+		_material.set_shader_parameter("fade", amount)
+
+
+## Its own pixels' grid on screen (UnitPixels), all 0 for none.
+func set_pixel_grid(grid: Vector4) -> void:
+	_material.set_shader_parameter("pixel_grid", grid)
+
+
+## Plays the animations on: every frame for everything drawn (the Draw
+## Distance keeps crowds small), and every OFF_SCREEN_STEP out of view (each
+## step covering the time since the last). The player's always runs.
 func _advance(delta: float) -> void:
 	_anim_time += delta
 	var interval := 0.0
@@ -1504,10 +1513,6 @@ func _advance(delta: float) -> void:
 		var distance := camera.global_position.distance_to(at)
 		if not camera.is_position_in_frustum(at + Vector3.UP) and distance > 3.0:
 			interval = OFF_SCREEN_STEP
-		else:
-			for band: Vector2 in anim_steps:
-				if distance > band.x:
-					interval = band.y
 	if _anim_time >= interval:
 		_tree.advance(_anim_time)
 		_anim_time = 0.0
@@ -1587,7 +1592,7 @@ func _update_loco(delta: float) -> void:
 	var forward := -local.z
 	var side := local.x
 	var speed := Vector2(velocity.x, velocity.z).length()
-	var on_floor := _body.is_on_floor()
+	var on_floor := _body.is_on_floor() or (_unit != null and _unit.flying)
 	_airborne = 0.0 if on_floor else _airborne + delta
 	var sitting := _unit != null and _unit.sitting
 	if sitting != _was_sitting:

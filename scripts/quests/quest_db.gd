@@ -71,6 +71,21 @@ static func all_ids() -> Array:
 	return _get_quests().keys()
 
 
+## The quests each NPC gives or ends, by npc_id, in all_ids' order.
+static var _by_npc: Dictionary = {}
+
+
+static func ids_for_npc(npc_id: String) -> Array:
+	if _by_npc.is_empty():
+		for id: int in _get_quests():
+			var quest: Dictionary = _quests[id]
+			for who: String in [str(quest.get("giver", "")), str(quest.get("ender", ""))]:
+				var ids: Array = _by_npc.get_or_add(who, [])
+				if not id in ids:
+					ids.append(id)
+	return _by_npc.get(npc_id, [])
+
+
 ## Quest XP, as Quest::XPValue in CMaNGOS classic: a full value from
 ## RewMoneyMaxLevel and the quest level, cut down when the player is 6 or more
 ## levels above the quest.

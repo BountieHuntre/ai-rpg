@@ -558,6 +558,15 @@ func set_far(far: bool) -> void:
 	combatant.set_physics_process(not far)
 	if _model and _model.has_method("set_animating"):
 		_model.call("set_animating", not far)
+	var feedback := get_node_or_null("UnitFeedback") as UnitFeedback
+	if feedback:
+		feedback.set_running(not far)
+
+
+## Hidden with its owner past the draw distance.
+func set_hidden(on: bool) -> void:
+	if _visual:
+		_visual.visible = not on
 
 
 ## One slow tick while far: its swings and its thinking, in a bigger step.

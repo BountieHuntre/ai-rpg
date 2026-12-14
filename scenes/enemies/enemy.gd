@@ -62,7 +62,12 @@ const RANK_HEALTH := { RANK_ELITE: 3.0, RANK_BOSS: 15.0 }
 const RANK_DAMAGE := { RANK_ELITE: 1.5, RANK_BOSS: 2.5 }
 const RANK_SIZE := { RANK_ELITE: 1.2, RANK_BOSS: 1.6 }
 
-var state := State.IDLE
+var state := State.IDLE:
+	set(value):
+		state = value
+		# Only the dead have per-frame work (_process); it stops itself after.
+		if value == State.DEAD:
+			set_process(true)
 var level := 1
 var elite := false
 ## A boss (classic rank 3, a world boss): its level shows as "??".
@@ -102,7 +107,7 @@ static var GRID := 50.0
 static var _grid: Dictionary = {}
 static var _grid_frame := -1
 static var _player_at := Vector3.ZERO
-## Far from the player (Bot.FAR), the BotManager ticks the creature itself
+## Far from the player (BotManager.DRAW_DISTANCE), the BotManager ticks the creature itself
 ## within its time budget (BotManager.far_schedule), in bigger steps, with its
 ## nodes' own per-frame work switched off; far_clock is when it last did.
 var _far := false
@@ -290,9 +295,20 @@ func set_far(far: bool) -> void:
 	for node: Node in [self, combatant, ai]:
 		if node:
 			node.set_physics_process(not far)
-	_feedback.set_process(not far)
+	_feedback.set_running(not far)
 	if model:
 		model.call("set_animating", not far)
+
+
+## Past the draw distance (BotManager.DRAW_DISTANCE): not drawn.
+var hidden := false
+
+
+func set_hidden(on: bool) -> void:
+	if on == hidden:
+		return
+	hidden = on
+	_visual.visible = not on and _sheep == null
 
 
 ## One slow tick for a far creature: what its nodes would do over `delta`.
@@ -931,8 +947,13 @@ func _fit_corpse_shape() -> void:
 	_collision.transform = Transform3D(Basis.IDENTITY, bounds.get_center())
 
 
+## A corpse's: its loot's sparkle, and getting up again.
 func _process(delta: float) -> void:
-	if state == State.DEAD and Time.get_unix_time_from_system() >= respawn_at:
+	if state != State.DEAD:
+		_sparkle.visible = false
+		set_process(false)
+		return
+	if Time.get_unix_time_from_system() >= respawn_at:
 		if temporary:
 			queue_free()
 			return

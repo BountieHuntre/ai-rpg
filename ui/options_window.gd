@@ -40,13 +40,12 @@ const CATEGORIES := {
 	# _apply_setting): lower is faster.
 	"Performance": [
 		["render_resolution", "Render Resolution", "choice", ["Low", "Medium", "High", "Ultra"]],
-		["animation_quality", "Animation Quality", "choice", ["Low", "Medium", "High", "Ultra"]],
-		["character_detail", "Character Detail Distance", "choice", ["Low", "Medium", "High", "Ultra"]],
 		["character_shadows", "Character Shadows", "choice", ["Off", "Normal", "Full"]],
 		["cloak_physics", "Cloak Physics", "choice", ["Off", "Player Only", "Everyone"]],
 		["spell_effects", "Spell Effects", "choice", ["Off", "Low", "High"]],
 		["light_shafts", "Light Shafts", "choice", ["Off", "Low", "High"]],
-		["unit_detail_distance", "Unit Detail Distance", "choice", ["Near", "Normal", "Far"]],
+		["clouds", "Clouds", "choice", ["Off", "Low", "High"]],
+		["bot_draw_distance", "Draw Distance", "choice", ["Near", "Normal", "Far"]],
 		["distant_unit_updates", "Distant Unit Updates", "choice", ["Low", "Normal", "High"]],
 	],
 	"Sound": [
@@ -93,24 +92,13 @@ const CATEGORIES := {
 	],
 	"Developer": [
 		["dev_console", "Developer Console (` key)", "check", null],
-		# Live: the cape changes as the slider moves (see LIVE_PREFIX).
-		["cape_stiffness", "Cape Stiffness", "decimal", [0.0, 2.0, 0.05]],
-		["cape_drag", "Cape Drag", "decimal", [0.0, 1.0, 0.05]],
-		["cape_gravity", "Cape Weight", "decimal", [0.0, 10.0, 0.1]],
-		["cape_wind", "Cape Wind (Running)", "decimal", [0.0, 1.5, 0.05]],
-		["cape_turn_wind", "Cape Wind (Turning)", "decimal", [0.0, 3.0, 0.05]],
-		["cape_wind_smoothing", "Cape Wind Smoothing", "decimal", [0.5, 20.0, 0.5]],
-		["cape_flutter", "Cape Flutter", "decimal", [0.0, 2.0, 0.05]],
-		["cape_flutter_rate", "Cape Flaps a Second", "decimal", [0.5, 6.0, 0.1]],
 	],
 }
 
 static var _check_icons: Dictionary
 
-## Options with this prefix take effect as their slider moves, to tune while
-## watching (Apply saves them, Cancel puts them back).
-const LIVE_PREFIX := "cape_"
-## Live options' values when the window opened, for Cancel.
+## Options that take effect as they're changed (the Tuning tab's), as they were
+## when the window opened, for Cancel.
 var _live_before: Dictionary = {}
 ## The title is being dragged, moving the window.
 var _moving := false
@@ -1352,15 +1340,14 @@ func _key_button(action: String, slot: int) -> Button:
 ## What an option does, shown on hovering its row.
 const HINTS := {
 	"bags_display": "Combined: the backpack and every bag in one window. Separate: each bag its own frame, as classic's; right-click a bag slot to open or close that bag, B for all of them.",
-	"render_resolution": "How many rows of pixels the world is drawn with: Low 270, Medium 405, High 540, Ultra 720. Lower is chunkier and faster.",
-	"animation_quality": "How often characters and creatures further off move their limbs. Low animates distant ones less often; Ultra animates everyone within 35 yards every frame.",
-	"character_detail": "How far away weapons, shields, hair, helms and capes are drawn: Low 15 yards, Medium 25, High 35, Ultra 70.",
+	"render_resolution": "How many rows of pixels the world and its clouds are drawn with: Low 270, Medium 405, High 540, Ultra 720. Lower is chunkier and faster.",
 	"character_shadows": "Off: characters cast no shadows. Normal: bodies and gear, not weapons or hair. Full: everything.",
 	"cloak_physics": "Whether cloaks swing as their wearers move: for nobody, only you, or everyone.",
 	"spell_effects": "Sparks, bursts and glows from attacks and spells. Low shows fewer, and only within 25 yards.",
 	"light_shafts": "Sunlight streaming in through windows and doors, in the dusty air of buildings you can walk into. Drawn only in and near them; High shows crisp beams, Low softer ones for less.",
-	"unit_detail_distance": "Within this distance (30, 45 or 70 yards) bots and creatures update every frame; beyond it they take turns, which saves time in crowds.",
-	"distant_unit_updates": "How much of each frame goes to bots and creatures beyond the Unit Detail Distance. Higher keeps far ones livelier but costs frame rate.",
+	"clouds": "Clouds drifting over, and the patches of shade they throw on the land. High draws them as finely as the world (Render Resolution), Low half as finely and more simply. Off leaves a clear sky.",
+	"bot_draw_distance": "Other players, creatures and NPCs further than this (45, 70 or 100 yards) aren't drawn, and players and creatures that far off update only every few seconds. Nearer saves frame rate in crowds.",
+	"distant_unit_updates": "How much of each frame goes to bots and creatures beyond the Draw Distance. Higher keeps up with more of them but can cost frame rate.",
 }
 
 
@@ -1422,29 +1409,6 @@ func _row(row: Array) -> Control:
 			slider.value_changed.connect(func(new_value: float) -> void:
 				shown.text = _percent(new_value)
 				_set_pending(key, new_value)
-			)
-			line.add_child(slider)
-			line.add_child(shown)
-		"decimal":
-			# [min, max, step]; shown with two decimals.
-			var limits: Array = row[3]
-			var slider := HSlider.new()
-			slider.custom_minimum_size = Vector2(60, 10) * _ui_scale
-			slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			slider.min_value = limits[0]
-			slider.max_value = limits[1]
-			slider.step = limits[2]
-			slider.value = value
-			var shown := _label("%.2f" % value, TEXT)
-			shown.custom_minimum_size.x = 22 * _ui_scale
-			shown.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			slider.value_changed.connect(func(new_value: float) -> void:
-				shown.text = "%.2f" % new_value
-				_set_pending(key, new_value)
-				if key.begins_with(LIVE_PREFIX):
-					if not _live_before.has(key):
-						_live_before[key] = Settings.get_value(key)
-					Settings.set_value(key, new_value)
 			)
 			line.add_child(slider)
 			line.add_child(shown)

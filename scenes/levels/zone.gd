@@ -192,6 +192,10 @@ var _ground_color := Callable()
 ## Walled places bots go in and out of by the gate:
 ## [x min, z min, x max, z max, outside the gate, inside the gate].
 var enclosures: Array = []
+## Every room walked into that a BuildingKit made, with its door, for bots
+## (BotManager._rooms): [place (its middle on the ground, +z out of its door),
+## half its size (across, deep), how far along x its door is, round].
+var rooms: Array = []
 
 
 # Caves (Caves): tunnels and chambers dug into the zone's own hills and
@@ -683,12 +687,7 @@ func build_caves() -> void:
 		# camera is indoors (CAVE_AIR_GROUP, main.gd's indoor ambient), not
 		# the rooms' dust, so the sun at the mouth lights no fog.
 		for box: Array in layout.dust:
-			var air := Node3D.new()
-			air.name = "Air"
-			air.transform = place * Transform3D(Basis(), box[0])
-			air.set_meta("size", box[1])
-			air.add_to_group(CAVE_AIR_GROUP)
-			root.add_child(air)
+			indoor_air(root, place * Transform3D(Basis(), box[0]), box[1])
 		if cave.lit:
 			# Torches on the walls, found by a ray from the tunnel's middle to
 			# the rock; a campfire on the first chamber's floor.
@@ -782,6 +781,17 @@ static func _ray_to_faces(from: Vector3, way: Vector3, faces: PackedVector3Array
 				normal = -normal
 			found = [hit, normal]
 	return found
+
+
+## Marks a box `size` big at `at` (its middle) as indoors, for the dark
+## (CAVE_AIR_GROUP): caves and longhouses, with no light shafts.
+func indoor_air(parent: Node3D, at: Transform3D, size: Vector3) -> void:
+	var air := Node3D.new()
+	air.name = "Air"
+	air.transform = at
+	air.set_meta("size", size)
+	air.add_to_group(CAVE_AIR_GROUP)
+	parent.add_child(air)
 
 
 ## A torch fixed to a wall at `at`, leaning out along `out` (the wall's

@@ -305,8 +305,9 @@ func _normal_at(point: Vector2, y: float) -> Vector3:
 ## south), with a warm lamp inside.
 func _longhouse(parent: Node3D, at: Vector3, length: float, yaw := 0.0, depth := 7.0) -> void:
 	place_baked(parent, "longhouse", Transform3D(Basis(Vector3.UP, yaw) * Basis().scaled(Vector3(length / 14.0, 1.0, depth / 7.0)), at))
+	indoor_air(parent, Transform3D(Basis(Vector3.UP, yaw), at + Vector3(0, 3.0, 0)), Vector3(length - 0.35, 6.0, depth - 0.35))
 	# Its lamp, flickering.
-	Fire.make(parent, at + Vector3(0, 2.62, 0), 0.0, length * 0.7, 0.9, Color(1.0, 0.75, 0.45))
+	Fire.make(parent, at + Vector3(0, 2.62, 0), 0.0, length * 0.9, 1.3, Color(1.0, 0.75, 0.45))
 
 
 ## Open ground: not on roads, in the camp or the ravine, or by the spring.

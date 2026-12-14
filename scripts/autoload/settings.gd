@@ -29,17 +29,16 @@ const DEFAULTS := {
 	"contrast": 1.0,
 	"saturation": 1.0,
 	# Performance: how much of the game's crowd-saving work is done (main.gd
-	# _apply_setting): the rows the 3D view is drawn at, how often and how
-	# far characters animate and show small parts, shadows, cloaks, spell
-	# effects, how far units get full updates, and the time far ones get.
+	# _apply_setting): the rows the 3D view is drawn at, shadows, cloaks, spell
+	# effects, how far units are drawn and updated in full, and the time the
+	# ones past that get.
 	"render_resolution": "Medium",
-	"animation_quality": "High",
-	"character_detail": "High",
 	"character_shadows": "Normal",
 	"cloak_physics": "Everyone",
 	"spell_effects": "High",
 	"light_shafts": "High",
-	"unit_detail_distance": "Normal",
+	"clouds": "High",
+	"bot_draw_distance": "Normal",
 	"distant_unit_updates": "Normal",
 	# Sound
 	"sound_enabled": true,
@@ -97,16 +96,6 @@ const DEFAULTS := {
 	# Where windows were dragged to by their title bands (UiStyle), in HUD
 	# units, by window.
 	"window_positions": {},
-	# The cape's spring physics (HumanoidModel._cape_springs, _update_cape),
-	# tuned live from the Developer tab (these are the values settled on).
-	"cape_stiffness": 0.0,
-	"cape_drag": 0.15,
-	"cape_gravity": 0.5,
-	"cape_wind": 0.1,
-	"cape_turn_wind": 0.15,
-	"cape_wind_smoothing": 8.0,
-	"cape_flutter": 0.15,
-	"cape_flutter_rate": 2.0,
 	# The tunable numbers changed from their code's values (Tuning, the
 	# Options window's Tuning tab): { "res://path.gd|NAME": value }.
 	"tuning": {},
@@ -568,8 +557,8 @@ func folder() -> String:
 const WINDOW_SIZES := ["1280x720", "1440x810", "1600x900", "1920x1080", "2560x1440"]
 ## Graphics options the world reads (Main applies them), so the HUD and
 ## camera know when to look again.
-const WORLD_OPTIONS := ["render_resolution", "animation_quality", "character_detail", "character_shadows",
-	"cloak_physics", "spell_effects", "light_shafts", "unit_detail_distance", "distant_unit_updates",
+const WORLD_OPTIONS := ["render_resolution", "character_shadows",
+	"cloak_physics", "spell_effects", "light_shafts", "clouds", "bot_draw_distance", "distant_unit_updates",
 	"shadow_quality", "view_distance", "field_of_view", "environment_detail",
 	"ambient_occlusion", "bloom", "brightness", "gamma", "contrast", "saturation"]
 

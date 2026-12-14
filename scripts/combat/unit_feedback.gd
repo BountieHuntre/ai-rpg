@@ -74,6 +74,15 @@ func show_dead() -> void:
 	_apply_material()
 
 
+## On while its unit is drawn (within the Draw Distance). Switched off it ends
+## a hit's flash at once, as nothing would be left running to end it.
+func set_running(on: bool) -> void:
+	set_process(on)
+	if not on and _flash_left > 0.0:
+		_flash_left = 0.0
+		_apply_material()
+
+
 func _process(delta: float) -> void:
 	if _flash_left > 0.0:
 		_flash_left -= delta
@@ -85,8 +94,9 @@ func _process(delta: float) -> void:
 
 
 func _on_took_damage(_amount: int, _source: Combatant, _crit: bool) -> void:
-	_flash_left = FLASH_TIME
-	_apply_material()
+	if is_processing():
+		_flash_left = FLASH_TIME
+		_apply_material()
 	if _combatant.is_alive():
 		_play(hurt_sound)
 

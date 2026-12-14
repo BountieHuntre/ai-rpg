@@ -16,10 +16,6 @@ static var JUMP_SPEED := 7.96
 ## Seconds between decisions; bots far from the player think less often.
 static var THINK_INTERVAL := 0.25
 static var FAR_THINK_INTERVAL := 0.75
-## Beyond this many yards from the player a bot walks the ground's height
-## without collision, which costs far less with hundreds of bots about. The
-## player never sees it up close.
-static var FAR := 45.0
 ## Seconds between working out what its quests need and which quest giver it
 ## has business with.
 static var QUEST_CHECK := 2.0
@@ -104,14 +100,41 @@ func set_far(far: bool) -> void:
 	if not far and manager and combatant.is_alive():
 		global_position = manager.paths.free_spot(global_position)
 		_detour.clear()
+		# In a building, perhaps: its way on goes by the door.
+		_find_way_again()
 	for node: Node in [self, combatant, stats, spells, spells.get_node_or_null("SpellProcs")]:
 		if node:
 			node.set_physics_process(not far)
-	_feedback.set_process(not far)
+	# Its class's abilities; the ones of other classes switch themselves off.
+	for part: String in CLASS_PARTS:
+		spells.get_node(part).set_physics_process(not far)
+	_feedback.set_running(not far)
 	if model:
 		model.set_animating(not far)
 	if pet and is_instance_valid(pet):
 		pet.set_far(far)
+
+
+## Past the draw distance (BotManager.DRAW_DISTANCE): not drawn, nor its
+## pet, and ticked only every BotManager.HIDDEN_EVERY seconds.
+var hidden := false
+
+
+func set_hidden(on: bool) -> void:
+	if on == hidden:
+		return
+	hidden = on
+	_visual.visible = not on
+	if pet and is_instance_valid(pet):
+		pet.set_hidden(on)
+
+
+## The SpellCaster's nodes holding each class's own abilities.
+const CLASS_PARTS := {
+	"SpellswordAbilities": ClassicData.CharClass.SPELLSWORD,
+	"FalconerAbilities": ClassicData.CharClass.FALCONER,
+	"GravecallerAbilities": ClassicData.CharClass.GRAVECALLER,
+}
 
 
 ## One slow tick for a far bot: what its nodes would do over `delta` seconds.
@@ -119,6 +142,14 @@ func far_tick(delta: float) -> void:
 	combatant._physics_process(delta)
 	stats._physics_process(delta)
 	spells._physics_process(delta)
+	# At most a second at a time, as their heals and strikes tick by the second.
+	for part: String in CLASS_PARTS:
+		if CLASS_PARTS[part] == profile.char_class:
+			var node := spells.get_node(part)
+			var left := delta
+			while left > 0.0:
+				node._physics_process(minf(left, 1.0))
+				left -= 1.0
 	_physics_process(delta)
 	if pet and is_instance_valid(pet):
 		pet.far_tick(delta)
@@ -222,6 +253,10 @@ var _detour: Array[Vector3] = []
 ## Where the leg to the route's next waypoint began.
 var _leg_start := Vector3.ZERO
 var _detour_until := 0.0
+## Stuck indoors, its way is worked out afresh at most this often (seconds);
+## stuck again sooner, it looks for a way round what's in front of it.
+static var DOOR_AGAIN := 5.0
+var _door_again := 0.0
 ## Seconds a detour may take before the bot looks again.
 static var DETOUR_TIME := 20.0
 var _sidestep_side := 1.0
@@ -1678,6 +1713,13 @@ func _try(spell_name: String, target: Combatant) -> bool:
 
 # Moving.
 
+## Works its way out again from where it stands, to where it was going.
+func _find_way_again() -> void:
+	if _has_destination and manager:
+		_route = manager.route(global_position, _destination)
+		_leg_start = global_position
+
+
 ## Heads for a point, by way of any gate in between. The route is worked
 ## out again only when the point moves a few yards (a creature or the leader
 ## moving), so the bot keeps going through the gate it chose.
@@ -1764,9 +1806,16 @@ func _move(delta: float) -> void:
 		# Find a way round what's in the way; failing that (a lip in the
 		# ground, another unit), hop and sidestep.
 		var goal := _route[0] if not _route.is_empty() else _destination
-		var way: Array[Vector3] = manager.paths.detour(global_position, goal) if manager else ([] as Array[Vector3])
+		# Indoors with its way leading through the wall: out by the door.
+		var now := Time.get_ticks_msec() / 1000.0
+		if manager and now > _door_again and manager.misses_door(global_position, goal):
+			_door_again = now + DOOR_AGAIN
+			_detour.clear()
+			_find_way_again()
+			return
+		var way: Array[Vector3] = manager.paths.detour(get_instance_id(), global_position, goal) if manager else ([] as Array[Vector3])
 		if way.is_empty() and manager and manager.paths.busy():
-			# Others are finding their ways this frame: ask again next.
+			# Still being worked out, or another bot's is: ask again next step.
 			_stuck_for = STUCK_TIME
 			return
 		if way.size() > 0 and (_detour.is_empty() or way[0].distance_to(_detour[0]) > 0.5):

@@ -26,7 +26,65 @@ static func use_texture(color: Color, key: String, size: float) -> void:
 	_textured[color] = [key, size]
 
 
+## How strongly windows glow, as if lit from behind: the same for every window
+## in the world, read live (set_window_glow, for a day and night cycle).
+static var WINDOW_GLOW := 0.2
+## The colour windows glow: daylight on glass, as it's always day.
+static var window_glow_color := Color(0.62, 0.78, 0.95)
+## The colours glass is drawn with: plain windows' and Aldgate's blue, each
+## with how it looks and the tint its glow takes.
+const GLASS := Color(0.09, 0.1, 0.13)
+const BLUE_GLASS := Color(0.3, 0.42, 0.75)
+const GLASS_LOOKS := {
+	GLASS: [Color(0.3, 0.37, 0.45), Color(1.0, 1.0, 1.0)],
+	BLUE_GLASS: [Color(0.2, 0.3, 0.62), Color(0.5, 0.7, 1.2)],
+}
+static var _glass := {}
+static var _glow_shown := []
+
+
+## The glass a colour stands for (a hair off for colours saved by Blender),
+## or null if it's no window's.
+static func glass(color: Color) -> StandardMaterial3D:
+	for known: Color in GLASS_LOOKS:
+		if absf(known.r - color.r) + absf(known.g - color.g) + absf(known.b - color.b) < 0.0005:
+			if not _glass.has(known):
+				var made := StandardMaterial3D.new()
+				made.albedo_color = GLASS_LOOKS[known][0]
+				made.roughness = 1.0
+				made.emission_enabled = true
+				_glass[known] = made
+				_light_glass()
+			return _glass[known]
+	return null
+
+
+## Sets how strongly and in what colour every window glows.
+static func set_window_glow(strength: float, color := window_glow_color) -> void:
+	WINDOW_GLOW = strength
+	window_glow_color = color
+	update_windows()
+
+
+## Puts a changed glow on the windows (main.gd, a few times a second, for the
+## Tuning tab).
+static func update_windows() -> void:
+	if _glow_shown != [WINDOW_GLOW, window_glow_color]:
+		_light_glass()
+
+
+static func _light_glass() -> void:
+	_glow_shown = [WINDOW_GLOW, window_glow_color]
+	for known: Color in _glass:
+		var made: StandardMaterial3D = _glass[known]
+		made.emission = window_glow_color * (GLASS_LOOKS[known][1] as Color)
+		made.emission_energy_multiplier = WINDOW_GLOW
+
+
 static func material(color: Color) -> Material:
+	var pane := glass(color) if not _materials.has(color) else null
+	if pane != null:
+		_materials[color] = pane
 	if not _materials.has(color):
 		if _textured.has(color):
 			var key: String = _textured[color][0]

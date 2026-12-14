@@ -36,8 +36,6 @@ const CREATURE_TYPES := {
 	7: "Humanoid", 8: "Critter", 9: "Mechanical",
 }
 static var QUEST_NOTE_TIME := 3.0
-static var NAMEPLATE_HEIGHT := 2.2
-static var NAMEPLATE_RANGE := 40.0
 ## Party frames fade for members further away than this, as in classic.
 static var PARTY_RANGE := 40.0
 const PARTY_FRAME_SIZE := Vector2(80, 25)
@@ -124,8 +122,8 @@ var _message_left := 0.0
 var _floats: Array[Dictionary] = []
 var _float_layer: Control
 var _next_float_offset := 0
-## Names over creatures, colored by how they'll react: [{ combatant, label }].
-var _enemy_names: Array[Dictionary] = []
+## Names over units and NPCs, in 3D at full resolution (Nameplates).
+var _nameplates: Nameplates
 var _inventory: InventoryUI
 var _spells: SpellUI
 var _talents: TalentWindow
@@ -138,7 +136,6 @@ var _mod_items: ModItemsWindow
 var _trainer_npc: Node3D
 var _vendor: VendorWindow
 var _vendor_npc: Node3D
-var _npc_names: Array[Dictionary] = []
 var _quest_window: QuestWindow
 var _quest_npc: Npc
 var _quest_log: QuestLogUI
@@ -172,6 +169,8 @@ var _fps: Label
 ## Recent loot messages as [text, seconds left].
 ## Party frames: { "bot", "frame", "name", "level", "health", "mana" }.
 var _party_frames: Array[Dictionary] = []
+## What holds the party's and the pet's frames.
+var _party_layer: Control
 ## The pet frame, under the player frame: { "frame", "name", "level",
 ## "health", "focus", "xp", "xp_back" }, or {} for other classes.
 var _pet_frame: Dictionary = {}
@@ -223,18 +222,9 @@ func setup(player: Player, camera: Camera3D, game_view: SubViewportContainer) ->
 ## creatures and NPCs go, and the new ones get theirs, under the frames and
 ## windows as when the HUD is built.
 func _on_zone_rebuilt(_zone: Zone) -> void:
-	for entry in _enemy_names:
-		entry.label.queue_free()
-	for entry in _npc_names:
-		entry.label.queue_free()
-		entry.marker.queue_free()
-	_enemy_names.clear()
-	_npc_names.clear()
-	var first := get_child_count()
-	_build_enemy_names()
-	_build_npc_names()
-	for i in get_child_count() - first:
-		move_child(get_child(first + i), 1 + i)
+	if _nameplates:
+		_nameplates.clear()
+		_nameplates.build(_player.combatant)
 
 
 ## Floating combat text for every combatant: those in the world now, and any
@@ -309,8 +299,10 @@ func refresh_units() -> void:
 	_build.call_deferred()
 
 
+## Someone joined or left: only the party's frames are made again (building
+## the whole HUD again made it blink).
 func _on_party_changed() -> void:
-	_build.call_deferred()
+	_refresh_party_frames.call_deferred()
 
 
 func _on_party_message(text: String) -> void:
@@ -429,9 +421,10 @@ func _process(delta: float) -> void:
 	_fps.visible = Settings.get_value("show_fps")
 	if _fps.visible:
 		_fps.text = "%d fps" % Engine.get_frames_per_second()
-	_update_enemy_names()
-	_update_unit_tooltip()
-	_update_npc_names()
+	_hover_left -= delta
+	if _hover_left <= 0.0:
+		_hover_left = HOVER_EVERY
+		_update_unit_tooltip()
 
 
 func _build() -> void:
@@ -449,8 +442,7 @@ func _build() -> void:
 	for child in get_children():
 		child.free()
 	_floats.clear()
-	_enemy_names.clear()
-	_npc_names.clear()
+	_nameplates = null
 
 	var window := get_viewport().get_visible_rect().size
 	_ui_scale = Settings.hud_scale(window.y)
@@ -461,8 +453,7 @@ func _build() -> void:
 	_float_layer = Control.new()
 	_float_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_float_layer)
-	_build_enemy_names()
-	_build_npc_names()
+	_build_nameplates()
 	_build_player_frame()
 	_build_party_frames()
 	_build_target_frame()
@@ -1099,42 +1090,29 @@ func _update_floats(delta: float) -> void:
 		label.position = on_window + drift * _ui_scale - Vector2(label.size.x / 2.0, 0)
 
 
-func _update_enemy_names() -> void:
-	# Every creature and playerbot has a label: the far ones (most of them,
-	# with hundreds of bots) are skipped on distance alone, and a label's
-	# colour is set only when it changes (setting it re-lays the label out).
-	var shown: bool = Settings.get_value("enemy_names")
-	var eye := _camera.global_position
-	var reach := NAMEPLATE_RANGE * NAMEPLATE_RANGE
-	for entry in _enemy_names:
-		var label: Label = entry.label
-		if not is_instance_valid(entry.combatant):
-			label.visible = false
-			continue
-		var combatant: Combatant = entry.combatant
-		# Where the unit is drawn (physics interpolation), so the label keeps up.
-		var world: Vector3 = combatant.body.get_global_transform_interpolated().origin + Vector3.UP * NAMEPLATE_HEIGHT
-		# (A tamed creature has left the world: hidden.)
-		if not shown or eye.distance_squared_to(world) > reach or not combatant.is_alive() or not combatant.body.visible or _camera.is_position_behind(world):
-			label.visible = false
-			continue
-		label.visible = true
-		var on_window: Vector2 = _camera.unproject_position(world) * _game_view.stretch_shrink
-		label.position = on_window - Vector2(label.size.x / 2.0, label.size.y)
-		# Grey once someone outside the party taps it.
-		var color := Targeting.name_color(combatant.body)
-		if color != entry.get("color", Color.TRANSPARENT):
-			entry.color = color
-			label.add_theme_color_override("font_color", color)
-
-
 ## The party under the player frame: each member's name, level, health,
 ## mana and XP (no XP bar at the level cap). Click one to target it, right-click for its menu.
 func _build_party_frames() -> void:
+	_party_layer = Control.new()
+	_party_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_party_layer)
+	_fill_party_frames()
+
+
+func _refresh_party_frames() -> void:
+	if _party_layer == null or not is_instance_valid(_party_layer):
+		return
+	for child in _party_layer.get_children():
+		child.free()
+	_fill_party_frames()
+	_update_party_frames()
+
+
+func _fill_party_frames() -> void:
 	_party_frames.clear()
 	var inner := PARTY_FRAME_SIZE.x - 6
 	for bot in Party.members:
-		var probe := _label(self, Vector2.ZERO, bot.profile.char_name)
+		var probe := _label(_party_layer, Vector2.ZERO, bot.profile.char_name)
 		probe.add_theme_font_size_override("font_size", roundi(BAR_FONT_SIZE * _ui_scale))
 		inner = _name_row_width(probe, "Lv %d" % ClassicData.MAX_LEVEL, inner)
 		probe.queue_free()
@@ -1150,7 +1128,7 @@ func _build_party_frames() -> void:
 	var y := top
 	for i in Party.members.size():
 		var bot := Party.members[i]
-		var frame := _frame(Vector2(4, y), frame_size)
+		var frame := _frame(Vector2(4, y), frame_size, _party_layer)
 		frame.mouse_filter = Control.MOUSE_FILTER_STOP
 		frame.gui_input.connect(_on_party_frame_input.bind(bot))
 		_portrait(frame, Vector2(2, 2), PARTY_PORTRAIT, Icons.portrait_key(bot))
@@ -1167,7 +1145,7 @@ func _build_party_frames() -> void:
 		y += PARTY_FRAME_SIZE.y + 3
 		# A member's pet: a strip under its frame, its name and health.
 		if RangedAbilities.has_pets(bot.profile):
-			var strip := _frame(Vector2(4 + x0, y - 2), Vector2(inner + 3, PARTY_PET_STRIP))
+			var strip := _frame(Vector2(4 + x0, y - 2), Vector2(inner + 3, PARTY_PET_STRIP), _party_layer)
 			strip.mouse_filter = Control.MOUSE_FILTER_STOP
 			strip.gui_input.connect(_on_party_pet_input.bind(bot))
 			var pet_name := _label(strip, Vector2(2, -2), "")
@@ -1186,7 +1164,7 @@ func _build_party_frames() -> void:
 ## The pet frame: portrait, name, level, health, focus and XP; click to
 ## target the pet, right-click to abandon it.
 func _build_pet_frame(at: Vector2, frame_size: Vector2, x0: float, inner: float) -> void:
-	var frame := _frame(at, frame_size)
+	var frame := _frame(at, frame_size, _party_layer)
 	frame.mouse_filter = Control.MOUSE_FILTER_STOP
 	frame.gui_input.connect(_on_pet_frame_input)
 	_portrait(frame, Vector2(2, 2), PARTY_PORTRAIT - 3, "tooth_claw")
@@ -1349,53 +1327,14 @@ func _on_unit_menu(id: int) -> void:
 			_on_loot_message("%s stays here." % bot.profile.char_name, false)
 
 
-## Friendly NPC names in green, with their title below, as in classic.
-func _build_npc_names() -> void:
-	for npc: Node in get_tree().get_nodes_in_group("npcs"):
-		# Quest objects (a body) have no nameplate, only their quest marker.
-		var title := "" if npc is QuestObject else "%s
-<%s>" % [npc.npc_name, npc.subname]
-		var name_label := _label(self, Vector2.ZERO, title, Targeting.FRIENDLY_COLOR)
-		name_label.add_theme_font_size_override("font_size", roundi(BAR_FONT_SIZE * _ui_scale))
-		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		var marker := _label(self, Vector2.ZERO, "", QuestLog.YELLOW)
-		marker.add_theme_font_size_override("font_size", roundi(QUEST_MARKER_SIZE * _ui_scale))
-		marker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_npc_names.append({ "npc": npc, "label": name_label, "marker": marker })
-
-
-func _update_npc_names() -> void:
-	for entry in _npc_names:
-		var npc: Node3D = entry.npc
-		var label: Label = entry.label
-		var world := npc.global_position + Vector3.UP * (0.9 if npc is QuestObject else NAMEPLATE_HEIGHT)
-		var on_screen := not _camera.is_position_behind(world) and _camera.global_position.distance_to(world) <= NAMEPLATE_RANGE
-		# With names hidden, quest markers still show, as in classic.
-		label.visible = on_screen
-		label.modulate.a = 1.0 if Settings.get_value("npc_names") else 0.0
-		if label.visible:
-			var on_window: Vector2 = _camera.unproject_position(world) * _game_view.stretch_shrink
-			label.position = on_window - Vector2(label.size.x / 2.0, label.size.y)
-		# "!" or "?" over quest givers, as in classic.
-		var marker: Label = entry.marker
-		var shown: Array = QuestLog.marker(npc.npc_id()) if label.visible else ["", Color.WHITE]
-		marker.visible = not str(shown[0]).is_empty()
-		if marker.visible:
-			marker.text = shown[0]
-			if shown[1] != entry.get("color", Color.TRANSPARENT):
-				entry.color = shown[1]
-				marker.add_theme_color_override("font_color", shown[1])
-			marker.position = label.position + Vector2((label.size.x - marker.size.x) / 2.0, -marker.size.y + 2 * _ui_scale)
-
-
-func _build_enemy_names() -> void:
-	for node in get_tree().get_nodes_in_group("combatants"):
-		if node != _player.combatant and not node.is_queued_for_deletion() and not node.get_parent().is_queued_for_deletion():
-			var combatant := node as Combatant
-			var label := _label(self, Vector2.ZERO, combatant.display_name, Targeting.name_color(combatant.body))
-			label.add_theme_font_size_override("font_size", roundi(BAR_FONT_SIZE * _ui_scale))
-			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			_enemy_names.append({ "combatant": combatant, "label": label })
+## Names over units and NPCs: under every frame and window.
+func _build_nameplates() -> void:
+	_nameplates = Nameplates.new()
+	add_child(_nameplates)
+	move_child(_nameplates, 0)
+	var font: Font = ThemeDB.get_default_theme().default_font if ThemeDB.get_default_theme().default_font else ThemeDB.fallback_font
+	_nameplates.setup(_camera, font, _ui_scale)
+	_nameplates.build(_player.combatant)
 
 
 func _set_bar(fill: Control, value: float, maximum: float) -> void:
@@ -1404,11 +1343,13 @@ func _set_bar(fill: Control, value: float, maximum: float) -> void:
 
 ## A unit frame, the cast bar's or the XP bar's: a gilt panel (UiStyle)
 ## without a title band.
-func _frame(frame_position: Vector2, frame_size: Vector2) -> Control:
-	var panel := UiStyle.panel(self, frame_size, _ui_scale, false)
+func _frame(frame_position: Vector2, frame_size: Vector2, parent: Node = null) -> Control:
+	if parent == null:
+		parent = self
+	var panel := UiStyle.panel(parent, frame_size, _ui_scale, false)
 	panel.position = frame_position * _ui_scale
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	move_child(panel, -1)
+	parent.move_child(panel, -1)
 	return panel
 
 
@@ -1563,6 +1504,11 @@ func _open_service(npc: Npc, kind: String) -> void:
 	elif kind == "trainer" and not npc.trainer.is_empty():
 		_trainer_npc = npc
 		_trainer.open(npc, _player, _ui_scale)
+
+
+## Seconds between looks at what's under the mouse, for its tooltip.
+static var HOVER_EVERY := 0.05
+var _hover_left := 0.0
 
 
 ## Describes the unit under the mouse, unless the mouse is over the HUD or

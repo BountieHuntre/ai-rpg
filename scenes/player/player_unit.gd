@@ -28,6 +28,9 @@ var pet: Pet
 var facing := 0.0
 ## Sitting: moving, jumping, casting or being hit stands up, and standing ends
 ## food and drink.
+## Flying (the dev console's fly): no gravity, the model moving as on the
+## ground.
+var flying := false
 var sitting := false:
 	set(value):
 		sitting = value

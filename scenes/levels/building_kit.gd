@@ -45,6 +45,12 @@ var _stack: Array = []
 static var keep_pieces := false
 ## The colours in the order first drawn (the merged mesh's surfaces).
 var _colors := {}
+## While a closed shape (box, wedge, cylinder, prism, cone shell) is drawn,
+## its triangles, kept as a part of its piece, which the building bake
+## (BuildingBake) joins with the piece's other parts into one solid.
+## Triangles drawn outside one are a sheet of the piece, kept as they are.
+var _part := PackedVector3Array()
+var _in_part := false
 
 
 ## One color's triangles.
@@ -68,12 +74,58 @@ var _fires: Array = []
 ## fog on (the Light Shafts option), sunlight through the windows and doors
 ## shows in it as shafts.
 var _dust: Array = []
+
+
+## Panes of glass in rooms' windows: [transform, size, colour, the building
+## they go with]. Solid to look at and to touch, but they cast no shadow, so
+## the sun comes in through them as shafts. Kept out of the buildings' own
+## meshes (and their bake), as the lights are.
+var _panes: Array = []
+
+
+## A window pane `size` big about `center`, turned by `turn` (in `frame`).
+func pane(center: Vector3, size: Vector3, turn := Basis(), color := Props.GLASS) -> void:
+	_panes.append([_drawn * Transform3D(turn, center), size, color, _owner()])
+
+
+## Puts the panes in under `root`: one mesh, with a collision box each on the
+## body. Those of buildings deleted in Blender are left out.
+func _build_panes(root: Node3D, moves: Dictionary, gone: Dictionary) -> void:
+	var tools := {}
+	for made: Array in _panes:
+		if gone.has(made[3]):
+			continue
+		var at: Transform3D = moves.get(made[3], Transform3D.IDENTITY) * (made[0] as Transform3D)
+		var color: Color = made[2]
+		if not tools.has(color):
+			tools[color] = SurfaceTool.new()
+			(tools[color] as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
+		var box := BoxMesh.new()
+		box.size = made[1]
+		(tools[color] as SurfaceTool).append_from(box, 0, at)
+		var shape := BoxShape3D.new()
+		shape.size = made[1]
+		var touch := CollisionShape3D.new()
+		touch.shape = shape
+		touch.transform = at
+		_body.add_child(touch)
+	if tools.is_empty():
+		return
+	var mesh := ArrayMesh.new()
+	for color: Color in tools:
+		(tools[color] as SurfaceTool).set_material(Props.material(color))
+		(tools[color] as SurfaceTool).commit(mesh)
+	var view := MeshInstance3D.new()
+	view.name = "Panes"
+	view.mesh = mesh
+	view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(view)
 static var _dust_material: FogMaterial
 
 
 ## A room's dusty air: a box `size` round `center`, in `frame`.
-func dust(center: Vector3, size: Vector3) -> void:
-	_dust.append([_drawn * Transform3D(Basis(), center), size, _owner()])
+func dust(center: Vector3, size: Vector3, round_one := false) -> void:
+	_dust.append([_drawn * Transform3D(Basis(), center), size, _owner(), round_one])
 
 
 ## Ground the buildings stand on, where no grass grows: [corners (x, z), the
@@ -92,6 +144,21 @@ func footprint(base: Vector3, size: Vector3, yaw: float) -> void:
 	_footprints.append([corners, _owner()])
 
 
+## Rooms walked into: [place (its middle on the ground, +z out of the door),
+## half its size (across, deep), how far along x its door is, round, owner].
+var _rooms: Array = []
+
+
+## Marks a room walked into, for bots to find its door (Zone.rooms): its
+## middle on the ground and the way out of its door, in the frame, half its
+## size outside (across the door, and in through it), the door's place along
+## its wall, and whether it's round (a hut).
+func room(center: Vector3, out: Vector3, half: Vector2, door_at := 0.0, round_one := false) -> void:
+	var z := out.normalized()
+	var place := _drawn * Transform3D(Basis(Vector3.UP.cross(z), Vector3.UP, z), center)
+	_rooms.append([place, half, door_at, round_one, _owner()])
+
+
 func _init(parent: Node3D, node_name: String) -> void:
 	_parent = parent
 	_name = node_name
@@ -105,7 +172,7 @@ func _init(parent: Node3D, node_name: String) -> void:
 ## the order, so naming one never changes the others' ids.
 func begin(kind: String, name := "") -> void:
 	if _stack.is_empty():
-		_pieces.append({ "kind": kind, "surfaces": {}, "shapes": [], "name": name })
+		_pieces.append({ "kind": kind, "surfaces": {}, "shapes": [], "name": name, "parts": [], "sheets": {} })
 		_stack.append([_pieces.size() - 1, _pieces.size() - 1])
 	else:
 		_stack.append(_stack.back())
@@ -140,7 +207,7 @@ func _piece() -> Dictionary:
 		return _pieces[_stack.back()[0]]
 	var owner := _owner()
 	if not _loose.has(owner):
-		_loose[owner] = { "kind": "", "surfaces": {}, "shapes": [] }
+		_loose[owner] = { "kind": "", "surfaces": {}, "shapes": [], "parts": [], "sheets": {} }
 	return _loose[owner]
 
 
@@ -156,6 +223,7 @@ func box(center: Vector3, size: Vector3, color: Color, turn := Basis(), solid :=
 	var basis := _drawn.basis * turn
 	var at := _drawn * center
 	var half := size / 2.0
+	_begin_part()
 	var faces := [
 		[Vector3.RIGHT, Vector3.UP, Vector3.BACK], [Vector3.LEFT, Vector3.UP, Vector3.FORWARD],
 		[Vector3.UP, Vector3.BACK, Vector3.RIGHT], [Vector3.DOWN, Vector3.FORWARD, Vector3.RIGHT],
@@ -173,6 +241,7 @@ func box(center: Vector3, size: Vector3, color: Color, turn := Basis(), solid :=
 		for corner: Vector3 in corners:
 			world.append(at + basis * corner)
 		_quad(color, world, (basis * n).normalized())
+	_end_part(color)
 	if solid:
 		var shape := BoxShape3D.new()
 		shape.size = size
@@ -224,6 +293,7 @@ func wedge(base: Vector3, width: float, height: float, depth: float, color: Colo
 	for p: Vector3 in b:
 		world_b.append(_drawn * p)
 	var front := (_drawn.basis * Vector3.BACK).normalized()
+	_begin_part()
 	_tri(color, world_a[0], world_a[1], world_a[2], front)
 	_tri(color, world_b[1], world_b[0], world_b[2], -front)
 	# The two sloping sides and the bottom.
@@ -237,6 +307,7 @@ func wedge(base: Vector3, width: float, height: float, depth: float, color: Colo
 		if normal.dot((p0 + p1) / 2.0 - center) < 0.0:
 			normal = -normal
 		_quad(color, [p0, p1, q1, q0], normal)
+	_end_part(color)
 	if solid:
 		var shape := ConvexPolygonShape3D.new()
 		var points := PackedVector3Array()
@@ -263,9 +334,10 @@ func fire(at: Vector3, size: float, color: Color, light_range: float, energy: fl
 ## A cylinder (or cone, or frustum) standing on `base`.
 func cylinder(base: Vector3, radius: float, height: float, color: Color, sides := 10, top_radius := -1.0, solid := false) -> void:
 	var top := radius if top_radius < 0.0 else top_radius
+	_begin_part()
 	for i in sides:
 		var a0 := TAU * i / sides
-		var a1 := TAU * (i + 1) / sides
+		var a1 := TAU * ((i + 1) % sides) / sides
 		var d0 := Vector3(cos(a0), 0, sin(a0))
 		var d1 := Vector3(cos(a1), 0, sin(a1))
 		var p := [base + d0 * radius, base + d1 * radius, base + d1 * top + Vector3.UP * height, base + d0 * top + Vector3.UP * height]
@@ -274,9 +346,15 @@ func cylinder(base: Vector3, radius: float, height: float, color: Color, sides :
 			world.append(_drawn * q)
 		var mid := (d0 + d1).normalized()
 		var slope := Vector3(mid.x, (radius - top) / maxf(height, 0.001), mid.z).normalized()
-		_quad(color, world, (_drawn.basis * slope).normalized())
+		var side_normal := (_drawn.basis * slope).normalized()
 		if top > 0.0:
+			_quad(color, world, side_normal)
 			_tri(color, _drawn * (base + Vector3.UP * height), _drawn * (base + d1 * top + Vector3.UP * height), _drawn * (base + d0 * top + Vector3.UP * height), (_drawn.basis * Vector3.UP).normalized())
+		else:
+			_tri(color, world[0], world[1], world[2], side_normal)
+		# The bottom, so it's a closed solid.
+		_tri(color, _drawn * base, _drawn * (base + d0 * radius), _drawn * (base + d1 * radius), (_drawn.basis * Vector3.DOWN).normalized())
+	_end_part(color)
 	if solid:
 		var shape := CylinderShape3D.new()
 		shape.radius = radius
@@ -285,6 +363,78 @@ func cylinder(base: Vector3, radius: float, height: float, color: Color, sides :
 		collision.shape = shape
 		collision.position = _drawn * (base + Vector3.UP * height / 2.0)
 		_add_shape(collision)
+
+
+## An upright prism: the polygon `outline` (x, z, in `frame`) from `bottom`
+## to `top` (a slab of paving or grass, a raised bed).
+func prism(outline: PackedVector2Array, bottom: float, top: float, color: Color) -> void:
+	if outline.size() < 3:
+		return
+	var tris := Geometry2D.triangulate_polygon(outline)
+	if tris.is_empty():
+		return
+	_begin_part()
+	var up := (_drawn.basis * Vector3.UP).normalized()
+	for t in range(0, tris.size(), 3):
+		var high: Array[Vector3] = []
+		var low: Array[Vector3] = []
+		for k in 3:
+			var p := outline[tris[t + k]]
+			high.append(_drawn * Vector3(p.x, top, p.y))
+			low.append(_drawn * Vector3(p.x, bottom, p.y))
+		_tri(color, high[0], high[1], high[2], up)
+		_tri(color, low[0], low[1], low[2], -up)
+	var middle := Vector2.ZERO
+	for p in outline:
+		middle += p
+	middle /= outline.size()
+	for i in outline.size():
+		var a := outline[i]
+		var b := outline[(i + 1) % outline.size()]
+		var out := Vector2(b.y - a.y, a.x - b.x).normalized()
+		if out.dot((a + b) / 2.0 - middle) < 0.0:
+			out = -out
+		_quad(color, [_drawn * Vector3(a.x, bottom, a.y), _drawn * Vector3(b.x, bottom, b.y), _drawn * Vector3(b.x, top, b.y), _drawn * Vector3(a.x, top, a.y)],
+			(_drawn.basis * Vector3(out.x, 0, out.y)).normalized())
+	_end_part(color)
+
+
+## A cone roof as a closed shell `thickness` thick: its outside from the eave
+## (`radius` round `base`) up `height` to its point, its underside the same
+## cone a little lower and narrower, and the rim between (a round hut's
+## hides, seen from inside too).
+func cone_shell(base: Vector3, radius: float, height: float, thickness: float, color: Color, sides := 10) -> void:
+	var top := base + Vector3.UP * height
+	var under := top - Vector3.UP * thickness * 1.5
+	var inner := maxf(radius - thickness, 0.05)
+	var low := base - Vector3.UP * thickness * 0.5
+	_begin_part()
+	for i in sides:
+		var a0 := TAU * i / sides
+		var a1 := TAU * ((i + 1) % sides) / sides
+		var d0 := Vector3(cos(a0), 0, sin(a0))
+		var d1 := Vector3(cos(a1), 0, sin(a1))
+		var mid := (d0 + d1).normalized()
+		var out := Vector3(mid.x, radius / maxf(height, 0.001), mid.z).normalized()
+		_tri(color, _drawn * (base + d0 * radius), _drawn * (base + d1 * radius), _drawn * top, (_drawn.basis * out).normalized())
+		_tri(color, _drawn * (low + d0 * inner), _drawn * (low + d1 * inner), _drawn * under, (_drawn.basis * -out).normalized())
+		_quad(color, [_drawn * (base + d0 * radius), _drawn * (base + d1 * radius), _drawn * (low + d1 * inner), _drawn * (low + d0 * inner)],
+			(_drawn.basis * (mid - Vector3.UP)).normalized())
+	_end_part(color)
+
+
+func _begin_part() -> void:
+	_part = PackedVector3Array()
+	_in_part = true
+
+
+## Keeps the triangles drawn since _begin_part as one closed part of the
+## piece being drawn.
+func _end_part(color: Color) -> void:
+	_in_part = false
+	if _part.size() >= 12:
+		(_piece().parts as Array).append([color, _part])
+	_part = PackedVector3Array()
 
 
 func _quad(color: Color, corners: Array, normal: Vector3) -> void:
@@ -305,6 +455,15 @@ func _tri(color: Color, a: Vector3, b: Vector3, c: Vector3, normal: Vector3) -> 
 		b = c
 		c = swap
 	(surfaces[color] as Surface).add(a, b, c, normal)
+	if _in_part:
+		_part.append_array([a, b, c])
+	else:
+		var piece := _piece()
+		if not piece.has("sheets"):
+			piece.sheets = {}
+		if not piece.sheets.has(color):
+			piece.sheets[color] = Surface.new()
+		(piece.sheets[color] as Surface).add(a, b, c, normal)
 
 
 ## Adds the merged meshes and the collision to the parent. Buildings the hand
@@ -323,6 +482,11 @@ func finish() -> Node3D:
 	if zone:
 		edits = (zone as Zone)._edits
 		key = (zone as Zone).kit_key(_parent, _name)
+	# Each building drawn as one solid where it's been baked (BuildingBake).
+	for piece in _pieces:
+		BuildingBake.apply(piece)
+	for owner: int in _loose:
+		BuildingBake.apply(_loose[owner])
 	# Each building's move (none for one edited in Blender, drawn as saved).
 	var moves := {}
 	var numbered := 0
@@ -351,6 +515,7 @@ func finish() -> Node3D:
 			_move_piece(_pieces[i], move)
 			if _loose.has(i):
 				_move_piece(_loose[i], move)
+	var gone := {}
 	var kept: Array[Dictionary] = []
 	for owner: int in _loose:
 		kept.append(_loose[owner])
@@ -375,6 +540,8 @@ func finish() -> Node3D:
 			shape.free()
 		if not edit.get("deleted", false):
 			draw_saved(root, _body, "Edited " + id, edit.surfaces)
+		else:
+			gone[i] = true
 	if zone and keep_pieces and _loose.has(-1):
 		var lone := _preview_piece(_loose[-1], {}, Transform3D.IDENTITY)
 		lone.id = key + ":loose"
@@ -403,6 +570,7 @@ func finish() -> Node3D:
 	view.name = "Mesh"
 	view.mesh = mesh
 	root.add_child(view)
+	_build_panes(root, moves, gone)
 	# Shapes are in before the body joins the world (adding them after
 	# rebuilds the body each time).
 	if _body.get_child_count() > 0:
@@ -416,6 +584,9 @@ func finish() -> Node3D:
 				var corner: Vector3 = move * (made[0][k] as Vector3)
 				square = Rect2(Vector2(corner.x, corner.z), Vector2.ZERO) if k == 0 else square.expand(Vector2(corner.x, corner.z))
 			(zone as Zone).clear_ground(square)
+		for made: Array in _rooms:
+			var move: Transform3D = moves.get(made[4], Transform3D.IDENTITY)
+			(zone as Zone).rooms.append([move * (made[0] as Transform3D), made[1], made[2], made[3]])
 	if _dust_material == null:
 		_dust_material = FogMaterial.new()
 		_dust_material.density = DUST_DENSITY
@@ -427,6 +598,8 @@ func finish() -> Node3D:
 		air.size = made[1]
 		air.shape = RenderingServer.FOG_VOLUME_SHAPE_BOX
 		air.material = _dust_material
+		if made[3]:
+			air.shape = RenderingServer.FOG_VOLUME_SHAPE_CYLINDER
 		air.add_to_group(DUST_GROUP)
 		root.add_child(air)
 	# The default falloff: pools of light under the lanterns, dimmer by the

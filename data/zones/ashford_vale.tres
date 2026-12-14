@@ -1,16 +1,83 @@
 [gd_resource type="Resource" script_class="ZoneLayout" format=3 uid="uid://mus2028nl0v4"]
 
-[ext_resource type="Script" path="res://scripts/content/zone_building.gd" id="1_gxeve"]
+[ext_resource type="Script" uid="uid://dxwccgccuk1w5" path="res://scripts/content/zone_building.gd" id="1_gxeve"]
 [ext_resource type="Script" path="res://scripts/content/zone_chest.gd" id="1_j6vl7"]
 [ext_resource type="Script" path="res://scripts/content/zone_enclosure.gd" id="2_r8mh7"]
 [ext_resource type="Script" path="res://scripts/content/zone_area.gd" id="3_gxeve"]
 [ext_resource type="Script" path="res://scripts/content/zone_place.gd" id="4_is8gi"]
 [ext_resource type="Script" path="res://scripts/content/zone_quest_object.gd" id="5_1t5g7"]
-[ext_resource type="Script" path="res://scripts/content/zone_placed.gd" id="5_is8gi"]
+[ext_resource type="Script" uid="uid://dd06tfuckfe8b" path="res://scripts/content/zone_placed.gd" id="5_is8gi"]
 [ext_resource type="Script" path="res://scripts/content/zone_road.gd" id="6_0reya"]
-[ext_resource type="Script" path="res://scripts/content/zone_layout.gd" id="7_sdvkr"]
-[ext_resource type="Script" path="res://scripts/content/zone_spawn.gd" id="8_ahpn1"]
+[ext_resource type="Script" uid="uid://d1dfuxojqn11o" path="res://scripts/content/zone_layout.gd" id="7_sdvkr"]
+[ext_resource type="Script" uid="uid://cp7k3o0vo4v2u" path="res://scripts/content/zone_spawn.gd" id="8_ahpn1"]
 [ext_resource type="Script" path="res://scripts/content/zone_focus.gd" id="9_3btmb"]
+
+[sub_resource type="Resource" id="Resource_88pqt"]
+resource_name = "Priory/Buildings:18"
+script = ExtResource("1_gxeve")
+id = "Priory/Buildings:18"
+pivot = Vector2(-15.99989, -2)
+offset = Vector2(0.50000095, 8.5)
+
+[sub_resource type="Resource" id="Resource_efggf"]
+resource_name = "Priory/Buildings:forge"
+script = ExtResource("1_gxeve")
+id = "Priory/Buildings:forge"
+pivot = Vector2(-18.5, -4)
+offset = Vector2(0, 7.5)
+
+[sub_resource type="Resource" id="Resource_0wmxa"]
+resource_name = "Priory/Buildings:anvil"
+script = ExtResource("1_gxeve")
+id = "Priory/Buildings:anvil"
+pivot = Vector2(-13, 4)
+offset = Vector2(0.5, 6)
+
+[sub_resource type="Resource" id="Resource_wfdc4"]
+resource_name = "Priory/Buildings:19"
+script = ExtResource("1_gxeve")
+id = "Priory/Buildings:19"
+pivot = Vector2(6, 9.999954)
+offset = Vector2(-7, -2)
+
+[sub_resource type="Resource" id="Resource_ttlps"]
+resource_name = "Priory/Buildings:14"
+script = ExtResource("1_gxeve")
+id = "Priory/Buildings:14"
+pivot = Vector2(11.5985, 6)
+offset = Vector2(-3.5, 8.5)
+turn = -45.0
+
+[sub_resource type="Resource" id="Resource_prgca"]
+resource_name = "Priory/Buildings:15"
+script = ExtResource("1_gxeve")
+id = "Priory/Buildings:15"
+pivot = Vector2(14, 9.5)
+offset = Vector2(-3.4203215, 2.8403606)
+turn = -25.0
+
+[sub_resource type="Resource" id="Resource_qhv2y"]
+resource_name = "Priory/Buildings:17"
+script = ExtResource("1_gxeve")
+id = "Priory/Buildings:17"
+pivot = Vector2(14.399881, 9.599882)
+offset = Vector2(-3.5, 3)
+turn = -25.0
+
+[sub_resource type="Resource" id="Resource_4bg4i"]
+resource_name = "Priory/Buildings:16"
+script = ExtResource("1_gxeve")
+id = "Priory/Buildings:16"
+pivot = Vector2(15.200029, 9.80003)
+offset = Vector2(-3.6595535, 3.3194056)
+turn = -25.0
+
+[sub_resource type="Resource" id="Resource_kxr3r"]
+resource_name = "Priory/Buildings:13"
+script = ExtResource("1_gxeve")
+id = "Priory/Buildings:13"
+pivot = Vector2(16.983, -4.2624993)
+offset = Vector2(0.5, 8.5)
 
 [sub_resource type="Resource" id="Resource_3edla"]
 resource_name = "the priory, gate in the south wall"
@@ -80,75 +147,46 @@ resource_name = "the Westbrook Terraces box"
 script = ExtResource("5_is8gi")
 name = "the Westbrook Terraces box"
 kind = "box"
-style = "Plaster and thatch"
 at = Vector2(-303, -11)
-turn = 0.0
 size = Vector3(9, 1.2, 0.5)
-scale = 1.0
-hollow = false
 furnish = "none"
-storeys = 1
-lift = 0.0
 
 [sub_resource type="Resource" id="Resource_is8gi"]
 resource_name = "the Westbrook Terraces box"
 script = ExtResource("5_is8gi")
 name = "the Westbrook Terraces box"
 kind = "box"
-style = "Plaster and thatch"
 at = Vector2(-303, 1)
-turn = 0.0
 size = Vector3(9, 1.2, 0.5)
-scale = 1.0
-hollow = false
 furnish = "none"
-storeys = 1
-lift = 0.0
 
 [sub_resource type="Resource" id="Resource_1t5g7"]
 resource_name = "the Westbrook Terraces box"
 script = ExtResource("5_is8gi")
 name = "the Westbrook Terraces box"
 kind = "box"
-style = "Plaster and thatch"
 at = Vector2(-287, -5)
-turn = 0.0
 size = Vector3(9, 1.2, 0.5)
-scale = 1.0
-hollow = false
 furnish = "none"
-storeys = 1
-lift = 0.0
 
 [sub_resource type="Resource" id="Resource_0reya"]
 resource_name = "Brigand's Lookout tent"
 script = ExtResource("5_is8gi")
 name = "Brigand's Lookout tent"
 kind = "tent"
-style = "Plaster and thatch"
 at = Vector2(275, 25)
 turn = 30.0
 size = Vector3(4, 2.4, 3.5)
-scale = 1.0
-hollow = false
 furnish = "none"
-storeys = 1
-lift = 0.0
 
 [sub_resource type="Resource" id="Resource_sdvkr"]
 resource_name = "Brigand's Lookout crate"
 script = ExtResource("5_is8gi")
 name = "Brigand's Lookout crate"
 kind = "crate"
-style = "Plaster and thatch"
 at = Vector2(279, 28)
-turn = 0.0
 size = Vector3(1.2, 1.2, 1.2)
-scale = 1.0
-hollow = false
 furnish = "none"
-storeys = 1
-lift = 0.0
 
 [sub_resource type="Resource" id="Resource_4kkkr"]
 resource_name = "the bridge"
@@ -444,5 +482,6 @@ roads = Array[ExtResource("6_0reya")]([SubResource("Resource_v1qfw"), SubResourc
 woods = Array[ExtResource("4_is8gi")]([SubResource("Resource_lxbmq"), SubResource("Resource_hkavq"), SubResource("Resource_3va8m"), SubResource("Resource_ma3lt")])
 spawns = Array[ExtResource("8_ahpn1")]([SubResource("Resource_pt0iq"), SubResource("Resource_uvfs5"), SubResource("Resource_7ectm"), SubResource("Resource_13c5o"), SubResource("Resource_ktdgl"), SubResource("Resource_43pkh"), SubResource("Resource_6rla0"), SubResource("Resource_xp3hk"), SubResource("Resource_sv1ht"), SubResource("Resource_73jq8"), SubResource("Resource_33b7n"), SubResource("Resource_xo2ck"), SubResource("Resource_ceq2r"), SubResource("Resource_xf4ii"), SubResource("Resource_8xqhu"), SubResource("Resource_2vj0x"), SubResource("Resource_tgrcj")])
 enclosures = Array[ExtResource("2_r8mh7")]([SubResource("Resource_3edla"), SubResource("Resource_10vov")])
+buildings = Array[ExtResource("1_gxeve")]([SubResource("Resource_88pqt"), SubResource("Resource_efggf"), SubResource("Resource_0wmxa"), SubResource("Resource_wfdc4"), SubResource("Resource_ttlps"), SubResource("Resource_prgca"), SubResource("Resource_qhv2y"), SubResource("Resource_4bg4i"), SubResource("Resource_kxr3r")])
 placed = Array[ExtResource("5_is8gi")]([SubResource("Resource_gxeve"), SubResource("Resource_is8gi"), SubResource("Resource_1t5g7"), SubResource("Resource_0reya"), SubResource("Resource_sdvkr")])
 detached = PackedStringArray()

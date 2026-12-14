@@ -77,7 +77,7 @@ func _ready() -> void:
 	# Tame Beast held to its end tames the beast.
 	caster.channel_completed.connect(func(spell: Dictionary) -> void:
 		if str(spell.get("SpellName", "")) == "Tame Beast" and not _taming.is_empty():
-			var tame_target: Combatant = _taming.target
+			var tame_target: Combatant = _taming.target if is_instance_valid(_taming.target) else null
 			_taming = {}
 			if is_instance_valid(tame_target) and tame_target.is_alive():
 				_finish_taming(tame_target))
@@ -184,6 +184,7 @@ func cast(spell: Dictionary, target: Combatant) -> bool:
 	match str(spell.SpellName):
 		"Tame Beast":
 			_taming = { "target": target, "until": _now() + SpellDB.duration(spell, me) }
+			set_physics_process(true)
 			caster._start_channel(spell, target)
 			if target.body is Enemy:
 				(target.body as Enemy).provoke(me)
@@ -357,6 +358,7 @@ func _start_rain(spell: Dictionary, at: Vector3) -> void:
 			period = maxf(int(spell.get("EffectAmplitude%d" % (i + 1), 1000)) / 1000.0, 0.1)
 	var look := Vfx.rain(_unit, at, SpellDB.effect_radius(spell, 0, _combatant), "arrows")
 	_rain = { "spell": spell, "at": at, "tick": period, "period": period, "vfx": look }
+	set_physics_process(true)
 	caster._start_channel(spell, _combatant)
 
 
@@ -449,12 +451,15 @@ func _finish_taming(target: Combatant) -> void:
 
 func _physics_process(delta: float) -> void:
 	if not _taming.is_empty():
-		var tame_target: Combatant = _taming.target
+		var tame_target: Combatant = _taming.target if is_instance_valid(_taming.target) else null
 		# Let go early (moving, another spell, the beast dead): no pet.
 		var held := caster.channeling and str(caster.casting.get("SpellName", "")) == "Tame Beast"
 		if not held or not is_instance_valid(tame_target):
 			_taming = {}
 	if _rain.is_empty():
+		# Nothing going on: off until a taming or a rain starts.
+		if _taming.is_empty():
+			set_physics_process(false)
 		return
 	var spell: Dictionary = _rain.spell
 	if not caster.channeling or int(caster.casting.get("Id", 0)) != int(spell.Id):

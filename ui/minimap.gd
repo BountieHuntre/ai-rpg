@@ -381,6 +381,7 @@ func _capture(zone: Zone, material: ShaderMaterial) -> void:
 	camera.position = Vector3(zone.map_center().x, 150, zone.map_center().y)
 	camera.rotation.x = -PI / 2.0
 	camera.far = 400.0
+	camera.cull_mask &= ~Clouds.RENDER_LAYER
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_COLOR
 	environment.background_color = OUTSIDE

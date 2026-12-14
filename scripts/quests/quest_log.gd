@@ -365,7 +365,7 @@ static func complete(id: int, choice: int, progression: Progression) -> String:
 ## The quests an NPC gives or takes: [{ "id", "status" }], turn-ins first,
 ## then new quests, then ones still underway.
 ## for_npc's answers by NPC: the HUD and minimap ask for every NPC each frame,
-## and each answer checks every quest. Cleared when quests change and at
+## and each answer checks all of its quests (QuestDB.ids_for_npc). Cleared when quests change and at
 ## least every CACHE_FRAMES frames (levelling makes new quests available).
 static var _npc_cache: Dictionary = {}
 static var _cache_frame := -1000
@@ -392,7 +392,7 @@ static func _for_npc(npc_id: String) -> Array:
 	var turn_in := []
 	var available := []
 	var underway := []
-	for id: int in QuestDB.all_ids():
+	for id: int in QuestDB.ids_for_npc(npc_id):
 		var quest := QuestDB.get_quest(id)
 		var state := status(id)
 		if quest.ender == npc_id and state == Status.COMPLETE:

@@ -61,6 +61,8 @@ var channeling := false
 var _cast_left := 0.0
 var _cast_total := 0.0
 var _cast_target: Combatant
+## The cast was begun at someone, not just anywhere.
+var _cast_aimed := false
 var _pushbacks := 0
 var _gcd_left := 0.0
 var _gcd_total := 1.5
@@ -212,6 +214,7 @@ func cast(id: int) -> void:
 		_cast_left = time
 		_cast_total = time
 		_cast_target = target
+		_cast_aimed = target != null
 		_cast_ground = point
 	else:
 		_landing = point
@@ -345,9 +348,15 @@ func _physics_process(delta: float) -> void:
 			spell_finished.emit(spell)
 			done.call()
 			return
+		# The target may have left the world (a pet put away, a bot gone).
+		var gone := not is_instance_valid(_cast_target)
+		if gone:
+			_cast_target = null
 		# A quest item's spell checks its own needs (its target is the beast or
 		# grave QuestSpells found, not the caster the cast was held on).
 		var problem: String = QuestSpells.problem(_unit, spell) if _quest_spell == int(spell.Id) else _find_problem(spell, _cast_target, false)
+		if gone and _cast_aimed and problem.is_empty():
+			problem = ERR_NO_TARGET
 		if problem.is_empty():
 			_landing = _cast_ground
 			_finish(spell, _cast_target)
@@ -565,8 +574,8 @@ func _has_dispellable(spell: Dictionary, target: Combatant) -> bool:
 ## not players' own buffs (most are magic effects too).
 ## Unweave on an enemy takes its own buffs instead.
 func _dispellable(aura: Dictionary, target: Combatant) -> bool:
-	var caster: Combatant = aura.caster
-	var from_creature := caster == null or not is_instance_valid(caster) or not caster.is_player
+	var caster: Combatant = aura.caster if is_instance_valid(aura.caster) else null
+	var from_creature := caster == null or not caster.is_player
 	return from_creature if target.is_player else (from_creature and int(aura.spell.get("Dispel", 0)) != 0)
 
 

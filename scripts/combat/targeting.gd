@@ -23,13 +23,17 @@ static var UNIT_LAYER := 2
 static var PICK_REACH := 200.0
 static var PICK_WIDTH := 3.0
 static var PICK_MOST := 48
-## Seconds a model's pose is kept for the hover tooltip before it's worked
-## out again (clicks always work it out afresh).
-static var HOVER_REFRESH := 0.1
-## Models' triangles kept for picking at most, before the store is emptied.
-static var PICK_CACHE_MOST := 400
-## Each mesh's triangles for picking: id -> [time, mesh, physics frame, TriangleMesh].
+## Meshes' triangles kept at most, before the store is emptied.
+static var PICK_CACHE_MOST := 2000
+## Still meshes' triangles for picking, and skinned ones' sorted by the bone
+## that carries each, [[bone, its box, TriangleMesh]...], as they lie before
+## posing; shared by every unit that wears them.
 static var _triangles: Dictionary = {}
+static var _by_bone: Dictionary = {}
+## Skinned meshes being sorted on a worker thread, for the hover.
+static var _sorting: Dictionary = {}
+## Whether this look is a click's, which waits for what it needs.
+var _look_fresh := true
 ## Render layer bit for units' meshes (the player, bots, creatures, NPCs),
 ## which the ring isn't projected onto.
 const UNIT_RENDER_LAYER := 1 << 1
@@ -194,11 +198,15 @@ func cycle() -> void:
 ## What's under the cursor: the unit, corpse or thing whose own model the
 ## mouse is on (its mesh as posed now, not its click shape), the nearest
 ## where several are, and nothing hidden behind the world. `fresh` works out
-## the models' poses now; the hover tooltip lets them be HOVER_REFRESH old.
+## any model's shape not met before at once; for the hover tooltip a worker does.
 func unit_at(screen_position: Vector2, fresh := true) -> Node3D:
 	var camera := _player.get_viewport().get_camera_3d()
 	if camera == null:
 		return null
+	_look_fresh = fresh
+	for store: Dictionary in [_triangles, _by_bone]:
+		if store.size() > PICK_CACHE_MOST:
+			store.clear()
 	var from := camera.project_ray_origin(screen_position)
 	var way := camera.project_ray_normal(screen_position)
 	var space := _player.get_world_3d().direct_space_state
@@ -227,7 +235,7 @@ func unit_at(screen_position: Vector2, fresh := true) -> Node3D:
 		if body == null or seen.has(body):
 			continue
 		seen[body] = true
-		var at := _model_hit(body, from, way, fresh)
+		var at := _model_hit(body, from, way)
 		if at < nearest:
 			nearest = at
 			best = body
@@ -238,7 +246,7 @@ func unit_at(screen_position: Vector2, fresh := true) -> Node3D:
 ## visible meshes, a unit's only those on the units' render layer (so no
 ## spell effect on it counts), skinned ones as posed now. A body with no
 ## meshes at all is met where its click shape is.
-func _model_hit(body: Node3D, from: Vector3, way: Vector3, fresh: bool) -> float:
+func _model_hit(body: Node3D, from: Vector3, way: Vector3) -> float:
 	var meshes: Array[MeshInstance3D] = []
 	var unit_meshes: Array[MeshInstance3D] = []
 	for node in body.find_children("*", "MeshInstance3D", true, false):
@@ -264,30 +272,122 @@ func _model_hit(body: Node3D, from: Vector3, way: Vector3, fresh: bool) -> float
 		# A still mesh's box first: most rays miss it.
 		if not skinned and mesh.get_aabb().grow(0.05).intersects_ray(local_from, local_way) == null:
 			continue
-		var triangles := _posed_triangles(mesh, skinned, fresh)
-		if triangles == null:
+		if skinned:
+			nearest = minf(nearest, _skinned_hit(mesh, from, local_from, local_way))
 			continue
-		var hit := triangles.intersect_ray(local_from, local_way)
-		if hit.is_empty():
-			continue
-		nearest = minf(nearest, from.distance_to(mesh.global_transform * Vector3(hit.position)))
+		var triangles := _still_triangles(mesh.mesh)
+		var hit := triangles.intersect_ray(local_from, local_way) if triangles else {}
+		if not hit.is_empty():
+			nearest = minf(nearest, from.distance_to(mesh.global_transform * Vector3(hit.position)))
 	return nearest
 
 
-## A mesh's triangles for ray tests: a skinned one's in its pose now (baked
-## at most every HOVER_REFRESH seconds unless `fresh`), a still one's once.
-static func _posed_triangles(mesh: MeshInstance3D, skinned: bool, fresh: bool) -> TriangleMesh:
-	var key := mesh.get_instance_id()
-	var now := Time.get_ticks_msec() / 1000.0
-	var kept: Array = _triangles.get(key, [])
-	if not kept.is_empty() and kept[1] == mesh.mesh and (not skinned or (not fresh and now - float(kept[0]) < HOVER_REFRESH) or int(kept[2]) == Engine.get_physics_frames()):
-		return kept[3]
-	var source: Mesh = mesh.bake_mesh_from_current_skeleton_pose() if skinned else mesh.mesh
-	var triangles: TriangleMesh = source.generate_triangle_mesh() if source else null
-	if _triangles.size() > PICK_CACHE_MOST:
-		_triangles.clear()
-	_triangles[key] = [now, mesh.mesh, Engine.get_physics_frames(), triangles]
-	return triangles
+## How far along the ray it meets a skinned mesh as posed now: the ray is
+## taken back through each bone to the triangles it carries, so the mesh is
+## never worked out in its pose (baking every unit near the mouse ten times a
+## second cost up to 25 ms a time in a party).
+func _skinned_hit(mesh: MeshInstance3D, from: Vector3, local_from: Vector3, local_way: Vector3) -> float:
+	var parts := _bone_triangles(mesh.mesh)
+	var skin := mesh.get_skin_reference()
+	if parts.is_empty() or skin == null:
+		return INF
+	var skeleton := skin.get_skeleton()
+	var bones := RenderingServer.skeleton_get_bone_count(skeleton)
+	var nearest := INF
+	for part: Array in parts:
+		if int(part[0]) >= bones:
+			continue
+		# Where the bone, as drawn, has taken its triangles (springs and all).
+		var posed := RenderingServer.skeleton_bone_get_transform(skeleton, part[0])
+		if is_zero_approx(posed.basis.determinant()):
+			continue
+		var back := posed.affine_inverse()
+		var start := back * local_from
+		var along := back.basis * local_way
+		if (part[1] as AABB).intersects_ray(start, along) == null:
+			continue
+		var hit := (part[2] as TriangleMesh).intersect_ray(start, along)
+		if not hit.is_empty():
+			nearest = minf(nearest, from.distance_to(mesh.global_transform * (posed * Vector3(hit.position))))
+	return nearest
+
+
+func _still_triangles(mesh: Mesh) -> TriangleMesh:
+	if not _triangles.has(mesh):
+		_triangles[mesh] = mesh.generate_triangle_mesh()
+	return _triangles[mesh]
+
+
+## A skinned mesh's triangles by the bone that carries most of each, worked
+## out once for each mesh: at once for a click, by a worker for the hover ([]
+## until it's done), as a big one takes 10 ms.
+func _bone_triangles(mesh: Mesh) -> Array:
+	if _by_bone.has(mesh):
+		return _by_bone[mesh]
+	if not _look_fresh and _sorting.has(mesh):
+		return []
+	var surfaces := []
+	for surface in mesh.get_surface_count():
+		surfaces.append(mesh.surface_get_arrays(surface))
+	if _look_fresh:
+		_by_bone[mesh] = _sort_by_bone(surfaces)
+		return _by_bone[mesh]
+	_sorting[mesh] = WorkerThreadPool.add_task(func() -> void:
+		var parts := _sort_by_bone(surfaces)
+		_keep_sorted.call_deferred(mesh, parts))
+	return []
+
+
+static func _keep_sorted(mesh: Mesh, parts: Array) -> void:
+	_by_bone[mesh] = parts
+	WorkerThreadPool.wait_for_task_completion(_sorting[mesh])
+	_sorting.erase(mesh)
+
+
+static func _sort_by_bone(surfaces: Array) -> Array:
+	var by_bone := {}
+	for arrays: Array in surfaces:
+		if arrays[Mesh.ARRAY_BONES] == null or arrays[Mesh.ARRAY_WEIGHTS] == null:
+			continue
+		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var bones := PackedInt32Array(arrays[Mesh.ARRAY_BONES])
+		var weights := PackedFloat32Array(arrays[Mesh.ARRAY_WEIGHTS])
+		var each := bones.size() / maxi(points.size(), 1)
+		# The bone each point hangs on most.
+		var main := PackedInt32Array()
+		main.resize(points.size())
+		for i in points.size():
+			var best := i * each
+			for k in range(best + 1, (i + 1) * each):
+				if weights[k] > weights[best]:
+					best = k
+			main[i] = bones[best]
+		var index := PackedInt32Array()
+		if arrays[Mesh.ARRAY_INDEX] != null:
+			index = arrays[Mesh.ARRAY_INDEX]
+		else:
+			index.resize(points.size())
+			for i in points.size():
+				index[i] = i
+		for i in range(0, index.size() - 2, 3):
+			var bone := main[index[i]]
+			if main[index[i + 1]] == main[index[i + 2]]:
+				bone = main[index[i + 1]]
+			if not by_bone.has(bone):
+				by_bone[bone] = PackedVector3Array()
+			# Added to where it lies: taken out first, it would be copied.
+			for k in 3:
+				by_bone[bone].append(points[index[i + k]])
+	var parts := []
+	for bone: int in by_bone:
+		var faces: PackedVector3Array = by_bone[bone]
+		var box := AABB(faces[0], Vector3.ZERO)
+		for point in faces:
+			box = box.expand(point)
+		var triangles := TriangleMesh.new()
+		if triangles.create_from_faces(faces):
+			parts.append([bone, box.grow(0.01), triangles])
+	return parts
 
 
 ## As in classic: left click selects the creature or NPC under the cursor.

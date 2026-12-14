@@ -30,4 +30,12 @@ func _physics_process(delta: float) -> void:
 	else:
 		global_position = global_position.move_toward(aim, step)
 		if point_along and global_position.distance_to(aim) > 0.01:
-			look_at(aim)
+			point_at(aim)
+
+
+## Turns it to face a point; straight up or down needs another up.
+func point_at(aim: Vector3) -> void:
+	var way := aim - global_position
+	if way.length_squared() < 0.0001:
+		return
+	look_at(aim, Vector3.FORWARD if absf(way.normalized().y) > 0.999 else Vector3.UP)

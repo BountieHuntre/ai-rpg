@@ -190,8 +190,23 @@ func _one_shot(anim: String) -> void:
 		_player.queue("dead")
 
 
-## As HumanoidModel._advance: every frame close by, less often further off,
-## twice a second out of view.
+
+var _fade := 1.0
+
+
+## Fading out at the Draw Distance: 1 drawn, 0 gone (the shader's dither).
+func set_fade(amount: float) -> void:
+	if amount != _fade:
+		_fade = amount
+		_material.set_shader_parameter("fade", amount)
+
+
+## Its own pixels' grid on screen (UnitPixels), all 0 for none.
+func set_pixel_grid(grid: Vector4) -> void:
+	_material.set_shader_parameter("pixel_grid", grid)
+
+
+## As HumanoidModel._advance: every frame in view, twice a second out of it.
 func _advance(delta: float) -> void:
 	_anim_time += delta
 	var interval := 0.0
@@ -200,10 +215,6 @@ func _advance(delta: float) -> void:
 		var distance := camera.global_position.distance_to(global_position)
 		if not camera.is_position_in_frustum(global_position + Vector3.UP * 0.5) and distance > 3.0:
 			interval = HumanoidModel.OFF_SCREEN_STEP
-		else:
-			for band: Vector2 in HumanoidModel.anim_steps:
-				if distance > band.x:
-					interval = band.y
 	if _anim_time >= interval:
 		_player.advance(_anim_time)
 		_anim_time = 0.0

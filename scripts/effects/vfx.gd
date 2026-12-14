@@ -12,8 +12,8 @@ extends RefCounted
 ## Effects have no outline, unlike the world: their materials are blended
 ## (kept out of the depth and normals the outline pass traces) and drawn at
 ## this render priority, after the outline material's 0, so no outline is
-## drawn over them either. Fire's sprites too.
-static var NO_OUTLINE := 1
+## drawn over them either, and after the clouds' 1 (Clouds.PRIORITY). Fire's sprites too.
+static var NO_OUTLINE := 2
 ## How solid each kind of effect sprite is (1 solid, 0 unseen), read as each
 ## effect is made (the Tuning tab changes them live).
 ## Sparks: weapon hits and the physical school's bursts.

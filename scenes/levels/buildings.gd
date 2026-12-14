@@ -13,7 +13,7 @@ extends RefCounted
 ## "stone" (plinths, chimneys), "thatch" (a thick, rounded roof),
 ## "timber" (framing over the walls), "shutter".
 
-const GLASS := Color(0.09, 0.1, 0.13)
+const GLASS := Props.GLASS
 const SHUTTER := Color(0.25, 0.33, 0.26)
 const DARK := Color(0.05, 0.045, 0.045)
 
@@ -100,18 +100,28 @@ static func house(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, lo
 		var x := length / 2.0 - 0.9
 		kit.block(Vector3(x, 0, -span * 0.18), Vector3(0.9, height + rise * 0.8 + 1.0, 0.9), stone)
 		kit.block(Vector3(x, height + rise * 0.8 + 1.0, -span * 0.18), Vector3(1.15, 0.22, 1.15), stone)
+	var torches: Array[Vector3] = []
 	if hollow:
 		_trusses(kit, length, span, height, rise, thick, trim)
 		var openings: Array = windows.map(func(place: Array) -> Vector3: return place[0])
 		if not door.is_empty():
 			openings.append(door[0])
-		_room_lights(kit, length, span, height, 0.9, thick, openings)
+			_mark_room(kit, door, length, span)
+		torches = _room_lights(kit, length, span, height, 0.9, thick, openings)
 		kit.dust(Vector3(0, (height + rise * 0.5) / 2.0, 0), Vector3(length - thick * 2.0, height + rise * 0.5, span - thick * 2.0))
 	kit.frame = Transform3D.IDENTITY
 	var owner := kit.building()
 	kit.end()
 	return { "frame": made[0], "yaw": yaw + (PI / 2.0 if made[3] else 0.0), "x": length / 2.0 - thick, "z": span / 2.0 - thick,
-		"height": height, "door": door, "hearth": hearth, "hearth_side": hearth_side, "owner": owner }
+		"height": height, "door": door, "windows": windows, "torches": torches, "hearth": hearth, "hearth_side": hearth_side, "owner": owner }
+
+
+## Tells the kit of a room `length` by `span` in its frame, by its door
+## ([middle of its foot, outward], _door_place).
+static func _mark_room(kit: BuildingKit, door: Array, length: float, span: float) -> void:
+	var out: Vector3 = door[1]
+	var half := Vector2(span, length) / 2.0 if absf(out.x) > 0.5 else Vector2(length, span) / 2.0
+	kit.room(Vector3.ZERO, out, half, (door[0] as Vector3).dot(Vector3.UP.cross(out)))
 
 
 static var WALL_THICK := 0.45
@@ -132,13 +142,22 @@ const FLAME := Color(1.0, 0.86, 0.5)
 ## A room's lamps: lanterns hung from the tie beams down its middle, one every
 ## 7 yards or so, so a long hall or nave is lit to its far end (one lamp in
 ## the middle left the ends dark).
+## How bright the torches on rooms' walls are, and how far their light reaches
+## for the room's size: they carry a room now that it's dark indoors
+## (main.gd's INDOOR_AMBIENT).
+static var ROOM_TORCH_LIGHT := 1.3
+static var ROOM_TORCH_REACH := 1.5
+## How bright a hearth's fire is, and how far its light reaches, in yards.
+static var HEARTH_LIGHT := 2.2
+static var HEARTH_REACH := 10.0
 ## Torches on a room's long walls, about every 7 yards and on alternate
 ## sides, each moved along its wall clear of the door and windows
-## (`openings`: their middles, the room's own yards).
-static func _room_lights(kit: BuildingKit, length: float, span: float, height: float, energy: float, thick: float, openings: Array) -> void:
+## (`openings`: their middles, the room's own yards). Returns where they are.
+static func _room_lights(kit: BuildingKit, length: float, span: float, height: float, energy: float, thick: float, openings: Array) -> Array[Vector3]:
+	var torches: Array[Vector3] = []
 	var count := maxi(1, roundi(length / 7.0))
 	var step := length / count
-	var reach := maxf(span, step) * 1.1 + 2.0
+	var reach := maxf(span, step) * ROOM_TORCH_REACH + 2.0
 	for i in count:
 		var side := 1.0 if i % 2 == 0 else -1.0
 		var z := side * (span / 2.0 - thick)
@@ -167,7 +186,9 @@ static func _room_lights(kit: BuildingKit, length: float, span: float, height: f
 					best = middle
 			x = best
 		var y := minf(2.3, height - 0.6)
-		wall_torch(kit, Vector3(x, y, z), Vector3(0, 0, -side), reach, energy * 0.5)
+		wall_torch(kit, Vector3(x, y, z), Vector3(0, 0, -side), reach, energy * ROOM_TORCH_LIGHT)
+		torches.append(Vector3(x, y, z))
+	return torches
 
 
 ## A torch on a wall: an iron bracket at `at` (on the wall's face), a stick
@@ -282,7 +303,7 @@ static func _hearth(kit: BuildingKit, length: float, span: float, height: float,
 	kit.block(Vector3(side * (inner - 0.6), 0.1, 0), Vector3(0.25, 0.14, 0.9), Color(0.95, 0.45, 0.12))
 	kit.block(Vector3(side * (inner - 0.45), 1.5, 0), Vector3(0.95, 0.15, 2.4), trim)
 	kit.block(Vector3(side * (inner - 0.2), 1.65, 0), Vector3(0.4, height - 1.65, 1.2), stone)
-	kit.fire(Vector3(side * (inner - 0.95), 0.08, 0), 0.5, FIRE, 7.0, 1.6)
+	kit.fire(Vector3(side * (inner - 0.95), 0.08, 0), 0.5, FIRE, HEARTH_REACH, HEARTH_LIGHT)
 
 
 ## Tie beams across the room under the roof, each with a king post to the
@@ -426,9 +447,17 @@ static func _line_clear_of(holes: Array, from: Vector2, to: Vector2) -> bool:
 	return true
 
 
+## A house's windows are about this far apart along its long walls, in yards;
+## a great hall's (at least LARGE_BUILDING long) closer. Bake the buildings
+## again after changing them (tools/models/buildings/bake_buildings.tscn).
+static var WINDOW_SPACING := 5.5
+static var LARGE_WINDOW_SPACING := 3.2
+static var LARGE_BUILDING := 25.0
+
+
 ## Where a house's windows go: along the long walls (two rows for two
 ## storeys) and one in each end; not where the door is, nor in the hearth's
-## end. Each is [middle (on the outer face), outward, half width, half
+## end. A front left with none by its door gets one beside it. Each is [middle (on the outer face), outward, half width, half
 ## height].
 static var WINDOW_HALF_WIDTH := 0.45
 static var WINDOW_HALF_HEIGHT := 0.55
@@ -438,8 +467,17 @@ static func _window_places(length: float, span: float, height: float, storeys: i
 	var places := []
 	var rows: Array[float] = []
 	rows.assign([height * 0.5] if storeys == 1 else [height * 0.27, height * 0.73])
-	var count := maxi(int(length / 3.2), 1)
+	var spacing := LARGE_WINDOW_SPACING if length >= LARGE_BUILDING else WINDOW_SPACING
+	var count := maxi(int(length / spacing), 1)
 	for z: float in [-1.0, 1.0]:
+		if count == 1 and not door.is_empty() and (door[1] as Vector3).z * z > 0.5 and absf((door[0] as Vector3).x) < 1.6 and rows[0] < 2.8:
+			# Beside the door, in the middle of the wall's longer stretch.
+			var door_x: float = (door[0] as Vector3).x
+			var toward := 1.0 if door_x < 0.0 else -1.0
+			var from := door_x + toward * (DOOR_HALF + 0.1)
+			var to := toward * length / 2.0
+			if absf(to - from) >= 1.85:
+				places.append([Vector3((from + to) / 2.0, rows[0], z * span / 2.0), Vector3(0, 0, z), WINDOW_HALF_WIDTH, WINDOW_HALF_HEIGHT])
 		for i in count:
 			var x := -length / 2.0 + length * (i + 0.5) / count
 			var at := Vector3(x, 0, z * span / 2.0)
@@ -456,8 +494,8 @@ static func _window_places(length: float, span: float, height: float, storeys: i
 
 
 ## A window, `at` the middle of its outer face. In a solid wall, a dark
-## pane; in a wall `thick` thick (a room), an opening you see through, lined
-## with a wooden frame, a mullion and transom across it, sills inside and
+## pane; in a wall `thick` thick (a room), a glowing pane (BuildingKit.pane)
+## the sun still shines through, lined with a wooden frame, a mullion and transom across it, sills inside and
 ## out. Shutters stand open either side.
 static func _window(kit: BuildingKit, at: Vector3, out: Vector3, trim: Color, shutter: Color, thick := 0.0) -> void:
 	var across := Vector3(out.z, 0, -out.x).abs()
@@ -469,6 +507,7 @@ static func _window(kit: BuildingKit, at: Vector3, out: Vector3, trim: Color, sh
 		for side: float in [-1.0, 1.0]:
 			kit.box(middle + across * side * (w / 2.0 - 0.04), across * 0.08 + Vector3.UP * h + deep, trim)
 			kit.box(middle + Vector3.UP * side * (h / 2.0 - 0.04), across * w + Vector3.UP * 0.08 + deep, trim)
+		kit.pane(middle, across * w + Vector3.UP * h + out.abs() * PANE_THICK)
 		kit.box(middle, across * 0.06 + Vector3.UP * h + out.abs() * 0.07, trim.darkened(0.2))
 		kit.box(middle + Vector3.UP * 0.1, across * w + Vector3.UP * 0.06 + out.abs() * 0.07, trim.darkened(0.2))
 		kit.box(at - out * (thick + 0.08) - Vector3.UP * (h / 2.0 + 0.05), across * (w + 0.25) + Vector3.UP * 0.1 + out.abs() * 0.2, trim)
@@ -575,6 +614,7 @@ static func chapel(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, l
 		_trusses(kit, length, span, height, rise, thick, trim)
 		var openings: Array = lancets.map(func(lancet: Array) -> Vector3: return lancet[0])
 		openings.append(face)
+		_mark_room(kit, placed, length, span)
 		_room_lights(kit, length, span, height, 1.0, thick, openings)
 		kit.dust(Vector3(0, (height + rise * 0.5) / 2.0, 0), Vector3(length - thick * 2.0, height + rise * 0.5, span - thick * 2.0))
 	kit.frame = Transform3D.IDENTITY
@@ -588,9 +628,11 @@ static func chapel(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, l
 
 ## A tall narrow window, `at` the middle of its foot on the outer face,
 ## with a stone sill and a pointed hood. In a solid wall a dark pane with a
-## pointed top; in a wall `thick` thick, an opening you see through,
+## pointed top; in a wall `thick` thick, a glowing pane the sun shines through,
 ## crossed by lead bars, with a sill inside too.
 static var LANCET_HALF_WIDTH := 0.35
+## How thick the glass in a room's windows is, inside its bars, in yards.
+static var PANE_THICK := 0.03
 const LEAD := Color(0.16, 0.16, 0.18)
 
 
@@ -606,6 +648,7 @@ static func _lancet(kit: BuildingKit, at: Vector3, out: Vector3, height: float, 
 	kit.frame = outer
 	if thick > 0.0:
 		var middle := at - out * (thick / 2.0) + Vector3.UP * (height / 2.0)
+		kit.pane(middle, across * w + Vector3.UP * height + out.abs() * PANE_THICK)
 		kit.box(middle, across * 0.05 + Vector3.UP * height + out.abs() * 0.05, LEAD)
 		for t: float in [-0.25, 0.1]:
 			kit.box(middle + Vector3.UP * height * t, across * w + Vector3.UP * 0.05 + out.abs() * 0.05, LEAD)
@@ -661,12 +704,23 @@ static func furnish(kit: BuildingKit, room: Dictionary, kind: String, look: Dict
 			for side: float in [-1.0, 1.0]:
 				bench(kit, _at(room, -0.3, side * 1.1), yaw, long - 0.4, wood)
 			rug(kit, _at(room, -0.3, 0.0), yaw, long + 1.6, 3.4, cloth)
-			# Banners between the windows (_window_places spaces those).
-			var length := (hx + WALL_THICK) * 2.0
-			var count := maxi(int(length / 3.2), 1)
-			for i in range(1, count):
-				for side: float in [-1.0, 1.0]:
-					banner(kit, _at(room, -length / 2.0 + length * i / count, side * (hz - 0.02)) + Vector3.UP * 2.0, yaw + (0.0 if side < 0.0 else PI), cloth if i % 2 == 1 else Color(0.2, 0.3, 0.55))
+			# Banners on the long walls, in the middle of each stretch between
+			# the windows, the door and the corners.
+			for side: float in [-1.0, 1.0]:
+				var stops: Array[float] = [-hx, hx]
+				var openings: Array = (room.get("windows", []) as Array).duplicate()
+				if not (room.door as Array).is_empty():
+					openings.append(room.door)
+				for opening: Array in openings:
+					if (opening[1] as Vector3).z * side > 0.5 and not stops.has((opening[0] as Vector3).x):
+						stops.append((opening[0] as Vector3).x)
+				stops.sort()
+				for i in stops.size() - 1:
+					var middle := (stops[i] + stops[i + 1]) / 2.0
+					var by_torch := (room.get("torches", []) as Array).any(func(torch: Vector3) -> bool:
+						return torch.z * side > 0.0 and absf(torch.x - middle) < 0.9)
+					if stops[i + 1] - stops[i] >= 2.6 and not by_torch:
+						banner(kit, _at(room, middle, side * (hz - 0.02)) + Vector3.UP * 2.0, yaw + (0.0 if side < 0.0 else PI), cloth if i % 2 == 0 else Color(0.2, 0.3, 0.55))
 		"inn":
 			# The bar across the back, the keeper behind it, barrels on the wall.
 			var bar_z := back * 0.62
@@ -1093,14 +1147,8 @@ static func round_hut(kit: BuildingKit, base: Vector3, radius: float, height: fl
 	var rise := radius * 1.0
 	var eave := radius * 1.25
 	var top := base + Vector3.UP * (height + rise)
-	kit.cylinder(base + Vector3.UP * height, eave, rise, roof_color, sides, 0.0)
-	for i in sides:
-		var a0 := TAU * i / sides
-		var a1 := TAU * (i + 1) / sides
-		var p0 := base + Vector3.UP * height + Vector3(cos(a0), 0, sin(a0)) * eave
-		var p1 := base + Vector3.UP * height + Vector3(cos(a1), 0, sin(a1)) * eave
-		var outward := Vector3(cos((a0 + a1) / 2.0), rise / eave, sin((a0 + a1) / 2.0)).normalized()
-		kit._tri(roof_color, kit.frame * p0, kit.frame * p1, kit.frame * top, kit.frame.basis * -outward)
+	# One closed shell of hides, seen from inside as from out.
+	kit.cone_shell(base + Vector3.UP * height, eave, rise, 0.15, roof_color, sides)
 	kit.block(top - Vector3.UP * 0.4, Vector3(0.25, 1.8, 0.25), trim)
 	# The camera stops under the roof.
 	kit.collider(base + Vector3.UP * (height + 0.4), Vector3(radius * 1.4, 0.3, radius * 1.4))
@@ -1116,7 +1164,8 @@ static func round_hut(kit: BuildingKit, base: Vector3, radius: float, height: fl
 		var lamp := base + Vector3.UP * (height - 0.2)
 		kit.block(lamp, Vector3(0.18, 0.3, 0.18), FLAME)
 		kit.light(lamp, WARM, radius * 2.5, 0.7)
-	kit.dust(base + Vector3.UP * (height / 2.0 + 0.5), Vector3(radius * 1.4, height + 1.0, radius * 1.4))
+	kit.dust(base + Vector3.UP * (height / 2.0 + 0.5), Vector3((inner - thick / 2.0) * 2.0, height + 1.0, (inner - thick / 2.0) * 2.0), true)
+	kit.room(base, door_out, Vector2(radius, radius), 0.0, true)
 	var owner := kit.building()
 	kit.end()
 	return { "center": base, "radius": radius, "door": door, "owner": owner }
