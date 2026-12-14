@@ -53,6 +53,51 @@ center = Vector2(-440, 1370)
 radius = 30.0
 height = 10.0
 
+[sub_resource type="Resource" id="Resource_rc3gh"]
+resource_name = "Street lamp"
+script = ExtResource("5_gtxjt")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-491.6, 1149.5)
+turn = 335.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_gtxjt"]
+resource_name = "Street lamp"
+script = ExtResource("5_gtxjt")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-475.80002, 1182.9)
+turn = 194.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_7qbkn"]
+resource_name = "Street lamp"
+script = ExtResource("5_gtxjt")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-502.2, 1166.2001)
+turn = 309.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_7uc62"]
+resource_name = "Street lamp"
+script = ExtResource("5_gtxjt")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-508.4, 1204.5)
+turn = 22.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_j0nn6"]
+resource_name = "Street lamp"
+script = ExtResource("5_gtxjt")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-480, 1167)
+turn = 114.0
+size = Vector3(0.8, 3.4, 0.8)
+
 [sub_resource type="Resource" id="Resource_f2v0o"]
 resource_name = "the Wellspring"
 script = ExtResource("4_gtxjt")
@@ -249,6 +294,7 @@ count = 3
 [resource]
 script = ExtResource("7_btaqj")
 zone_name = "Sunfold Camp"
+climate = "plains"
 places = Array[ExtResource("4_gtxjt")]([SubResource("Resource_f2v0o"), SubResource("Resource_aue0m"), SubResource("Resource_2u8vj"), SubResource("Resource_j1y3b"), SubResource("Resource_waj86"), SubResource("Resource_o0mnq"), SubResource("Resource_jhj18"), SubResource("Resource_nnl2p"), SubResource("Resource_6q00i")])
 flats = Array[ExtResource("3_rc3gh")]([SubResource("Resource_7hgmj")])
 hills = Array[ExtResource("3_rc3gh")]([SubResource("Resource_1y0ie"), SubResource("Resource_jwtc4"), SubResource("Resource_u3tf2")])
@@ -257,4 +303,5 @@ roads = Array[ExtResource("6_sj8oe")]([SubResource("Resource_gouv2"), SubResourc
 spawns = Array[ExtResource("8_5jfxf")]([SubResource("Resource_lmghj"), SubResource("Resource_ak0in"), SubResource("Resource_328ea"), SubResource("Resource_kwryq"), SubResource("Resource_gyklp"), SubResource("Resource_tbeek"), SubResource("Resource_g4lvl"), SubResource("Resource_xnirq"), SubResource("Resource_b7a2v"), SubResource("Resource_btaqj"), SubResource("Resource_5jfxf"), SubResource("Resource_3ur75")])
 chests = Array[ExtResource("1_150ax")]([SubResource("Resource_7w12w")])
 enclosures = Array[ExtResource("2_ahwx7")]([SubResource("Resource_sdegg")])
+placed = Array[ExtResource("5_gtxjt")]([SubResource("Resource_rc3gh"), SubResource("Resource_gtxjt"), SubResource("Resource_7qbkn"), SubResource("Resource_7uc62"), SubResource("Resource_j0nn6")])
 detached = PackedStringArray()

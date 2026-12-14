@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ZoneLayout" format=3 uid="uid://mus2028nl0v4"]
+[gd_resource type="Resource" script_class="ZoneLayout" format=3 uid="uid://ctvrtj81cg2o4"]
 
 [ext_resource type="Script" uid="uid://dxwccgccuk1w5" path="res://scripts/content/zone_building.gd" id="1_gxeve"]
 [ext_resource type="Script" path="res://scripts/content/zone_chest.gd" id="1_j6vl7"]
@@ -187,6 +187,123 @@ kind = "crate"
 at = Vector2(279, 28)
 size = Vector3(1.2, 1.2, 1.2)
 furnish = "none"
+
+[sub_resource type="Resource" id="Resource_h1oid"]
+resource_name = "Street lamp"
+script = ExtResource("5_is8gi")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(3.5, 30)
+turn = 119.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_1i6x0"]
+resource_name = "Street lamp"
+script = ExtResource("5_is8gi")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-3.5, 46)
+turn = 117.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_pug3l"]
+resource_name = "Street lamp"
+script = ExtResource("5_is8gi")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(8.7, 40.3)
+turn = 189.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_fywnf"]
+resource_name = "Street lamp"
+script = ExtResource("5_is8gi")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(21, 27.800001)
+turn = 239.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_24sit"]
+resource_name = "Street lamp"
+script = ExtResource("5_is8gi")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-13.2, 9.8)
+turn = 294.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ypd47"]
+resource_name = "Street lamp"
+script = ExtResource("5_is8gi")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(8.7, 15.7)
+turn = 112.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_8d384"]
+resource_name = "Street lamp"
+script = ExtResource("5_is8gi")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-4.5, 15.5)
+turn = 15.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_n1tyt"]
+resource_name = "Street lamp"
+script = ExtResource("5_is8gi")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(2.5, -4.5)
+turn = 4.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ktfsn"]
+resource_name = "Street lamp"
+script = ExtResource("5_is8gi")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(12.1, 7)
+turn = 110.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_djb8q"]
+resource_name = "Street lamp"
+script = ExtResource("5_is8gi")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-15, -7)
+turn = 229.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_a7eh6"]
+resource_name = "Street lamp"
+script = ExtResource("5_is8gi")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-15, -22)
+turn = 182.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_7cu5g"]
+resource_name = "Street lamp"
+script = ExtResource("5_is8gi")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(0, -22)
+turn = 292.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_q4r3d"]
+resource_name = "Street lamp"
+script = ExtResource("5_is8gi")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(12, -16)
+turn = 38.0
+size = Vector3(0.8, 3.4, 0.8)
 
 [sub_resource type="Resource" id="Resource_4kkkr"]
 resource_name = "the bridge"
@@ -474,6 +591,7 @@ radius = 22.0
 [resource]
 script = ExtResource("7_sdvkr")
 zone_name = "Ashford Vale"
+climate = "farmland"
 places = Array[ExtResource("4_is8gi")]([SubResource("Resource_4kkkr"), SubResource("Resource_mu1f6"), SubResource("Resource_0ru8k"), SubResource("Resource_l5ol5"), SubResource("Resource_71hpm"), SubResource("Resource_l70tl"), SubResource("Resource_y5lx8"), SubResource("Resource_qi88s"), SubResource("Resource_spnfw"), SubResource("Resource_ahpn1"), SubResource("Resource_3btmb")])
 flats = Array[ExtResource("3_gxeve")]([SubResource("Resource_und3a"), SubResource("Resource_auccd")])
 hills = Array[ExtResource("3_gxeve")]([SubResource("Resource_nbx7y"), SubResource("Resource_axmlo"), SubResource("Resource_ndnpk"), SubResource("Resource_ugkll")])
@@ -483,5 +601,5 @@ woods = Array[ExtResource("4_is8gi")]([SubResource("Resource_lxbmq"), SubResourc
 spawns = Array[ExtResource("8_ahpn1")]([SubResource("Resource_pt0iq"), SubResource("Resource_uvfs5"), SubResource("Resource_7ectm"), SubResource("Resource_13c5o"), SubResource("Resource_ktdgl"), SubResource("Resource_43pkh"), SubResource("Resource_6rla0"), SubResource("Resource_xp3hk"), SubResource("Resource_sv1ht"), SubResource("Resource_73jq8"), SubResource("Resource_33b7n"), SubResource("Resource_xo2ck"), SubResource("Resource_ceq2r"), SubResource("Resource_xf4ii"), SubResource("Resource_8xqhu"), SubResource("Resource_2vj0x"), SubResource("Resource_tgrcj")])
 enclosures = Array[ExtResource("2_r8mh7")]([SubResource("Resource_3edla"), SubResource("Resource_10vov")])
 buildings = Array[ExtResource("1_gxeve")]([SubResource("Resource_88pqt"), SubResource("Resource_efggf"), SubResource("Resource_0wmxa"), SubResource("Resource_wfdc4"), SubResource("Resource_ttlps"), SubResource("Resource_prgca"), SubResource("Resource_qhv2y"), SubResource("Resource_4bg4i"), SubResource("Resource_kxr3r")])
-placed = Array[ExtResource("5_is8gi")]([SubResource("Resource_gxeve"), SubResource("Resource_is8gi"), SubResource("Resource_1t5g7"), SubResource("Resource_0reya"), SubResource("Resource_sdvkr")])
+placed = Array[ExtResource("5_is8gi")]([SubResource("Resource_gxeve"), SubResource("Resource_is8gi"), SubResource("Resource_1t5g7"), SubResource("Resource_0reya"), SubResource("Resource_sdvkr"), SubResource("Resource_h1oid"), SubResource("Resource_1i6x0"), SubResource("Resource_pug3l"), SubResource("Resource_fywnf"), SubResource("Resource_24sit"), SubResource("Resource_ypd47"), SubResource("Resource_8d384"), SubResource("Resource_n1tyt"), SubResource("Resource_ktfsn"), SubResource("Resource_djb8q"), SubResource("Resource_a7eh6"), SubResource("Resource_7cu5g"), SubResource("Resource_q4r3d")])
 detached = PackedStringArray()

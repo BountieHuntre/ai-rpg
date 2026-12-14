@@ -2,10 +2,11 @@ class_name Enemy
 extends CharacterBody3D
 ## Placeholder enemy. Wanders near its spawn point, chases whoever it has the
 ## most threat on (the player or a playerbot), auto-attacks in melee, and runs
-## home to reset if pulled too far. When killed it leaves a corpse, lootable
-## if the player's group tapped it, then respawns. Stats, money, loot,
-## respawn time and wander distance come from the classic creature entry in
-## data/classic/creatures.json.
+## home to reset if pulled too far. When killed it stays as its corpse,
+## lootable if the player's group tapped it; at its respawn time a new Enemy
+## takes its place (_come_back), and the corpse stays on by itself while it
+## holds loot (left_behind). Stats, money, loot, respawn time and wander
+## distance come from the classic creature entry in data/classic/creatures.json.
 
 enum State { IDLE, CHASE, RETURN, DEAD }
 
@@ -88,6 +89,21 @@ var skinned := false
 ## Unix time (seconds) when a dead enemy comes back. Real time, so it keeps
 ## counting while the game is closed, like a classic server's respawn timer.
 var respawn_at := 0.0
+## A corpse whose creature has come back as another Enemy: it stays while it
+## holds loot, and EMPTY_CORPSE_TIME after.
+var left_behind := false
+## Seconds a corpse stays once it's empty and its creature is back (time to
+## skin it).
+static var EMPTY_CORPSE_TIME := 60.0
+## The most corpses left behind with loot on them; past it the oldest go.
+static var MOST_LEFT_BEHIND := 200
+## Seconds a corpse that's gone is kept, out of sight, before it's freed, so
+## nothing still holding it is caught out.
+static var FREE_AFTER := 30.0
+## Unix time an emptied corpse may go, or 0 while it holds loot.
+var _empty_until := 0.0
+## The frame a creature last came back on: one a frame, as each is built anew.
+static var _came_back_on := -1
 ## Threat on each player unit fighting it: Combatant -> threat.
 var threat: Dictionary = {}
 ## The first player unit to strike it. Its group gets the kill: XP, quest
@@ -99,11 +115,20 @@ var _victim: Combatant
 ## Seconds to the next look around for players to attack (staggered, so
 ## creatures don't all look on the same frame).
 var _aggro_left := randf() * AGGRO_CHECK
+## Seconds a creature stands at a wall with its victim out of sight behind it
+## (getting no further than HELD_WITHIN yards) before it gives up and goes home.
+static var HELD_TIME := 8.0
+static var HELD_WITHIN := 2.0
+var _held_at := Vector3.INF
+var _held_since := 0
 static var AGGRO_CHECK := 0.2
 ## Player units by square of the world, GRID yards on a side, made once a
 ## physics frame, so a creature looking for someone to attack only checks
 ## the squares around it. Classic's widest aggro radius is 45 yards.
 static var GRID := 50.0
+## Physics steps between makings of that list: creatures look for players only
+## every AGGRO_CHECK seconds.
+static var GRID_STEPS := 6
 static var _grid: Dictionary = {}
 static var _grid_frame := -1
 static var _player_at := Vector3.ZERO
@@ -135,9 +160,6 @@ var _sheep: BeastModel
 ## The sheep's wool.
 static var SHEEP_WOOL := Color(0.9, 0.88, 0.82)
 @onready var _collision: CollisionShape3D = $CollisionShape3D
-## The standing shape, put back on respawn.
-@onready var _standing_shape: Shape3D = _collision.shape
-@onready var _standing_transform: Transform3D = _collision.transform
 @onready var _feedback: UnitFeedback = $UnitFeedback
 @onready var _sparkle := _build_sparkle()
 
@@ -216,7 +238,7 @@ func _physics_process(delta: float) -> void:
 				_aggro_left = AGGRO_CHECK
 				for unit: PlayerUnit in _units_near():
 					if unit.combatant.is_alive() and not unit.combatant.is_feigning_death() \
-							and global_position.distance_to(unit.global_position) <= aggro_radius(unit.combatant.level):
+							and global_position.distance_to(unit.global_position) <= aggro_radius(unit.combatant.level) and combatant.sees(unit.combatant):
 						add_threat(unit.combatant, 0.0)
 						_start_chase(unit.combatant)
 						break
@@ -252,9 +274,17 @@ func _physics_process(delta: float) -> void:
 				combatant.enter_combat()
 				_victim.enter_combat()
 				# Casters stand off to cast, and hold still while casting.
-				if global_position.distance_to(at) > stop_distance and not (ai and ai.holds_ground(_victim)):
+				var seen := combatant.sees(_victim)
+				if (global_position.distance_to(at) > stop_distance or not seen) and not (ai and ai.holds_ground(_victim)):
 					destination = at
 				_face(at)
+				# Held up by a wall with its victim behind it: it gives up.
+				var now := Time.get_ticks_msec()
+				if seen or global_position.distance_to(_held_at) > HELD_WITHIN:
+					_held_at = global_position
+					_held_since = now
+				elif now - _held_since > HELD_TIME * 1000.0:
+					_start_return()
 		State.RETURN:
 			destination = _home
 			if Vector2(global_position.x - _home.x, global_position.z - _home.z).length() < 0.5:
@@ -327,7 +357,7 @@ func is_far() -> bool:
 ## player units by square.
 func _refresh_frame() -> void:
 	var frame := Engine.get_physics_frames()
-	if frame == _grid_frame:
+	if _grid_frame >= 0 and frame - _grid_frame < GRID_STEPS:
 		return
 	_grid_frame = frame
 	_grid.clear()
@@ -346,7 +376,9 @@ func _units_near() -> Array:
 	var cell := Vector2i(floori(global_position.x / GRID), floori(global_position.z / GRID))
 	for dx in range(-1, 2):
 		for dz in range(-1, 2):
-			near.append_array(_grid.get(cell + Vector2i(dx, dz), []))
+			for unit in _grid.get(cell + Vector2i(dx, dz), []):
+				if is_instance_valid(unit):
+					near.append(unit)
 	return near
 
 
@@ -592,9 +624,9 @@ func _helpers(radius: float) -> Array[Enemy]:
 	var faction := int(_data.get("Faction", 0))
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var other := node as Enemy
-		if other == self or other.state != State.IDLE or not other.combatant.is_alive() or not other.is_aggressive():
+		if other == self or other.state != State.IDLE or global_position.distance_squared_to(other.global_position) > radius * radius:
 			continue
-		if int(other._data.get("Faction", -1)) != faction or global_position.distance_to(other.global_position) > radius:
+		if int(other._data.get("Faction", -1)) != faction or not other.combatant.is_alive() or not other.is_aggressive():
 			continue
 		var eye := Vector3.UP * 1.0
 		var query := PhysicsRayQueryParameters3D.create(global_position + eye, other.global_position + eye, 1)
@@ -791,7 +823,7 @@ func skin() -> void:
 	_sparkle.visible = false
 
 
-## A skinned corpse emptied: gone until it respawns.
+## A skinned corpse emptied: out of sight, and gone when its creature is back.
 func _check_skinned_empty() -> void:
 	if skinned and state == State.DEAD and visible and not has_loot():
 		visible = false
@@ -894,15 +926,65 @@ func corpse_state() -> Dictionary:
 		return {}
 	var p := global_position
 	return {
+		"entry": creature_entry,
 		"respawn_at": respawn_at, "level": level, "position": [p.x, p.y, p.z],
 		"facing": _visual.rotation.y, "loot": loot, "money": loot_money, "skinned": skinned,
 	}
 
 
-## Puts back a corpse from the save, unless its respawn time has passed.
+## What's dead among some enemies, for the save or a zone built again:
+## "corpses" by the name of the creature still to come back, "left_behind"
+## those whose creature is back already.
+static func saved_corpses(enemies: Array) -> Dictionary:
+	var corpses := {}
+	var behind := []
+	for enemy: Enemy in enemies:
+		var corpse := enemy.corpse_state()
+		if corpse.is_empty():
+			continue
+		if not enemy.left_behind:
+			corpses[String(enemy.name)] = corpse
+		elif enemy.has_loot():
+			behind.append(corpse)
+	return { "corpses": corpses, "left_behind": behind }
+
+
+## Puts saved_corpses back among a world's creatures. One whose creature has
+## come back since is left beside it while it holds loot.
+static func restore_corpses(enemies: Array, saved: Dictionary, world: World) -> void:
+	var corpses: Dictionary = saved.get("corpses", {})
+	var behind: Array = saved.get("left_behind", []).duplicate()
+	for enemy: Enemy in enemies:
+		if not corpses.has(String(enemy.name)):
+			continue
+		var corpse: Dictionary = corpses[String(enemy.name)]
+		if float(corpse.respawn_at) > Time.get_unix_time_from_system():
+			enemy.restore_corpse(corpse)
+		else:
+			behind.append({ "entry": enemy.creature_entry }.merged(corpse, true))
+	for corpse: Dictionary in behind:
+		if creature_data(int(corpse.entry)).is_empty() or _read_loot(corpse.loot).is_empty() and int(corpse.money) <= 0:
+			continue
+		var at := Vector3(corpse.position[0], corpse.position[1], corpse.position[2])
+		var zone := world.zone_at(at)
+		var creatures := zone.get_node_or_null("Creatures") if zone else null
+		var left: Enemy = load("res://scenes/enemies/enemy.tscn").instantiate()
+		left.creature_entry = int(corpse.entry)
+		left.name = "Corpse"
+		left.position = at
+		(creatures if creatures else world).add_child(left, true)
+		left.restore_corpse(corpse)
+		left._leave_behind()
+
+
+## Saved loot still in the game (a mod's may be off).
+static func _read_loot(saved: Array) -> Array:
+	return saved.filter(func(drop: Dictionary) -> bool: return not drop.id is String and not ItemDB.get_item(int(drop.id)).is_empty()) \
+		.map(func(drop: Dictionary) -> Dictionary: return { "id": int(drop.id), "count": int(drop.count) })
+
+
+## Makes it the corpse a saved state tells of.
 func restore_corpse(saved: Dictionary) -> void:
-	if float(saved.respawn_at) <= Time.get_unix_time_from_system():
-		return
 	level = int(saved.level)
 	combatant.level = level
 	combatant.health = 0
@@ -911,7 +993,7 @@ func restore_corpse(saved: Dictionary) -> void:
 	var at: Array = saved.position
 	global_position = Vector3(at[0], at[1], at[2])
 	_visual.rotation.y = float(saved.facing)
-	loot.assign(saved.loot.map(func(drop: Dictionary) -> Dictionary: return { "id": int(drop.id), "count": int(drop.count) }))
+	loot.assign(_read_loot(saved.loot))
 	loot_money = int(saved.money)
 	skinned = bool(saved.get("skinned", false))
 	respawn_at = float(saved.respawn_at)
@@ -947,42 +1029,87 @@ func _fit_corpse_shape() -> void:
 	_collision.transform = Transform3D(Basis.IDENTITY, bounds.get_center())
 
 
-## A corpse's: its loot's sparkle, and getting up again.
+## A corpse's: its loot's sparkle, its creature coming back, and its end.
 func _process(delta: float) -> void:
 	if state != State.DEAD:
 		_sparkle.visible = false
 		set_process(false)
 		return
-	if Time.get_unix_time_from_system() >= respawn_at:
-		if temporary:
-			queue_free()
-			return
-		_respawn()
+	var now := Time.get_unix_time_from_system()
+	if has_loot():
+		_empty_until = 0.0
+	elif _empty_until == 0.0:
+		_empty_until = now + EMPTY_CORPSE_TIME
+	if not left_behind and now >= respawn_at and _came_back_on != Engine.get_process_frames():
+		_came_back_on = Engine.get_process_frames()
+		if not temporary:
+			_come_back()
+		_leave_behind()
 	_check_skinned_empty()
+	if left_behind and not has_loot() and (not visible or now >= _empty_until):
+		_remove()
+		return
 	_sparkle.visible = has_loot() and not skinned
 	if _sparkle.visible:
 		_sparkle.rotate_y(SPARKLE_SPIN * delta)
 
 
-func _respawn() -> void:
-	visible = true
-	global_position = _home
-	_wander_target = _home
-	velocity = Vector3.ZERO
-	_visual.rotation = Vector3.ZERO
-	_feedback.reset()
-	collision_layer = UNIT_LAYER
-	_collision.shape = _standing_shape
-	_collision.transform = _standing_transform
-	loot.clear()
-	loot_money = 0
-	skinned = false
-	threat.clear()
-	tapped_by = null
-	_roll_level()
-	state = State.IDLE
-	if ai:
-		ai.on_spawn()
+## Its respawn time is up: a new creature, an Enemy of its own, at its home.
+## It takes the name, as the spawn is known by it; this one is only a corpse
+## from now on.
+func _come_back() -> void:
+	var fresh: Enemy = load("res://scenes/enemies/enemy.tscn").instantiate()
+	fresh.creature_entry = creature_entry
+	fresh.passive = passive
+	fresh.respawn_override = respawn_override
+	fresh.wander_override = wander_override
+	fresh.leash_radius = leash_radius
+	fresh.level_override = level_override
+	fresh.rank_override = rank_override
+	fresh.position = (get_parent() as Node3D).to_local(_home) if get_parent() is Node3D else _home
+	var spawn_name := name
+	name = "%s_corpse" % spawn_name
+	fresh.name = spawn_name
+	add_sibling(fresh)
+	_tell_bots()
+
+
+## Leaves it as a corpse with no creature to come back from it.
+func _leave_behind() -> void:
+	left_behind = true
+	add_to_group("corpses_left")
+	var left := get_tree().get_nodes_in_group("corpses_left")
+	if left.size() <= MOST_LEFT_BEHIND:
+		return
+	var oldest: Enemy = left[0]
+	for corpse: Enemy in left:
+		if corpse.respawn_at < oldest.respawn_at:
+			oldest = corpse
+	oldest._remove()
+
+
+## Takes the corpse out of the world: out of sight and of every list of
+## creatures at once, freed FREE_AFTER seconds later.
+func _remove() -> void:
+	visible = false
+	collision_layer = 0
+	for group in ["enemies", "corpses_left"]:
+		if is_in_group(group):
+			remove_from_group(group)
+	combatant.remove_from_group("combatants")
+	for node: Node in [self, combatant, ai, _feedback]:
+		if node:
+			node.set_process(false)
+			node.set_physics_process(false)
+	_tell_bots()
+	get_tree().create_timer(FREE_AFTER).timeout.connect(queue_free)
+
+
+## The BotManager keeps a list of the creatures.
+func _tell_bots() -> void:
+	var manager := get_tree().get_first_node_in_group("bot_manager") as BotManager
+	if manager:
+		manager.creatures_changed()
 
 
 ## Tamed by a Ranger: it leaves the world (it is their pet now), and a new

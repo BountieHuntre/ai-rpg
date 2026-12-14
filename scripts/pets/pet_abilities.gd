@@ -104,7 +104,8 @@ static func _enemies_around(pet: Pet, spell: Dictionary, effect: int) -> Array[C
 	var found: Array[Combatant] = []
 	for node in pet.get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Enemy
-		if enemy.combatant.is_alive() and enemy.global_position.distance_to(pet.global_position) <= radius:
+		if enemy.combatant.is_alive() and enemy.global_position.distance_to(pet.global_position) <= radius \
+				and Combatant.open_between(pet, pet.global_position, enemy.global_position):
 			found.append(enemy.combatant)
 	return found
 

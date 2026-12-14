@@ -101,6 +101,14 @@ var mode := "defensive"
 var target: Combatant
 var _stay_at := Vector3.ZERO
 var _think_left := 0.0
+## Seconds it stands at a wall with its target out of sight behind it (getting
+## no further than HELD_WITHIN yards) before it goes back to its owner.
+static var HELD_TIME := 4.0
+static var HELD_WITHIN := 2.0
+var _held_at := Vector3.INF
+var _held_since := 0
+## Its owner's Swift Return talent, looked up as it thinks.
+var _swift_return := 0.0
 ## How long it has been getting no closer to its owner while well back, and
 ## how far it was at the last think.
 var _behind_for := 0.0
@@ -579,10 +587,11 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(owner_unit):
 		queue_free()
 		return
-	for id: int in _cooldowns.keys():
-		_cooldowns[id] -= delta
-		if _cooldowns[id] <= 0.0:
-			_cooldowns.erase(id)
+	if not _cooldowns.is_empty():
+		for id: int in _cooldowns.keys():
+			_cooldowns[id] -= delta
+			if _cooldowns[id] <= 0.0:
+				_cooldowns.erase(id)
 	if not combatant.is_alive():
 		velocity = Vector3.ZERO
 		# A falcon falls to the ground where it died.
@@ -598,6 +607,7 @@ func _physics_process(delta: float) -> void:
 	_think_left -= delta
 	if _think_left <= 0.0:
 		_think_left = THINK
+		_swift_return = _owner_talent("Swift Return") if flies() else 0.0
 		_think()
 	if flies():
 		_fly(delta)
@@ -619,9 +629,13 @@ func _physics_process(delta: float) -> void:
 	var horizontal := Vector3(velocity.x, 0.0, velocity.z).move_toward(direction * speed, ACCELERATION * delta)
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
+	# Standing still on the ground: nothing to move, so no collision work.
+	if horizontal == Vector3.ZERO and is_on_floor() and velocity.y <= 0.0:
+		velocity.y = 0.0
+		return
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
-	move_and_slide()
+	PlayerUnit.slide_stepping(self, delta)
 
 
 ## A companion's flight: to its target, its post or beside its owner at a
@@ -645,7 +659,7 @@ func _fly(delta: float) -> void:
 		ground = target.body.global_position.y
 	var offset := destination - global_position
 	offset.y = 0.0
-	var speed := FLY_SPEED * combatant.speed_multiplier() * (1.0 + _owner_talent("Swift Return") / 100.0) if not combatant.is_rooted() and not combatant.is_stunned() else 0.0
+	var speed := FLY_SPEED * combatant.speed_multiplier() * (1.0 + _swift_return / 100.0) if not combatant.is_rooted() and not combatant.is_stunned() else 0.0
 	if is_hooded():
 		speed = maxf(speed, FLY_SPEED)
 	var step := minf(speed * delta, offset.length())
@@ -704,7 +718,7 @@ func set_hooded(on: bool) -> void:
 func _destination() -> Vector3:
 	if target and is_instance_valid(target) and target.is_alive():
 		var at := target.body.global_position
-		if global_position.distance_to(at) > combatant.melee_range * 0.8:
+		if global_position.distance_to(at) > combatant.melee_range * 0.8 or not combatant.sees(target):
 			return at
 		return global_position
 	if order == "stay":
@@ -736,15 +750,28 @@ func _think() -> void:
 	# Left behind or lost: back beside its owner.
 	if _left_behind():
 		_teleport_to_owner()
-	if target and (not is_instance_valid(target) or not target.is_alive() or target.body is Enemy and (target.body as Enemy).state == Enemy.State.RETURN):
+	if not is_instance_valid(target):
+		target = null
+	if target and (not target.is_alive() or target.body is Enemy and (target.body as Enemy).state == Enemy.State.RETURN):
 		target = null
 	if target == null and mode == "aggressive":
 		for node in get_tree().get_nodes_in_group("enemies"):
 			var enemy := node as Enemy
 			if enemy.combatant.is_alive() and enemy.state != Enemy.State.RETURN and enemy.is_aggressive() \
-					and enemy.global_position.distance_to(owner_at) <= AGGRESSIVE_RADIUS:
+					and enemy.global_position.distance_to(owner_at) <= AGGRESSIVE_RADIUS and owner_unit.combatant.sees(enemy.combatant):
 				target = enemy.combatant
 				break
+	# Out of sight behind something it can't get round: back to its owner.
+	var now := Time.get_ticks_msec()
+	if target == null or combatant.sees(target) or global_position.distance_to(_held_at) > HELD_WITHIN:
+		_held_at = global_position
+		_held_since = now
+	elif now - _held_since > HELD_TIME * 1000.0:
+		_held_since = now
+		if order == "stay":
+			target = null
+		else:
+			_teleport_to_owner()
 	combatant.attack_target = target
 	if target:
 		combatant.enter_combat()
@@ -811,7 +838,7 @@ func cast(spell: Dictionary, on: Combatant) -> bool:
 		if on == null or not on.is_alive():
 			return false
 		var reach := maxf(SpellDB.spell_range(spell, combatant), combatant.melee_range)
-		if combatant.distance_to(on) > reach:
+		if combatant.distance_to(on) > reach or not combatant.sees(on):
 			return false
 	combatant.spend_mana(cost)
 	# A companion's abilities are changed by its owner's talents.

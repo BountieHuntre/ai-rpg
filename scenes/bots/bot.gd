@@ -16,6 +16,14 @@ static var JUMP_SPEED := 7.96
 ## Seconds between decisions; bots far from the player think less often.
 static var THINK_INTERVAL := 0.25
 static var FAR_THINK_INTERVAL := 0.75
+## Seconds between thinks for a bot on its own with nothing to fight. Being
+## hit makes it think at once.
+static var CALM_THINK_INTERVAL := 0.5
+## The most bots on their own that think in one physics step; the rest wait
+## for the next, so many never land on one frame.
+static var THINKS_PER_STEP := 2
+static var _thinks := 0
+static var _thinks_step := -1
 ## Seconds between working out what its quests need and which quest giver it
 ## has business with.
 static var QUEST_CHECK := 2.0
@@ -233,6 +241,9 @@ var party_slot := 0
 var _enemy: Combatant
 var _friend: Combatant
 var _think_left := 0.0
+## Seconds the timers counted in thinks go down by at this one.
+var _think_step := THINK_INTERVAL
+var _think_wait := THINK_INTERVAL
 var _dead_for := 0.0
 var _resting := false
 ## How close a bot must pass a vendor to sell its trash.
@@ -299,7 +310,10 @@ func _ready() -> void:
 		_resting = false
 		if source and is_instance_valid(source):
 			_last_attacker = source.display_name
+		if _enemy == null:
+			_think_left = 0.0
 	)
+	combatant.took_damage.connect(_on_group_hit)
 	combatant.died.connect(_on_died)
 	progression.leveled_up.connect(_on_leveled_up)
 	_level_before = profile.level
@@ -444,6 +458,7 @@ func joined_party(fresh := true) -> void:
 func left_party() -> void:
 	in_party = false
 	_ordered_target = null
+	_defending = null
 	_errand = {}
 	# On its own again, it goes and trains.
 	if trained_level > 0:
@@ -480,7 +495,8 @@ func _on_died() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_visual.rotation.y = facing
+	if _visual.rotation.y != facing:
+		_visual.rotation.y = facing
 	if not combatant.is_alive():
 		velocity = Vector3(0.0, 0.0 if is_on_floor() else velocity.y - GRAVITY * delta, 0.0)
 		if not _far:
@@ -490,20 +506,37 @@ func _physics_process(delta: float) -> void:
 			# Bots on their own come back at the zone's graveyard, like the
 			# player, so they don't rise among whatever killed them.
 			if not in_party:
-				for enemy: Enemy in _creatures():
-					enemy.forget(combatant)
+				for enemy in _creatures():
+					if is_instance_valid(enemy):
+						(enemy as Enemy).forget(combatant)
 				var graveyard: Vector3 = manager.graveyard_at(global_position) if manager else AshfordVale.SPAWN
 				global_position = graveyard + Vector3(randf_range(-3, 3), 0.5, randf_range(-3, 3))
 				velocity = Vector3.ZERO
 			resurrect(combatant.max_health / 2, int(combatant.max_mana / 2.0) if combatant.has_mana() else 0, false)
 		return
 	_think_left -= delta
-	if _think_left <= 0.0:
-		_think_left = FAR_THINK_INTERVAL if _far else THINK_INTERVAL
+	if _think_left <= 0.0 and _may_think():
+		_think_step = THINK_INTERVAL if _far else _think_wait
 		_think()
+		var calm := not in_party and not trading and _enemy == null and spells.casting.is_empty()
+		_think_wait = FAR_THINK_INTERVAL if _far else CALM_THINK_INTERVAL if calm else THINK_INTERVAL
+		_think_left = _think_wait
 	if _resting:
 		_rest(delta)
 	_move(delta)
+
+
+## Whether there's room for its think in this physics step (THINKS_PER_STEP).
+## Far bots have the BotManager's own turns, and party bots never wait.
+func _may_think() -> bool:
+	if _far or in_party:
+		return true
+	var step := Engine.get_physics_frames()
+	if step != _thinks_step:
+		_thinks_step = step
+		_thinks = 0
+	_thinks += 1
+	return _thinks <= THINKS_PER_STEP
 
 
 ## Party bots stay down until the fight is over (or someone raises them).
@@ -523,7 +556,7 @@ func _think() -> void:
 	if in_party and _left_behind():
 		_teleport_to(_leader())
 		return
-	_quest_check_left -= THINK_INTERVAL
+	_quest_check_left -= _think_step
 	if _quest_check_left <= 0.0:
 		_quest_check_left = QUEST_CHECK
 		_sell_trash_nearby()
@@ -542,6 +575,8 @@ func _think() -> void:
 	if not _explore.is_empty():
 		_check_explored()
 	_enemy = _choose_enemy()
+	if _gave_up_unseen():
+		return
 	# A bot with Tame Beast and no pet tames one before hunting on.
 	if _tame_step():
 		return
@@ -565,7 +600,8 @@ func _think() -> void:
 			combatant.stop_shooting()
 			combatant.attack_target = _enemy
 		var reach := CASTER_RANGE if wanding else SHOOT_RANGE if shooting else combatant.melee_range * 0.8
-		if combatant.distance_to(_enemy) > reach:
+		# (Behind a wall: round to where it can be seen.)
+		if combatant.distance_to(_enemy) > reach or not combatant.sees(_enemy):
 			_go_to(_enemy.body.global_position)
 		else:
 			_has_destination = false
@@ -582,6 +618,89 @@ func _think() -> void:
 
 # Choosing what to fight.
 
+## Seconds a bot tries to get to where it can see its enemy before giving up:
+## beside its leader if they can see it, else leaving it alone for IGNORE_TIME.
+static var UNSEEN_TIME := 12.0
+## The same for a party bot whose leader can see it.
+static var UNSEEN_TIME_PARTY := 5.0
+static var IGNORE_TIME := 60.0
+var _unseen := 0
+var _unseen_since := 0
+## Enemies it couldn't get at (instance ids), and until when it leaves them.
+var _ignored: Dictionary = {}
+
+
+## Gives up on an enemy it hasn't been able to see for too long. Returns
+## whether it did.
+func _gave_up_unseen() -> bool:
+	var now := Time.get_ticks_msec()
+	if _enemy == null or _enemy.get_instance_id() != _unseen or combatant.sees(_enemy):
+		_unseen = _enemy.get_instance_id() if _enemy else 0
+		_unseen_since = now
+		return false
+	if now - _unseen_since < UNSEEN_TIME_PARTY * 1000.0:
+		return false
+	var leader := _leader()
+	var leader_sees := in_party and leader != null and leader.combatant.sees(_enemy)
+	if not leader_sees and now - _unseen_since < UNSEEN_TIME * 1000.0:
+		return false
+	_unseen_since = now
+	if leader_sees:
+		if command != Command.FOLLOW or not Settings.get_value("bot_teleport"):
+			return false
+		var kept := _defending
+		_teleport_to(leader)
+		_defending = kept
+		return true
+	# Nobody ordered or attacked by it can be reached: leave it.
+	_ignored[_enemy.get_instance_id()] = now + int(IGNORE_TIME * 1000.0)
+	var body := _enemy.body as Enemy
+	if body and not in_party:
+		body.forget(combatant)
+	_ordered_target = null
+	_defending = null
+	_enemy = null
+	combatant.attack_target = null
+	combatant.stop_shooting()
+	_has_destination = false
+	return true
+
+
+func _is_ignored(enemy: Combatant) -> bool:
+	var until: int = _ignored.get(enemy.get_instance_id(), 0)
+	if until == 0:
+		return false
+	if Time.get_ticks_msec() < until:
+		return true
+	_ignored.erase(enemy.get_instance_id())
+	return false
+
+
+## What a party bot told to Defend is fighting: like a defensive pet's target,
+## it's whatever last hit its leader or itself while it had nothing else to
+## fight, until that's dead or gone home.
+var _defending: Combatant
+
+
+## Its leader or itself was hit: a defending bot turns on the attacker, as a
+## defensive pet does (Pet._on_owner_hit).
+func _on_group_hit(_amount: int, source: Combatant, _crit: bool) -> void:
+	if not in_party or fight_mode() != "Defend" or _defended_enemy() != null:
+		return
+	if source == null or not is_instance_valid(source) or not source.is_alive() or not source.body is Enemy:
+		return
+	_defending = source
+	_think_left = 0.0
+
+
+func _defended_enemy() -> Combatant:
+	if not is_instance_valid(_defending):
+		_defending = null
+	if _defending and (not _defending.is_alive() or (_defending.body as Enemy).state == Enemy.State.RETURN):
+		_defending = null
+	return _defending
+
+
 func _choose_enemy() -> Combatant:
 	if not in_party:
 		return _solo_enemy()
@@ -591,6 +710,11 @@ func _choose_enemy() -> Combatant:
 		return _ordered_target
 	_ordered_target = null
 	var mode := fight_mode()
+	if leader and not leader.combatant.took_damage.is_connected(_on_group_hit):
+		leader.combatant.took_damage.connect(_on_group_hit)
+	if mode == "Defend":
+		return _defended_enemy()
+	_defending = null
 	# What the leader is attacking, or has targeted and is fighting.
 	if mode == "Assist" and leader and leader.combatant.is_alive():
 		var target := leader.combatant.attack_target
@@ -604,6 +728,8 @@ func _choose_enemy() -> Combatant:
 	# Creatures attacking the group (Passive only fights back for itself).
 	var best: Combatant = null
 	for node in _creatures():
+		if not is_instance_valid(node):
+			continue
 		var enemy := node as Enemy
 		if enemy.state != Enemy.State.CHASE or not enemy.combatant.is_alive():
 			continue
@@ -611,6 +737,8 @@ func _choose_enemy() -> Combatant:
 		if not attacks_me and (mode == "Passive" or not _fights_group(enemy)):
 			continue
 		if leader and enemy.global_position.distance_to(leader.global_position) > ASSIST_RANGE and not attacks_me:
+			continue
+		if _is_ignored(enemy.combatant):
 			continue
 		if _enemy == enemy.combatant:
 			return _enemy
@@ -836,7 +964,7 @@ func _solo_enemy() -> Combatant:
 	var best_wanted := false
 	for node in _creatures_near(HUNT_RANGE):
 		var enemy := node as Enemy
-		if not _can_hunt(enemy, false) or global_position.distance_to(enemy.global_position) > HUNT_RANGE:
+		if global_position.distance_to(enemy.global_position) > HUNT_RANGE or not _can_hunt(enemy, false):
 			continue
 		var wanted := enemy.creature_entry in _wanted
 		if best_wanted and not wanted:
@@ -853,7 +981,7 @@ func _can_hunt(enemy: Enemy, already_fighting: bool) -> bool:
 		return false
 	if enemy.tapped_by and is_instance_valid(enemy.tapped_by) and enemy.tapped_by != combatant:
 		return false
-	if not already_fighting and enemy.state == Enemy.State.CHASE:
+	if not already_fighting and (enemy.state == Enemy.State.CHASE or _is_ignored(enemy.combatant)):
 		return false
 	# A random bot leaves creatures the player's quests need to the player
 	# (party bots help with them).
@@ -898,7 +1026,7 @@ func _solo_idle() -> void:
 		_start_rest()
 		return
 	if _talk_left > 0.0:
-		_talk_left -= THINK_INTERVAL
+		_talk_left -= _think_step
 		return
 	if is_coming():
 		_come_closer()
@@ -916,7 +1044,7 @@ func _solo_idle() -> void:
 			return
 	if _explore_quest() or _fetch_from_chest():
 		return
-	_roam_left -= THINK_INTERVAL
+	_roam_left -= _think_step
 	var arrived := not _has_destination or global_position.distance_to(_destination) < 2.0
 	if (arrived or _roam_left <= 0.0) and manager:
 		_go_to(manager.hunting_spot(profile.level, _wanted, global_position))
@@ -978,11 +1106,11 @@ func _nearest_chest() -> GameObject:
 	var best_distance := CHEST_SEARCH
 	for node in get_tree().get_nodes_in_group("game_objects"):
 		var chest := node as GameObject
-		if not chest.is_spawned() or not needed.any(func(item: int) -> bool: return chest.holds(item)):
+		var distance := global_position.distance_to(chest.global_position)
+		if distance >= best_distance or not chest.is_spawned() or not needed.any(func(item: int) -> bool: return chest.holds(item)):
 			continue
 		if manager and not manager.reachable(global_position, chest.global_position):
 			continue
-		var distance := global_position.distance_to(chest.global_position)
 		if distance < best_distance:
 			best = chest
 			best_distance = distance
@@ -1036,14 +1164,7 @@ func _sell_trash_nearby() -> void:
 ## quest to, or one with a quest it can take.
 func _quest_npc() -> Npc:
 	# Who it has business with, from its quests, then the nearest of them.
-	var business := {}
-	for id: int in QuestDB.all_ids():
-		var quest := QuestDB.get_quest(id)
-		if quests.active.has(id):
-			if quests.is_complete(id):
-				business[quest.get("ender")] = true
-		elif quests.can_take(id, profile.level, profile.race):
-			business[quest.get("giver")] = true
+	var business := _quest_givers()
 	if business.is_empty():
 		return null
 	var best: Npc = null
@@ -1058,10 +1179,36 @@ func _quest_npc() -> Npc:
 	return best
 
 
+## Who it has business with, kept until its quests, their progress or its
+## level change: working it out goes through every quest in the game.
+var _givers: Dictionary = {}
+var _givers_for := 0
+
+
+func _quest_givers() -> Dictionary:
+	var now := hash([quests.active, quests.done.size(), profile.level, profile.race])
+	if now == _givers_for:
+		return _givers
+	_givers_for = now
+	var business := {}
+	for id: int in quests.active:
+		if quests.is_complete(id):
+			business[QuestDB.get_quest(id).get("ender")] = true
+	# With a full log there's nothing to take.
+	if quests.active.size() < BotQuests.MAX_ACTIVE:
+		for id in BotQuests.open_to(profile.level, profile.race):
+			if quests.can_take(id, profile.level, profile.race):
+				business[QuestDB.get_quest(id).get("giver")] = true
+	_givers = business
+	return business
+
+
 ## Gives up quests it can't hand in from here: their ender isn't in this
 ## world (zones not built, as after moving between unjoined zones) or can't
 ## be walked to.
 func _drop_unreachable_quests() -> void:
+	if quests.active.is_empty():
+		return
 	var enders := {}
 	for node in get_tree().get_nodes_in_group("npcs"):
 		var npc := node as Npc
@@ -1143,7 +1290,7 @@ func _left_behind() -> bool:
 	_last_leader_distance = distance
 	# Fighting isn't falling behind, as long as it's within range.
 	var following := _enemy == null and spells.casting.is_empty() and not _resting
-	_behind_for = 0.0 if closing or distance <= BEHIND_DISTANCE or not following else _behind_for + THINK_INTERVAL
+	_behind_for = 0.0 if closing or distance <= BEHIND_DISTANCE or not following else _behind_for + _think_step
 	if not leader.combatant.is_alive() or not leader.is_on_floor():
 		return false
 	return distance > TELEPORT_DISTANCE or _behind_for >= BEHIND_TIME
@@ -1152,6 +1299,7 @@ func _left_behind() -> bool:
 func _teleport_to(leader: Player) -> void:
 	_behind_for = 0.0
 	_enemy = null
+	_defending = null
 	combatant.attack_target = null
 	sitting = false
 	_resting = false
@@ -1247,7 +1395,7 @@ func _use_pet_spells() -> bool:
 		return _try("Call Pet", me)
 	if not pet.combatant.is_alive():
 		return not fighting and _try("Revive Pet", me)
-	if _enemy and pet.target != _enemy:
+	if _enemy and pet.target != _enemy and combatant.sees(_enemy):
 		pet.order_attack(_enemy)
 	return false
 
@@ -1332,7 +1480,7 @@ func _tame_step() -> bool:
 	if _tame_target == null or not is_instance_valid(_tame_target) or not _tame_target.combatant.is_alive() \
 			or not _tame_target.visible or _tame_target.state == Enemy.State.RETURN:
 		_tame_target = null
-		_tame_search_left -= THINK_INTERVAL
+		_tame_search_left -= _think_step
 		if _tame_search_left > 0.0:
 			return false
 		_tame_search_left = TAME_EVERY
@@ -1532,7 +1680,7 @@ func _use_gravecaller_spells() -> void:
 		if tap:
 			_try("Soul Tap", me)
 		return
-	if thrall and thrall.target != _enemy:
+	if thrall and thrall.target != _enemy and me.sees(_enemy):
 		thrall.order_attack(_enemy)
 	if _enemy.is_casting and _try("Hush of the Grave", _enemy):
 		return

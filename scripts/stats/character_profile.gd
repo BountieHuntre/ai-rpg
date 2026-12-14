@@ -24,8 +24,24 @@ var talents: Dictionary = {}
 var professions: Dictionary = {}
 
 
+## The highest ranks of the known spells asked after, by name, kept until the
+## spells known (or the spell data) change: bots ask many times a think.
+var _best_ranks: Dictionary = {}
+var _best_ranks_for := 0
+
+
 ## The highest rank of a known spell, by name, or 0.
 func best_rank(spell_name: String) -> int:
+	var now := hash([known_spells.hash(), SpellDB.data_version])
+	if now != _best_ranks_for:
+		_best_ranks_for = now
+		_best_ranks.clear()
+	if not _best_ranks.has(spell_name):
+		_best_ranks[spell_name] = _find_best_rank(spell_name)
+	return _best_ranks[spell_name]
+
+
+func _find_best_rank(spell_name: String) -> int:
 	var best := 0
 	for id in known_spells:
 		var spell := SpellDB.get_spell(id)

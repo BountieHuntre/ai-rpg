@@ -582,7 +582,6 @@ func _place(control: Control, at: Vector2, size_units: Vector2, anchor := Anchor
 func _add_preview(bottom: float) -> void:
 	var preview := CharacterPreview.new()
 	preview.name = "Preview"
-	preview.pixel_scale = maxi(roundi(_ui_scale), 1)
 	var top := 48.0
 	var height := bottom + _extra_height() - top
 	_place(preview, Vector2(_width() / 2 - height * 0.45, top), Vector2(height * 0.9, height))

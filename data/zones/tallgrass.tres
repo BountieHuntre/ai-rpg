@@ -148,6 +148,105 @@ center = Vector2(-1000, 820)
 radius = 70.0
 height = 7.0
 
+[sub_resource type="Resource" id="Resource_ugd6m"]
+resource_name = "Street lamp"
+script = ExtResource("5_qvqa2")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-728, 671.5)
+turn = 8.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_qvqa2"]
+resource_name = "Street lamp"
+script = ExtResource("5_qvqa2")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-717.10004, 621.7)
+turn = 292.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_46bfd"]
+resource_name = "Street lamp"
+script = ExtResource("5_qvqa2")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-751.7, 644.10004)
+turn = 110.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_o360i"]
+resource_name = "Street lamp"
+script = ExtResource("5_qvqa2")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-746.3, 656.5)
+turn = 187.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_7277l"]
+resource_name = "Street lamp"
+script = ExtResource("5_qvqa2")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-778.5, 656.10004)
+turn = 311.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_pj7pl"]
+resource_name = "Street lamp"
+script = ExtResource("5_qvqa2")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-760, 605)
+turn = 288.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_fu0xq"]
+resource_name = "Street lamp"
+script = ExtResource("5_qvqa2")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-723, 636)
+turn = 294.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_8d6td"]
+resource_name = "Street lamp"
+script = ExtResource("5_qvqa2")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-764, 665)
+turn = 84.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_baptv"]
+resource_name = "Street lamp"
+script = ExtResource("5_qvqa2")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-765, 638)
+turn = 353.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_5ie7m"]
+resource_name = "Street lamp"
+script = ExtResource("5_qvqa2")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-797, 633)
+turn = 104.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_k1ptx"]
+resource_name = "Street lamp"
+script = ExtResource("5_qvqa2")
+name = "Street lamp"
+kind = "lamp_totem"
+at = Vector2(-787, 623)
+turn = 146.0
+size = Vector3(0.8, 3.4, 0.8)
+
 [sub_resource type="Resource" id="Resource_2hy03"]
 resource_name = "Coldhoof Well"
 script = ExtResource("4_qvqa2")
@@ -246,18 +345,6 @@ name = "the western plains"
 center = Vector2(-1050, 450)
 radius = 160.0
 
-[sub_resource type="Resource" id="Resource_p2hbx"]
-script = ExtResource("6_q5q8m")
-points = PackedVector2Array(-1000, 720, -1000, 830, -1000, 930)
-
-[sub_resource type="Resource" id="Resource_p0xkn"]
-script = ExtResource("6_q5q8m")
-points = PackedVector2Array(-446, 282, -410, 330, -370, 400)
-
-[sub_resource type="Resource" id="Resource_prryi"]
-script = ExtResource("6_q5q8m")
-points = PackedVector2Array(-890, 175, -895, 30, -900, -130)
-
 [sub_resource type="Resource" id="Resource_lygpo"]
 script = ExtResource("6_q5q8m")
 points = PackedVector2Array(-560, 875, -600, 820, -728, 666)
@@ -281,6 +368,18 @@ points = PackedVector2Array(-800, 650, -1000, 720, -1284, 812)
 [sub_resource type="Resource" id="Resource_mditc"]
 script = ExtResource("6_q5q8m")
 points = PackedVector2Array(-820, 420, -1000, 200, -1190, -28)
+
+[sub_resource type="Resource" id="Resource_p2hbx"]
+script = ExtResource("6_q5q8m")
+points = PackedVector2Array(-1000, 720, -1000, 830, -1000, 930)
+
+[sub_resource type="Resource" id="Resource_p0xkn"]
+script = ExtResource("6_q5q8m")
+points = PackedVector2Array(-446, 282, -410, 330, -370, 400)
+
+[sub_resource type="Resource" id="Resource_prryi"]
+script = ExtResource("6_q5q8m")
+points = PackedVector2Array(-890, 175, -895, 30, -900, -130)
 
 [sub_resource type="Resource" id="Resource_8vmt4"]
 resource_name = "Prairie Wolf (5-6)"
@@ -532,6 +631,7 @@ at = Vector2(-620, 260)
 [resource]
 script = ExtResource("7_46bfd")
 zone_name = "The Tallgrass"
+climate = "plains"
 places = Array[ExtResource("4_qvqa2")]([SubResource("Resource_2hy03"), SubResource("Resource_bsm5p"), SubResource("Resource_rm051"), SubResource("Resource_2marn"), SubResource("Resource_kphj1"), SubResource("Resource_1cfom"), SubResource("Resource_8psdf"), SubResource("Resource_d4dhp"), SubResource("Resource_31xw4"), SubResource("Resource_xj250"), SubResource("Resource_8hbkl"), SubResource("Resource_rolmj"), SubResource("Resource_b2d0f"), SubResource("Resource_2k7ow")])
 flats = Array[ExtResource("3_ugd6m")]([SubResource("Resource_25hxb"), SubResource("Resource_ha4gh"), SubResource("Resource_i122n"), SubResource("Resource_hy3ky"), SubResource("Resource_armtq"), SubResource("Resource_ssski"), SubResource("Resource_5qnj2"), SubResource("Resource_8hjp4")])
 hills = Array[ExtResource("3_ugd6m")]([SubResource("Resource_3jdem"), SubResource("Resource_kvp4k"), SubResource("Resource_c41mn"), SubResource("Resource_cw7pf")])
@@ -541,4 +641,5 @@ spawns = Array[ExtResource("8_o360i")]([SubResource("Resource_8vmt4"), SubResour
 chests = Array[ExtResource("1_ewxu0")]([SubResource("Resource_3kyhs"), SubResource("Resource_wxunn")])
 enclosures = Array[ExtResource("2_wlu4j")]([SubResource("Resource_jhnq6"), SubResource("Resource_a41nm"), SubResource("Resource_refxu")])
 spell_focuses = Array[ExtResource("9_7277l")]([SubResource("Resource_4lwjf"), SubResource("Resource_0wq5r"), SubResource("Resource_o6i6u")])
+placed = Array[ExtResource("5_qvqa2")]([SubResource("Resource_ugd6m"), SubResource("Resource_qvqa2"), SubResource("Resource_46bfd"), SubResource("Resource_o360i"), SubResource("Resource_7277l"), SubResource("Resource_pj7pl"), SubResource("Resource_fu0xq"), SubResource("Resource_8d6td"), SubResource("Resource_baptv"), SubResource("Resource_5ie7m"), SubResource("Resource_k1ptx")])
 detached = PackedStringArray()

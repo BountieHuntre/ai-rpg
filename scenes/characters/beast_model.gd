@@ -61,6 +61,9 @@ func _ready() -> void:
 	var slots := PackedColorArray()
 	slots.resize(HumanoidModel.SLOT_COUNT)
 	slots.fill(Color.WHITE)
+	# Nothing for its skeleton to do on its own each frame (no modifiers).
+	for skeleton: Skeleton3D in find_children("*", "Skeleton3D", true, false):
+		skeleton.modifier_callback_mode_process = Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_MANUAL
 	for slot: int in colors:
 		slots[slot] = (colors[slot] as Color).srgb_to_linear()
 	_material.set_shader_parameter("slot_colors", slots)
@@ -199,11 +202,6 @@ func set_fade(amount: float) -> void:
 	if amount != _fade:
 		_fade = amount
 		_material.set_shader_parameter("fade", amount)
-
-
-## Its own pixels' grid on screen (UnitPixels), all 0 for none.
-func set_pixel_grid(grid: Vector4) -> void:
-	_material.set_shader_parameter("pixel_grid", grid)
 
 
 ## As HumanoidModel._advance: every frame in view, twice a second out of it.

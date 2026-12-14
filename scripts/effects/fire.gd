@@ -12,6 +12,16 @@ extends Node3D
 
 ## Yards from the camera within which fires burn and flicker.
 static var ACTIVE_RANGE := 40.0
+## How much brighter fires, torches and lamps light the place at night.
+static var NIGHT_LIGHT := 1.4
+## How far off street lamps' light starts to fade, and over how many yards.
+static var LAMP_FADE_FROM := 90.0
+static var LAMP_FADE := 30.0
+## How big and how strong the glow round a lit street lamp is.
+static var HALO_SIZE := 2.2
+static var HALO := 0.5
+## How far into the night it is, 0 to 1 (main.gd, from DayCycle's lamps).
+static var night := 0.0
 ## How often (seconds) a fire looks again at how far the camera is.
 static var CHECK_EVERY := 0.3
 ## A fire's light: how far it dips and rises (share of its energy), and how
@@ -81,6 +91,58 @@ static func make(parent: Node3D, at: Vector3, fire_size: float, light_range: flo
 		fire.light = lamp
 		fire._energy = energy
 	return fire
+
+
+## Burns only from dusk to dawn (a street lamp), with a soft glow round it.
+var night_only := false
+var _halo: MeshInstance3D
+
+
+## A street lamp's light at `at`, burning from dusk to dawn.
+static func lamp(parent: Node3D, at: Vector3, light_range: float, energy: float, color: Color) -> Fire:
+	var fire := make(parent, at, 0.0, light_range, energy, color)
+	fire.night_only = true
+	fire._light_at = Vector3.ZERO
+	fire.light.position = Vector3.ZERO
+	fire.light.visible = false
+	fire.light.distance_fade_enabled = true
+	fire.light.distance_fade_begin = LAMP_FADE_FROM
+	fire.light.distance_fade_length = LAMP_FADE
+	fire._halo = MeshInstance3D.new()
+	fire._halo.mesh = _halo_quad(color)
+	fire._halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	fire._halo.layers = Clouds.RENDER_LAYER
+	fire._halo.visible = false
+	fire.add_child(fire._halo)
+	return fire
+
+
+## The glow round a lamp of a colour, fading smoothly outward.
+static var _halos := {}
+static func _halo_quad(color: Color) -> QuadMesh:
+	if not _halos.has(color):
+		var picture := Image.create(32, 32, false, Image.FORMAT_RGBA8)
+		for y in 32:
+			for x in 32:
+				var off := Vector2(x - 15.5, y - 15.5).length() / 16.0
+				picture.set_pixel(x, y, Color(1, 1, 1, pow(maxf(1.0 - off, 0.0), 2.4)))
+		var material := StandardMaterial3D.new()
+		material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+		material.albedo_texture = ImageTexture.create_from_image(picture)
+		material.albedo_color = color
+		material.disable_fog = true
+		material.disable_receive_shadows = true
+		material.render_priority = Vfx.NO_OUTLINE
+		var quad := QuadMesh.new()
+		quad.material = material
+		_halos[color] = quad
+	var made: QuadMesh = _halos[color]
+	made.size = Vector2.ONE * HALO_SIZE
+	return made
 
 
 func _build_flames() -> void:
@@ -237,6 +299,16 @@ static func _curve(kind: String) -> Curve:
 func _process(delta: float) -> void:
 	_sync_opacity()
 	_wait -= delta
+	if night_only:
+		if _wait <= 0.0:
+			_wait = CHECK_EVERY
+			var lit := night > 0.02
+			light.visible = lit
+			_halo.visible = lit
+			light.light_energy = _energy * night
+			var glow := (_halo.mesh as QuadMesh).material as StandardMaterial3D
+			glow.albedo_color.a = HALO * night
+		return
 	if _wait <= 0.0:
 		_wait = CHECK_EVERY
 		var camera := get_viewport().get_camera_3d() if get_viewport() != null else null
@@ -247,8 +319,9 @@ func _process(delta: float) -> void:
 				particles.emitting = near
 				particles.visible = near
 			if light != null and not near:
-				light.light_energy = _energy
 				light.position = _light_at
+		if light != null and not near:
+			light.light_energy = _energy * lerpf(1.0, NIGHT_LIGHT, night)
 	if not _active or light == null:
 		return
 	# The light dips and rises at rates that don't line up, with a sudden
@@ -257,5 +330,5 @@ func _process(delta: float) -> void:
 	var t := _time + _phase
 	var wave := sin(t * 11.3) * 0.45 + sin(t * 23.7 + 1.3) * 0.3 + sin(t * 5.1 + 2.1) * 0.25
 	var gutter := maxf(sin(t * 1.7 + _phase) - 0.92, 0.0) * 6.0
-	light.light_energy = _energy * (1.0 + wave * FLICKER - gutter * FLICKER)
+	light.light_energy = _energy * lerpf(1.0, NIGHT_LIGHT, night) * (1.0 + wave * FLICKER - gutter * FLICKER)
 	light.position = _light_at + Vector3(sin(t * 7.9) , sin(t * 13.1) * 0.6, cos(t * 9.3)) * WAVER

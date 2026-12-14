@@ -11,6 +11,9 @@ extends Resource
 
 ## The zone's name, for reading (its script names it).
 @export var zone_name := ""
+## Its climate (data/weather.json), which says how often it rains, snows...
+## Zones of one climate share their weather; with none it's always fair.
+@export var climate := ""
 ## Named places, smallest first, so a point is in the first place that holds
 ## it.
 @export var places: Array[ZonePlace] = []

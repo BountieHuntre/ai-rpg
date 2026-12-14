@@ -69,8 +69,11 @@ BUFFER = 10
 NEIGHBOUR_RIDGE = 80
 # How far a city map's roofs are faded toward the parchment.
 ROOF_PAPER = 0.3
-# Yards round a built capital's hub its 6-12 zone's map takes in, for its marker.
-CAPITAL_ROOM = 240
+# Yards round a built capital's walls and roofs its 6-12 zone's map takes in.
+CAPITAL_ROOM = 70
+# The city's shape on that map (its glow when pointed at): gaps between its
+# roofs and walls up to twice this many yards wide are filled in.
+CITY_GAPS = 16
 # A capital's clearing: this far past its pass, this wide.
 CITY_IN = 230
 CITY_RADIUS = 110
@@ -291,8 +294,14 @@ def paint(key, read, pictures, data_dir):
 
 	# The group this zone heads, if any: its starting area painted as its own land.
 	start = next((zid for zid, z in zones.items() if z.get("map_group") == me and z.get("map_part") == "start"), None)
-	# And its capital, once built: its marker opens the capital's map.
+	# And its capital, once built: its land and city drawn on this map too, as
+	# on its own, the city opening the capital's map.
 	capital = next((zid for zid, z in zones.items() if z.get("map_group") == me and z.get("map_part") == "capital"), None)
+	if capital not in keys:
+		capital = None
+	mine = {zid for zid in (me, start, capital) if zid}
+	# Whose buildings are drawn from above: a city's, on its own map and this one.
+	cities = {me} if head.get("draw_buildings") else set()
 	# The canvas: the zone's land with its neighbours round it, and its starting area.
 	ox, oz = head["origin"]
 	# The zone's own land (not the export's whole square of sea and highland).
@@ -317,11 +326,15 @@ def paint(key, read, pictures, data_dir):
 		if zid == start:
 			x0, z0, x1, z1 = min(x0, bx0 - 40), min(z0, bz0 - 40), max(x1, bx1 + 40), max(z1, bz1 + 40)
 		if zid == capital:
-			# Room for the capital's own marker, its city, round its hub.
-			for m in bh.get("markers", []):
-				if m[0] == bh["name"]:
-					x0, z0 = min(x0, m[1] - CAPITAL_ROOM), min(z0, m[2] - CAPITAL_ROOM)
-					x1, z1 = max(x1, m[1] + CAPITAL_ROOM), max(z1, m[2] + CAPITAL_ROOM)
+			# Room for the whole city.
+			if bh.get("draw_buildings"):
+				cities.add(capital)
+			built_on = [k for k, c in enumerate(bs) if c[10] in (1, 2) and (c[1] == 1 or c[2] == 1)]
+			if built_on:
+				cx = [bx0 + (k % bh["cols"]) * bh["yards"] for k in built_on]
+				cz = [bz0 + (k // bh["cols"]) * bh["yards"] for k in built_on]
+				x0, z0 = min(x0, min(cx) - CAPITAL_ROOM), min(z0, min(cz) - CAPITAL_ROOM)
+				x1, z1 = max(x1, max(cx) + CAPITAL_ROOM), max(z1, max(cz) + CAPITAL_ROOM)
 		lenders.append((zid, bh, bs, (bx0, bz0, bx1, bz1)))
 	yards = max(MIN_YARDS, math.ceil(max(x1 - x0, z1 - z0) / PIXELS * 4) / 4)
 	w, h = int((x1 - x0) / yards), int((z1 - z0) / yards)
@@ -379,10 +392,10 @@ def paint(key, read, pictures, data_dir):
 			return "m"
 		return "l"
 	kinds = [kind(k) for k in range(n)]
-	# Other built zones' land (not this group's starting area) is a neighbour's,
+	# Other built zones' land (not this group's starting area or capital) is a neighbour's,
 	# drawn as the unbuilt ones are but on its real hills.
 	for k in range(n):
-		if kinds[k] == "l" and whose[k] not in (me, start):
+		if kinds[k] == "l" and whose[k] not in mine:
 			kinds[k] = "n"
 	# Thin strands of lowland (a row of cells along a square's edge) are mountains.
 	for _ in range(2):
@@ -434,7 +447,7 @@ def paint(key, read, pictures, data_dir):
 		if seaish[k] > 0.5:
 			kinds[k] = "w"
 		elif kinds[k] == "w":
-			kinds[k] = "m" if cells[k] is None else ("l" if whose[k] in (me, start) else "n")
+			kinds[k] = "m" if cells[k] is None else ("l" if whose[k] in mine else "n")
 
 	# Passes out of the zone: the roads go on into unbuilt neighbours, and a
 	# capital's clearing lies past its pass.
@@ -598,10 +611,10 @@ def paint(key, read, pictures, data_dir):
 
 	# A city's map draws its buildings and objects from above, as the export
 	# saw their roofs: muted toward the parchment, inked round, with a shadow.
-	if head.get("draw_buildings"):
+	if cities:
 		def roof_at(k):
 			c = cells[k]
-			return c is not None and whose[k] == me and c[10] in (1, 2)
+			return c is not None and whose[k] in cities and c[10] in (1, 2)
 		for k in range(n):
 			if not roof_at(k):
 				continue
@@ -614,6 +627,27 @@ def paint(key, read, pictures, data_dir):
 				m = (j + d) * w + i + d
 				if 0 <= i + d < w and 0 <= j + d < h and not roof_at(m):
 					pix[m] = dm.mix(pix[m], RIDGE_INK, 0.18)
+
+	# The capital's city cut out of the picture, as it shows on its group's map:
+	# its marker there ([x, z] its middle, yards wide, "drawn" in place already).
+	city_marker = None
+	if capital and capital in cities:
+		everywhere = [True] * n
+		roofs = bfs(n, w, h, [k for k in range(n) if whose[k] == capital and roof_at(k)], everywhere)
+		gap = CITY_GAPS / yards
+		open_ = [roofs[k] > gap for k in range(n)]
+		outside = bfs(n, w, h, [k for k in range(n) if open_[k] and (k % w in (0, w - 1) or k // w in (0, h - 1))], open_)
+		far_out = bfs(n, w, h, [k for k in range(n) if outside[k] < n], everywhere)
+		city = [far_out[k] > gap for k in range(n)]
+		ks = [k for k in range(n) if city[k]]
+		ci0, ci1 = min(k % w for k in ks), max(k % w for k in ks) + 1
+		cj0, cj1 = min(k // w for k in ks), max(k // w for k in ks) + 1
+		cut = [tuple(int(v) for v in pix[j * w + i][:3]) + (255 if city[j * w + i] else 0,) for j in range(cj0, cj1) for i in range(ci0, ci1)]
+		folder = os.path.join(pictures, "markers", key)
+		os.makedirs(folder, exist_ok=True)
+		png(os.path.join(folder, "capital.png"), ci1 - ci0, cj1 - cj0, cut, True)
+		city_marker = [zones[capital]["name"], x0 + (ci0 + ci1) / 2 * yards, z0 + (cj0 + cj1) / 2 * yards,
+			(ci1 - ci0) * yards, key + "/capital.png", zones[capital]["name"], "Capital", "drawn"]
 
 	ridges = Layer(w, h)
 	mountains = Layer(w, h)
@@ -749,7 +783,9 @@ def paint(key, read, pictures, data_dir):
 		for m in sh.get("markers", []):
 			if m[0] == sh["name"]:
 				markers.append(list(m) + [sh["name"], zones[start]["levels"]])
-	if capital and capital in keys:
+	if city_marker:
+		markers.append(city_marker)
+	elif capital:
 		try:
 			ch, _ = read(keys[capital])
 		except OSError:

@@ -187,7 +187,50 @@ var faces_point: Callable
 
 ## Buffs and debuffs: { "spell": spell_template row, "caster": Combatant,
 ## "remaining": seconds (-1 until cancelled), "duration": seconds }.
-var auras: Array[Dictionary] = []
+## After changing the list itself (not assigning it), call forget_aura_types.
+var auras: Array[Dictionary] = []:
+	set(value):
+		auras = value
+		_aura_types_known = false
+		_ticking_known = false
+
+## Its auras' effects by aura type, [aura, effect index] each in the auras'
+## order, so asking after a type doesn't go through every aura: units ask
+## whether they're stunned, rooted or slowed many times a step. Worked out
+## again when next asked for after the auras change.
+var _aura_types: Dictionary = {}
+var _aura_types_known := false
+const NO_EFFECTS: Array = []
+
+
+func forget_aura_types() -> void:
+	_aura_types_known = false
+	_ticking_known = false
+
+
+## Its auras that do something as time passes: those running out, and those
+## with periodic effects. The rest (passives, stances, gear) needn't be gone
+## through each step.
+var _ticking: Array[Dictionary] = []
+var _ticking_known := false
+
+
+func _effects_of(aura_type: int) -> Array:
+	if not _aura_types_known:
+		_aura_types_known = true
+		_aura_types = {}
+		for aura in auras:
+			for i in 3:
+				var type := int(aura.spell.get("EffectApplyAuraName%d" % (i + 1), 0))
+				if type == 0:
+					continue
+				if not _aura_types.has(type):
+					_aura_types[type] = []
+				_aura_types[type].append([aura, i])
+	return _aura_types.get(aura_type, NO_EFFECTS)
+
+
+const MISC_FIELDS := ["EffectMiscValue1", "EffectMiscValue2", "EffectMiscValue3"]
 
 var _stun_left := 0.0
 ## Beastshape's healing, carried between frames.
@@ -228,8 +271,8 @@ func is_stunned() -> bool:
 ## Frozen Vigil (the Magus's Ice Block): a stun the unit put on itself holds
 ## it while the aura lasts (cancelled from the buff bar, it lets go).
 func _frozen_self() -> bool:
-	for aura in auras:
-		if aura.caster == self and SpellDB.has_effect(aura.spell, SpellDB.AURA_MOD_STUN, true):
+	for effect: Array in _effects_of(SpellDB.AURA_MOD_STUN):
+		if effect[0].caster == self:
 			return true
 	return false
 
@@ -283,6 +326,34 @@ func distance_to(other: Combatant) -> float:
 	return body.global_position.distance_to(other.body.global_position)
 
 
+## Seconds an answer of `sees` is kept: units fighting ask every step.
+static var SIGHT_EVERY := 0.15
+var _sight_of := 0
+var _sight_at := -100000
+var _sight := true
+
+
+## Whether nothing of the world (a wall, a cave's rock, a hill) is between it
+## and another: swings, shots, pets' attacks and creatures noticing you all
+## need it, as spells do.
+func sees(other: Combatant) -> bool:
+	if other == null or not is_instance_valid(other) or not body.is_inside_tree() or not other.body.is_inside_tree():
+		return false
+	var now := Time.get_ticks_msec()
+	if _sight_of != other.get_instance_id() or now - _sight_at > SIGHT_EVERY * 1000.0:
+		_sight_of = other.get_instance_id()
+		_sight_at = now
+		_sight = open_between(body, body.global_position, other.body.global_position)
+	return _sight
+
+
+## Whether nothing of the world is between two places, at eye height over each.
+static func open_between(node: Node3D, from: Vector3, to: Vector3) -> bool:
+	var eye := Vector3.UP * SpellCaster.EYE_HEIGHT
+	var query := PhysicsRayQueryParameters3D.create(from + eye, to + eye, SpellCaster.WORLD_LAYER)
+	return node.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
 ## Adds or refreshes an aura. The same spell replaces itself. Effect amounts
 ## are rolled once, at the caster's level, when the aura lands.
 ## Auras that stack (Rend Armor, up to five) add a stack instead, multiplying
@@ -325,6 +396,7 @@ func add_aura(spell: Dictionary, caster: Combatant) -> void:
 		auras.insert(place, aura)
 	else:
 		auras.append(aura)
+	forget_aura_types()
 	auras_changed.emit()
 	# A buff cast on the unit (not a passive, nor a debuff from the other
 	# side): a ring rising from its feet.
@@ -337,13 +409,10 @@ func add_aura(spell: Dictionary, caster: Combatant) -> void:
 ## (a school mask for resistances, damage taken and immunities) overlaps mask.
 func aura_total(aura_type: int, misc_mask := -1) -> float:
 	var total := 0.0
-	for aura in auras:
-		for i in 3:
-			if int(aura.spell["EffectApplyAuraName%d" % (i + 1)]) != aura_type:
-				continue
-			if misc_mask >= 0 and int(aura.spell["EffectMiscValue%d" % (i + 1)]) & misc_mask == 0:
-				continue
-			total += aura.amounts[i]
+	for effect: Array in _effects_of(aura_type):
+		if misc_mask >= 0 and int(effect[0].spell[MISC_FIELDS[effect[1]]]) & misc_mask == 0:
+			continue
+		total += effect[0].amounts[effect[1]]
 	return total
 
 
@@ -351,20 +420,17 @@ func aura_total(aura_type: int, misc_mask := -1) -> float:
 ## index for Litany of Fortitude; -1 there means every stat).
 func aura_total_exact(aura_type: int, misc: int) -> float:
 	var total := 0.0
-	for aura in auras:
-		for i in 3:
-			if int(aura.spell["EffectApplyAuraName%d" % (i + 1)]) == aura_type and int(aura.spell["EffectMiscValue%d" % (i + 1)]) == misc:
-				total += aura.amounts[i]
+	for effect: Array in _effects_of(aura_type):
+		if int(effect[0].spell[MISC_FIELDS[effect[1]]]) == misc:
+			total += effect[0].amounts[effect[1]]
 	return total
 
 
 ## The strongest (most negative) amount of an aura type, or 0: slows don't add up.
 func aura_lowest(aura_type: int) -> float:
 	var lowest := 0.0
-	for aura in auras:
-		for i in 3:
-			if int(aura.spell["EffectApplyAuraName%d" % (i + 1)]) == aura_type:
-				lowest = minf(lowest, aura.amounts[i])
+	for effect: Array in _effects_of(aura_type):
+		lowest = minf(lowest, effect[0].amounts[effect[1]])
 	return lowest
 
 
@@ -434,10 +500,7 @@ static var AURA_MOD_FEIGN_DEATH := 66
 
 ## Still as Death (SPELL_AURA_FEIGN_DEATH): creatures pay no heed.
 func is_feigning_death() -> bool:
-	for aura in auras:
-		if SpellDB.has_effect(aura.spell, AURA_MOD_FEIGN_DEATH, true):
-			return true
-	return false
+	return has_aura_type(AURA_MOD_FEIGN_DEATH)
 
 
 func is_feared() -> bool:
@@ -508,11 +571,12 @@ func creature_type_mask() -> int:
 
 
 func has_aura_type(aura_type: int, misc_mask := -1) -> bool:
-	for aura in auras:
-		for i in 3:
-			if int(aura.spell["EffectApplyAuraName%d" % (i + 1)]) == aura_type:
-				if misc_mask < 0 or int(aura.spell["EffectMiscValue%d" % (i + 1)]) & misc_mask != 0:
-					return true
+	var effects := _effects_of(aura_type)
+	if misc_mask < 0:
+		return not effects.is_empty()
+	for effect: Array in effects:
+		if int(effect[0].spell[MISC_FIELDS[effect[1]]]) & misc_mask != 0:
+			return true
 	return false
 
 
@@ -530,6 +594,7 @@ func is_pacified() -> bool:
 func restore_aura(spell: Dictionary, caster: Combatant, remaining: float, length: float, amounts: Array) -> void:
 	remove_aura(int(spell.Id), false)
 	auras.append({ "spell": spell, "caster": caster, "remaining": remaining, "duration": length, "amounts": amounts })
+	forget_aura_types()
 	auras_changed.emit()
 
 
@@ -593,6 +658,7 @@ static func refresh_aura_spells(tree: SceneTree) -> void:
 			if aura.get("talent", false) and unit.body is PlayerUnit:
 				for i in 3:
 					aura.amounts[i] = SpellDB.effect_value(spell, i, unit.level)
+		unit.forget_aura_types()
 		unit.auras_changed.emit()
 
 
@@ -651,6 +717,7 @@ func add_passive_aura(spell: Dictionary, modified_by: Combatant = null) -> void:
 	if int(spell.get("ProcCharges", 0)) > 0:
 		aura.charges = int(spell.ProcCharges)
 	auras.append(aura)
+	forget_aura_types()
 
 
 ## Death removes every aura but stances, paladin auras, passive talents and
@@ -918,7 +985,7 @@ func _physics_process(delta: float) -> void:
 	if attack_target and (not is_instance_valid(attack_target) or not attack_target.is_alive()):
 		attack_target = null
 	var can_swing := attack_target and not is_stunned() and not is_pacified() and not is_feared() and not is_casting
-	if can_swing and extra_attacks > 0 and distance_to(attack_target) <= melee_range:
+	if can_swing and extra_attacks > 0 and distance_to(attack_target) <= melee_range and sees(attack_target):
 		extra_attacks -= 1
 		swung.emit(attack_target)
 		var extra_target := attack_target
@@ -926,7 +993,7 @@ func _physics_process(delta: float) -> void:
 			auto_attack_landed.emit(extra_target)
 	elif not can_swing:
 		extra_attacks = 0
-	if can_swing and attack_target and faces(attack_target) and distance_to(attack_target) <= melee_range:
+	if can_swing and attack_target and faces(attack_target) and distance_to(attack_target) <= melee_range and sees(attack_target):
 		if _swing_left == 0.0:
 			swung.emit(attack_target)
 			var target := attack_target
@@ -975,6 +1042,8 @@ func shot_problem(target: Combatant) -> String:
 		return "Out of range."
 	if distance < float(ranged_weapon.min_range):
 		return "Target is too close."
+	if not sees(target):
+		return SpellCaster.ERR_LINE_OF_SIGHT
 	return ""
 
 
@@ -1104,8 +1173,14 @@ const TICK_KEYS := ["tick0", "tick1", "tick2"]
 
 
 func _tick_auras(delta: float) -> void:
+	if not _ticking_known:
+		_ticking_known = true
+		_ticking = auras.filter(func(aura: Dictionary) -> bool: return aura.remaining > 0.0 or not _periodic_effects(aura.spell).is_empty())
+	if _ticking.is_empty():
+		return
 	var expired := false
-	for aura in auras.duplicate():
+	# (The list is made afresh when the auras change, never changed in place.)
+	for aura in _ticking:
 		_tick_periodic(aura, delta)
 		if aura.remaining > 0.0:
 			aura.remaining -= delta

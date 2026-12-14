@@ -108,7 +108,7 @@ static func house(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, lo
 			openings.append(door[0])
 			_mark_room(kit, door, length, span)
 		torches = _room_lights(kit, length, span, height, 0.9, thick, openings)
-		kit.dust(Vector3(0, (height + rise * 0.5) / 2.0, 0), Vector3(length - thick * 2.0, height + rise * 0.5, span - thick * 2.0))
+		kit.dust(Vector3(0, (height + rise * 0.5) / 2.0, 0), Vector3(length - thick * 2.0, height + rise * 0.5, span - thick * 2.0), false, height)
 	kit.frame = Transform3D.IDENTITY
 	var owner := kit.building()
 	kit.end()
@@ -616,7 +616,7 @@ static func chapel(kit: BuildingKit, base: Vector3, size: Vector3, yaw: float, l
 		openings.append(face)
 		_mark_room(kit, placed, length, span)
 		_room_lights(kit, length, span, height, 1.0, thick, openings)
-		kit.dust(Vector3(0, (height + rise * 0.5) / 2.0, 0), Vector3(length - thick * 2.0, height + rise * 0.5, span - thick * 2.0))
+		kit.dust(Vector3(0, (height + rise * 0.5) / 2.0, 0), Vector3(length - thick * 2.0, height + rise * 0.5, span - thick * 2.0), false, height)
 	kit.frame = Transform3D.IDENTITY
 	if hollow:
 		_furnish_chapel(kit, room, look)
@@ -968,6 +968,96 @@ static func tower(kit: BuildingKit, base: Vector3, size: Vector3, color: Color, 
 
 ## A well: a round stone kerb with dark water, two posts, a windlass with a
 ## bucket, and a little gable roof.
+## Street lamps, each land's own: lit from dusk to dawn, but for the braziers
+## and totems, which burn all day.
+const LAMPS := ["lamp_iron", "lamp_stone", "lamp_brazier", "lamp_crooked", "lamp_moon", "lamp_totem"]
+## How far a street lamp lights, and how strongly.
+static var LAMP_RANGE := 16.0
+static var LAMP_LIGHT := 3.0
+const LAMP_IRON := Color(0.2, 0.19, 0.19)
+const LAMP_FOOT := Color(0.5, 0.48, 0.45)
+const LAMP_SNOW := Color(0.9, 0.93, 0.97)
+const LAMP_WOOD := Color(0.36, 0.25, 0.17)
+const LAMP_SILVER := Color(0.7, 0.75, 0.8)
+
+
+## A street lamp standing on `base`, in the kit's frame as a piece of its own.
+static func lamp(kit: BuildingKit, base: Vector3, kind: String) -> void:
+	kit.begin(kind)
+	draw_lamp(kit, base, kind)
+	kit.end()
+
+
+static func draw_lamp(kit: BuildingKit, base: Vector3, kind: String) -> void:
+	Props.use_texture(LAMP_WOOD, "bark", 2.0)
+	Props.use_texture(LAMP_FOOT, "stone_wall", 3.0)
+	match kind:
+		"lamp_stone":
+			# A dwarven pillar, its lantern under a heavy slab with snow on it.
+			kit.block(base, Vector3(0.9, 0.3, 0.9), LAMP_FOOT)
+			kit.cylinder(base + Vector3.UP * 0.25, 0.42, 2.1, LAMP_FOOT, 4, 0.3)
+			kit.block(base + Vector3.UP * 2.3, Vector3(0.66, 0.14, 0.66), LAMP_FOOT)
+			for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+				kit.beam(base + Vector3(corner.x * 0.24, 2.4, corner.y * 0.24), base + Vector3(corner.x * 0.24, 2.95, corner.y * 0.24), 0.08, LAMP_IRON)
+			kit.pane(base + Vector3.UP * 2.68, Vector3(0.4, 0.5, 0.4), Basis(), Props.LAMP_WARM)
+			kit.block(base + Vector3.UP * 2.92, Vector3(0.84, 0.16, 0.84), LAMP_FOOT)
+			kit.block(base + Vector3.UP * 3.06, Vector3(0.74, 0.09, 0.74), LAMP_SNOW)
+			kit.lamp(base + Vector3.UP * 2.7, Color(1.0, 0.7, 0.38), LAMP_RANGE, LAMP_LIGHT)
+		"lamp_brazier":
+			# Three crossed logs holding an iron bowl of fire.
+			for i in 3:
+				var out := Vector3(cos(TAU * i / 3.0), 0, sin(TAU * i / 3.0))
+				kit.beam(base + out * 0.55, base - out * 0.32 + Vector3.UP * 1.75, 0.13, LAMP_WOOD)
+			kit.cylinder(base + Vector3.UP * 1.3, 0.22, 0.3, LAMP_IRON, 8, 0.48)
+			kit.cylinder(base + Vector3.UP * 1.56, 0.52, 0.08, LAMP_IRON, 8)
+			kit.fire(base + Vector3.UP * 1.6, 0.55, Color(1.0, 0.58, 0.26), LAMP_RANGE, LAMP_LIGHT * 0.8)
+		"lamp_crooked":
+			# A bent old post with a lantern hung from its arm, burning pale.
+			kit.beam(base, base + Vector3(0.14, 1.6, 0.03), 0.2, LAMP_WOOD)
+			kit.beam(base + Vector3(0.14, 1.52, 0.03), base + Vector3(-0.06, 3.0, -0.02), 0.17, LAMP_WOOD)
+			kit.beam(base + Vector3(-0.1, 2.85, -0.02), base + Vector3(0.78, 3.15, 0), 0.12, LAMP_WOOD)
+			kit.beam(base + Vector3(-0.02, 2.3, 0), base + Vector3(0.42, 3.0, 0), 0.08, LAMP_WOOD)
+			kit.beam(base + Vector3(0.68, 3.1, 0), base + Vector3(0.68, 2.7, 0), 0.04, LAMP_IRON)
+			kit.cylinder(base + Vector3(0.68, 2.56, 0), 0.24, 0.18, LAMP_IRON, 6, 0.04)
+			kit.pane(base + Vector3(0.68, 2.39, 0), Vector3(0.26, 0.34, 0.26), Basis(), Props.LAMP_PALE)
+			kit.block(base + Vector3(0.68, 2.16, 0), Vector3(0.34, 0.07, 0.34), LAMP_IRON)
+			kit.lamp(base + Vector3(0.68, 2.39, 0), Color(0.78, 0.95, 0.5), LAMP_RANGE, LAMP_LIGHT * 0.9)
+		"lamp_moon":
+			# A silver stem curling over like a fern, a moonlit drop in its crook.
+			kit.cylinder(base, 0.22, 0.16, LAMP_SILVER, 8, 0.12)
+			var last := base
+			for i in range(1, 9):
+				var t := i / 8.0
+				var next := base + (Vector3(0.0, 2.4 * t / 0.6, 0) if t <= 0.6 else Vector3(0.42 - cos((t - 0.6) / 0.4 * PI) * 0.42, 2.4 + sin((t - 0.6) / 0.4 * PI) * 0.55, 0))
+				kit.beam(last, next + (next - last).normalized() * 0.03, 0.11 - t * 0.04, LAMP_SILVER)
+				last = next
+			kit.beam(last, last - Vector3.UP * 0.12, 0.05, LAMP_SILVER)
+			kit.pane(last - Vector3.UP * 0.3, Vector3(0.25, 0.25, 0.25), Basis(Vector3(1, 0, 1).normalized(), PI / 4.0), Props.LAMP_VIOLET)
+			kit.lamp(last - Vector3.UP * 0.3, Color(0.75, 0.62, 1.0), LAMP_RANGE, LAMP_LIGHT)
+		"lamp_totem":
+			# A painted post with a fire bowl at its head.
+			kit.cylinder(base, 0.2, 2.0, LAMP_WOOD, 8, 0.16)
+			for band: Array in [[0.5, Color(0.68, 0.26, 0.18)], [1.0, Color(0.85, 0.66, 0.28)], [1.5, Color(0.2, 0.5, 0.52)]]:
+				kit.cylinder(base + Vector3.UP * band[0], 0.235, 0.2, band[1], 8)
+			for side: float in [-1.0, 1.0]:
+				kit.beam(base + Vector3(side * 0.12, 1.75, 0), base + Vector3(side * 0.5, 2.1, 0), 0.09, Color(0.88, 0.84, 0.72))
+			kit.cylinder(base + Vector3.UP * 1.95, 0.16, 0.22, LAMP_IRON, 8, 0.36)
+			kit.fire(base + Vector3.UP * 2.14, 0.42, Color(1.0, 0.64, 0.3), LAMP_RANGE, LAMP_LIGHT * 0.8)
+		_:
+			# An iron post on a stone foot, with a four-sided lantern.
+			kit.block(base, Vector3(0.5, 0.35, 0.5), LAMP_FOOT)
+			kit.cylinder(base + Vector3.UP * 0.3, 0.1, 2.6, LAMP_IRON, 8, 0.06)
+			kit.cylinder(base + Vector3.UP * 0.35, 0.15, 0.25, LAMP_IRON, 8, 0.1)
+			kit.block(base + Vector3.UP * 2.86, Vector3(0.4, 0.07, 0.4), LAMP_IRON)
+			for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+				kit.beam(base + Vector3(corner.x * 0.16, 2.9, corner.y * 0.16), base + Vector3(corner.x * 0.19, 3.36, corner.y * 0.19), 0.05, LAMP_IRON)
+			kit.pane(base + Vector3.UP * 3.13, Vector3(0.28, 0.42, 0.28), Basis(), Props.LAMP_WARM)
+			kit.cylinder(base + Vector3.UP * 3.34, 0.36, 0.22, LAMP_IRON, 8, 0.05)
+			kit.beam(base + Vector3.UP * 3.5, base + Vector3.UP * 3.72, 0.05, LAMP_IRON)
+			kit.lamp(base + Vector3.UP * 3.13, Color(1.0, 0.72, 0.4), LAMP_RANGE, LAMP_LIGHT)
+	kit.collider(base + Vector3.UP * 1.4, Vector3(0.4, 2.8, 0.4))
+
+
 static func well(kit: BuildingKit, base: Vector3, stone: Color, wood: Color, roof_color: Color, thatch := false) -> void:
 	kit.begin("well")
 	kit.frame = Transform3D(Basis(), base)
@@ -1164,7 +1254,7 @@ static func round_hut(kit: BuildingKit, base: Vector3, radius: float, height: fl
 		var lamp := base + Vector3.UP * (height - 0.2)
 		kit.block(lamp, Vector3(0.18, 0.3, 0.18), FLAME)
 		kit.light(lamp, WARM, radius * 2.5, 0.7)
-	kit.dust(base + Vector3.UP * (height / 2.0 + 0.5), Vector3((inner - thick / 2.0) * 2.0, height + 1.0, (inner - thick / 2.0) * 2.0), true)
+	kit.dust(base + Vector3.UP * (height / 2.0 + 0.5), Vector3((inner - thick / 2.0) * 2.0, height + 1.0, (inner - thick / 2.0) * 2.0), true, base.y + height)
 	kit.room(base, door_out, Vector2(radius, radius), 0.0, true)
 	var owner := kit.building()
 	kit.end()

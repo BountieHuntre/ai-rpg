@@ -111,7 +111,7 @@ func step(in_party: bool) -> bool:
 	if bot.kills != _kills_seen:
 		_kills_seen = bot.kills
 		_check_left = 0.0
-	_check_left -= Bot.THINK_INTERVAL
+	_check_left -= bot._think_step
 	if _check_left <= 0.0:
 		_check_left = CHECK_EVERY
 		_look_around(in_party)

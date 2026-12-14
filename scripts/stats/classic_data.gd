@@ -307,6 +307,17 @@ static var _factions: Dictionary
 
 ## How a creature's faction template regards a player of this race.
 static func creature_reaction(creature_faction: int, race: Race) -> Reaction:
+	var key := Vector2i(creature_faction, race)
+	if not _reactions.has(key):
+		_reactions[key] = _work_out_reaction(creature_faction, race)
+	return _reactions[key]
+
+
+## Faction and race -> Reaction, worked out once: creatures ask all the time.
+static var _reactions: Dictionary = {}
+
+
+static func _work_out_reaction(creature_faction: int, race: Race) -> Reaction:
 	var creature := _template(creature_faction)
 	var player := _template(int(_get_factions().races.get(str(rules_race(race)), 1)))
 	if _is_hostile(creature, player):

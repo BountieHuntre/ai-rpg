@@ -191,17 +191,49 @@ static var FLOOR_SNAP := 0.6
 static var STEP_WALL := 0.7
 
 
+## Bots, pets and creatures walking on open ground collide properly one step
+## in this many, and follow the ground's height in between.
+static var COLLIDE_EVERY := 3
+## Only while their feet are this near the ground's own height, in yards: on a
+## floor, a stair or a bridge every step collides.
+static var GLIDE_REACH := 0.15
+
+
+## A step along the ground without collision, if it may take one: not on its
+## colliding step, on the floor, against nothing and on the ground itself.
+static func _glide(body: CharacterBody3D, delta: float) -> bool:
+	if (Engine.get_physics_frames() + body.get_instance_id()) % maxi(COLLIDE_EVERY, 1) == 0:
+		return false
+	if World.current == null or body.velocity.y > 0.0 or not body.is_on_floor() or body.is_on_wall():
+		return false
+	var at := body.global_position
+	var above := at.y - World.current.height_at(at.x, at.z, at.y)
+	if absf(above) > GLIDE_REACH:
+		return false
+	var x := at.x + body.velocity.x * delta
+	var z := at.z + body.velocity.z * delta
+	var y := World.current.height_at(x, z, at.y) + above
+	if absf(y - at.y) > GLIDE_REACH:
+		return false
+	body.global_position = Vector3(x, y, z)
+	return true
+
+
 ## move_and_slide that steps up lips and humps up to STEP_HEIGHT (a cave's
 ## uneven floor, a rock's edge): on the ground, when the way ahead runs into
 ## something steep, it rises, moves on above it and comes down onto it, if
 ## there's room up there and floor to land on. For the player, playerbots and
 ## creatures alike.
 static func slide_stepping(body: CharacterBody3D, delta: float) -> void:
+	if not body is Player and _glide(body, delta):
+		return
 	body.floor_snap_length = FLOOR_SNAP
 	var ahead := Vector3(body.velocity.x, 0.0, body.velocity.z) * delta
 	if body.is_on_floor() and ahead.length_squared() > 0.000001 and body.velocity.y <= 0.0:
 		var hit := KinematicCollision3D.new()
-		if body.test_move(body.global_transform, ahead, hit) and hit.get_normal().y < STEP_WALL:
+		# Bots and creatures look ahead only once something stopped them (a
+		# step later), as looking costs as much as moving; the player always.
+		if (body is Player or body.is_on_wall()) and body.test_move(body.global_transform, ahead, hit) and hit.get_normal().y < STEP_WALL:
 			var up := Vector3.UP * STEP_HEIGHT
 			var raised := body.global_transform.translated(up)
 			if not body.test_move(body.global_transform, up) and not body.test_move(raised, ahead):

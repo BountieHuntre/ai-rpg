@@ -184,13 +184,25 @@ static var _data: Dictionary
 
 
 static func get_spell(id: int) -> Dictionary:
+	if _by_id.has(id):
+		return _by_id[id]
 	if id == ATTACK:
 		return { "Id": ATTACK, "SpellName": "Attack", "Rank1": "", "School": 0 }
 	if id == SHOOT:
 		return { "Id": SHOOT, "SpellName": "Shoot", "Rank1": "", "School": 0 }
 	if FLYOUTS.has(id):
 		return { "Id": id, "SpellName": FLYOUTS[id].name, "Rank1": "", "School": School.HOLY, "Flyout": true }
-	return _get_data().spells.get(str(id), {})
+	var spell: Dictionary = _get_data().spells.get(str(id), {})
+	if not spell.is_empty():
+		_by_id[id] = spell
+	return spell
+
+
+## Spells by their number, as they're asked for: the data's keys are text,
+## which takes longer to look up.
+static var _by_id: Dictionary = {}
+## Goes up when the spell data is read again, for what's kept from it.
+static var data_version := 0
 
 
 static func full_name(spell: Dictionary) -> String:
@@ -601,6 +613,7 @@ static func _get_data() -> Dictionary:
 		# (data/designs, SpellDesigns), over both.
 		SpellDesigns.apply(_data)
 		_lengthen_buffs()
+		_by_id.clear()
 	return _data
 
 
@@ -609,6 +622,8 @@ static func _get_data() -> Dictionary:
 ## worked out from the old data. Returns the designs' warnings.
 static func reload_designs() -> Array[String]:
 	_data = {}
+	_by_id.clear()
+	data_version += 1
 	_weapon_skills = {}
 	Talents._rank_of.clear()
 	Talents._first_of.clear()

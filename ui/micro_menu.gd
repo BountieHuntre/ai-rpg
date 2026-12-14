@@ -79,10 +79,17 @@ func setup(ui_scale: float, screen: Vector2, tooltip: ItemTooltip, open_checks: 
 		_buttons.append(button)
 
 
+## Each button as last drawn: pushed in (1), lit (2).
+var _looks: Dictionary = {}
+
+
 func _process(_delta: float) -> void:
 	# Pushed in while its window is open: redrawn as windows open and close.
-	for button in _buttons:
-		button.queue_redraw()
+	for i in _buttons.size():
+		var look := (1 if _is_open(i) else 0) + (2 if _hovered == i else 0)
+		if look != _looks.get(i, 0):
+			_looks[i] = look
+			_buttons[i].queue_redraw()
 	# Covered by a window it opened (the world map), the button is no longer
 	# under the mouse, though the mouse hasn't moved: its tooltip goes.
 	if _hovered >= 0 and get_viewport().gui_get_hovered_control() != _buttons[_hovered]:

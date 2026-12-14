@@ -18,15 +18,21 @@ static var CLOUDIEST := 0.48
 static var WANDER_TIME := 900.0
 ## How much the cloudiness may change a second when it's set (weather).
 static var CHANGE_RATE := 0.05
-## How fast the wind carries the clouds, in yards a second, east and south.
+## How fast the wind carries the lowest clouds, in yards a second, east and south.
 static var WIND_EAST := 2.8
 static var WIND_SOUTH := 0.9
+## The highest clouds' speed as a share of the lowest's: less gives the sky more
+## depth. Those between go at speeds between.
+static var HIGH_SPEED := 0.3
+## The clouds' shadows' speed as a share of the lowest clouds': less makes the
+## clouds feel higher up.
+static var SHADE_SPEED := 0.2
 ## The clouds' layer: how high its floor is, and how deep it is, in yards.
 static var LAYER_HEIGHT := 330.0
 static var LAYER_DEPTH := 560.0
 ## Flat tones a cloud is shaded in: fewer looks more painted.
 static var TONES := 5.0
-## How many of the game's pixels (Render Resolution) a pixel of cloud is across,
+## How many of the game's pixels (Settings.view_pixel) a pixel of cloud is across,
 ## at High and at Low: 1 draws them as finely as the world, more is coarser and
 ## cheaper.
 static var PIXELS_HIGH := 1
@@ -55,12 +61,19 @@ const RENDER_LAYER := 1 << 18
 ## Between the outline pass (0), which would draw over them, and effects
 ## (Vfx.NO_OUTLINE), which fly in front of them.
 const PRIORITY := 1
+## The heights the clouds stand at, each moving at its own speed: DECKS in
+## clouds.gdshader.
+const DECKS := 3
 ## Godot's own share of the shadow distance where shadows start to fade.
 const SHADOW_FADE := 0.8
 ## How far the cloudiness moves before the sky's colours are worked out again:
 ## each time, the engine makes the sky's light anew.
 const LOOK_STEP := 0.02
 const LOOK_EVERY := 0.25
+## The same for the hour: how far one of its colours moves first.
+const SKY_STEP := 0.008
+## The sky under the skyline, by day.
+const GROUND := Color(0.3, 0.35, 0.3)
 ## The light that comes up in shade.
 const EASED_LIGHT := Color(1.15, 1.15, 1.12)
 ## The picture of where the clouds hide the sun near the camera: its pixels, and
@@ -80,6 +93,8 @@ const SHADED := [Color(0.64, 0.72, 0.84), Color(0.5, 0.54, 0.6), Color(0.22, 0.2
 ## The sun's strength, as a share of a fair day's.
 const SUNLIGHT := [1.0, 0.5, 0.3]
 
+## The hour, whose colours the sky and clouds take (DayCycle).
+var day: DayCycle
 ## "Off", "Low" or "High".
 var quality := "High":
 	set(value):
@@ -95,10 +110,16 @@ var ease := 0.0
 var _in_shade := false
 ## The cloudiness set, or under 0 for the sky's own wandering.
 var _held := -1.0
+## The weather's cloudiness (Weather), and how far it has come: 0 none, 1 all.
+var weather := 0.0
+var weather_share := 0.0
 var _time := 0.0
+## How far the wind has carried the shadows, and each deck of clouds, low to high.
 var _drift := Vector2.ZERO
+var _drifts := PackedVector2Array()
 var _look_left := 0.0
 var _shown := -1.0
+var _shown_sky := []
 
 var _camera: Camera3D
 var _sun: DirectionalLight3D
@@ -114,7 +135,8 @@ var _mask_view: SubViewport
 var _mask: ShaderMaterial
 
 
-func setup(camera: Camera3D, world: World) -> void:
+func setup(camera: Camera3D, world: World, cycle: DayCycle) -> void:
+	day = cycle
 	_camera = camera
 	_sun = world.get_node("Sun")
 	_environment = (world.get_node("WorldEnvironment") as WorldEnvironment).environment
@@ -122,6 +144,8 @@ func setup(camera: Camera3D, world: World) -> void:
 	# A different sky each time the world is entered.
 	_time = randf() * WANDER_TIME
 	_drift = Vector2(randf(), randf()) * 60000.0
+	for k in DECKS:
+		_drifts.append(Vector2(randf(), randf()) * 60000.0)
 	cloudiness = _wandering()
 	_build()
 	_apply_quality()
@@ -141,7 +165,13 @@ func is_held() -> bool:
 
 
 func _goal() -> float:
-	return _held if _held >= 0.0 else _wandering()
+	return _held if _held >= 0.0 else lerpf(_wandering(), weather, weather_share)
+
+
+## The sky is as cloudy as it's going to be at once.
+func settle() -> void:
+	cloudiness = _goal()
+	_look_left = 0.0
 
 
 ## The sky's own cloudiness now: two slow swings that don't line up.
@@ -245,6 +275,7 @@ func _apply_quality() -> void:
 	_mask_view.render_target_update_mode = _view.render_target_update_mode
 	_caster.visible = on
 	_shade.visible = on
+	day.clouds_picture = _view.get_texture() if on else null
 	_look_left = 0.0
 
 
@@ -252,7 +283,10 @@ func _process(delta: float) -> void:
 	if _view == null:
 		return
 	_time += delta
-	_drift += Vector2(WIND_EAST, WIND_SOUTH) * delta
+	var wind := Vector2(WIND_EAST, WIND_SOUTH) * delta
+	_drift += wind * SHADE_SPEED
+	for k in DECKS:
+		_drifts[k] += wind * lerpf(1.0, HIGH_SPEED, k / float(DECKS - 1))
 	cloudiness = move_toward(cloudiness, _goal(), CHANGE_RATE * delta)
 	_look_left -= delta
 	if _look_left <= 0.0:
@@ -264,8 +298,12 @@ func _process(delta: float) -> void:
 		return
 	_shade.visible = not indoors or _sun.shadow_enabled
 	for material in _cloud_materials():
-		material.set_shader_parameter("drift", _drift)
+		if material == _sky:
+			material.set_shader_parameter("drifts", _drifts)
+		else:
+			material.set_shader_parameter("drift", _drift)
 		material.set_shader_parameter("cloudiness", cloudiness)
+		material.set_shader_parameter("sun", day.toward)
 
 
 ## Whether a cloud hides the sun from a place: `shaded` in clouds_common.gdshaderinc,
@@ -327,13 +365,17 @@ func _follow_camera() -> void:
 	if _view.size != wanted:
 		_view.size = wanted
 	var at := _camera.get_global_transform_interpolated()
+	# Told to the renderer at once: left to itself the engine does so a frame
+	# later, and the clouds slid across the sky as the camera turned.
 	_eye.global_transform = at
+	RenderingServer.camera_set_transform(_eye.get_camera_rid(), at)
 	_eye.fov = _camera.fov
 	_eye.keep_aspect = _camera.keep_aspect
 	var sun := _sun.global_basis.z.normalized()
 	# Square to the sun: the shadow map presses what's beyond its reach flat,
 	# which would bend a level sheet into the ground.
 	_caster.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, sun)), at.origin + sun * CASTER_DISTANCE)
+	RenderingServer.instance_set_transform(_caster.get_instance(), _caster.global_transform)
 	# Moved a whole pixel at a time, so the shade's edges don't shimmer.
 	var pixel := MASK_ACROSS / MASK_PIXELS
 	var middle := Vector2(at.origin.x, at.origin.z) + Vector2(sun.x, sun.z) / maxf(sun.y, 0.1) \
@@ -348,21 +390,27 @@ func _update_look() -> void:
 	var overcast := smoothstep(0.4, 0.85, cloudiness)
 	var storm := smoothstep(0.85, 1.0, cloudiness)
 	if quality == "Off":
-		overcast = 0.0
-		storm = 0.0
+		# A clear sky, but for the weather's grey.
+		overcast *= weather_share
+		storm *= weather_share
+	day.veil(overcast)
 	var shown := overcast + storm
-	if absf(shown - _shown) >= LOOK_STEP or (shown != _shown and (shown == 0.0 or shown == 2.0)):
+	var sky_now := [_blend("top", SKY_TOP, overcast, storm), _blend("horizon", HORIZON, overcast, storm)]
+	if absf(shown - _shown) >= LOOK_STEP or (shown != _shown and (shown == 0.0 or shown == 2.0)) or _moved(sky_now):
 		_shown = shown
+		_shown_sky = sky_now
 		var sky := _environment.sky.sky_material as ProceduralSkyMaterial
-		sky.sky_top_color = _blend(SKY_TOP, overcast, storm)
-		sky.sky_horizon_color = _blend(HORIZON, overcast, storm)
+		sky.sky_top_color = sky_now[0]
+		sky.sky_horizon_color = sky_now[1]
 		sky.ground_horizon_color = sky.sky_horizon_color
-	_environment.fog_light_color = _blend(HAZE, overcast, storm)
-	_sun.light_energy = _full_sun * lerpf(lerpf(SUNLIGHT[0], SUNLIGHT[1], overcast), SUNLIGHT[2], storm)
-	_sky.set_shader_parameter("light_color", _blend(LIT, overcast, storm))
-	_sky.set_shader_parameter("mid_color", _blend(MIDDLE, overcast, storm))
-	_sky.set_shader_parameter("dark_color", _blend(SHADED, overcast, storm))
-	_sky.set_shader_parameter("horizon_color", _blend(HORIZON, overcast, storm))
+		sky.ground_bottom_color = GROUND * (day.look.tone as Color)
+	_environment.fog_light_color = _blend("haze", HAZE, overcast, storm)
+	if not day.is_for_map():
+		_sun.light_energy = _full_sun * day.light * lerpf(lerpf(SUNLIGHT[0], SUNLIGHT[1], overcast), SUNLIGHT[2], storm)
+	_sky.set_shader_parameter("light_color", _blend("lit", LIT, overcast, storm))
+	_sky.set_shader_parameter("mid_color", _blend("middle", MIDDLE, overcast, storm))
+	_sky.set_shader_parameter("dark_color", _blend("shaded", SHADED, overcast, storm))
+	_sky.set_shader_parameter("horizon_color", _blend("horizon", HORIZON, overcast, storm))
 	_sky.set_shader_parameter("steps", STEPS_HIGH if quality == "High" else STEPS_LOW)
 	_sky.set_shader_parameter("tones", maxf(roundf(TONES), 2.0))
 	for material in _cloud_materials():
@@ -375,8 +423,25 @@ func _update_look() -> void:
 	shade.set_shader_parameter("fade_from", reach * SHADOW_FADE)
 	shade.set_shader_parameter("fade_to", maxf(reach, 0.01))
 	shade.set_shader_parameter("fog_density", _environment.fog_density)
-	shade.set_shader_parameter("shade_color", Color(FAR_SHADE, FAR_SHADE * 1.04, FAR_SHADE * 1.1))
+	# Less of the light is the moon's, and none is left between the sun and it.
+	var dark := lerpf(1.0, FAR_SHADE, clampf(day.light / 0.6, 0.0, 1.0))
+	shade.set_shader_parameter("shade_color", Color(dark, minf(dark * 1.04, 1.0), minf(dark * 1.1, 1.0)))
 
 
-func _blend(colors: Array, overcast: float, storm: float) -> Color:
-	return (colors[0] as Color).lerp(colors[1], overcast).lerp(colors[2], storm)
+## A part's colour now: the hour's in fair weather, else the overcast's or
+## storm's, as dark as the hour.
+func _blend(part: String, colors: Array, overcast: float, storm: float) -> Color:
+	var tone: Color = day.look.tone
+	return (day.look[part] as Color).lerp(colors[1] * tone, overcast).lerp(colors[2] * tone, storm)
+
+
+## Whether the sky's colours have moved enough to make its light anew.
+func _moved(now: Array) -> bool:
+	if _shown_sky.is_empty():
+		return true
+	for k in now.size():
+		var a: Color = now[k]
+		var b: Color = _shown_sky[k]
+		if maxf(absf(a.r - b.r), maxf(absf(a.g - b.g), absf(a.b - b.b))) >= SKY_STEP:
+			return true
+	return false

@@ -1,12 +1,13 @@
 class_name CharacterPreview
 extends SubViewportContainer
-## A model of a character for the login screens, rendered at low resolution
-## like the game. Shows the race's placeholder look from Player. It stands
+## A model of a character for the login screens, drawn as the game view is: its
+## pixels as big as the game's (Settings.view_pixel) and the same outlines. Shows the race's placeholder look from Player. It stands
 ## still, facing the camera, until the player drags it with the left mouse
 ## button to turn it.
 
-## Screen pixels per rendered pixel.
-@export var pixel_scale := 3
+const UPSCALE := preload("res://shaders/view_upscale.gdshader")
+const OUTLINE := preload("res://shaders/outline_material.tres")
+
 ## Radians of turn per screen pixel dragged.
 @export var drag_turn := 0.01
 
@@ -22,10 +23,27 @@ var _material := StandardMaterial3D.new()
 var _human: HumanoidModel
 
 
+## Its size on the screen.
+var _shown_size := Vector2.ZERO
+
+
+## Drawn small and enlarged by the same factor and shader as the game view.
+func _fit() -> void:
+	var pixel := Settings.view_pixel(get_viewport().get_visible_rect().size.y)
+	size = (_shown_size / pixel).ceil()
+	scale = Vector2.ONE * pixel
+
+
 func _ready() -> void:
 	stretch = true
-	stretch_shrink = pixel_scale
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	position = position.round()
+	_shown_size = size
+	_fit()
+	get_viewport().size_changed.connect(_fit)
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var upscale := ShaderMaterial.new()
+	upscale.shader = UPSCALE
+	material = upscale
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var viewport := SubViewport.new()
 	viewport.own_world_3d = true
@@ -37,6 +55,16 @@ func _ready() -> void:
 	camera.position = Vector3(0, 1.5, 5.75)
 	camera.rotation.x = deg_to_rad(-4.0)
 	viewport.add_child(camera)
+	# The game camera's outlines.
+	var outline := MeshInstance3D.new()
+	var sheet := QuadMesh.new()
+	sheet.size = Vector2(40, 40)
+	outline.mesh = sheet
+	outline.material_override = OUTLINE
+	outline.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	outline.position.z = -0.1
+	outline.extra_cull_margin = 16384.0
+	camera.add_child(outline)
 	var light := DirectionalLight3D.new()
 	light.rotation = Vector3(deg_to_rad(-40.0), deg_to_rad(30.0), 0)
 	viewport.add_child(light)
@@ -123,6 +151,6 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 	var motion := event as InputEventMouseMotion
 	if motion and _dragging:
-		_facing = wrapf(_facing + motion.relative.x * drag_turn, -PI, PI)
+		_facing = wrapf(_facing + motion.relative.x * scale.x * drag_turn, -PI, PI)
 		_model.rotation.y = _facing
 		accept_event()

@@ -160,6 +160,8 @@ Each is outlined in mint with a handle in its middle to move it. Pick it and two
 
 It stands with its lowest corner on the ground, so on a slope it sinks into the hill rather than floating; put it on a flat to sit level. Moving or turning it shows at once; a new size or style shows when the preview is rebuilt, a few seconds later. Delete Selected deletes it. Added buildings are the layout's `placed` list (`ZonePlaced`), built by `Zone.build_placed`, and don't need code.
 
+Street lamps are kinds too (`lamp_iron`, `lamp_stone`, `lamp_brazier`, `lamp_crooked`, `lamp_moon`, `lamp_totem`), lit from dusk to dawn. `tools/zones/place_lamps.gd` puts them round a zone's towns; give one you want it to leave alone a name other than "Street lamp".
+
 Fields are laid out in the zone's script. Hand-shaped ground and caves are Blender edits (`data/zone_edits/`, `editzone`).
 
 ## Icons: `data/icons.tres`

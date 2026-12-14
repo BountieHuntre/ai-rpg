@@ -1077,6 +1077,8 @@ func _go_home(spell: Dictionary) -> void:
 
 
 static func learn(ids: Array) -> Array[String]:
+	if ids.is_empty():
+		return []
 	var learned: Array[String] = []
 	for id: int in ids:
 		if id in GameState.known_spells:

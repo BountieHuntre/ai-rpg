@@ -477,7 +477,8 @@ func _physics_process(delta: float) -> void:
 			damage = SpellMods.apply(_combatant, spell, SpellMods.DOT, SpellDB.effect_value(spell, i, _level(), _combatant))
 	for node in _unit.get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Enemy
-		if enemy.combatant.is_alive() and enemy.global_position.distance_to(_rain.at) <= radius:
+		if enemy.combatant.is_alive() and enemy.global_position.distance_to(_rain.at) <= radius \
+				and Combatant.open_between(enemy, _rain.at, enemy.global_position):
 			enemy.combatant.take_damage(roundi(damage), _combatant, false, int(spell.get("School", 0)))
 			enemy.provoke(_combatant)
 

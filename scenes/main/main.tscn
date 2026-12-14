@@ -5,18 +5,21 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/camera/orbit_camera.tscn" id="4_camera"]
 [ext_resource type="PackedScene" path="res://ui/combat_hud.tscn" id="6_hud"]
+[ext_resource type="Shader" path="res://shaders/view_upscale.gdshader" id="7_upscale"]
+
+[sub_resource type="ShaderMaterial" id="Material_upscale"]
+shader = ExtResource("7_upscale")
 
 [node name="Main" type="Node" unique_id=2075888773]
 script = ExtResource("1_script")
-min_game_height = 405
 
 [node name="GameView" type="SubViewportContainer" parent="." unique_id=672732248]
-texture_filter = 1
+texture_filter = 2
+material = SubResource("Material_upscale")
 offset_right = 1440.0
 offset_bottom = 810.0
 mouse_filter = 2
 stretch = true
-stretch_shrink = 3
 
 [node name="GameViewport" type="SubViewport" parent="GameView" unique_id=778390956]
 handle_input_locally = false

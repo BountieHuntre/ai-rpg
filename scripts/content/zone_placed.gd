@@ -14,7 +14,8 @@ extends Resource
 ## What's built (KINDS).
 @export_enum("house", "chapel", "shed", "barn", "stall", "well", "watchtower", "tower", "wall", "round_hut", "crate", "barrel",
 	"tent", "box", "cylinder", "tipi_light", "tipi_dark", "log_hut", "longhouse", "totem", "bower_violet", "bower_teal",
-	"long_bower", "great_tree", "moonwell_ring", "silver_gate") var kind := "house"
+	"long_bower", "great_tree", "moonwell_ring", "silver_gate",
+	"lamp_iron", "lamp_stone", "lamp_brazier", "lamp_crooked", "lamp_moon", "lamp_totem") var kind := "house"
 ## Its colours and painted textures (STYLES).
 @export_enum("Plaster and thatch", "Plaster and tiles", "Stone and tiles", "Stone and slates", "Dark plaster and slates",
 	"Snowy slates", "Logs and hides") var style := "Plaster and thatch"
@@ -37,10 +38,12 @@ extends Resource
 @export var lift := 0.0
 
 ## Kinds drawn by BuildingKit, by Props, and baked solids.
-const KIT_KINDS := ["house", "chapel", "shed", "barn", "stall", "well", "watchtower", "tower", "wall", "round_hut", "crate", "barrel"]
+const KIT_KINDS := ["house", "chapel", "shed", "barn", "stall", "well", "watchtower", "tower", "wall", "round_hut", "crate", "barrel",
+	"lamp_iron", "lamp_stone", "lamp_brazier", "lamp_crooked", "lamp_moon", "lamp_totem"]
 const PROP_KINDS := ["tent", "box", "cylinder"]
 ## Kinds whose outline is round (size.x across).
-const ROUND_KINDS := ["well", "round_hut", "barrel", "cylinder", "tipi_light", "tipi_dark", "totem", "great_tree", "moonwell_ring"]
+const ROUND_KINDS := ["well", "round_hut", "barrel", "cylinder", "tipi_light", "tipi_dark", "totem", "great_tree", "moonwell_ring",
+	"lamp_iron", "lamp_stone", "lamp_brazier", "lamp_crooked", "lamp_moon", "lamp_totem"]
 ## Each kind's size when first added.
 const SIZES := {
 	"house": Vector3(10, 4, 7), "chapel": Vector3(18, 6, 10), "shed": Vector3(4, 2.5, 3), "barn": Vector3(12, 5, 8),
@@ -51,6 +54,8 @@ const SIZES := {
 	"tipi_light": Vector3(6, 6, 6), "tipi_dark": Vector3(6, 6, 6), "log_hut": Vector3(8, 5, 8), "longhouse": Vector3(10, 6, 20),
 	"totem": Vector3(2, 8, 2), "bower_violet": Vector3(8, 6, 8), "bower_teal": Vector3(8, 6, 8), "long_bower": Vector3(10, 6, 18),
 	"great_tree": Vector3(6, 20, 6), "moonwell_ring": Vector3(6, 1, 6), "silver_gate": Vector3(10, 8, 3),
+	# Street lamps (Buildings.LAMPS).
+	"lamp_iron": Vector3(0.8, 3.4, 0.8), "lamp_stone": Vector3(0.8, 3.4, 0.8), "lamp_brazier": Vector3(0.8, 3.4, 0.8), "lamp_crooked": Vector3(0.8, 3.4, 0.8), "lamp_moon": Vector3(0.8, 3.4, 0.8), "lamp_totem": Vector3(0.8, 3.4, 0.8),
 }
 ## Each style's colours: wall, roof, trim, stone, cloth, and the painted
 ## texture each is drawn with (Props.use_texture), the same colours the zones
@@ -144,6 +149,8 @@ func build(holder: Node3D, zone: Node) -> void:
 				Buildings.crate(kit, Vector3.ZERO, size.x, made.trim, made.trim)
 			"barrel":
 				Buildings.barrel(kit, Vector3.ZERO, size.x / 2.0, size.y, made.trim)
+			_:
+				Buildings.lamp(kit, Vector3.ZERO, kind)
 		kit.finish()
 	elif kind in PROP_KINDS:
 		match kind:

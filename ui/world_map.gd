@@ -548,7 +548,9 @@ func _draw_markers(sheet: Dictionary) -> void:
 	var title := UiStyle.title_font()
 	for marker: Array in sheet.markers:
 		var rect := _marker_rect(marker)
-		_map.draw_texture_rect(marker[3], rect, false)
+		# (A capital's city is drawn in the map itself.)
+		if not marker[6]:
+			_map.draw_texture_rect(marker[3], rect, false)
 		var text: String = marker[0]
 		if text.begins_with("the "):
 			text = text.capitalize()
@@ -572,6 +574,10 @@ func _draw_markers(sheet: Dictionary) -> void:
 ## MARKER_MOST at the zoom the map opens at.
 func _marker_rect(marker: Array) -> Rect2:
 	var texture: Texture2D = marker[3]
+	# A capital's city, drawn in the map itself: just where it lies.
+	if marker[6]:
+		var drawn := Vector2(marker[2], float(marker[2]) * texture.get_height() / maxf(texture.get_width(), 1.0)) * _per_yard()
+		return Rect2(_to_screen(marker[1]) - drawn / 2.0, drawn)
 	var grown := _zoom / maxf(_zoom_steps()[0], 0.001)
 	var width := clampf(float(marker[2]) * MARKER_SIZE * _per_yard() / grown, MARKER_LEAST * _ui_scale, MARKER_MOST * _ui_scale) * grown
 	var size := Vector2(width, width * texture.get_height() / maxf(texture.get_width(), 1.0))
@@ -776,7 +782,7 @@ func _sheet() -> Dictionary:
 					var path := "res://assets/textures/zone_maps/markers/%s" % marker[4]
 					if ResourceLoader.exists(path):
 						sheet.markers.append([str(marker[0]), Vector2(float(marker[1]), float(marker[2])), float(marker[3]), load(path), str(marker[5]) if marker.size() > 5 else "",
-							str(marker[5]) + _marker_levels(marker[6] if marker.size() > 6 else null) if marker.size() > 5 else ""])
+							str(marker[5]) + _marker_levels(marker[6] if marker.size() > 6 else null) if marker.size() > 5 else "", marker.size() > 7])
 		_sheets[_view] = sheet
 	return _sheets[_view]
 

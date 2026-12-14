@@ -1,8 +1,1356 @@
-[gd_resource type="Resource" script_class="ZoneLayout" load_steps=20 format=3]
+[gd_resource type="Resource" script_class="ZoneLayout" format=3]
 
+[ext_resource type="Script" path="res://scripts/content/zone_building.gd" id="1_60xiw"]
 [ext_resource type="Script" path="res://scripts/content/zone_place.gd" id="1_place"]
+[ext_resource type="Script" path="res://scripts/content/zone_chest.gd" id="2_4vxdi"]
 [ext_resource type="Script" path="res://scripts/content/zone_road.gd" id="2_road"]
 [ext_resource type="Script" path="res://scripts/content/zone_layout.gd" id="3_layout"]
+[ext_resource type="Script" path="res://scripts/content/zone_enclosure.gd" id="3_ucitg"]
+[ext_resource type="Script" path="res://scripts/content/zone_area.gd" id="4_i87w0"]
+[ext_resource type="Script" path="res://scripts/content/zone_placed.gd" id="5_5xbw6"]
+[ext_resource type="Script" path="res://scripts/content/zone_quest_object.gd" id="7_yjjyr"]
+[ext_resource type="Script" path="res://scripts/content/zone_spawn.gd" id="10_rdlig"]
+[ext_resource type="Script" path="res://scripts/content/zone_focus.gd" id="11_5i6rp"]
+
+[sub_resource type="Resource" id="Resource_60xiw"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-504, 604.9)
+turn = 356.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_4vxdi"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-520, 595.10004)
+turn = 209.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ucitg"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-536, 604.9)
+turn = 122.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_i87w0"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-552, 595.10004)
+turn = 335.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_5xbw6"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-568, 604.9)
+turn = 249.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_yjjyr"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-583.2, 593.2)
+turn = 102.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_rdlig"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-600.4, 600.60004)
+turn = 359.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_5i6rp"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-614.8, 588.60004)
+turn = 216.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_64o3m"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-632.10004, 596.10004)
+turn = 114.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_uuvvs"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-646.3, 583.8)
+turn = 332.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_7kfo5"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-663.8, 590.5)
+turn = 225.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_kpvae"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-677.7, 577.9)
+turn = 84.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_hd3bo"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-695.2, 584.60004)
+turn = 337.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_dq41p"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-709.2, 572)
+turn = 196.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_pl86r"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-727.10004, 577.9)
+turn = 84.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ndu8m"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-739.4, 563.8)
+turn = 310.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_07vva"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-757.60004, 568.4)
+turn = 191.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_0mo77"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-952.8, 535.5)
+turn = 104.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_rvfud"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-964.2, 524.2)
+turn = 347.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_jbsxt"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-974.3, 511)
+turn = 232.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_gdrkr"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-992.4, 514.4)
+turn = 110.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_k2pgf"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1001.8, 499.4)
+turn = 355.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_fhdpu"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1013.9, 488.9)
+turn = 234.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_8kuyg"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1025.9, 478.30002)
+turn = 114.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_a2d7e"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1037.1, 468.30002)
+turn = 1.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_if6cw"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1063.5, 448.1)
+turn = 105.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_4gvmc"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1065.9, 429.9)
+turn = 31.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_4mc86"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1085.8, 430.5)
+turn = 248.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_rm4yf"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1086.9, 624.8)
+turn = 123.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_rugl3"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1071.1, 630.5)
+turn = 255.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_k23jv"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1054.9, 626.10004)
+turn = 360.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_cubhm"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1038.9, 626.7)
+turn = 119.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ucwbk"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1023.2, 632.4)
+turn = 251.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_idkar"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1007.10004, 627.2)
+turn = 352.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_hl2xn"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-991, 631.8)
+turn = 124.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_e4mwq"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-975.10004, 626.4)
+turn = 223.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_g3kh0"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-959, 631)
+turn = 355.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_0epdg"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-943.10004, 625.60004)
+turn = 94.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_h0t5a"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-927.2, 631)
+turn = 228.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_2bdq7"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1087.1, 652.3)
+turn = 207.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_wirng"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1071.1, 651.9)
+turn = 322.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_0dgfv"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1055, 656.60004)
+turn = 94.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_wgrpl"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1039, 656.2)
+turn = 210.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_3ti18"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1023.10004, 650.8)
+turn = 309.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_1vtim"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1007.10004, 655.60004)
+turn = 80.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_65jjv"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-990.9, 651.2)
+turn = 185.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_8uw76"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-975.10004, 656.8)
+turn = 318.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_gltuj"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-959, 652.4)
+turn = 62.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_73lo5"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-943.2, 658)
+turn = 195.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_o5hsa"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-927.2, 653.3)
+turn = 297.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_07pbu"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-926.5, 591.60004)
+turn = 111.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_3f84a"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-937, 605.5)
+turn = 77.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_7flno"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-934.4, 668.2)
+turn = 290.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_1fywl"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-931.2, 683.8)
+turn = 2.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_nbmu1"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-934.8, 700.9)
+turn = 29.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_uvsiq"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-857.10004, 590)
+turn = 252.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_lwcct"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-858.9, 607)
+turn = 292.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_gp1d2"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1074.6, 439.2)
+turn = 357.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_wbb0d"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1071.9, 456.1)
+turn = 69.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_kiesm"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1081, 470.6)
+turn = 47.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_5fx83"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1078.4, 487.5)
+turn = 119.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_cv17m"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1086.5, 503)
+turn = 108.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_gj4lm"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1078, 517.8)
+turn = 216.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_eshag"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1081.3, 534.60004)
+turn = 244.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_do41t"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1072.7001, 549.4)
+turn = 352.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_5www0"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1059.1, 576.10004)
+turn = 175.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_cojoa"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1054.8, 592.60004)
+turn = 257.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ok5ye"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1042.3, 604.4)
+turn = 25.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_h0010"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1035.2001, 668.2)
+turn = 274.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_8njwx"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1034.8, 683)
+turn = 323.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_7sop7"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1048.8, 692.8)
+turn = 252.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_phemn"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-996.7, 483.1)
+turn = 341.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_o8bcx"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-988.10004, 468.7)
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_l14w7"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-989.60004, 452)
+turn = 297.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_0isl5"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-994.60004, 436.80002)
+turn = 214.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_avtop"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1004.3, 423.2)
+turn = 100.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_cwuf1"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1007.9, 406.6)
+turn = 23.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_w0tol"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1000.10004, 391.80002)
+turn = 34.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_qwyg3"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1002.10004, 375.2)
+turn = 328.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_idw5g"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-994.3, 360.30002)
+turn = 339.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_82n8q"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1066.1, 408.2)
+turn = 323.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_qdrln"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1062.2001, 392.7)
+turn = 303.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_bpvew"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1062.8, 379.1)
+turn = 257.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_vlv68"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1016.9, 465.30002)
+turn = 139.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_eucr5"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1000.4, 466.1)
+turn = 262.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_j0s2e"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-970.5, 453.80002)
+turn = 82.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_o4ghq"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-955.60004, 455.2)
+turn = 195.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ns1om"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-939.4, 458.1)
+turn = 323.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_3av1m"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-916.4, 478.9)
+turn = 195.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_7ei5v"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-915.2, 495.30002)
+turn = 254.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_w4p6p"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-997.60004, 410.7)
+turn = 110.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_nflfe"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-983.2, 402.2)
+turn = 190.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_mqkcg"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-966.4, 403.6)
+turn = 316.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_fxi0f"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-952.5, 394.2)
+turn = 29.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_b6gap"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-935.5, 393.6)
+turn = 151.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_0elln"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-923.10004, 382.4)
+turn = 207.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_jypbd"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1049.9, 384.80002)
+turn = 9.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_x22a6"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1034.5, 389.2)
+turn = 134.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_foejh"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1019.10004, 390.80002)
+turn = 252.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ygj72"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-955.60004, 373.6)
+turn = 303.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_5gov6"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-936.4, 349)
+turn = 6.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_o4hu8"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-962.5, 443.9)
+turn = 110.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_jq8jl"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-966, 428.30002)
+turn = 36.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_10c6o"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1037.6, 479.7)
+turn = 33.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_85wva"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1040.3, 509.1)
+turn = 104.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_f8w2j"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1049.2001, 522.7)
+turn = 82.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_rsget"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1011.9, 380.4)
+turn = 273.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_7vasi"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1019.7, 366.30002)
+turn = 172.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_3pquk"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1000.9, 600.10004)
+turn = 314.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_8pkc8"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1005.9, 615.5)
+turn = 325.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_8wk2v"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-894.8, 593.5)
+turn = 347.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_gcwsd"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-895.10004, 608.9)
+turn = 33.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_wh73g"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-896.9, 625)
+turn = 70.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_efb5c"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-823, 594)
+turn = 154.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_co0od"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-828.5, 609.4)
+turn = 161.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_su5me"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-821.3, 623.9)
+turn = 259.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ww7th"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1022.10004, 602.4)
+turn = 166.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_21ygj"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-990.5, 608.4)
+turn = 55.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_81c0j"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-974.5, 606.10004)
+turn = 165.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_uj8hi"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-958.60004, 608.9)
+turn = 290.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_fep7s"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-925.9, 608.9)
+turn = 168.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_7q7oo"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-910, 609.60004)
+turn = 287.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_73a1s"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-878.2, 609.5)
+turn = 158.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_tx7sw"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-846.10004, 610)
+turn = 35.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_nobo8"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-814.3, 605.4)
+turn = 252.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_nesbg"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-798.2, 607.60004)
+turn = 17.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_upj0q"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1087.1, 680.8)
+turn = 295.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_37xsp"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1070.9, 684.2)
+turn = 63.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ffmqy"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1055.1, 679.8)
+turn = 165.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ci48w"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1023.3, 683.9)
+turn = 50.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ox7wh"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1007, 681.9)
+turn = 163.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_fmlah"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-991.60004, 687.8)
+turn = 294.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_nyj80"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-975.7, 682.3)
+turn = 33.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_g8xsl"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-959.3, 684.5)
+turn = 159.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_bnhg4"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-943.9, 678.7)
+turn = 254.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_nsvt0"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1144.8, 344)
+turn = 270.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_masmo"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1146.3, 359.9)
+turn = 308.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_wftey"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1147.8, 375.80002)
+turn = 346.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_cclnd"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1149.3, 391.7)
+turn = 24.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ofth1"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1150.8, 407.7)
+turn = 63.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_0grov"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1153.9, 423.1)
+turn = 88.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_lo7ro"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1162.5, 436.6)
+turn = 67.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_sa0c6"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1171, 450.1)
+turn = 47.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_xk4lh"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-1179.5, 463.7)
+turn = 27.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_pxwgc"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-808, 591)
+turn = 254.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_m3tky"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-835, 582)
+turn = 29.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_dkw3i"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-843, 595)
+turn = 11.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_eyk5x"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-876, 595)
+turn = 130.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_0qrce"]
+resource_name = "Street lamp"
+script = ExtResource("5_5xbw6")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-806, 534)
+turn = 92.0
+size = Vector3(0.8, 3.4, 0.8)
 
 [sub_resource type="Resource" id="Place_0"]
 resource_name = "the Gate of Kings"
@@ -117,11 +1465,16 @@ center = Vector2(-650, 820)
 radius = 60.0
 
 [sub_resource type="Resource" id="Road_0"]
+resource_name = "the Kings' Road"
 script = ExtResource("2_road")
 name = "the Kings' Road"
 points = PackedVector2Array(-480, 600, -570, 600, -640, 590, -720, 575, -768, 560)
 
 [resource]
 script = ExtResource("3_layout")
+climate = "farmland"
 places = Array[ExtResource("1_place")]([SubResource("Place_0"), SubResource("Place_1"), SubResource("Place_2"), SubResource("Place_3"), SubResource("Place_4"), SubResource("Place_5"), SubResource("Place_6"), SubResource("Place_7"), SubResource("Place_8"), SubResource("Place_9"), SubResource("Place_10"), SubResource("Place_11"), SubResource("Place_12"), SubResource("Place_13"), SubResource("Place_14"), SubResource("Place_15")])
+stream = PackedVector2Array()
 roads = Array[ExtResource("2_road")]([SubResource("Road_0")])
+placed = Array[ExtResource("5_5xbw6")]([SubResource("Resource_60xiw"), SubResource("Resource_4vxdi"), SubResource("Resource_ucitg"), SubResource("Resource_i87w0"), SubResource("Resource_5xbw6"), SubResource("Resource_yjjyr"), SubResource("Resource_rdlig"), SubResource("Resource_5i6rp"), SubResource("Resource_64o3m"), SubResource("Resource_uuvvs"), SubResource("Resource_7kfo5"), SubResource("Resource_kpvae"), SubResource("Resource_hd3bo"), SubResource("Resource_dq41p"), SubResource("Resource_pl86r"), SubResource("Resource_ndu8m"), SubResource("Resource_07vva"), SubResource("Resource_0mo77"), SubResource("Resource_rvfud"), SubResource("Resource_jbsxt"), SubResource("Resource_gdrkr"), SubResource("Resource_k2pgf"), SubResource("Resource_fhdpu"), SubResource("Resource_8kuyg"), SubResource("Resource_a2d7e"), SubResource("Resource_if6cw"), SubResource("Resource_4gvmc"), SubResource("Resource_4mc86"), SubResource("Resource_rm4yf"), SubResource("Resource_rugl3"), SubResource("Resource_k23jv"), SubResource("Resource_cubhm"), SubResource("Resource_ucwbk"), SubResource("Resource_idkar"), SubResource("Resource_hl2xn"), SubResource("Resource_e4mwq"), SubResource("Resource_g3kh0"), SubResource("Resource_0epdg"), SubResource("Resource_h0t5a"), SubResource("Resource_2bdq7"), SubResource("Resource_wirng"), SubResource("Resource_0dgfv"), SubResource("Resource_wgrpl"), SubResource("Resource_3ti18"), SubResource("Resource_1vtim"), SubResource("Resource_65jjv"), SubResource("Resource_8uw76"), SubResource("Resource_gltuj"), SubResource("Resource_73lo5"), SubResource("Resource_o5hsa"), SubResource("Resource_07pbu"), SubResource("Resource_3f84a"), SubResource("Resource_7flno"), SubResource("Resource_1fywl"), SubResource("Resource_nbmu1"), SubResource("Resource_uvsiq"), SubResource("Resource_lwcct"), SubResource("Resource_gp1d2"), SubResource("Resource_wbb0d"), SubResource("Resource_kiesm"), SubResource("Resource_5fx83"), SubResource("Resource_cv17m"), SubResource("Resource_gj4lm"), SubResource("Resource_eshag"), SubResource("Resource_do41t"), SubResource("Resource_5www0"), SubResource("Resource_cojoa"), SubResource("Resource_ok5ye"), SubResource("Resource_h0010"), SubResource("Resource_8njwx"), SubResource("Resource_7sop7"), SubResource("Resource_phemn"), SubResource("Resource_o8bcx"), SubResource("Resource_l14w7"), SubResource("Resource_0isl5"), SubResource("Resource_avtop"), SubResource("Resource_cwuf1"), SubResource("Resource_w0tol"), SubResource("Resource_qwyg3"), SubResource("Resource_idw5g"), SubResource("Resource_82n8q"), SubResource("Resource_qdrln"), SubResource("Resource_bpvew"), SubResource("Resource_vlv68"), SubResource("Resource_eucr5"), SubResource("Resource_j0s2e"), SubResource("Resource_o4ghq"), SubResource("Resource_ns1om"), SubResource("Resource_3av1m"), SubResource("Resource_7ei5v"), SubResource("Resource_w4p6p"), SubResource("Resource_nflfe"), SubResource("Resource_mqkcg"), SubResource("Resource_fxi0f"), SubResource("Resource_b6gap"), SubResource("Resource_0elln"), SubResource("Resource_jypbd"), SubResource("Resource_x22a6"), SubResource("Resource_foejh"), SubResource("Resource_ygj72"), SubResource("Resource_5gov6"), SubResource("Resource_o4hu8"), SubResource("Resource_jq8jl"), SubResource("Resource_10c6o"), SubResource("Resource_85wva"), SubResource("Resource_f8w2j"), SubResource("Resource_rsget"), SubResource("Resource_7vasi"), SubResource("Resource_3pquk"), SubResource("Resource_8pkc8"), SubResource("Resource_8wk2v"), SubResource("Resource_gcwsd"), SubResource("Resource_wh73g"), SubResource("Resource_efb5c"), SubResource("Resource_co0od"), SubResource("Resource_su5me"), SubResource("Resource_ww7th"), SubResource("Resource_21ygj"), SubResource("Resource_81c0j"), SubResource("Resource_uj8hi"), SubResource("Resource_fep7s"), SubResource("Resource_7q7oo"), SubResource("Resource_73a1s"), SubResource("Resource_tx7sw"), SubResource("Resource_nobo8"), SubResource("Resource_nesbg"), SubResource("Resource_upj0q"), SubResource("Resource_37xsp"), SubResource("Resource_ffmqy"), SubResource("Resource_ci48w"), SubResource("Resource_ox7wh"), SubResource("Resource_fmlah"), SubResource("Resource_nyj80"), SubResource("Resource_g8xsl"), SubResource("Resource_bnhg4"), SubResource("Resource_nsvt0"), SubResource("Resource_masmo"), SubResource("Resource_wftey"), SubResource("Resource_cclnd"), SubResource("Resource_ofth1"), SubResource("Resource_0grov"), SubResource("Resource_lo7ro"), SubResource("Resource_sa0c6"), SubResource("Resource_xk4lh"), SubResource("Resource_pxwgc"), SubResource("Resource_m3tky"), SubResource("Resource_dkw3i"), SubResource("Resource_eyk5x"), SubResource("Resource_0qrce")])
+detached = PackedStringArray()

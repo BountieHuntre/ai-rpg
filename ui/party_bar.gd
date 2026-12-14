@@ -27,7 +27,7 @@ static var NEAR := 30.0
 const MODE_ICONS := { "Assist": "strike", "Defend": "aegis", "Passive": "mind_calm" }
 const MODE_TEXT := {
 	"Assist": "Assist: fights what you fight.",
-	"Defend": "Defend: fights what attacks the party.",
+	"Defend": "Defend: fights whatever hits you or it, as a defensive pet does.",
 	"Passive": "Passive: only fights back.",
 }
 const EVERYONE := "Everyone"

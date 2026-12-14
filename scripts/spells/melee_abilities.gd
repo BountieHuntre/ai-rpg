@@ -263,7 +263,7 @@ func _enemies_near(point: Vector3, radius: float, count: int, except: Combatant 
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Enemy
 		if enemy.combatant.is_alive() and enemy.combatant != except and enemy.state != Enemy.State.RETURN \
-				and point.distance_to(enemy.global_position) <= radius:
+				and point.distance_to(enemy.global_position) <= radius and Combatant.open_between(enemy, point, enemy.global_position):
 			near.append(enemy)
 	near.sort_custom(func(a: Enemy, b: Enemy) -> bool: return point.distance_to(a.global_position) < point.distance_to(b.global_position))
 	var found: Array[Combatant] = []

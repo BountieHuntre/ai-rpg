@@ -94,6 +94,7 @@ func setup(player: Player, world: World, ui_scale: float, screen_width: float) -
 	rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rim.draw.connect(_draw_rim.bind(rim))
 	add_child(rim)
+	_build_clock()
 	var zone := _zone_label
 	zone.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	zone.add_theme_font_size_override("font_size", roundi(6 * ui_scale))
@@ -125,7 +126,7 @@ func _show_zone() -> void:
 		map_texture(_zone)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not _player:
 		return
 	if not _zone.contains(Vector2(_player.global_position.x, _player.global_position.z)) and not _capturing:
@@ -135,8 +136,22 @@ func _process(_delta: float) -> void:
 	var p := _player.global_position
 	material.set_shader_parameter("center", Vector2((p.x - _zone.map_center().x) / zone_size + 0.5, (p.z - _zone.map_center().y) / zone_size + 0.5))
 	material.set_shader_parameter("radius", ZOOMS[_zoom] / zone_size)
-	_overlay.queue_redraw()
+	# Drawn again as the player moves or turns, else a few times a second for
+	# the dots that move on their own.
+	var seen := [p, _player.facing, _zoom]
+	_redraw_left -= delta
+	if seen != _drawn_for or _redraw_left <= 0.0:
+		_drawn_for = seen
+		_redraw_left = REDRAW_EVERY
+		_overlay.queue_redraw()
 	_update_hover()
+	_update_clock()
+
+
+## Seconds between the minimap's redraws while the player stands still.
+static var REDRAW_EVERY := 0.1
+var _redraw_left := 0.0
+var _drawn_for := []
 
 
 ## Shows what the quest area or giver under the mouse is for, in the item
@@ -151,6 +166,9 @@ func _update_hover() -> void:
 			if mouse.distance_to(spot[0]) <= spot[1]:
 				lines = spot[2]
 				break
+	if _clock.visible and not hover_blocked and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED \
+			and _clock.get_local_mouse_position().distance_to(_clock.size / 2.0) <= _clock.size.x / 2.0:
+		lines = [[DayCycle.current.clock(), "", Color.WHITE], [DayCycle.current.part(), "", Color("ffd100")]]
 	if lines != _hover_lines and tooltip:
 		_hover_lines = lines
 		tooltip.show_lines(lines)
@@ -161,6 +179,53 @@ func _gui_input(event: InputEvent) -> void:
 	if button and button.pressed and button.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 		_zoom = clampi(_zoom + (-1 if button.button_index == MOUSE_BUTTON_WHEEL_UP else 1), 0, ZOOMS.size() - 1)
 		accept_event()
+
+
+## The little sun or moon on the rim, for the hour: hover for the time.
+static var CLOCK_SIZE := 11.0
+var _clock := Control.new()
+var _clock_shown := []
+
+
+func _build_clock() -> void:
+	_clock.size = Vector2.ONE * CLOCK_SIZE * _ui_scale
+	# On the rim, down to the left.
+	_clock.position = size / 2.0 + Vector2(-0.72, 0.72) * size.x / 2.0 - _clock.size / 2.0
+	_clock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_clock.draw.connect(_draw_clock)
+	add_child(_clock)
+
+
+func _update_clock() -> void:
+	var day := DayCycle.current
+	_clock.visible = day != null and day.on
+	if _clock.visible:
+		var now := [day.part(), day.nights]
+		if now != _clock_shown:
+			_clock_shown = now
+			_clock.queue_redraw()
+
+
+func _draw_clock() -> void:
+	var day := DayCycle.current
+	if day == null:
+		return
+	var middle := _clock.size / 2.0
+	var r := middle.x
+	var part := day.part()
+	var sky := { "Dawn": Color(0.62, 0.45, 0.5), "Day": Color(0.28, 0.46, 0.7), "Dusk": Color(0.55, 0.25, 0.22), "Night": Color(0.05, 0.07, 0.17) }
+	_clock.draw_circle(middle, r, Color(0.05, 0.04, 0.03))
+	_clock.draw_circle(middle, r * 0.9, Color(0.72, 0.56, 0.24))
+	_clock.draw_circle(middle, r * 0.78, sky[part])
+	if part == "Night":
+		_clock.draw_circle(middle, r * 0.5, Color(0.9, 0.93, 1.0))
+		_clock.draw_circle(middle + Vector2(-0.26, -0.12) * r, r * 0.42, sky[part])
+	else:
+		var gold := Color(1.0, 0.85, 0.35) if part == "Day" else Color(1.0, 0.7, 0.35)
+		for k in 8:
+			var out := Vector2.RIGHT.rotated(TAU * k / 8.0)
+			_clock.draw_line(middle + out * r * 0.42, middle + out * r * 0.68, gold, maxf(r * 0.12, 1.0))
+		_clock.draw_circle(middle, r * 0.34, gold)
 
 
 func _draw_rim(rim: Control) -> void:
@@ -400,8 +465,19 @@ func _capture(zone: Zone, material: ShaderMaterial) -> void:
 		if node is Node3D and node.visible:
 			node.visible = false
 			hidden.append(node)
+	# Drawn as by day at any hour, with the game's own view held still on its
+	# last picture meanwhile, so neither shows in it.
+	var game := _player.get_viewport() as SubViewport
+	var day := DayCycle.current
+	var updates := game.render_target_update_mode if game != null else SubViewport.UPDATE_ALWAYS
+	if game != null and day != null:
+		game.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		day.show_day(true)
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
+	if game != null and day != null:
+		game.render_target_update_mode = updates
+		day.show_day(false)
 	var image := viewport.get_texture().get_image()
 	for node in hidden:
 		if is_instance_valid(node):

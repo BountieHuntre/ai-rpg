@@ -507,7 +507,7 @@ func _in_line(target: Combatant) -> Array[Combatant]:
 		var to := enemy.global_position - from
 		to.y = 0.0
 		var along := to.dot(way)
-		if along > 0.0 and along <= PIERCE_LENGTH and (to - way * along).length() <= PIERCE_HALF_WIDTH:
+		if along > 0.0 and along <= PIERCE_LENGTH and (to - way * along).length() <= PIERCE_HALF_WIDTH and Combatant.open_between(enemy, from, enemy.global_position):
 			found.append(enemy.combatant)
 	return found
 

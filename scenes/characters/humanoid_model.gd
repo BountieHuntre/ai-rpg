@@ -422,6 +422,7 @@ func _ready() -> void:
 	else:
 		_apply_appearance()
 	_apply_equipment()
+	_set_skeleton_running()
 	_set_loco("idle")
 
 
@@ -810,11 +811,15 @@ func _update_weapon_glow(delta: float) -> void:
 	var drawn := not put_away
 	if _weapon_motes and is_instance_valid(_weapon_motes):
 		_weapon_motes.emitting = drawn and alive and near
+		if _weapon_motes.emitting:
+			Vfx.aim_mist(_weapon_motes, str(_weapon_look.motion))
 		if _weapon_light and is_instance_valid(_weapon_light):
 			_weapon_light.visible = drawn and alive and lit
 			_weapon_light.light_energy = Vfx.WEAPON_LIGHT_ENERGY * (0.6 + strength)
 	if put_away and _sheath_motes and is_instance_valid(_sheath_motes):
 		_sheath_motes.emitting = alive and near
+		if _sheath_motes.emitting:
+			Vfx.aim_mist(_sheath_motes, str(_weapon_look.motion))
 		if _sheath_light and is_instance_valid(_sheath_light):
 			_sheath_light.visible = alive and lit
 			_sheath_light.light_energy = Vfx.WEAPON_LIGHT_ENERGY * (0.6 + strength)
@@ -1318,6 +1323,7 @@ func set_animating(on: bool) -> void:
 	for springs in _springs:
 		springs.active = on
 	set_process(on)
+	_set_skeleton_running()
 
 
 ## Weapons, hair and beards cast no shadow at Normal character shadows (each is
@@ -1358,6 +1364,21 @@ func refresh_graphics() -> void:
 ## flutter, so the cloth between them ripples and folds; it trails when
 ## running, sways on turning and lifts when the legs kick back.
 func _cape_springs(on: bool) -> void:
+	_make_cape_springs(on)
+	_set_skeleton_running()
+
+
+## A skeleton runs every frame on its own only for its modifiers, the cape's
+## springs: without a moving cape it only follows the animation, which doesn't
+## need it. With hundreds of characters about, most of them far, that's a
+## millisecond a frame.
+func _set_skeleton_running() -> void:
+	if _skeleton:
+		_skeleton.modifier_callback_mode_process = Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_IDLE if is_processing() and not _springs.is_empty() \
+			else Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_MANUAL
+
+
+func _make_cape_springs(on: bool) -> void:
 	if not on:
 		for springs in _springs:
 			springs.queue_free()
@@ -1494,11 +1515,6 @@ func set_fade(amount: float) -> void:
 	if amount != _fade:
 		_fade = amount
 		_material.set_shader_parameter("fade", amount)
-
-
-## Its own pixels' grid on screen (UnitPixels), all 0 for none.
-func set_pixel_grid(grid: Vector4) -> void:
-	_material.set_shader_parameter("pixel_grid", grid)
 
 
 ## Plays the animations on: every frame for everything drawn (the Draw

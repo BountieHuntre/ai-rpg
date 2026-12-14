@@ -950,9 +950,9 @@ func _kings_walk() -> void:
 	for x in range(-800, -905, -14):
 		for z: float in [549.0, 571.0]:
 			_place(Vector3(x, 0, z))
-			kit.block(Vector3.ZERO, Vector3(0.5, 0.4, 0.5), STONE_DARK)
-			kit.beam(Vector3(0, 0.4, 0), Vector3(0, 4.2, 0), 0.18, IRON)
-			kit.block(Vector3(0, 4.1, 0), Vector3(0.6, 0.7, 0.6), GOLD)
+			# The same lamps as the streets', a head taller.
+			_place(Vector3(x, 0, z), 0.0, 1.3)
+			Buildings.draw_lamp(kit, Vector3.ZERO, "lamp_iron")
 	kit.frame = Transform3D.IDENTITY
 	dawnbringer(Vector3(-924, 0, 560), PI / 2.0, 24.0)
 
@@ -1224,7 +1224,7 @@ func _harbour() -> void:
 	for y: float in [12.0, 22.0]:
 		kit.cylinder(Vector3(0, y, 0), 3.9, 1.2, BANNER, 12)
 	kit.cylinder(Vector3(0, 34, 0), 4.2, 0.8, TRIM, 12)
-	kit.cylinder(Vector3(0, 34.8, 0), 2.6, 4.0, Color(1.0, 0.85, 0.45), 8)
+	kit.cylinder(Vector3(0, 34.8, 0), 2.6, 4.0, Props.LAMP_WARM, 8)
 	kit.cylinder(Vector3(0, 38.8, 0), 3.4, 4.5, SLATE, 8, 0.0)
 	kit.beam(Vector3(0, 43, 0), Vector3(0, 46, 0), 0.3, GOLD)
 	kit.light(Vector3(0, 36.5, 0), Color(1.0, 0.85, 0.5), 30.0, 2.0)

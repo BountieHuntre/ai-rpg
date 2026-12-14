@@ -86,7 +86,7 @@ var _area_point := Vector3.INF
 var _area_turn := 0.0
 ## The game view's pixel scale (main.gd's _fit_game_view): window pixels to
 ## the game view's, for the mouse, as clicks are.
-var view_shrink := 1
+var view_shrink := 1.0
 ## The area ring's look: a thin outline (its width a share of the radius),
 ## spokes from the rim to near the middle, tapering to points, notches along
 ## the rim between them, arcs between the spokes partway in, a small ring round
@@ -531,7 +531,7 @@ func _update_area() -> void:
 	if not _player.combatant.is_alive():
 		cancel_ground()
 		return
-	_area_point = _ground_at(get_tree().root.get_mouse_position() / float(maxi(view_shrink, 1)))
+	_area_point = _ground_at(get_tree().root.get_mouse_position() / view_shrink)
 	_area.visible = _area_point != Vector3.INF
 	if not _area.visible:
 		return

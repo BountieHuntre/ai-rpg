@@ -17,6 +17,8 @@ extends RefCounted
 const LOOT_PATH := "res://data/classic/loot_tables.json"
 
 static var _tables: Dictionary
+## Loot id -> its quest_items, worked out once (don't change what it returns).
+static var _quest_items: Dictionary = {}
 
 
 ## Returns an array of { "id": item id, "count": stack size }.
@@ -77,6 +79,8 @@ static func object_items(loot_id: int) -> Array[int]:
 ## Quest-only drops (negative chances) a creature's loot can hold, including
 ## through references.
 static func quest_items(loot_id: int) -> Array[int]:
+	if _quest_items.has(loot_id):
+		return _quest_items[loot_id]
 	var items: Array[int] = []
 	var pending: Array = _get_tables().creature.get(str(loot_id), []).duplicate()
 	var seen := {}
@@ -89,6 +93,7 @@ static func quest_items(loot_id: int) -> Array[int]:
 				pending.append_array(_get_tables().reference.get(str(ref), []))
 		elif float(entry.chance) < 0.0 and not int(entry.item) in items:
 			items.append(int(entry.item))
+	_quest_items[loot_id] = items
 	return items
 
 

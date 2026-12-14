@@ -75,6 +75,8 @@ var _player_mana: Control
 var _player_mana_text: Label
 ## The Spellsword's Resonance: five gems along the player frame's foot.
 var _resonance: Control
+## The gems and skulls as last drawn.
+var _resonance_shown := -1
 static var RESONANCE_GEM := 4.2
 var _player_level: Label
 var _player_xp: Control
@@ -247,6 +249,9 @@ func _watch(combatant: Combatant) -> void:
 	if combatant == null or not is_instance_valid(combatant) or _watched.has(combatant) or _player == null:
 		return
 	_watched[combatant] = true
+	combatant.tree_exited.connect(func() -> void: _watched.erase(combatant))
+	if _nameplates:
+		_nameplates.add(combatant)
 	var hit_color := Color(1, 0.3, 0.3) if combatant == _player.combatant else Color.WHITE
 	# As in classic, only your own fight shows: hits you deal and take,
 	# misses either way, heals on you, and stuns on you or your target.
@@ -315,6 +320,17 @@ func is_over_ui(point: Vector2) -> bool:
 	return _over_control(self, point)
 
 
+## The same for the mouse itself, from the control Godot already has under it
+## rather than by going through every one.
+func _mouse_over_ui() -> bool:
+	var control := get_viewport().gui_get_hovered_control()
+	while control and control != (self as Node):
+		if control.mouse_filter == Control.MOUSE_FILTER_STOP and is_ancestor_of(control):
+			return true
+		control = control.get_parent() as Control
+	return false
+
+
 func _over_control(node: Node, point: Vector2) -> bool:
 	for child in node.get_children():
 		var control := child as Control
@@ -342,7 +358,8 @@ func _process(delta: float) -> void:
 	(_player_mana as ColorRect).color = power_color(me)
 	_set_bar(_player_mana, me.mana, me.max_mana)
 	_player_mana_text.text = "%d/%d" % [int(me.mana), me.max_mana]
-	if _resonance:
+	if _resonance and _resonance_shown != me.resonance + me.grave_dust * 10:
+		_resonance_shown = me.resonance + me.grave_dust * 10
 		_resonance.queue_redraw()
 	_player_level.text = "Lv %d" % me.level
 	# No XP bar at the level cap, as in classic.
@@ -1085,7 +1102,7 @@ func _update_floats(delta: float) -> void:
 			continue
 		label.visible = not _camera.is_position_behind(entry.world)
 		# The camera projects into the game view's low-res pixels.
-		var on_window: Vector2 = _camera.unproject_position(entry.world) * _game_view.stretch_shrink
+		var on_window: Vector2 = _camera.unproject_position(entry.world) * _game_view.scale.x
 		var drift: Vector2 = entry.offset + Vector2(0, -entry.age * FLOAT_SPEED)
 		label.position = on_window + drift * _ui_scale - Vector2(label.size.x / 2.0, 0)
 
@@ -1516,8 +1533,8 @@ var _hover_left := 0.0
 func _update_unit_tooltip() -> void:
 	var lines := []
 	var mouse := get_viewport().get_mouse_position()
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not is_over_ui(mouse):
-		var unit := _player.targeting.unit_at(mouse / _game_view.stretch_shrink, false)
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not _mouse_over_ui():
+		var unit := _player.targeting.unit_at(mouse / _game_view.scale.x, false)
 		if unit:
 			lines = unit_tooltip(unit)
 	if lines != _unit_lines:

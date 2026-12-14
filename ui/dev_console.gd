@@ -27,7 +27,10 @@ const COMMANDS := {
 	"bis": ["", "Put on the best gear in the game for your class and level (BiS)."],
 	"reset": ["confirm", "Start this character over at level 1 (keeps name, race and class)."],
 	"speed": ["<multiplier>", "Scale your run speed (1 is normal)."],
-	"tele": ["<x> <z> | spawn | <zone>", "Teleport to a map point, your race's start, or a zone's graveyard (ashford, harrowfield, gravesend, duskmoor, emberhollow, redsand, sunfold, tallgrass); a zone on the other continent reloads the game there."],
+	"tele": ["<place> | <zone> | <x> <z> | spawn", "Teleport to a named place (tele wexford, tele cathedral), a zone's graveyard (tele harrowfield), a map point, or your race's start; one that isn't loaded here reloads the game there."],
+	"places": ["[zone | all]", "List the places tele goes to: this zone's, another's or all."],
+	"time": ["[0-24 | dawn | day | dusk | night | stop | auto]", "Say the time of day, or go to an hour or a part of the day; stop holds it there, auto lets it run."],
+	"weather": ["[fair | rain | storm | snow | blizzard | sandstorm | mist | lightning | auto]", "Say each land's weather, or keep one kind, at once, in every land that can have it; lightning strikes once, auto lets each land have its own again."],
 	"clouds": ["[0-1 | auto]", "Set how cloudy it is, 0 clear, 0.35 fair, 0.65 cloudy, 0.85 overcast, 1 a storm; auto lets the sky wander on its own again."],
 	"pos": ["", "Show your position."],
 	"editmodel": ["<model>", "Open a character or creature model in Blender with the AI RPG panel (sliders, Rebuild and Export)."],
@@ -68,6 +71,10 @@ var _save: Callable
 var _bots: BotManager
 ## The sky's clouds (main.gd), for the `clouds` command.
 var clouds: Clouds
+## The hour (main.gd), for the `time` command.
+var day: DayCycle
+## The lands' weather (main.gd), for the `weather` command.
+var weather: Weather
 var _ui_scale := 1.0
 var _log := RichTextLabel.new()
 var _entry := LineEdit.new()
@@ -98,6 +105,14 @@ func setup(player: Player, world: World, save: Callable, bots: BotManager = null
 	get_viewport().size_changed.connect(_layout)
 	_layout()
 	visible = false
+	# A "tele" to a place that wasn't loaded: on to it, once the world's
+	# collision is there.
+	var place := str(GameState.player_state.get("tele", ""))
+	if not place.is_empty() and Settings.developer_tools():
+		GameState.player_state.erase("tele")
+		for i in 3:
+			await get_tree().physics_frame
+		run("tele " + place)
 	_print("Developer console. Type help for the commands.", ECHO)
 
 
@@ -608,6 +623,43 @@ func _cmd_speed(args: PackedStringArray) -> String:
 	return "Speed is x%.2f." % _player.speed_scale
 
 
+func _cmd_weather(args: PackedStringArray) -> String:
+	if weather == null:
+		return "There's no weather here."
+	if not args.is_empty():
+		var kind := args[0].to_lower()
+		if kind == "auto":
+			weather.force("")
+		elif kind == "lightning":
+			weather.strike()
+			return "Lightning."
+		elif Weather.NAMES.has(kind):
+			weather.force(kind)
+		else:
+			return "!Usage: weather [%s | lightning | auto]" % " | ".join(Weather.NAMES.keys())
+	return weather.report()
+
+
+func _cmd_time(args: PackedStringArray) -> String:
+	if day == null:
+		return "There's no sky here."
+	if not args.is_empty():
+		var what := args[0].to_lower()
+		# "21:30" as 21.5.
+		if what.count(":") == 1 and what.replace(":", "").is_valid_int():
+			what = str(float(what.get_slice(":", 0)) + float(what.get_slice(":", 1)) / 60.0)
+		if what == "auto" or what == "stop":
+			day.stopped = what == "stop"
+		elif DayCycle.PARTS.has(what) or what.is_valid_float():
+			day.hour = DayCycle.PARTS[what] if DayCycle.PARTS.has(what) else fposmod(float(what), 24.0)
+			day.update()
+			if clouds != null:
+				clouds.settle()
+		else:
+			return "!Usage: time [0-24 | 21:30 | dawn | day | dusk | night | stop | auto]"
+	return "%s, %s%s." % [day.clock(), day.part().to_lower(), " (always day: the Day and Night option is off)" if not day.on else " (stopped)" if day.stopped else ""]
+
+
 func _cmd_clouds(args: PackedStringArray) -> String:
 	if clouds == null:
 		return "There's no sky here."
@@ -624,25 +676,146 @@ func _cmd_tele(args: PackedStringArray) -> String:
 		var x := float(args[0])
 		var z := float(args[1])
 		at = Vector3(x, _world.height_at(x, z) + 0.5, z)
-	elif args.size() >= 1 and args[0].to_lower() != "spawn":
-		var wanted := " ".join(args).to_lower()
+	elif args.is_empty():
+		return "!Usage: tele <place>, tele <zone>, tele <x> <z>, or tele spawn (places lists the places)"
+	elif args.size() != 1 or args[0].to_lower() != "spawn":
+		var wanted := _plain(" ".join(args))
 		var found: Zone = null
 		for zone in _world.zones:
-			if zone.zone_name.to_lower().trim_prefix("the ").begins_with(wanted.trim_prefix("the ")):
+			if _plain(zone.zone_name).begins_with(wanted):
 				found = zone
-		if found == null:
+		if found:
+			at = found.graveyard + Vector3.UP * 0.5
+		else:
 			# A zone not built here (another continent, or zones not yet
 			# joined to these): saved there, and the game reloaded to build it.
 			for zone_name in World.all_zone_names():
-				if zone_name.to_lower().trim_prefix("the ").begins_with(wanted.trim_prefix("the ")) and World.zone_exists(zone_name):
+				if _plain(zone_name).begins_with(wanted) and World.zone_exists(zone_name):
 					return _change_continent(zone_name)
-			return "!Usage: tele <x> <z>, tele spawn, or tele <zone>"
-		at = found.graveyard + Vector3.UP * 0.5
-	elif args.size() != 1:
-		return "!Usage: tele <x> <z>, tele spawn, or tele <zone>"
+			var place := _find_place(wanted)
+			if place.is_empty():
+				return "!No place called \"%s\" (places lists them)." % " ".join(args)
+			return _go_to_place(place[0], place[1])
+	_put_player(at)
+	return "Teleported to %.1f, %.1f." % [at.x, at.z]
+
+
+func _cmd_places(args: PackedStringArray) -> String:
+	var wanted := _plain(" ".join(args))
+	var lines := PackedStringArray()
+	for zone_name in World.all_zone_names():
+		if not World.zone_exists(zone_name):
+			continue
+		# Unasked, the zone you're in; "all" for every zone.
+		if wanted.is_empty() and zone_name != _world.zone_at(_player.global_position).zone_name:
+			continue
+		if not wanted.is_empty() and wanted != "all" and not _plain(zone_name).begins_with(wanted):
+			continue
+		lines.append("%s: %s" % [zone_name, ", ".join(places_of(zone_name).map(func(place: ZonePlace) -> String: return place.name))])
+	return "!No zone called \"%s\"." % " ".join(args) if lines.is_empty() else "\n".join(lines)
+
+
+## The named places of a zone's layout, whether it's built here or not.
+static func places_of(zone_name: String) -> Array:
+	for which: String in World.CONTINENTS:
+		if World.CONTINENTS[which].has(zone_name):
+			var layout := ZoneLayouts.of(str(World.CONTINENTS[which][zone_name]).get_file().get_basename())
+			return layout.places if layout else []
+	return []
+
+
+## A name as "tele" compares it: lower case, no "the" and no apostrophes.
+static func _plain(text: String) -> String:
+	return text.to_lower().strip_edges().trim_prefix("the ").replace("'", "")
+
+
+## [zone name, ZonePlace] of the place a name means, or []: the same name
+## first, then one starting with it, then one holding it; zones built here
+## before the others.
+func _find_place(wanted: String) -> Array:
+	var best := []
+	var best_score := 0
+	for zone_name in World.all_zone_names():
+		if not World.zone_exists(zone_name):
+			continue
+		for place: ZonePlace in places_of(zone_name):
+			var plain := _plain(place.name)
+			var score := 6 if plain == wanted else (4 if plain.begins_with(wanted) else (2 if plain.contains(wanted) else 0))
+			if score > 0 and _world.zone_named(zone_name):
+				score += 1
+			if score > best_score:
+				best_score = score
+				best = [zone_name, place]
+	return best
+
+
+## To a named place: at once in the zones built here, else saved in its zone
+## and the game reloaded there, which goes on to the place (setup).
+func _go_to_place(zone_name: String, place: ZonePlace) -> String:
+	var zone := _world.zone_named(zone_name)
+	if zone == null:
+		return _change_continent(zone_name, place.name)
+	# A cave's place is before its mouth, facing in.
+	for cave in zone.caves:
+		if cave.name == place.name:
+			var out := Vector2(sin(float(cave.facing)), cos(float(cave.facing)))
+			_put_player(_standing_spot(cave.mouth + out * CAVE_DOORSTEP, 4.0))
+			_player.facing = atan2(out.x, out.y)
+			return "Teleported to %s (%s)." % [place.name, zone_name]
+	_put_player(_standing_spot(place.center, place.radius))
+	return "Teleported to %s (%s)." % [place.name, zone_name]
+
+
+## The Developer tab's Teleport: to a zone's nth place, or its graveyard (-1).
+func tele_to(zone_name: String, index: int) -> String:
+	var places := places_of(zone_name)
+	return run("tele " + zone_name) if index < 0 or index >= places.size() else _go_to_place(zone_name, places[index])
+
+
+func zone_name() -> String:
+	return _world.zone_at(_player.global_position).zone_name
+
+
+func _put_player(at: Vector3) -> void:
 	_player.global_position = at
 	_player.velocity = Vector3.ZERO
-	return "Teleported to %.1f, %.1f." % [at.x, at.z]
+	_player.reset_physics_interpolation()
+
+
+## Yards before a cave's mouth "tele" puts you.
+static var CAVE_DOORSTEP := 7.0
+## Yards a raised floor (a keep's terrace, a pier) may stand over the ground
+## for "tele" to put you on it; higher is taken for a roof.
+static var TELE_HIGHEST_FLOOR := 9.0
+
+
+## The nearest place to a point with room to stand: on open dry ground close
+## by, else on a low floor over it, else on dry ground further out.
+func _standing_spot(around: Vector2, radius: float) -> Vector3:
+	var shape := CapsuleShape3D.new()
+	shape.radius = 0.5
+	shape.height = 1.9
+	var ask := PhysicsShapeQueryParameters3D.new()
+	ask.shape = shape
+	ask.collision_mask = 1
+	var space := _player.get_world_3d().direct_space_state
+	for pass_: Array in [[12.0, 0.0], [12.0, TELE_HIGHEST_FLOOR], [radius + 60.0, 0.0]]:
+		var reach := 0.0
+		while reach <= pass_[0]:
+			var around_it := 1 if reach == 0.0 else 12
+			for turn in around_it:
+				var point := around + Vector2.from_angle(TAU * turn / around_it) * reach
+				var ground := _world.height_at(point.x, point.y)
+				if pass_[1] == 0.0 and ground < _world.zone_at(Vector3(point.x, 0, point.y)).spawn_water + 0.2:
+					continue
+				var up := 0.0
+				while up <= pass_[1]:
+					ask.transform.origin = Vector3(point.x, ground + up + 1.35, point.y)
+					if space.intersect_shape(ask, 1).is_empty():
+						return Vector3(point.x, ground + up + 0.4, point.y)
+					up += 0.5
+			reach += 2.0
+	return Vector3(around.x, _world.height_at(around.x, around.y) + 0.5, around.y)
 
 
 ## A random creature of the zone's kinds at a level and rank, straight ahead
@@ -685,6 +858,8 @@ func _cmd_spawn(args: PackedStringArray) -> String:
 	var zone := _world.zone_at(at)
 	var creatures := zone.get_node_or_null("Creatures") if zone else null
 	(creatures if creatures else _world).add_child(enemy)
+	if _bots:
+		_bots.creatures_changed()
 	var kind := "" if rank == Enemy.RANK_NORMAL else (" boss" if rank == Enemy.RANK_BOSS else " elite")
 	return "Spawned a level %d%s %s %d yards away." % [enemy.level, kind, enemy.combatant.display_name, roundi(_player.global_position.distance_to(at))]
 
@@ -773,7 +948,7 @@ func _cmd_repair(_args: PackedStringArray) -> String:
 func _cmd_respawn(_args: PackedStringArray) -> String:
 	var count := 0
 	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
-		if enemy.state == Enemy.State.DEAD:
+		if enemy.state == Enemy.State.DEAD and not enemy.left_behind:
 			enemy.respawn_at = 0.0
 			count += 1
 	return "Respawning %d creatures." % count
@@ -852,18 +1027,20 @@ func _cmd_save(_args: PackedStringArray) -> String:
 ## their debugger connection.
 ## Saves the player at a zone's graveyard on another continent and reloads
 ## the game, which builds that continent.
-func _change_continent(zone_name: String) -> String:
+func _change_continent(zone_name: String, place := "") -> String:
 	_save.call()
 	GameState.player_state = {
 		"continent": World.continent_of(zone_name), "graveyard": zone_name,
 		"auras": GameState.player_state.get("auras", []), "item_cooldowns": GameState.player_state.get("item_cooldowns", {}),
 	}
+	if not place.is_empty():
+		GameState.player_state["tele"] = place
 	GameState.save_to_disk()
 	var pid := OS.create_process(OS.get_executable_path(), restart_args())
 	if pid <= 0:
 		return "!Couldn't start a new copy of the game."
 	get_tree().quit.call_deferred()
-	return "Travelling to %s..." % zone_name
+	return "Travelling to %s..." % (zone_name if place.is_empty() else place)
 
 
 func _cmd_mods(_args: PackedStringArray) -> String:

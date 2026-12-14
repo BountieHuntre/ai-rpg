@@ -61,7 +61,8 @@ var containers: Array = []
 ## { "position": [x, y, z], "facing": radians, "health": n, "mana": n }.
 ## Empty for a new character.
 var player_state: Dictionary = {}
-## The world around the player: { "corpses": { enemy name: corpse state } }.
+## The world around the player: { "corpses": { enemy name: corpse state },
+## "left_behind": [corpse states] } (Enemy.saved_corpses).
 var world_state: Dictionary = {}
 ## Quests in the log by id: { "kills": [count per kill objective] }. QuestLog
 ## holds the rules.
@@ -404,7 +405,7 @@ func save_to_disk() -> bool:
 		"bags": Mods.names_in(_labelled(bags)),
 		"containers": Mods.names_in(_labelled(containers)),
 		"player": Mods.names_in(player_state),
-		"world": world_state,
+		"world": Mods.names_in(world_state),
 		"spells": Mods.names_in(known_spells) + _mod_kept.get("spells", []),
 		"talents": _with_kept(Mods.names_in(talents), "talents"),
 		"talent_reset_cost": talent_reset_cost,

@@ -65,7 +65,8 @@ func _physics_process(delta: float) -> void:
 		return
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Enemy
-		if enemy.combatant.is_alive() and enemy.global_position.distance_to(global_position) <= radius and not _caught.has(enemy):
+		if enemy.combatant.is_alive() and enemy.global_position.distance_to(global_position) <= radius and not _caught.has(enemy) \
+				and Combatant.open_between(self, global_position, enemy.global_position):
 			_spring(enemy)
 			return
 
@@ -144,5 +145,6 @@ func _tick_area(delta: float) -> void:
 func _hit_area(action: Callable) -> void:
 	for node in get_tree().get_nodes_in_group("enemies"):
 		var enemy := node as Enemy
-		if enemy.combatant.is_alive() and enemy.global_position.distance_to(global_position) <= radius:
+		if enemy.combatant.is_alive() and enemy.global_position.distance_to(global_position) <= radius \
+				and Combatant.open_between(self, global_position, enemy.global_position):
 			action.call(enemy.combatant)

@@ -26,10 +26,12 @@ const CATEGORIES := {
 		["background_fps", "Background Frame Rate", "fps", [0, 10, 15, 30, 60]],
 		["show_fps", "Show Frame Rate", "check", null],
 		["shadow_quality", "Shadow Quality", "choice", ["Off", "Low", "Medium", "High"]],
-		["view_distance", "View Distance", "choice", ["Near", "Normal", "Far", "Very Far"]],
+		["view_distance", "View Distance", "choice", ["Near", "Normal", "Far", "Very Far", "Unlimited"]],
 		["field_of_view", "Field of View", "number", [50, 90, 1, "°"]],
 		["environment_detail", "Environment Detail", "choice", ["Off", "Low", "Medium", "High"]],
 		["ambient_occlusion", "Ambient Occlusion", "check", null],
+		["day_night", "Day and Night", "check", null],
+		["night_brightness", "Night Brightness", "slider", [0.6, 2.0]],
 		["bloom", "Bloom", "check", null],
 		["brightness", "Brightness", "slider", [0.6, 1.4]],
 		["gamma", "Gamma", "slider", [0.6, 1.6]],
@@ -39,12 +41,12 @@ const CATEGORIES := {
 	# What the game's crowd-saving work does, traded against looks (main.gd
 	# _apply_setting): lower is faster.
 	"Performance": [
-		["render_resolution", "Render Resolution", "choice", ["Low", "Medium", "High", "Ultra"]],
 		["character_shadows", "Character Shadows", "choice", ["Off", "Normal", "Full"]],
 		["cloak_physics", "Cloak Physics", "choice", ["Off", "Player Only", "Everyone"]],
 		["spell_effects", "Spell Effects", "choice", ["Off", "Low", "High"]],
 		["light_shafts", "Light Shafts", "choice", ["Off", "Low", "High"]],
 		["clouds", "Clouds", "choice", ["Off", "Low", "High"]],
+		["weather", "Weather", "choice", ["Off", "Low", "High"]],
 		["bot_draw_distance", "Draw Distance", "choice", ["Near", "Normal", "Far"]],
 		["distant_unit_updates", "Distant Unit Updates", "choice", ["Low", "Normal", "High"]],
 	],
@@ -129,6 +131,10 @@ var _confirm: ColorRect
 const SPAWN_RANKS := ["Normal", "Elite", "Boss"]
 var _spawn_level := 0
 var _spawn_rank := 0
+## The Developer tab's "Teleport" choices: the zone, and its place (0 its
+## graveyard).
+var _tele_zone := ""
+var _tele_place := 0
 ## The Developer tab's "Edit Model in Blender" choice.
 var _edit_model := 0
 const ERROR_COLOR := Color(1, 0.6, 0.4)
@@ -548,6 +554,9 @@ func _build_developer(content: VBoxContainer) -> void:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(button)
 	content.add_child(grid)
+	content.add_child(_tele_row(console))
+	content.add_child(_time_row(console))
+	content.add_child(_weather_row(console))
 	content.add_child(_spawn_row(console))
 	content.add_child(_model_row(console))
 	_profession_rows(content, console)
@@ -584,6 +593,82 @@ func _build_developer(content: VBoxContainer) -> void:
 	var reset := _button("Reset Character...", _confirm_reset)
 	reset.add_theme_color_override("font_color", ERROR_COLOR)
 	content.add_child(reset)
+
+
+## "Teleport": a zone and one of its named places, and a button that runs the
+## console's "tele". It starts at the zone you're in.
+func _tele_row(console: DevConsole) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", roundi(3 * _ui_scale))
+	var label := _label("Teleport", TEXT)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(label)
+	var zones := World.all_zone_names().filter(World.zone_exists)
+	if _tele_zone.is_empty():
+		_tele_zone = console.zone_name()
+	var picks: Array[OptionButton] = []
+	for width: float in [66.0, 92.0]:
+		var pick := OptionButton.new()
+		pick.custom_minimum_size.x = width * _ui_scale
+		pick.clip_text = true
+		pick.add_theme_font_size_override("font_size", roundi(FONT_SIZE * _ui_scale))
+		pick.get_popup().add_theme_font_size_override("font_size", roundi(FONT_SIZE * _ui_scale))
+		row.add_child(pick)
+		picks.append(pick)
+	for zone_name: String in zones:
+		picks[0].add_item(zone_name)
+	picks[0].select(maxi(zones.find(_tele_zone), 0))
+	var fill := func() -> void:
+		picks[1].clear()
+		picks[1].add_item("Graveyard")
+		for place: ZonePlace in DevConsole.places_of(_tele_zone):
+			picks[1].add_item(place.name[0].to_upper() + place.name.substr(1))
+		picks[1].select(clampi(_tele_place, 0, picks[1].item_count - 1))
+	fill.call()
+	picks[0].item_selected.connect(func(index: int) -> void:
+		_tele_zone = zones[index]
+		_tele_place = 0
+		fill.call())
+	picks[1].item_selected.connect(func(index: int) -> void: _tele_place = index)
+	row.add_child(_button("Go", func() -> void:
+		_show_result(console.tele_to(_tele_zone, _tele_place - 1))))
+	return row
+
+
+## "Time of Day": the parts of the day to go to (the console's "time"), and a
+## button that stops the clock or lets it run.
+func _time_row(console: DevConsole) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", roundi(3 * _ui_scale))
+	var label := _label("Time of Day", TEXT)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(label)
+	for part: String in DayCycle.PARTS:
+		row.add_child(_button(part.capitalize(), func() -> void: _show_result(console.run("time " + part))))
+	row.add_child(_button("Stop / Run", func() -> void: _show_result(console.run("time " + ("auto" if console.day != null and console.day.stopped else "stop")))))
+	return row
+
+
+## "Weather": a kind, kept in every land that can have it as soon as it's picked, or each land's
+## own again (the console's "weather"), and lightning.
+func _weather_row(console: DevConsole) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", roundi(3 * _ui_scale))
+	var label := _label("Weather", TEXT)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(label)
+	var pick := OptionButton.new()
+	pick.custom_minimum_size.x = 92 * _ui_scale
+	pick.add_theme_font_size_override("font_size", roundi(FONT_SIZE * _ui_scale))
+	pick.get_popup().add_theme_font_size_override("font_size", roundi(FONT_SIZE * _ui_scale))
+	var kinds: Array = ["auto"] + Weather.NAMES.keys()
+	for kind: String in kinds:
+		pick.add_item(Weather.NAMES.get(kind, "Each land's own"))
+	pick.select(maxi(kinds.find(console.weather.forced), 0) if console.weather else 0)
+	pick.item_selected.connect(func(index: int) -> void: _show_result(console.run("weather " + str(kinds[index]))))
+	row.add_child(pick)
+	row.add_child(_button("Lightning", func() -> void: _show_result(console.run("weather lightning"))))
+	return row
 
 
 ## "Spawn Enemy": a level and a rank, and a button that runs the console's
@@ -1340,12 +1425,14 @@ func _key_button(action: String, slot: int) -> Button:
 ## What an option does, shown on hovering its row.
 const HINTS := {
 	"bags_display": "Combined: the backpack and every bag in one window. Separate: each bag its own frame, as classic's; right-click a bag slot to open or close that bag, B for all of them.",
-	"render_resolution": "How many rows of pixels the world and its clouds are drawn with: Low 270, Medium 405, High 540, Ultra 720. Lower is chunkier and faster.",
 	"character_shadows": "Off: characters cast no shadows. Normal: bodies and gear, not weapons or hair. Full: everything.",
 	"cloak_physics": "Whether cloaks swing as their wearers move: for nobody, only you, or everyone.",
 	"spell_effects": "Sparks, bursts and glows from attacks and spells. Low shows fewer, and only within 25 yards.",
 	"light_shafts": "Sunlight streaming in through windows and doors, in the dusty air of buildings you can walk into. Drawn only in and near them; High shows crisp beams, Low softer ones for less.",
-	"clouds": "Clouds drifting over, and the patches of shade they throw on the land. High draws them as finely as the world (Render Resolution), Low half as finely and more simply. Off leaves a clear sky.",
+	"day_night": "The sun crosses the sky, and night follows with its moon and stars, a whole day to an hour of play. Off leaves it always day.",
+	"night_brightness": "How bright the nights are.",
+	"weather": "Rain, snow, storms, sandstorms and mist, each land having its own, with their fog and sounds. Low draws less of it and simpler fog. Off leaves every day fair.",
+	"clouds": "Clouds drifting over, and the patches of shade they throw on the land. High draws them as finely as the world, Low half as finely and more simply. Off leaves a clear sky.",
 	"bot_draw_distance": "Other players, creatures and NPCs further than this (45, 70 or 100 yards) aren't drawn, and players and creatures that far off update only every few seconds. Nearer saves frame rate in crowds.",
 	"distant_unit_updates": "How much of each frame goes to bots and creatures beyond the Draw Distance. Higher keeps up with more of them but can cost frame rate.",
 }
@@ -1813,4 +1900,3 @@ func _release_text_focus(event: InputEvent) -> void:
 		owner_box = focus.get_parent()
 	if not owner_box.get_global_rect().has_point(click.position):
 		focus.release_focus()
-

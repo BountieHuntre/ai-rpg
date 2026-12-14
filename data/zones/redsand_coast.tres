@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ZoneLayout" format=3]
 
 [ext_resource type="Script" path="res://scripts/content/zone_chest.gd" id="1_h2yfl"]
+[ext_resource type="Script" path="res://scripts/content/zone_building.gd" id="1_nymae"]
 [ext_resource type="Script" path="res://scripts/content/zone_enclosure.gd" id="2_pottr"]
 [ext_resource type="Script" path="res://scripts/content/zone_area.gd" id="3_nymae"]
 [ext_resource type="Script" path="res://scripts/content/zone_place.gd" id="4_w7nnh"]
 [ext_resource type="Script" path="res://scripts/content/zone_quest_object.gd" id="5_pyiob"]
+[ext_resource type="Script" path="res://scripts/content/zone_placed.gd" id="5_w7nnh"]
 [ext_resource type="Script" path="res://scripts/content/zone_road.gd" id="6_ij4br"]
 [ext_resource type="Script" path="res://scripts/content/zone_layout.gd" id="7_k2gwy"]
 [ext_resource type="Script" path="res://scripts/content/zone_spawn.gd" id="8_snnn2"]
@@ -258,6 +260,141 @@ center = Vector2(1350, -1700)
 radius = 50.0
 height = 9.0
 
+[sub_resource type="Resource" id="Resource_nymae"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2104, -1782)
+turn = 115.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_w7nnh"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2016.1, -1785.6)
+turn = 182.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_pyiob"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2055.7, -1835.6)
+turn = 316.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ij4br"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2049.9001, -1803.3)
+turn = 14.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_k2gwy"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2067, -1776.3)
+turn = 222.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_snnn2"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2033.5, -1794.5)
+turn = 282.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_id8lb"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2044.3, -1787.8)
+turn = 21.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_vkwki"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2056.8, -1788.4)
+turn = 111.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_djlpe"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2062.5, -1804.1)
+turn = 103.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_uqkdp"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2073.9001, -1805)
+turn = 184.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_s0xpd"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2057, -1816)
+turn = 27.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_g3sgh"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2056, -1767)
+turn = 171.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_m3vct"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2090, -1792)
+turn = 342.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_4okwg"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2080, -1778)
+turn = 312.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_lfcrv"]
+resource_name = "Street lamp"
+script = ExtResource("5_w7nnh")
+name = "Street lamp"
+kind = "lamp_brazier"
+at = Vector2(2043, -1771)
+turn = 64.0
+size = Vector3(0.8, 3.4, 0.8)
+
 [sub_resource type="Resource" id="Resource_6b8im"]
 resource_name = "Old Breka's hut"
 script = ExtResource("4_w7nnh")
@@ -388,14 +525,6 @@ name = "the Redclaw flats"
 center = Vector2(1650, -1590)
 radius = 140.0
 
-[sub_resource type="Resource" id="Resource_psnoy"]
-script = ExtResource("6_ij4br")
-points = PackedVector2Array(1580, -1660, 1500, -1600, 1420, -1530, 1370, -1500)
-
-[sub_resource type="Resource" id="Resource_pad8c"]
-script = ExtResource("6_ij4br")
-points = PackedVector2Array(1856, -1620, 1830, -1555, 1800, -1470)
-
 [sub_resource type="Resource" id="Resource_7ycat"]
 script = ExtResource("6_ij4br")
 points = PackedVector2Array(2235, -1745, 2160, -1765, 2098, -1788)
@@ -404,13 +533,13 @@ points = PackedVector2Array(2235, -1745, 2160, -1765, 2098, -1788)
 script = ExtResource("6_ij4br")
 points = PackedVector2Array(2022, -1792, 1950, -1760, 1890, -1745, 1800, -1735, 1680, -1700, 1580, -1660)
 
-[sub_resource type="Resource" id="Resource_tbvil"]
-script = ExtResource("6_ij4br")
-points = PackedVector2Array(2125, -2405, 2105, -2432, 2092, -2438)
-
 [sub_resource type="Resource" id="Resource_uexyq"]
 script = ExtResource("6_ij4br")
 points = PackedVector2Array(2092, -2226, 2105, -2330, 2125, -2405, 2155, -2448)
+
+[sub_resource type="Resource" id="Resource_tbvil"]
+script = ExtResource("6_ij4br")
+points = PackedVector2Array(2125, -2405, 2105, -2432, 2092, -2438)
 
 [sub_resource type="Resource" id="Resource_yiu7t"]
 script = ExtResource("6_ij4br")
@@ -435,6 +564,14 @@ points = PackedVector2Array(1890, -1745, 1860, -1880, 1760, -1990, 1628, -2056)
 [sub_resource type="Resource" id="Resource_u5wmj"]
 script = ExtResource("6_ij4br")
 points = PackedVector2Array(1612, -2058, 1520, -1990, 1440, -1920, 1408, -1890)
+
+[sub_resource type="Resource" id="Resource_psnoy"]
+script = ExtResource("6_ij4br")
+points = PackedVector2Array(1580, -1660, 1500, -1600, 1420, -1530, 1370, -1500)
+
+[sub_resource type="Resource" id="Resource_pad8c"]
+script = ExtResource("6_ij4br")
+points = PackedVector2Array(1856, -1620, 1830, -1555, 1800, -1470)
 
 [sub_resource type="Resource" id="Resource_rey64"]
 resource_name = "Dire Dustback Boar, round Spikewall (6-7)"
@@ -562,7 +699,6 @@ entry = 3141
 creature = "Clawfolk Elder"
 center = Vector2(2025, -2446)
 count = 2
-radius = 10.0
 
 [sub_resource type="Resource" id="Resource_qw2ga"]
 resource_name = "Redclaw Lasher, the raptors' beaches (6-7)"
@@ -882,7 +1018,6 @@ name = "Thralled Troll (8-9)"
 entry = 3207
 creature = "Thralled Troll"
 center = Vector2(1948, -2502)
-radius = 10.0
 count = 8
 
 [sub_resource type="Resource" id="Resource_6vf85"]
@@ -926,6 +1061,7 @@ radius = 1.0
 [resource]
 script = ExtResource("7_k2gwy")
 zone_name = "Redsand Coast"
+climate = "desert"
 places = Array[ExtResource("4_w7nnh")]([SubResource("Resource_6b8im"), SubResource("Resource_03es3"), SubResource("Resource_wdoxx"), SubResource("Resource_e5dws"), SubResource("Resource_hj24u"), SubResource("Resource_7300x"), SubResource("Resource_im3ye"), SubResource("Resource_gfvl4"), SubResource("Resource_jt866"), SubResource("Resource_hf1kj"), SubResource("Resource_4680p"), SubResource("Resource_h26va"), SubResource("Resource_akngq"), SubResource("Resource_4c5rk"), SubResource("Resource_px5bo"), SubResource("Resource_6vf1p"), SubResource("Resource_baen1"), SubResource("Resource_5vacs"), SubResource("Resource_4jd04")])
 flats = Array[ExtResource("3_nymae")]([SubResource("Resource_kw3nt"), SubResource("Resource_odyjt"), SubResource("Resource_1kppy"), SubResource("Resource_cjq3j"), SubResource("Resource_ceqf0"), SubResource("Resource_850el"), SubResource("Resource_a7evs"), SubResource("Resource_rvl5m"), SubResource("Resource_u727n"), SubResource("Resource_lkga2")])
 hills = Array[ExtResource("3_nymae")]([SubResource("Resource_80cfd"), SubResource("Resource_po3s0"), SubResource("Resource_wsivu"), SubResource("Resource_07tov"), SubResource("Resource_7b3of"), SubResource("Resource_qbrqp"), SubResource("Resource_y2inv"), SubResource("Resource_61as7")])
@@ -934,3 +1070,5 @@ roads = Array[ExtResource("6_ij4br")]([SubResource("Resource_7ycat"), SubResourc
 spawns = Array[ExtResource("8_snnn2")]([SubResource("Resource_rey64"), SubResource("Resource_c8ryk"), SubResource("Resource_u50p1"), SubResource("Resource_m4ftm"), SubResource("Resource_utrb3"), SubResource("Resource_mo8ok"), SubResource("Resource_dcxyg"), SubResource("Resource_vgdb2"), SubResource("Resource_56sw0"), SubResource("Resource_yw2vr"), SubResource("Resource_2emgv"), SubResource("Resource_1b7l7"), SubResource("Resource_ty6f0"), SubResource("Resource_qw2ga"), SubResource("Resource_4c5vk"), SubResource("Resource_xp2sx"), SubResource("Resource_f2gbw"), SubResource("Resource_mhtsi"), SubResource("Resource_okac8"), SubResource("Resource_edt7y"), SubResource("Resource_n8our"), SubResource("Resource_85st1"), SubResource("Resource_e30xv"), SubResource("Resource_6u50j"), SubResource("Resource_uvp8u"), SubResource("Resource_duhv3"), SubResource("Resource_fw123"), SubResource("Resource_utgxx"), SubResource("Resource_wsibj"), SubResource("Resource_vs3xb"), SubResource("Resource_h1aan"), SubResource("Resource_ujjql"), SubResource("Resource_eldk1"), SubResource("Resource_lko1f"), SubResource("Resource_6wny0"), SubResource("Resource_3bpld"), SubResource("Resource_1el02"), SubResource("Resource_uv7pc"), SubResource("Resource_hqec6"), SubResource("Resource_oyxaj"), SubResource("Resource_bck1s"), SubResource("Resource_jpkg3"), SubResource("Resource_xxajm"), SubResource("Resource_i05ed"), SubResource("Resource_cuybh"), SubResource("Resource_a0qjd"), SubResource("Resource_6vf85"), SubResource("Resource_b1i3w"), SubResource("Resource_ime2q"), SubResource("Resource_nuf1g")])
 chests = Array[ExtResource("1_h2yfl")]([SubResource("Resource_hjla2"), SubResource("Resource_jyi5e"), SubResource("Resource_cqoxf"), SubResource("Resource_wf5nq"), SubResource("Resource_jdubn"), SubResource("Resource_0hcda"), SubResource("Resource_uroue")])
 enclosures = Array[ExtResource("2_pottr")]([SubResource("Resource_86cqw"), SubResource("Resource_q38ct"), SubResource("Resource_x7gh7"), SubResource("Resource_mavl7"), SubResource("Resource_u36aq"), SubResource("Resource_a20jb"), SubResource("Resource_rw2ua")])
+placed = Array[ExtResource("5_w7nnh")]([SubResource("Resource_nymae"), SubResource("Resource_w7nnh"), SubResource("Resource_pyiob"), SubResource("Resource_ij4br"), SubResource("Resource_k2gwy"), SubResource("Resource_snnn2"), SubResource("Resource_id8lb"), SubResource("Resource_vkwki"), SubResource("Resource_djlpe"), SubResource("Resource_uqkdp"), SubResource("Resource_s0xpd"), SubResource("Resource_g3sgh"), SubResource("Resource_m3vct"), SubResource("Resource_4okwg"), SubResource("Resource_lfcrv")])
+detached = PackedStringArray()

@@ -29,8 +29,18 @@ static func use_texture(color: Color, key: String, size: float) -> void:
 ## How strongly windows glow, as if lit from behind: the same for every window
 ## in the world, read live (set_window_glow, for a day and night cycle).
 static var WINDOW_GLOW := 0.2
-## The colour windows glow: daylight on glass, as it's always day.
+## The colour windows glow by day: daylight on glass.
 static var window_glow_color := Color(0.62, 0.78, 0.95)
+## How strongly windows glow at night, lit from inside.
+static var NIGHT_WINDOW_GLOW := 1.5
+const NIGHT_WINDOW := Color(1.0, 0.68, 0.3)
+## How strongly they glow at night seen from inside: the night sky in them.
+static var NIGHT_WINDOW_INSIDE := 0.3
+const NIGHT_WINDOW_SKY := Color(0.2, 0.3, 0.6)
+## How lit up windows are for the hour (DayCycle's lamps), 0 by day, and how far
+## the camera is indoors, 0 to 1: main.gd keeps them.
+static var lamps := 0.0
+static var inside := 0.0
 ## The colours glass is drawn with: plain windows' and Aldgate's blue, each
 ## with how it looks and the tint its glow takes.
 const GLASS := Color(0.09, 0.1, 0.13)
@@ -38,7 +48,18 @@ const BLUE_GLASS := Color(0.3, 0.42, 0.75)
 const GLASS_LOOKS := {
 	GLASS: [Color(0.3, 0.37, 0.45), Color(1.0, 1.0, 1.0)],
 	BLUE_GLASS: [Color(0.2, 0.3, 0.62), Color(0.5, 0.7, 1.2)],
+	# Street lamps' glass, with the colour it burns in once they're lit.
+	LAMP_WARM: [Color(0.42, 0.34, 0.22), Color(1.0, 0.62, 0.24)],
+	LAMP_PALE: [Color(0.4, 0.46, 0.34), Color(0.72, 0.95, 0.42)],
+	LAMP_VIOLET: [Color(0.46, 0.42, 0.58), Color(0.72, 0.55, 1.0)],
 }
+const LAMP_WARM := Color(0.52, 0.45, 0.31)
+const LAMP_PALE := Color(0.41, 0.47, 0.33)
+const LAMP_VIOLET := Color(0.47, 0.41, 0.59)
+## The colour the cathedral's blue glass glows in by night.
+const NIGHT_BLUE_GLASS := Color(0.12, 0.3, 0.95)
+## How strongly lit street lamps' glass glows.
+static var LAMP_GLOW := 1.7
 static var _glass := {}
 static var _glow_shown := []
 
@@ -69,16 +90,25 @@ static func set_window_glow(strength: float, color := window_glow_color) -> void
 ## Puts a changed glow on the windows (main.gd, a few times a second, for the
 ## Tuning tab).
 static func update_windows() -> void:
-	if _glow_shown != [WINDOW_GLOW, window_glow_color]:
+	if _glow_shown != [WINDOW_GLOW, window_glow_color, NIGHT_WINDOW_GLOW, NIGHT_WINDOW_INSIDE, LAMP_GLOW, lamps, inside]:
 		_light_glass()
 
 
 static func _light_glass() -> void:
-	_glow_shown = [WINDOW_GLOW, window_glow_color]
+	_glow_shown = [WINDOW_GLOW, window_glow_color, NIGHT_WINDOW_GLOW, NIGHT_WINDOW_INSIDE, LAMP_GLOW, lamps, inside]
+	var color := window_glow_color.lerp(NIGHT_WINDOW.lerp(NIGHT_WINDOW_SKY, inside), lamps)
+	var strength := lerpf(WINDOW_GLOW, lerpf(NIGHT_WINDOW_GLOW, NIGHT_WINDOW_INSIDE, inside), lamps)
 	for known: Color in _glass:
 		var made: StandardMaterial3D = _glass[known]
-		made.emission = window_glow_color * (GLASS_LOOKS[known][1] as Color)
-		made.emission_energy_multiplier = WINDOW_GLOW
+		if known in [LAMP_WARM, LAMP_PALE, LAMP_VIOLET]:
+			made.emission = GLASS_LOOKS[known][1]
+			made.emission_energy_multiplier = LAMP_GLOW * lamps
+			continue
+		made.emission = color * (GLASS_LOOKS[known][1] as Color)
+		made.emission_energy_multiplier = strength
+		# Blue glass stays blue by night, where warm light would turn it white.
+		if known == BLUE_GLASS:
+			made.emission = made.emission.lerp(NIGHT_BLUE_GLASS, lamps * (1.0 - inside))
 
 
 static func material(color: Color) -> Material:

@@ -1,0 +1,11 @@
+{
+	"note": "How often each land has each kind of weather, as shares of the time (scenes/levels/weather.gd). A zone names its climate in its layout file (data/zones, climate); zones of one climate share their weather. strength: how thick its rain, snow or sand falls (1 unless given).",
+	"climates": {
+		"farmland": { "fair": 70, "rain": 20, "storm": 5, "mist": 5 },
+		"snow": { "fair": 55, "snow": 35, "blizzard": 10 },
+		"desert": { "fair": 92, "sandstorm": 6, "storm": 2 },
+		"dead": { "fair": 45, "mist": 30, "rain": 20, "storm": 5 },
+		"elven": { "fair": 60, "rain": 25, "mist": 15, "strength": 0.65 },
+		"plains": { "fair": 80, "rain": 10, "storm": 10 }
+	}
+}

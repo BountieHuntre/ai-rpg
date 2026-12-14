@@ -222,6 +222,177 @@ center = Vector2(-120, 1060)
 radius = 90.0
 height = 9.0
 
+[sub_resource type="Resource" id="Resource_jnmbn"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(2.9, 409.5)
+turn = 211.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_x5328"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-27.300001, 442.80002)
+turn = 93.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_jnc5g"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-216.5, 475.9)
+turn = 255.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_o18xs"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-187.5, 494.7)
+turn = 165.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_dulkm"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(3.8, 469.9)
+turn = 44.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_jwhvq"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(30.7, 445)
+turn = 164.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_lr7nx"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(42.7, 457.7)
+turn = 290.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_537ks"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-3, 443.2)
+turn = 272.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_rtoky"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(12.7, 453.80002)
+turn = 60.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_bmudt"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-188.7, 468.5)
+turn = 75.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_40wjc"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-199.3, 468.2)
+turn = 356.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_sgob7"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(19.1, 446.6)
+turn = 84.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_vxm5d"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(7.2000003, 441.9)
+turn = 342.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_3k6xa"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(11.5, 434.5)
+turn = 351.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_3iatn"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-14.5, 462.9)
+turn = 249.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ri82a"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(27, 432)
+turn = 96.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_rrdbq"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-177, 475)
+turn = 180.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_ceasn"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(-194, 482)
+turn = 78.0
+size = Vector3(0.8, 3.4, 0.8)
+
+[sub_resource type="Resource" id="Resource_vsbr4"]
+resource_name = "Street lamp"
+script = ExtResource("5_x5328")
+name = "Street lamp"
+kind = "lamp_iron"
+at = Vector2(5, 423)
+turn = 268.0
+size = Vector3(0.8, 3.4, 0.8)
+
 [sub_resource type="Resource" id="Resource_cp1jc"]
 resource_name = "the south watch"
 script = ExtResource("4_x5328")
@@ -404,22 +575,6 @@ node_name = "AldousCorpse"
 at = Vector2(338, 594)
 facing = 2.2
 
-[sub_resource type="Resource" id="Resource_punqq"]
-script = ExtResource("6_bre4h")
-points = PackedVector2Array(-415, 520, -440, 560, -430, 600)
-
-[sub_resource type="Resource" id="Resource_pdxt4"]
-script = ExtResource("6_bre4h")
-points = PackedVector2Array(-255, 772, -320, 880, -390, 1000, -430, 1100)
-
-[sub_resource type="Resource" id="Resource_pp2ne"]
-script = ExtResource("6_bre4h")
-points = PackedVector2Array(380, 690, 410, 725, 430, 750)
-
-[sub_resource type="Resource" id="Resource_pvvml"]
-script = ExtResource("6_bre4h")
-points = PackedVector2Array(-20, 880, -15, 980, 0, 1060, 0, 1130)
-
 [sub_resource type="Resource" id="Resource_jhsrv"]
 script = ExtResource("6_bre4h")
 points = PackedVector2Array(-8, 290, -4, 360, 0, 418)
@@ -483,6 +638,22 @@ resource_name = "to Ridgewood Copse"
 script = ExtResource("6_bre4h")
 name = "to Ridgewood Copse"
 points = PackedVector2Array(155, 302, 236.64, 203.3, 335.07706, 143.72174)
+
+[sub_resource type="Resource" id="Resource_punqq"]
+script = ExtResource("6_bre4h")
+points = PackedVector2Array(-415, 520, -440, 560, -430, 600)
+
+[sub_resource type="Resource" id="Resource_pdxt4"]
+script = ExtResource("6_bre4h")
+points = PackedVector2Array(-255, 772, -320, 880, -390, 1000, -430, 1100)
+
+[sub_resource type="Resource" id="Resource_pp2ne"]
+script = ExtResource("6_bre4h")
+points = PackedVector2Array(380, 690, 410, 725, 430, 750)
+
+[sub_resource type="Resource" id="Resource_pvvml"]
+script = ExtResource("6_bre4h")
+points = PackedVector2Array(-20, 880, -15, 980, 0, 1060, 0, 1130)
 
 [sub_resource type="Resource" id="Resource_d5846"]
 resource_name = "Mangy Wolf, north of Wexford (5-6)"
@@ -922,6 +1093,7 @@ radius = 60.0
 [resource]
 script = ExtResource("7_ylnh8")
 zone_name = "Harrowfield"
+climate = "farmland"
 places = Array[ExtResource("4_x5328")]([SubResource("Resource_cp1jc"), SubResource("Resource_dbu1x"), SubResource("Resource_dsjl6"), SubResource("Resource_ca414"), SubResource("Resource_yqh8c"), SubResource("Resource_iwklo"), SubResource("Resource_v5spn"), SubResource("Resource_myvlr"), SubResource("Resource_s40yc"), SubResource("Resource_oygi5"), SubResource("Resource_shcel"), SubResource("Resource_p6xcx"), SubResource("Resource_fqnfj"), SubResource("Resource_d0uwk"), SubResource("Resource_b46cu"), SubResource("Resource_hnkea"), SubResource("Resource_kea32"), SubResource("Resource_ve5ry"), SubResource("Resource_bkwod"), SubResource("Resource_t1mqh"), SubResource("Resource_e5sv0"), SubResource("Resource_lexav"), SubResource("Resource_t24ah"), SubResource("Resource_bre4h")])
 flats = Array[ExtResource("3_jnmbn")]([SubResource("Resource_mjvye"), SubResource("Resource_02qnm"), SubResource("Resource_i2ims"), SubResource("Resource_rtkya"), SubResource("Resource_levt1"), SubResource("Resource_kcdfd"), SubResource("Resource_r588m"), SubResource("Resource_2li8m"), SubResource("Resource_oy74s"), SubResource("Resource_714pi"), SubResource("Resource_hxr58"), SubResource("Resource_c1mh3"), SubResource("Resource_37s1i"), SubResource("Resource_2fg85"), SubResource("Resource_uxii8")])
 hills = Array[ExtResource("3_jnmbn")]([SubResource("Resource_jaqge"), SubResource("Resource_g87ys"), SubResource("Resource_oda8v"), SubResource("Resource_60t2w"), SubResource("Resource_gmms4"), SubResource("Resource_6wg84"), SubResource("Resource_cur1p"), SubResource("Resource_otare")])
@@ -932,4 +1104,5 @@ spawns = Array[ExtResource("8_eubxf")]([SubResource("Resource_d5846"), SubResour
 chests = Array[ExtResource("1_nre8n")]([SubResource("Resource_rgijd")])
 quest_objects = Array[ExtResource("5_t24ah")]([SubResource("Resource_iw47m"), SubResource("Resource_g0puw")])
 enclosures = Array[ExtResource("2_t6n6l")]([SubResource("Resource_lhgf4"), SubResource("Resource_4dn3x")])
+placed = Array[ExtResource("5_x5328")]([SubResource("Resource_jnmbn"), SubResource("Resource_x5328"), SubResource("Resource_jnc5g"), SubResource("Resource_o18xs"), SubResource("Resource_dulkm"), SubResource("Resource_jwhvq"), SubResource("Resource_lr7nx"), SubResource("Resource_537ks"), SubResource("Resource_rtoky"), SubResource("Resource_bmudt"), SubResource("Resource_40wjc"), SubResource("Resource_sgob7"), SubResource("Resource_vxm5d"), SubResource("Resource_3k6xa"), SubResource("Resource_3iatn"), SubResource("Resource_ri82a"), SubResource("Resource_rrdbq"), SubResource("Resource_ceasn"), SubResource("Resource_vsbr4")])
 detached = PackedStringArray()

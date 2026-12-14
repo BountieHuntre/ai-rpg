@@ -574,8 +574,13 @@ func _on_zone_rebuilt(_zone: Zone) -> void:
 	paths.forget()
 
 
-## The zone's creatures. They're placed once and respawn in place, so the
-## list is made once.
+## A creature came back as a new Enemy, or a corpse went: the list is made again.
+func creatures_changed() -> void:
+	_creatures.clear()
+
+
+## The zone's creatures, corpses included: a list made again only when they
+## come or go.
 func creatures() -> Array:
 	if _creatures.is_empty():
 		_creatures = get_tree().get_nodes_in_group("enemies")

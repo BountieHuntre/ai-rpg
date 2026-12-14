@@ -8,15 +8,10 @@ static var AUTOSAVE_INTERVAL := 30.0
 ## Shift+F12 deletes the save and starts a new character.
 const RESET_KEY := KEY_F12
 
-## The game renders at whole-number pixel scales, showing at least this many
-## rows. Raise it for smaller pixels: at 810p, 270 gives 3x, 405 gives 2x.
-@export var min_game_height := 270
-
 @onready var _game_view: SubViewportContainer = $GameView
 @onready var _world: World = $GameView/GameViewport/World
 @onready var _player: Player = $GameView/GameViewport/Player
 ## Characters drawn in pixels of their own.
-var _unit_pixels: UnitPixels
 @onready var _camera: Camera3D = $GameView/GameViewport/GameCamera
 @onready var _hud: CombatHud = $CombatHud
 
@@ -28,8 +23,12 @@ var _drag_shield := Control.new()
 var _menu := GameMenu.new()
 var _console := DevConsole.new()
 var _bots := BotManager.new()
+## The hour, with its light, sun, moon and stars.
+var day := DayCycle.new()
 ## The clouds, their shadows and how cloudy it is.
 var clouds := Clouds.new()
+## Rain, snow, storms and their fog, by land.
+var weather := Weather.new()
 
 
 ## Runs before the player and HUD are ready. Started straight from the editor,
@@ -56,15 +55,22 @@ func _ready() -> void:
 		_camera.clicked.connect(_on_camera_clicked)
 	get_viewport().size_changed.connect(_fit_game_view)
 	_fit_game_view()
+	day.name = "DayCycle"
+	_world.add_child(day)
+	day.setup(_world)
+	day.restore(GameState.player_state.get("day", {}))
 	clouds.name = "Clouds"
 	_world.add_child(clouds)
-	clouds.setup(_camera, _world)
+	clouds.setup(_camera, _world, day)
 	Settings.changed.connect(_apply_setting)
 	for key in Settings.WORLD_OPTIONS:
 		_apply_setting(key)
 	_restore_player()
 	_restore_corpses()
 	_camera.snap_to_target()
+	weather.name = "Weather"
+	_world.add_child(weather)
+	weather.setup(_camera, _player, _world, clouds)
 	# Bots first, so the HUD finds them.
 	_bots.name = "BotManager"
 	add_child(_bots)
@@ -74,9 +80,6 @@ func _ready() -> void:
 	_hud.menu_open = func() -> bool: return _menu.visible
 	_hud.main_menu_requested.connect(func() -> void: _menu.toggle())
 	_hud.setup(_player, _camera, _game_view)
-	_unit_pixels = UnitPixels.new()
-	add_child(_unit_pixels)
-	_unit_pixels.setup(_camera)
 	_bots.bots_changed.connect(_hud.refresh_units)
 	_player.targeting.loot_requested.connect(_hud.open_loot)
 	_player.targeting.npc_clicked.connect(_hud.open_npc)
@@ -99,6 +102,8 @@ func _ready() -> void:
 	console_layer.add_child(_console)
 	_console.setup(_player, _world, save_game, _bots)
 	_console.clouds = clouds
+	_console.weather = weather
+	_console.day = day
 	_menu.set_console(_console)
 	_menu.log_out_requested.connect(_log_out)
 	_menu.exit_requested.connect(func() -> void:
@@ -128,7 +133,7 @@ func save_game(at_once := true) -> void:
 		GameState.player_state = {
 			"continent": _world.continent, "zone": _world.zone_at(p).zone_name, "position": [p.x, p.y, p.z], "facing": _player.facing, "health": c.health, "mana": c.mana,
 			"auras": c.saved_auras(),
-			"item_cooldowns": _player.spells.saved_item_cooldowns(),
+			"item_cooldowns": _player.spells.saved_item_cooldowns(), "weather": weather.saved(), "day": day.saved(),
 		}
 	_store_corpses()
 	if at_once:
@@ -139,21 +144,13 @@ func save_game(at_once := true) -> void:
 
 
 ## Dead enemies keep their corpse, loot and respawn time across restarts,
-## keyed by node name.
+## keyed by node name, and corpses with loot whose creature is back stay.
 func _store_corpses() -> void:
-	var corpses := {}
-	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
-		var corpse := enemy.corpse_state()
-		if not corpse.is_empty():
-			corpses[String(enemy.name)] = corpse
-	GameState.world_state = { "corpses": corpses }
+	GameState.world_state = Enemy.saved_corpses(get_tree().get_nodes_in_group("enemies"))
 
 
 func _restore_corpses() -> void:
-	var corpses: Dictionary = GameState.world_state.get("corpses", {})
-	for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
-		if corpses.has(String(enemy.name)):
-			enemy.restore_corpse(corpses[String(enemy.name)])
+	Enemy.restore_corpses(get_tree().get_nodes_in_group("enemies"), GameState.world_state, _world)
 
 
 func _notification(what: int) -> void:
@@ -207,7 +204,7 @@ func _queue_save() -> void:
 const SHADOW_QUALITY := { "Low": [45.0, 1024], "Medium": [90.0, 2048], "High": [150.0, 4096] }
 ## View Distance: [camera far in yards, fog density], the fog thick enough to
 ## hide where drawing stops.
-const VIEW_DISTANCE := { "Near": [120.0, 0.0045], "Normal": [200.0, 0.0025], "Far": [300.0, 0.0016], "Very Far": [420.0, 0.0011] }
+const VIEW_DISTANCE := { "Near": [120.0, 0.0045], "Normal": [200.0, 0.0025], "Far": [300.0, 0.0016], "Very Far": [420.0, 0.0011], "Unlimited": [5000.0, 0.0005] }
 
 
 ## Light Shafts: the volumetric fog's grid, [cells across the screen, slices
@@ -216,6 +213,9 @@ const VIEW_DISTANCE := { "Near": [120.0, 0.0045], "Normal": [200.0, 0.0025], "Fa
 const SHAFT_GRID := { "Low": [128, 64], "High": [192, 96] }
 ## How near a room's dust the camera must be for its shafts to be drawn.
 static var SHAFT_REACH := 8.0
+## How far into a room's walls the camera may be, as when backed into a window,
+## and still count as in the room while you're in it.
+static var WALL_DEPTH := 1.2
 var _shaft_grid: Array = []
 var _shafts_left := 0.0
 
@@ -233,11 +233,25 @@ func _update_shafts(delta: float) -> void:
 	# All the ambient light comes from the sky, whatever its energy says, so it's
 	# dimmed by the sky's share of it; the rest is the plain light of eyes used
 	# to a cloud's shade (Clouds.ease), none of it in the sun or indoors.
-	var sky_share := clampf(_sky_light * (1.0 - clouds.ease), 0.0, 1.0)
-	if environment.ambient_light_sky_contribution != sky_share:
+	# At night much of it is plain too, the hour's own colour, as bright as the
+	# Night Brightness option says. Caves are as dark at noon as at midnight.
+	var plain: float = day.look.plain
+	_cave_share = move_toward(_cave_share, 1.0 if _in_cave else 0.0, delta / maxf(AMBIENT_FADE, 0.01))
+	var sky_share := clampf(_sky_light * (1.0 - clouds.ease) * (1.0 - plain), 0.0, 1.0)
+	var night: Color = (day.look.ambient as Color).srgb_to_linear() * (float(day.look.strength) * lerpf(1.0, day.brightness, float(day.look.lamps)) * lerpf(_sky_light, maxf(_sky_light, NIGHT_INDOORS), 1.0 - _outdoors()))
+	night = night.lerp(CAVE_AMBIENT.srgb_to_linear() * INDOOR_AMBIENT, _cave_share) * plain
+	var eased: Color = Clouds.EASED_LIGHT.srgb_to_linear() * (EASED_ENERGY * _sky_light * clouds.ease * (1.0 - plain))
+	var rest := Color(night.r + eased.r, night.g + eased.g, night.b + eased.b)
+	var most := maxf(rest.r, maxf(rest.g, maxf(rest.b, 0.0001)))
+	var wanted := [sky_share, rest]
+	if _ambient_shown != wanted:
+		_ambient_shown = wanted
 		environment.ambient_light_sky_contribution = sky_share
-		environment.ambient_light_color = Clouds.EASED_LIGHT
-		environment.ambient_light_energy = EASED_ENERGY * _sky_light * clouds.ease / maxf(1.0 - sky_share, 0.001)
+		environment.ambient_light_color = Color(rest.r / most, rest.g / most, rest.b / most).linear_to_srgb()
+		environment.ambient_light_energy = most / maxf(1.0 - sky_share, 0.001)
+	Props.lamps = snappedf(float(day.look.lamps), 0.02)
+	Props.inside = snappedf(1.0 - _outdoors(), 0.1)
+	Fire.night = day.look.lamps
 	_shafts_left -= delta
 	if _shafts_left > 0.0:
 		return
@@ -245,14 +259,16 @@ func _update_shafts(delta: float) -> void:
 	Props.update_windows()
 	var near := false
 	_indoors = false
+	_in_cave = false
 	var eye := _camera.global_position
-	for air: FogVolume in get_tree().get_nodes_in_group(BuildingKit.DUST_GROUP):
+	for air: Node3D in get_tree().get_nodes_in_group(BuildingKit.DUST_GROUP):
 		var local := air.global_transform.affine_inverse() * eye
-		var half := air.size / 2.0
-		var inside := absf(local.x) < half.x and absf(local.y) < half.y and absf(local.z) < half.z
-		if inside and air.shape == RenderingServer.FOG_VOLUME_SHAPE_CYLINDER:
-			inside = Vector2(local.x, local.z).length() < half.x
-		if inside:
+		var half: Vector3 = (air.get_meta("size") as Vector3) / 2.0
+		var round_one: bool = air.get_meta("round")
+		if _in_room(local, half, round_one):
+			_indoors = true
+		elif _in_room(local, half + Vector3.ONE * WALL_DEPTH, round_one) \
+				and _in_room(air.global_transform.affine_inverse() * (_player.global_position + Vector3.UP), half, round_one):
 			_indoors = true
 		var reach := half + Vector3.ONE * SHAFT_REACH
 		if absf(local.x) < reach.x and absf(local.y) < reach.y and absf(local.z) < reach.z:
@@ -266,15 +282,39 @@ func _update_shafts(delta: float) -> void:
 			var half: Vector3 = (air.get_meta("size") as Vector3) / 2.0
 			if absf(local.x) < half.x and absf(local.y) < half.y and absf(local.z) < half.z:
 				_indoors = true
+				_in_cave = true
 				break
 	clouds.indoors = _indoors
+	weather.indoors = _indoors
 	near = near and not _shaft_grid.is_empty()
 	if environment.volumetric_fog_enabled != near:
 		environment.volumetric_fog_enabled = near
 
 
+## Whether a point, in a room's own space, is in it: a box of half size `half`,
+## or a round room.
+static func _in_room(local: Vector3, half: Vector3, round_one: bool) -> bool:
+	if absf(local.y) >= half.y:
+		return false
+	if round_one:
+		return Vector2(local.x, local.z).length() < half.x
+	return absf(local.x) < half.x and absf(local.z) < half.z
+
+
+## How far the camera is outdoors, 0 to 1, as the light fades between.
+func _outdoors() -> float:
+	return clampf((_sky_light - INDOOR_AMBIENT) / maxf(1.0 - INDOOR_AMBIENT, 0.01), 0.0, 1.0)
+
+
 ## The sky's ambient light inside a room, as a share of outdoors'.
 static var INDOOR_AMBIENT := 0.25
+## The same for the night's light: a little more, as it's faint to begin with.
+static var NIGHT_INDOORS := 0.4
+## The light from all round in caves at night: what day's sky gives them.
+const CAVE_AMBIENT := Color(0.62, 0.7, 0.78)
+var _in_cave := false
+var _cave_share := 0.0
+var _ambient_shown := []
 ## Seconds the ambient light takes to fade between outdoors and in.
 static var AMBIENT_FADE := 0.6
 ## How bright the plain light is that comes up in a cloud's shade.
@@ -300,7 +340,7 @@ func _apply_setting(key: String) -> void:
 				(light as DirectionalLight3D).directional_shadow_max_distance = values[0]
 			RenderingServer.directional_shadow_atlas_set_size(values[1], true)
 		"view_distance":
-			var values: Array = VIEW_DISTANCE.get(Settings.get_value(key), VIEW_DISTANCE.Normal)
+			var values: Array = VIEW_DISTANCE.get(Settings.get_value(key), VIEW_DISTANCE.Unlimited)
 			_camera.far = values[0]
 			environment.fog_density = values[1]
 		"field_of_view":
@@ -308,9 +348,6 @@ func _apply_setting(key: String) -> void:
 		"environment_detail":
 			_world.set_clutter(Settings.get_value(key))
 		# Performance.
-		"render_resolution":
-			min_game_height = RENDER_ROWS.get(Settings.get_value(key), 405)
-			_fit_game_view()
 		"character_shadows", "cloak_physics":
 			HumanoidModel.set_graphics(Settings.get_value("character_shadows"), Settings.get_value("cloak_physics"))
 		"spell_effects":
@@ -327,6 +364,12 @@ func _apply_setting(key: String) -> void:
 			_shafts_left = 0.0
 		"clouds":
 			clouds.quality = Settings.get_value(key)
+		"weather":
+			weather.quality = Settings.get_value(key)
+		"day_night":
+			day.on = Settings.get_value(key)
+		"night_brightness":
+			day.brightness = Settings.get_value(key)
 		"bot_draw_distance":
 			BotManager.DRAW_DISTANCE = BOT_DRAW.get(Settings.get_value(key), 70.0)
 		"distant_unit_updates":
@@ -365,9 +408,6 @@ static func gamma_curve(gamma: float) -> GradientTexture1D:
 	return texture
 
 
-## Render Resolution: the rows of pixels the 3D view is at least drawn with
-## (it keeps a whole pixel scale, so the window may give a few more).
-const RENDER_ROWS := { "Low": 270, "Medium": 405, "High": 540, "Ultra": 720 }
 ## Draw Distance: yards from the player within which bots, creatures and NPCs
 ## are drawn, animated and updated in full; past it they aren't drawn, and
 ## bots and creatures are ticked only every few seconds
@@ -378,21 +418,23 @@ const BOT_DRAW := { "Near": 45.0, "Normal": 70.0, "Far": 100.0 }
 const DISTANT_UPDATES := { "Low": 1500, "Normal": 3000, "High": 6000 }
 
 
-## Picks the largest whole pixel scale that fits, then rounds the view up so it
-## always covers the window instead of leaving a gap at the edges.
+## Draws the 3D view in about 360 rows (Settings.view_pixel) and enlarges each
+## of its pixels to the same whole number of the window's, so its lines are
+## sharp at any window size. Rows and columns are rounded up, so it always
+## covers the window, a part of a pixel going past the bottom and right edges.
 func _fit_game_view() -> void:
 	var window := get_viewport().get_visible_rect().size
-	var pixel_scale := maxi(floori(window.y / min_game_height), 1)
-	_game_view.stretch_shrink = pixel_scale
+	var pixel_scale := Settings.view_pixel(window.y)
+	_game_view.size = (window / pixel_scale).ceil()
+	_game_view.scale = Vector2.ONE * pixel_scale
 	if _player:
 		_player.targeting.view_shrink = pixel_scale
-	_game_view.size = (window / pixel_scale).ceil() * pixel_scale
 
 
 func _on_camera_clicked(window_position: Vector2, button: MouseButton) -> void:
 	if button == MOUSE_BUTTON_LEFT and _hud.drop_held_item():
 		return
-	_player.targeting.on_camera_clicked(window_position / _game_view.stretch_shrink, button)
+	_player.targeting.on_camera_clicked(window_position / _game_view.scale.x, button)
 
 
 ## Saves and goes back to character select.
@@ -406,7 +448,7 @@ func _on_player_died() -> void:
 	# Only the auras that outlast death come back with you, and cooldowns keep running.
 	GameState.player_state = {
 		"auras": _player.combatant.saved_auras(), "item_cooldowns": _player.spells.saved_item_cooldowns(),
-		"continent": _world.continent, "graveyard": _world.zone_at(_player.global_position).zone_name,
+		"continent": _world.continent, "graveyard": _world.zone_at(_player.global_position).zone_name, "weather": weather.saved(), "day": day.saved(),
 	}
 	_store_corpses()
 	_bots.save_roster()

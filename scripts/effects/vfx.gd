@@ -504,16 +504,28 @@ static func weapon_mist(anchor: Node3D, color: Color, motion: String, blade: AAB
 	# Kept in a little from the blade's edges, so it hugs it.
 	p.emission_box_extents = (blade.size / 2.0 * 0.8).max(Vector3.ONE * 0.01)
 	p.position = blade.get_center()
-	p.direction = Vector3.DOWN if motion == "down" else Vector3.UP
 	p.spread = 180.0 if motion == "swirl" else 30.0
 	p.initial_velocity_min = 0.0
 	p.initial_velocity_max = 0.05 if motion == "swirl" else 0.08
-	p.gravity = Vector3(0, -0.06, 0) if motion == "down" else (Vector3.ZERO if motion == "swirl" else Vector3(0, 0.06, 0))
 	p.angle_min = -180.0
 	p.angle_max = 180.0
-	p.local_coords = false
+	# In the weapon's own space, so it goes with the weapon and never trails
+	# behind someone running.
+	p.local_coords = true
 	anchor.add_child(p)
+	aim_mist(p, motion)
 	return p
+
+
+## Points a weapon's mist up or down in the world however the weapon is held
+## (its puffs move in the weapon's space): run each frame.
+static func aim_mist(p: CPUParticles3D, motion: String) -> void:
+	if motion == "swirl" or not p.is_inside_tree():
+		p.gravity = Vector3.ZERO
+		return
+	var way := (p.global_basis.inverse() * (Vector3.DOWN if motion == "down" else Vector3.UP)).normalized()
+	p.direction = way
+	p.gravity = way * 0.06
 
 
 ## How much brighter than its colour an enchanted weapon's mist is drawn.

@@ -97,11 +97,7 @@ func rebuild_zone(old: Zone) -> Zone:
 	if path == "" or not zones.has(old):
 		return null
 	var started := Time.get_ticks_msec()
-	var corpses := {}
-	for enemy in old.find_children("*", "Enemy", true, false):
-		var corpse: Dictionary = (enemy as Enemy).corpse_state()
-		if not corpse.is_empty():
-			corpses[String(enemy.name)] = corpse
+	var corpses := Enemy.saved_corpses(old.find_children("*", "Enemy", true, false))
 	var units := get_tree().get_nodes_in_group("player_units") + get_tree().get_nodes_in_group("pets")
 	for unit: Node in units:
 		if not old.is_ancestor_of(unit):
@@ -117,9 +113,7 @@ func rebuild_zone(old: Zone) -> Zone:
 	move_child(fresh, child_index)
 	zones.erase(fresh)
 	zones.insert(index, fresh)
-	for enemy in fresh.find_children("*", "Enemy", true, false):
-		if corpses.has(String(enemy.name)):
-			(enemy as Enemy).restore_corpse(corpses[String(enemy.name)])
+	Enemy.restore_corpses(fresh.find_children("*", "Enemy", true, false), corpses, self)
 	for unit: Node in units:
 		var body := unit as Node3D
 		if body and fresh.contains(Vector2(body.global_position.x, body.global_position.z)):
@@ -149,6 +143,7 @@ static func _forget_nodes_of(unit: Node, zone: Node) -> void:
 				var caster = combatant.auras[i].get("caster")
 				if is_instance_valid(caster) and caster is Node and zone.is_ancestor_of(caster):
 					combatant.auras.remove_at(i)
+					combatant.forget_aura_types()
 		for property in object.get_property_list():
 			if not property.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
 				continue
@@ -252,6 +247,13 @@ static func wanted_continent(player_state: Dictionary, race: int) -> String:
 ## Whether one can walk between two points: their zones joined by passes,
 ## directly or through others (a continent's zones aren't all joined yet).
 func reachable(from: Vector3, to: Vector3) -> bool:
+	# Usually every zone here is joined to the rest (the world builds a
+	# region at a time), and there's nothing to look up.
+	if _regions.is_empty():
+		_region(zones[0])
+		_one_region = zones.all(func(zone: Zone) -> bool: return _regions.get(zone) == zones[0])
+	if _one_region:
+		return true
 	var a := zone_at(from)
 	var b := zone_at(to)
 	return a == b or _region(a) == _region(b)
@@ -259,6 +261,7 @@ func reachable(from: Vector3, to: Vector3) -> bool:
 
 ## The zones joined to a zone by passes, as the first of them (cached).
 var _regions: Dictionary = {}
+var _one_region := false
 
 
 func _region(zone: Zone) -> Zone:

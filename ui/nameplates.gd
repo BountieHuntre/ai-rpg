@@ -8,7 +8,10 @@ extends SubViewportContainer
 ## culls them past NAMEPLATE_RANGE and off screen, and only colours, quest
 ## markers and whether each is shown are looked at, every CHECK_EVERY seconds.
 ## They have the game view's depth (NameDepthEffect), so the world covers them
-## where it's in front, a wall's edge cutting through them.
+## where it's in front, a wall's edge cutting through them. They shrink with
+## distance (_size_names) and nearer ones cover further ones: each
+## name's outline is a label of its own just behind its letters (_label), as a
+## Label3D's own outline would lie under every name's letters.
 
 ## Yards above a unit's feet that its name sits.
 static var NAMEPLATE_HEIGHT := 2.2
@@ -23,10 +26,23 @@ static var BLOCKED_BY_WALLS := 1.0
 ## Yards nearer than its unit a name counts as, so its own head and what it
 ## stands against don't cut into it.
 static var NAME_FORWARD := 0.4
-## Names' text size, in HUD units (1/270 of the window height).
+## Yards from the camera at which a name is NAME_SIZE big: nearer ones are
+## bigger, further ones smaller.
+static var FULL_SIZE_AT := 12.0
+## How strongly names shrink with distance: 1 as the things they're over do, 0
+## not at all.
+static var DISTANCE_SHRINK := 0.8
+## The smallest a far name gets, as a share of its full size.
+static var SMALLEST := 0.55
+## The biggest a near name gets, as a share of its full size.
+static var BIGGEST := 1.5
+## Names' text size FULL_SIZE_AT yards off, in HUD units (1/270 of the window
+## height).
 static var NAME_SIZE := 7.0
 ## Quest markers' size, in HUD units.
 static var MARKER_SIZE := 14.0
+## Yards in front of its outline a name's letters count as.
+const OVER_OUTLINE := 0.02
 ## The outline round names, in HUD units.
 static var OUTLINE := 2.0
 
@@ -37,6 +53,8 @@ var _font: Font
 var _ui_scale := 1.0
 ## [{ unit, combatant, label, mover, color }] and for NPCs [{ npc, label, marker, mover, marker_color }].
 var _units: Array[Dictionary] = []
+## The units with a name over them, by their Combatant's instance id.
+var _named: Dictionary = {}
 var _npcs: Array[Dictionary] = []
 var _check_left := 0.0
 ## The game view's depth, noted by its camera and put under the names by theirs.
@@ -63,25 +81,21 @@ func setup(game_camera: Camera3D, font: Font, ui_scale: float) -> void:
 	_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_viewport.add_child(_camera)
 	_camera.current = true
+	# The stars, as fine as the names (NightSky).
+	_viewport.add_child(NightSky.new())
 	_depth.source = _depth_source
 	_camera.compositor = Compositor.new()
 	_camera.compositor.compositor_effects = [_depth]
 	if _game_camera.compositor == null:
 		_game_camera.compositor = Compositor.new()
-	# Last, so units' own pixels are in the depth.
 	_game_camera.compositor.compositor_effects = _game_camera.compositor.compositor_effects + [_depth_source]
 
 
 ## Every creature, bot and pet but the player, and every NPC.
 func build(player_combatant: Node) -> void:
 	for node in get_tree().get_nodes_in_group("combatants"):
-		if node == player_combatant or node.is_queued_for_deletion() or node.get_parent().is_queued_for_deletion():
-			continue
-		var combatant := node as Combatant
-		var color := Targeting.name_color(combatant.body)
-		var label := _label(combatant.display_name, NAME_SIZE, color)
-		var mover := _follow(combatant.body, label, NAMEPLATE_HEIGHT)
-		_units.append({ "combatant": combatant, "label": label, "mover": mover, "color": color })
+		if node != player_combatant:
+			add(node as Combatant)
 	for npc: Node in get_tree().get_nodes_in_group("npcs"):
 		# Quest objects (a body) have no nameplate, only their quest marker.
 		var is_object := npc is QuestObject
@@ -92,9 +106,24 @@ func build(player_combatant: Node) -> void:
 		# Above the name's lines.
 		var lines := 0 if title.is_empty() else title.count("\n") + 1
 		marker.offset.y = lines * label.font_size * 1.25
+		_outline(marker).offset.y = marker.offset.y
 		label.add_child(marker)
 		_npcs.append({ "npc": npc, "label": label, "marker": marker, "mover": mover, "marker_color": Color.TRANSPARENT })
 	_check()
+
+
+## A name over one unit (a creature come back), if it hasn't one.
+func add(combatant: Combatant) -> void:
+	if combatant == null or combatant.body is Player or combatant.is_queued_for_deletion() or combatant.get_parent().is_queued_for_deletion():
+		return
+	if _named.has(combatant.get_instance_id()):
+		return
+	_named[combatant.get_instance_id()] = true
+	var color := Targeting.name_color(combatant.body)
+	var label := _label(combatant.display_name, NAME_SIZE, color)
+	var mover := _follow(combatant.body, label, NAMEPLATE_HEIGHT)
+	_units.append({ "combatant": combatant, "label": label, "mover": mover, "color": color })
+	_shown.append(_units[-1])
 
 
 ## Takes every label and mover away (the HUD rebuilding, a zone rebuilt).
@@ -104,6 +133,8 @@ func clear() -> void:
 			entry.mover.queue_free()
 		entry.label.queue_free()
 	_units.clear()
+	_shown.clear()
+	_named.clear()
 	_npcs.clear()
 
 
@@ -115,16 +146,33 @@ func _exit_tree() -> void:
 		_game_camera.compositor.compositor_effects = effects
 
 
+## A name's letters, with its outline as its first child: a copy showing only
+## its outline, both drawn in order of distance with everything else.
 func _label(text: String, size_units: float, color: Color) -> Label3D:
+	var label := _plain_label(text, size_units, color)
+	label.outline_size = 0
+	label.sorting_offset = OVER_OUTLINE
+	var outline := _plain_label(text, size_units, Color(0, 0, 0, 0))
+	outline.outline_size = maxi(roundi(OUTLINE * _ui_scale), 1)
+	outline.outline_modulate = Color.BLACK
+	outline.outline_render_priority = 0
+	label.add_child(outline)
+	return label
+
+
+func _outline(label: Label3D) -> Label3D:
+	return label.get_child(0)
+
+
+func _plain_label(text: String, size_units: float, color: Color) -> Label3D:
 	var label := Label3D.new()
 	label.text = text
 	label.font = _font
 	label.font_size = maxi(roundi(size_units * _ui_scale), 6)
-	label.outline_size = maxi(roundi(OUTLINE * _ui_scale), 1)
-	label.outline_modulate = Color.BLACK
 	label.modulate = color
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	label.fixed_size = true
+	# As the others are now (_process sizes them all when the view changes).
+	label.pixel_size = get_meta("pixel", label.pixel_size)
 	label.shaded = false
 	label.double_sided = true
 	label.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
@@ -152,7 +200,6 @@ func _follow(unit: Node3D, label: Label3D, height: float) -> RemoteTransform3D:
 func _process(delta: float) -> void:
 	if not is_instance_valid(_game_camera):
 		return
-	# Sized so a label's font_size is its height in window pixels.
 	_camera.global_transform = _game_camera.get_global_transform_interpolated()
 	_camera.fov = _game_camera.fov
 	_camera.near = _game_camera.near
@@ -160,29 +207,56 @@ func _process(delta: float) -> void:
 	_depth.enabled = BLOCKED_BY_WALLS > 0.5
 	_depth_source.enabled = _depth.enabled
 	_depth.params = PackedFloat32Array([_camera.near, _camera.far, NAME_FORWARD, 0.0])
-	var pixel := 2.0 * tan(deg_to_rad(_camera.fov) / 2.0) / maxf(_viewport.size.y, 1.0)
+	# Sized so a label's font_size is its height in window pixels FULL_SIZE_AT
+	# yards off.
+	var pixel := FULL_SIZE_AT * 2.0 * tan(deg_to_rad(_camera.fov) / 2.0) / maxf(_viewport.size.y, 1.0)
 	if not is_equal_approx(pixel, get_meta("pixel", 0.0)):
 		set_meta("pixel", pixel)
 		for entry in _units + _npcs:
 			entry.label.pixel_size = pixel
+			_outline(entry.label).pixel_size = pixel
 			if entry.has("marker"):
 				entry.marker.pixel_size = pixel
+				_outline(entry.marker).pixel_size = pixel
+	_size_names(_shown)
 	_check_left -= delta
 	if _check_left <= 0.0:
 		_check_left = CHECK_EVERY
 		_check()
 
 
+## The entries showing at the last check: the only ones sized each frame.
+var _shown: Array[Dictionary] = []
+
+
+## Sizes the names shown by how far off they are, between SMALLEST and BIGGEST.
+func _size_names(entries: Array[Dictionary]) -> void:
+	var eye := _camera.global_position
+	var ahead := -_camera.global_basis.z
+	for entry in entries:
+		var label: Label3D = entry.label
+		if not label.visible:
+			continue
+		var share := maxf(ahead.dot(label.global_position - eye), 0.1) / FULL_SIZE_AT
+		label.scale = Vector3.ONE * share * clampf(pow(share, -DISTANCE_SHRINK), SMALLEST, BIGGEST)
+
+
 ## Colours (a creature tapped by others greys), who's shown (alive, drawn,
 ## within the Draw Distance) and NPCs' quest markers.
 func _check() -> void:
+	_shown.clear()
 	var names_on: bool = Settings.get_value("enemy_names")
 	var eye := _game_camera.global_position if is_instance_valid(_game_camera) else Vector3.ZERO
 	var reach := NAMEPLATE_RANGE * NAMEPLATE_RANGE
-	for entry in _units:
+	for i in range(_units.size() - 1, -1, -1):
+		var entry: Dictionary = _units[i]
 		var label: Label3D = entry.label
-		if not is_instance_valid(entry.combatant):
-			label.visible = false
+		# Gone from the world (a corpse whose creature is back).
+		if not is_instance_valid(entry.combatant) or not entry.combatant.is_in_group("combatants"):
+			if is_instance_valid(entry.mover):
+				entry.mover.queue_free()
+			label.queue_free()
+			_units.remove_at(i)
 			continue
 		var combatant: Combatant = entry.combatant
 		var body: Node3D = combatant.body
@@ -192,6 +266,7 @@ func _check() -> void:
 		# A tamed creature has left the world; units past the Draw Distance aren't drawn.
 		label.visible = names_on and combatant.is_alive() and body.visible and not body.get("hidden")
 		if label.visible:
+			_shown.append(entry)
 			var color := Targeting.name_color(body)
 			if color != entry.color:
 				entry.color = color
@@ -206,12 +281,14 @@ func _check() -> void:
 		label.visible = npc.is_visible_in_tree() and eye.distance_squared_to(npc.global_position) <= reach
 		if not label.visible:
 			continue
+		_shown.append(entry)
 		# With names hidden, quest markers still show, as in classic.
 		label.modulate.a = 1.0 if npc_names_on else 0.0
-		label.outline_modulate.a = label.modulate.a
+		_outline(label).visible = npc_names_on
 		var shown: Array = QuestLog.marker(npc.npc_id())
 		var marker: Label3D = entry.marker
 		marker.text = shown[0]
+		_outline(marker).text = shown[0]
 		marker.visible = not str(shown[0]).is_empty()
 		if marker.visible and shown[1] != entry.marker_color:
 			entry.marker_color = shown[1]

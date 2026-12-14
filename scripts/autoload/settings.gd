@@ -19,25 +19,27 @@ const DEFAULTS := {
 	"background_fps": 30,
 	"show_fps": false,
 	"shadow_quality": "Medium",
-	"view_distance": "Normal",
+	"view_distance": "Unlimited",
 	"field_of_view": 60,
 	"environment_detail": "Medium",
 	"ambient_occlusion": false,
 	"bloom": false,
 	"brightness": 1.0,
 	"gamma": 1.0,
+	"day_night": true,
+	"night_brightness": 1.0,
 	"contrast": 1.0,
 	"saturation": 1.0,
 	# Performance: how much of the game's crowd-saving work is done (main.gd
-	# _apply_setting): the rows the 3D view is drawn at, shadows, cloaks, spell
+	# _apply_setting): shadows, cloaks, spell
 	# effects, how far units are drawn and updated in full, and the time the
 	# ones past that get.
-	"render_resolution": "Medium",
 	"character_shadows": "Normal",
 	"cloak_physics": "Everyone",
 	"spell_effects": "High",
 	"light_shafts": "High",
 	"clouds": "High",
+	"weather": "High",
 	"bot_draw_distance": "Normal",
 	"distant_unit_updates": "Normal",
 	# Sound
@@ -308,6 +310,20 @@ func hud_scale(window_height: float) -> float:
 	return maxf(window_height / 270.0, 1.0) * float(get_value("ui_scale"))
 
 
+## About how many rows of pixels the 3D view is drawn with: the game's look.
+## The true number is whatever near it makes each of them a whole number of
+## the window's pixels (view_pixel).
+static var VIEW_ROWS := 360.0
+
+
+## Window pixels to one of the 3D view's, the game view's and the character
+## preview's: always a whole number, so every one is the same size with sharp
+## edges, the one that comes nearest to VIEW_ROWS rows. 3 in a 1080 window, 4
+## in 1440, 6 in 2160 (all 360 rows); 2 in 768 (384 rows), 3 in 1200 (400).
+func view_pixel(window_height: float) -> float:
+	return maxf(roundf(window_height / maxf(VIEW_ROWS, 1.0)), 1.0)
+
+
 func snapshot() -> Dictionary:
 	return _values.duplicate()
 
@@ -557,10 +573,10 @@ func folder() -> String:
 const WINDOW_SIZES := ["1280x720", "1440x810", "1600x900", "1920x1080", "2560x1440"]
 ## Graphics options the world reads (Main applies them), so the HUD and
 ## camera know when to look again.
-const WORLD_OPTIONS := ["render_resolution", "character_shadows",
-	"cloak_physics", "spell_effects", "light_shafts", "clouds", "bot_draw_distance", "distant_unit_updates",
+const WORLD_OPTIONS := ["character_shadows",
+	"cloak_physics", "spell_effects", "light_shafts", "clouds", "weather", "bot_draw_distance", "distant_unit_updates",
 	"shadow_quality", "view_distance", "field_of_view", "environment_detail",
-	"ambient_occlusion", "bloom", "brightness", "gamma", "contrast", "saturation"]
+	"ambient_occlusion", "bloom", "brightness", "gamma", "contrast", "saturation", "day_night", "night_brightness"]
 
 
 ## The windowed size, centred on its monitor, never larger than the screen.

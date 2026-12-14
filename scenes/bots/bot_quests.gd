@@ -13,6 +13,23 @@ var active: Dictionary = {}
 var done: Array[int] = []
 
 
+## The quests bots of a level and race may ever take (can_take checks what a
+## bot's own log says besides), worked out once for each.
+static var _open_to: Dictionary = {}
+
+
+static func open_to(level: int, race: int) -> Array[int]:
+	var key := Vector2i(level, race)
+	if not _open_to.has(key):
+		var ids: Array[int] = []
+		for id: int in QuestDB.all_ids():
+			var quest := QuestDB.get_quest(id)
+			if int(quest.min_level) <= level and QuestDB.bots_can_do(quest) and (race <= 0 or QuestDB.race_allowed(quest, race)):
+				ids.append(id)
+		_open_to[key] = ids
+	return _open_to[key]
+
+
 func can_take(id: int, level: int, race := 0) -> bool:
 	var quest := QuestDB.get_quest(id)
 	if quest.is_empty() or id in done or active.has(id) or active.size() >= MAX_ACTIVE:

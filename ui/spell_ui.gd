@@ -83,6 +83,7 @@ func setup(player: Player, ui_scale: float, screen: Vector2, tooltip: ItemToolti
 	_player.combatant.auras_changed.connect(_draw_buffs)
 	_draw_buffs()
 	_player.flyout_pressed.connect(func(slot: int) -> void: _toggle_flyout(GameState.action_bar[slot], _bar_slots[slot]))
+	Settings.changed.connect(_on_setting_changed)
 	# Many changes at once (a whole build learned) redraw once.
 	GameState.spells_changed.connect(func() -> void:
 		if not _spells_redraw_queued:
@@ -101,6 +102,11 @@ func _on_spells_changed() -> void:
 	var pages := maxi(ceili(spells.size() / float(BOOK_PER_PAGE)), 1)
 	if "%s:%d" % [spells, clampi(_book_page, 0, pages - 1)] != _book_shown:
 		_fill_book_page()
+	# (Spells edited live may look different: their slots are drawn again.)
+	if _data_drawn != SpellDB.data_version:
+		_data_drawn = SpellDB.data_version
+		_slots_drawn.clear()
+		_pet_shown = []
 	for i: int in _bar_slots:
 		_draw_bar_slot(i)
 	var stances := _stance_key()
@@ -153,9 +159,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+## The spell each slot is drawn with: a slot is drawn again only when a spell
+## is put in it or taken out of it.
+var _slots_drawn: Dictionary = {}
+var _data_drawn := SpellDB.data_version
+
+
 func _process(_delta: float) -> void:
 	for i: int in _bar_slots:
-		_update_slot_state(i)
+		if _slots_drawn.get(i, -1) != GameState.action_bar[i]:
+			_draw_bar_slot(i)
+		if GameState.action_bar[i] != 0:
+			_update_slot_state(i)
 	for i in _stance_slots.size():
 		_update_stance_state(i)
 	_update_pet_bar()
@@ -246,10 +261,26 @@ func _add_slot(slot: int, at: Vector2, unit: float) -> void:
 	box.gui_input.connect(func(event: InputEvent) -> void: _on_bar_input(event, slot))
 	box.mouse_entered.connect(func() -> void: _tooltip.show_lines(spell_tooltip(GameState.action_bar[slot])))
 	box.mouse_exited.connect(func() -> void: _tooltip.show_lines([]))
+	_slots_drawn.erase(slot)
 	_draw_bar_slot(slot)
 
 
+## Key bindings changed: the labels of the slots whose key is another now.
+func _on_setting_changed(setting: String) -> void:
+	if setting != "keys":
+		return
+	for i: int in _bar_slots:
+		var key := (_bar_slots[i] as Control).get_node_or_null("Key") as Label
+		var label := Settings.key_label(GameState.slot_action(i))
+		if key and key.text != label:
+			key.text = label
+
+
+## Draws a slot with the spell in it, if it isn't drawn with it already.
 func _draw_bar_slot(i: int) -> void:
+	if _slots_drawn.get(i, -1) == GameState.action_bar[i]:
+		return
+	_slots_drawn[i] = GameState.action_bar[i]
 	var box: ColorRect = _bar_slots[i]
 	var unit := box.size.x / _ui_scale
 	for child in box.get_children():
@@ -257,6 +288,8 @@ func _draw_bar_slot(i: int) -> void:
 		child.queue_free()
 	var id := GameState.action_bar[i]
 	if id == 0:
+		# (No glow left from a spell taken out.)
+		box.modulate = Color.WHITE
 		box.color = Color.TRANSPARENT
 		UiStyle.frame_box(box, _ui_scale)
 	else:
@@ -264,6 +297,8 @@ func _draw_bar_slot(i: int) -> void:
 	# Overlays, updated every frame: out of mana, cooldown, key label.
 	var no_mana := _rect(box, Vector2.ZERO, Vector2.ONE * unit, Color(0.1, 0.1, 0.6, 0.5))
 	no_mana.name = "NoMana"
+	# Hidden until _update_slot_state, which only looks at slots with a spell.
+	no_mana.visible = false
 	var cooldown := _rect(box, Vector2.ZERO, Vector2(unit, 0), Color(0, 0, 0, 0.65))
 	cooldown.name = "Cooldown"
 	var key := _text(box, Vector2(0, -0.5), Settings.key_label(GameState.slot_action(i)), Color(0.9, 0.9, 0.9), 6)
@@ -286,7 +321,6 @@ func _update_slot_state(i: int) -> void:
 	if SpellDB.is_flyout(id):
 		no_mana.visible = false
 		cooldown.size.y = 0.0
-		key.text = Settings.key_label(GameState.slot_action(i))
 		key.add_theme_color_override("font_color", Color(0.9, 0.9, 0.9))
 		box.modulate = Color.WHITE
 		return
@@ -295,9 +329,11 @@ func _update_slot_state(i: int) -> void:
 	var fraction := caster.cooldown_fraction(id) if id != 0 else 0.0
 	cooldown.size.y = box.size.y * fraction
 	cooldown.position.y = box.size.y - cooldown.size.y
-	# Follows the key bindings. Classic shows it red when the target is out of range.
-	key.text = Settings.key_label(GameState.slot_action(i))
-	key.add_theme_color_override("font_color", Color(1, 0.2, 0.2) if id != 0 and caster.out_of_range(id) else Color(0.9, 0.9, 0.9))
+	# Classic shows the key red when the target is out of range.
+	# Set only when it changes, as setting it lays the label out again.
+	var key_color := Color(1, 0.2, 0.2) if id != 0 and caster.out_of_range(id) else Color(0.9, 0.9, 0.9)
+	if key.get_theme_color("font_color") != key_color:
+		key.add_theme_color_override("font_color", key_color)
 	# Attack glows while auto-attacking, Mighty Blow while it waits for the swing.
 	var glowing := (id == SpellDB.ATTACK and _player.combatant.attack_target) or (id == SpellDB.SHOOT and _player.combatant.shoot_target) \
 		or (id != 0 and int(caster.queued_swing().get("Id", 0)) == id)
@@ -462,12 +498,27 @@ func _on_pet_changed() -> void:
 		_pet_redraw_queued = true
 		(func() -> void:
 			_pet_redraw_queued = false
+			# Only for another pet or other abilities: modes and autocast
+			# show by the frames _update_pet_bar lights.
+			if is_instance_valid(_pet_bar) and _pet_key() == _pet_shown:
+				return
 			if is_instance_valid(_pet_bar):
 				_pet_bar.queue_free()
 			_build_pet_bar()).call_deferred()
 
 
+## What the pet bar is built from.
+func _pet_key() -> Array:
+	var pet := _player.pet
+	if pet == null or not is_instance_valid(pet):
+		return [0]
+	return [pet.get_instance_id(), pet.record.get("spells", []).duplicate(), _stance_ids.size()]
+
+var _pet_shown: Array = []
+
+
 func _build_pet_bar() -> void:
+	_pet_shown = _pet_key()
 	_pet_slots.clear()
 	_pet_bar = Control.new()
 	_pet_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE

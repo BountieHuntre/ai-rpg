@@ -130,6 +130,25 @@ static func money_words(copper: int) -> String:
 	return ", ".join(parts)
 
 
+## Classic's names of the skills recipes need that the game's professions
+## (ProfessionDB) don't have.
+const OTHER_SKILLS := { 129: "First Aid", 164: "Blacksmithing", 165: "Leatherworking", 171: "Alchemy", 185: "Cooking", 197: "Tailoring", 202: "Engineering", 356: "Fishing" }
+
+
+## What skill an item (a Formula or other recipe) needs to be used or learned:
+## ["Enchanting (125)", whether you have it], or [] for none.
+static func skill_need(item: Dictionary) -> Array:
+	var skill := int(item.get("RequiredSkill", 0))
+	if skill == 0:
+		return []
+	var rank := maxi(int(item.get("RequiredSkillRank", 0)), 1)
+	var name := ProfessionDB.name_of_skill(skill)
+	if name.is_empty():
+		return ["%s (%d)" % [OTHER_SKILLS[skill], rank], false] if OTHER_SKILLS.has(skill) else []
+	return ["%s (%d)" % [Professions.title(name), rank], Professions.knows(GameState, name) and Professions.value(GameState, name) >= rank]
+
+
+
 ## The classic tooltip as rows of [left text, right text, color], with an
 ## optional fourth entry coloring the right text on its own. Soulbound
 ## replaces the binding line once the item has bound. Whatever stops the
@@ -190,6 +209,10 @@ static func tooltip(item: Dictionary, soulbound := false, current_durability := 
 	if int(item.RequiredLevel) > 1:
 		var color := Color.WHITE if int(item.RequiredLevel) <= GameState.level else UNMET
 		lines.append(["Requires Level %d" % item.RequiredLevel, "", color])
+	# The profession and skill a recipe needs to learn it, as in classic.
+	var need := skill_need(item)
+	if not need.is_empty():
+		lines.append(["Requires %s" % need[0], "", Color.WHITE if need[1] else UNMET])
 	# The item's spell in green, as in classic: "Use:" for ones you use (and
 	# recipes you learn), "Equip:" for ones it gives while worn, "Chance on
 	# hit:" for weapon procs.

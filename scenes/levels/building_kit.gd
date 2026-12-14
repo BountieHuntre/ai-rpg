@@ -123,9 +123,12 @@ func _build_panes(root: Node3D, moves: Dictionary, gone: Dictionary) -> void:
 static var _dust_material: FogMaterial
 
 
-## A room's dusty air: a box `size` round `center`, in `frame`.
-func dust(center: Vector3, size: Vector3, round_one := false) -> void:
-	_dust.append([_drawn * Transform3D(Basis(), center), size, _owner(), round_one])
+## A room's dusty air: a box `size` round `center`, in `frame`. `top` is how
+## high the dust itself reaches, for rooms open to a sloping roof: the room's
+## box goes up into it, but its corners would stick out through the slopes.
+func dust(center: Vector3, size: Vector3, round_one := false, top := INF) -> void:
+	var floor_y := center.y - size.y / 2.0
+	_dust.append([_drawn * Transform3D(Basis(), center), size, _owner(), round_one, minf(top - floor_y, size.y)])
 
 
 ## Ground the buildings stand on, where no grass grows: [corners (x, z), the
@@ -323,6 +326,11 @@ func wedge(base: Vector3, width: float, height: float, depth: float, color: Colo
 ## as a flame's does.
 func light(at: Vector3, color: Color, light_range: float, energy: float) -> void:
 	_lights.append([_drawn * at, color, light_range, energy, _owner()])
+
+
+## A street lamp's light: one that burns only from dusk to dawn (Fire.lamp).
+func lamp(at: Vector3, color: Color, light_range: float, energy: float) -> void:
+	_lights.append([_drawn * at, color, light_range, energy, _owner(), true])
 
 
 ## A fire burning at `at` (its base, in `frame`) `size` yards across, with its
@@ -593,20 +601,31 @@ func finish() -> Node3D:
 		_dust_material.albedo = Color(1.0, 0.95, 0.85)
 		_dust_material.edge_fade = 0.05
 	for made: Array in _dust:
+		# The room, for what asks whether the camera is in one, and its dust.
+		var size: Vector3 = made[1]
+		var room_air := Node3D.new()
+		room_air.name = "RoomAir"
+		room_air.transform = moves.get(made[2], Transform3D.IDENTITY) * (made[0] as Transform3D)
+		room_air.set_meta("size", size)
+		room_air.set_meta("round", made[3])
+		room_air.add_to_group(DUST_GROUP)
+		root.add_child(room_air)
 		var air := FogVolume.new()
-		air.transform = moves.get(made[2], Transform3D.IDENTITY) * (made[0] as Transform3D)
-		air.size = made[1]
+		air.size = Vector3(size.x, made[4], size.z)
+		air.position.y = (made[4] - size.y) / 2.0
 		air.shape = RenderingServer.FOG_VOLUME_SHAPE_BOX
 		air.material = _dust_material
 		if made[3]:
 			air.shape = RenderingServer.FOG_VOLUME_SHAPE_CYLINDER
-		air.add_to_group(DUST_GROUP)
-		root.add_child(air)
+		room_air.add_child(air)
 	# The default falloff: pools of light under the lanterns, dimmer by the
 	# walls; none in the room's dust (the sun's shafts are the show).
 	for made: Array in _lights:
 		var at: Vector3 = moves.get(made[4], Transform3D.IDENTITY) * (made[0] as Vector3)
-		Fire.make(root, at - Vector3(0, 0.18, 0), 0.0, made[2], made[3], made[1])
+		if made.size() > 5:
+			Fire.lamp(root, at, made[2], made[3], made[1])
+		else:
+			Fire.make(root, at - Vector3(0, 0.18, 0), 0.0, made[2], made[3], made[1])
 	for made: Array in _fires:
 		Fire.make(root, moves.get(made[5], Transform3D.IDENTITY) * (made[0] as Vector3), made[1], made[3], made[4], made[2])
 	_parent.add_child(root)
