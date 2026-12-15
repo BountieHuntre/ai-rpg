@@ -27,11 +27,11 @@ const SOUNDS: Dictionary[String, Array] = {
 	"target": ["acquire_target"],
 	"error": ["lock_01"],
 	"level_up": ["item_gem_04"],
-	"coins": ["item_coins_01", "item_coins_02"],
+	"coins": ["res://assets/audio/fantasy_library/pickup_gold_00.wav", "res://assets/audio/fantasy_library/pickup_gold_01.wav", "res://assets/audio/fantasy_library/pickup_gold_02.wav", "res://assets/audio/fantasy_library/pickup_gold_03.wav", "res://assets/audio/fantasy_library/pickup_gold_04.wav"],
 	"loot": ["item_misc_02"],
 	"buff": ["spell_01"],
 	"eat": ["item_misc_03"],
-	"sell": ["item_coins_03"],
+	"sell": ["res://assets/audio/fantasy_library/pickup_gold_00.wav", "res://assets/audio/fantasy_library/pickup_gold_02.wav", "res://assets/audio/fantasy_library/pickup_gold_04.wav"],
 }
 
 ## Playback speed for sounds that need it. Raising speed also raises pitch.
@@ -82,7 +82,9 @@ func play(sound_name: String, loudness := 1.0) -> void:
 	var files: Array = SOUNDS[sound_name]
 	for player in _players:
 		if not player.playing:
-			player.stream = load("%s%s.ogg" % [SOUND_DIR, files.pick_random()])
+			var file: String = files.pick_random()
+			# A whole path for sounds from other packs, else a name in rpg_sfx.
+			player.stream = load(file if file.begins_with("res://") else "%s%s.ogg" % [SOUND_DIR, file])
 			var speed: float = SPEEDS.get(sound_name, 1.0)
 			player.pitch_scale = speed * randf_range(1.0 - PITCH_VARIATION, 1.0 + PITCH_VARIATION)
 			var effects: float = Settings.get_value("effects_volume")

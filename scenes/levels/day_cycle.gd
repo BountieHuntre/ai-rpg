@@ -39,8 +39,16 @@ static var MOON_NIGHTS := 8.0
 ## How big the sun and the moon are, in radians from middle to rim.
 static var SUN_SIZE := 0.045
 static var MOON_SIZE := 0.058
+## The moon's map (NASA's) is read in this many texels round it, as pixel art.
+static var MOON_TEXELS := 64.0
+## How many tones of grey the moon's face is drawn in.
+static var MOON_TONES := 5.0
 ## How bright the galaxy's dust is.
 static var GALAXY_LIGHT := 0.18
+## How dark the moon's shadows are at full night, as a share of the sun's.
+static var NIGHT_SHADOW_OPACITY := 0.85
+## How blurred the moon's shadows' edges are at full night (the sun's are 1).
+static var NIGHT_SHADOW_BLUR := 1.5
 
 ## The hour each look is full at; between two it's a blend of them.
 const HOURS := [[0.0, "night"], [4.6, "night"], [5.3, "gloaming"], [6.2, "dawn"], [7.4, "day"], [17.2, "day"], [18.4, "dusk"], [19.2, "gloaming"], [20.2, "night"], [24.0, "night"]]
@@ -105,6 +113,7 @@ func setup(world: World) -> void:
 	_sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	_sky = ShaderMaterial.new()
 	_sky.shader = load("res://shaders/day_sky.gdshader")
+	_sky.set_shader_parameter("moon_map", load("res://assets/textures/sky/moon.jpg"))
 	_sky.render_priority = Clouds.PRIORITY
 	_sky.set_shader_parameter("puffs", Clouds.puffs_texture())
 	NightSky.tell_galaxy(_sky)
@@ -188,10 +197,22 @@ func update() -> void:
 		toward = from
 		_sun.global_basis = Basis.looking_at(-toward, Vector3.UP)
 	_sun.light_color = look.light
+	# Moonlight's shadows are fainter and softer, by how far into the night it is.
+	var night := clampf(float(look.stars), 0.0, 1.0)
+	if absf(_sun.shadow_opacity - lerpf(1.0, NIGHT_SHADOW_OPACITY, night)) > 0.01:
+		_sun.shadow_opacity = lerpf(1.0, NIGHT_SHADOW_OPACITY, night)
+		_sun.shadow_blur = lerpf(1.0, NIGHT_SHADOW_BLUR, night)
+	# The sun's shadows are hard, as the pixel look wants; the moon's soft.
+	var soft := night > 0.25
+	if soft != _soft_shadows:
+		_soft_shadows = soft
+		RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_LOW if soft else RenderingServer.SHADOW_QUALITY_HARD)
 	_sky.set_shader_parameter("sun_at", sun_at)
 	_sky.set_shader_parameter("moon_at", moon_at)
 	_sky.set_shader_parameter("sun_size", SUN_SIZE)
 	_sky.set_shader_parameter("moon_size", MOON_SIZE)
+	_sky.set_shader_parameter("moon_texels", MOON_TEXELS)
+	_sky.set_shader_parameter("moon_tones", MOON_TONES)
 	_sky.set_shader_parameter("sun_color", (look.light as Color).lerp(Color(1.0, 0.97, 0.86), 0.35 + 0.35 * (1.0 - float(look.plain))))
 	# A day's plain sun has a faint glow, a low one a broad warm one.
 	_sky.set_shader_parameter("sun_glow", lerpf(0.4, 0.75, float(look.plain)))
@@ -210,6 +231,9 @@ func veil(share: float) -> void:
 ## How much the stars show, 0 to 1: only once the sky is dark.
 func stars_shown() -> float:
 	return smoothstep(0.2, 1.0, float(look.get("stars", 0.0))) * (1.0 - _veil)
+
+
+var _soft_shadows := false
 
 
 ## How far the night sky has turned.

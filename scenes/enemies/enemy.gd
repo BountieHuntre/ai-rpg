@@ -122,6 +122,9 @@ static var HELD_WITHIN := 2.0
 var _held_at := Vector3.INF
 var _held_since := 0
 static var AGGRO_CHECK := 0.2
+## Creatures' aggro radius times this (classic's is 1: about 20 yards at
+## equal level); the game's own, shorter.
+static var AGGRO_SCALE := 0.65
 ## Player units by square of the world, GRID yards on a side, made once a
 ## physics frame, so a creature looking for someone to attack only checks
 ## the squares around it. Classic's widest aggro radius is 45 yards.
@@ -786,10 +789,11 @@ func _on_attacked(source: Combatant, damage: int) -> void:
 ## Classic aggro radius: about 20 yards at equal level, one yard less per level
 ## the player is above it and one more per level below (counted up to 25),
 ## never under 5 yards. From Creature::GetAttackDistance in CMaNGOS.
-## Calm Mind shortens it (SPELL_AURA_MOD_DETECT_RANGE).
+## Calm Mind shortens it (SPELL_AURA_MOD_DETECT_RANGE). Unlike classic, all of
+## it is scaled by AGGRO_SCALE.
 func aggro_radius(player_level: int) -> float:
 	var level_difference := maxi(player_level - level, -25)
-	return maxf(maxf(20.0 - level_difference, 5.0) + combatant.aura_total(SpellDB.AURA_MOD_DETECT_RANGE), 0.0)
+	return maxf((maxf(20.0 - level_difference, 5.0) + combatant.aura_total(SpellDB.AURA_MOD_DETECT_RANGE)) * AGGRO_SCALE, 0.0)
 
 
 func has_loot() -> bool:

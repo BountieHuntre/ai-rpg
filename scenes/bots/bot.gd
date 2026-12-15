@@ -34,7 +34,10 @@ static var LEASH_REACH := 70.0
 ## A bot on its own leaves creatures this many levels above it alone.
 static var HUNT_LEVELS_ABOVE := 2
 ## Party bots fight creatures within this many yards of the leader.
-static var ASSIST_RANGE := 40.0
+static var ASSIST_RANGE := 30.0
+## Yards from a party bot within which a creature attacking it is fought
+## back however far it is from the leader.
+static var FIGHT_BACK_RANGE := 8.0
 ## Seconds before a dead bot gets back up with half its health and mana, as
 ## if it had run back from the graveyard. Party bots wait for the fight to end.
 static var REVIVE_TIME := 30.0
@@ -713,7 +716,11 @@ func _choose_enemy() -> Combatant:
 	if leader and not leader.combatant.took_damage.is_connected(_on_group_hit):
 		leader.combatant.took_damage.connect(_on_group_hit)
 	if mode == "Defend":
-		return _defended_enemy()
+		var defended := _defended_enemy()
+		if defended and not _near_group(defended, leader, true):
+			_defending = null
+			return null
+		return defended
 	_defending = null
 	# What the leader is attacking, or has targeted and is fighting.
 	if mode == "Assist" and leader and leader.combatant.is_alive():
@@ -736,7 +743,7 @@ func _choose_enemy() -> Combatant:
 		var attacks_me := enemy.threat.has(combatant)
 		if not attacks_me and (mode == "Passive" or not _fights_group(enemy)):
 			continue
-		if leader and enemy.global_position.distance_to(leader.global_position) > ASSIST_RANGE and not attacks_me:
+		if not _near_group(enemy.combatant, leader, attacks_me):
 			continue
 		if _is_ignored(enemy.combatant):
 			continue
@@ -745,6 +752,17 @@ func _choose_enemy() -> Combatant:
 		if best == null or combatant.distance_to(enemy.combatant) < combatant.distance_to(best):
 			best = enemy.combatant
 	return best
+
+
+## Whether a party bot may fight this: within ASSIST_RANGE of its leader, or
+## attacking it right beside it. Else it keeps with the group rather than
+## running after creatures far off.
+func _near_group(enemy: Combatant, leader: PlayerUnit, attacks_me: bool) -> bool:
+	if leader == null:
+		return true
+	if enemy.body.global_position.distance_to(leader.global_position) <= ASSIST_RANGE:
+		return true
+	return attacks_me and combatant.distance_to(enemy) <= FIGHT_BACK_RANGE
 
 
 ## The roles its class can play.

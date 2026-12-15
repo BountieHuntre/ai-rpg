@@ -1,0 +1,5 @@
+Fantasy Sound Effects Library by Little Robot Sound Factory
+http://www.littlerobotsoundfactory.com
+https://opengameart.org/content/fantasy-sound-effects-library
+License: CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Used: Pickup_Gold_00 to 04 (renamed pickup_gold_00 to 04), unchanged.

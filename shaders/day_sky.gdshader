@@ -8,6 +8,11 @@ uniform vec3 sun_at = vec3(0.0, 1.0, 0.0);
 uniform vec3 moon_at = vec3(0.0, -1.0, 0.0);
 uniform float sun_size = 0.045;
 uniform float moon_size = 0.058;
+// NASA's map of the moon (LRO, public domain), longitude across, latitude up.
+uniform sampler2D moon_map : source_color, filter_nearest, repeat_enable;
+// Pixel art: the map read in this many texels round, its greys in this many tones.
+uniform float moon_texels = 64.0;
+uniform float moon_tones = 5.0;
 uniform vec3 sun_color : source_color = vec3(1.0);
 uniform float sun_glow = 0.4;
 // How much the galaxy shows.
@@ -85,14 +90,20 @@ void fragment() {
 		if (off < moon_size) {
 			vec3 x = normalize(cross(moon_at, vec3(0.0, 1.0, 0.0)));
 			vec2 p = vec2(dot(d, x), dot(d, cross(x, moon_at))) / moon_size;
-			vec3 face = vec3(0.66, 0.72, 0.86);
-			if (length(p - vec2(0.3, 0.25)) < 0.26 || length(p - vec2(-0.35, -0.1)) < 0.2 || length(p - vec2(0.1, -0.5)) < 0.17) {
-				face *= 0.66;
-			}
+			// Its near side, the map's middle, faces the world.
+			vec3 n = vec3(p.x, p.y, sqrt(max(1.0 - dot(p, p), 0.0)));
+			vec2 uv = vec2(0.5 + atan(n.x, n.z) / TAU, 0.5 - asin(clamp(n.y, -1.0, 1.0)) / PI);
+			uv = (floor(uv * vec2(moon_texels, moon_texels * 0.5)) + 0.5) / vec2(moon_texels, moon_texels * 0.5);
+			float grey = dot(texture(moon_map, uv).rgb, vec3(0.3, 0.55, 0.15));
+			grey = clamp((grey - 0.12) / 0.4, 0.0, 1.0) * (0.7 + 0.3 * n.z);
+			grey = floor(grey * (moon_tones - 1.0) + 0.5) / (moon_tones - 1.0);
+			// Its dark seas a little bluer than its bright highlands, as the world's pixel art shades.
+			vec3 face = mix(vec3(0.3, 0.35, 0.55), vec3(0.88, 0.9, 0.96), grey);
 			// The edge of its lit side swings across as the nights go by.
 			float edge = cos(phase * TAU) * sqrt(max(1.0 - p.y * p.y, 0.0));
 			bool lit = phase < 0.5 ? p.x > -edge - 0.12 : p.x < edge + 0.12;
-			lay(color, alpha, lit ? face : vec3(0.02, 0.03, 0.075), above);
+			// Its dark side faintly lit by the world's own light.
+			lay(color, alpha, lit ? face : face * 0.07 + vec3(0.012, 0.018, 0.05), above);
 		}
 	}
 	off = acos(clamp(dot(d, sun_at), -1.0, 1.0));

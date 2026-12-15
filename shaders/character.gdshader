@@ -13,6 +13,9 @@ uniform float flash = 0.0;
 // Fading out at the Draw Distance (BotManager): 1 drawn, 0 gone; between,
 // pixels left out in a 4x4 ordered dither, so it stays opaque.
 uniform float fade = 1.0;
+// Only these colour slots are drawn (a bit each), when any are set: the item
+// icon baker shows one piece of armour on the body (tools/icons/bake_item_icons.gd).
+uniform int only_slots = 0;
 // Hands glowing while casting: the spell's colour, alpha how strongly.
 uniform vec4 hand_glow = vec4(0.0);
 // The hands' colour slot (HumanoidModel's HANDS).
@@ -32,6 +35,9 @@ const float PATTERN_YARDS[16] = float[](1.0, 0.4, 0.6, 0.6, 0.6, 0.45, 0.7, 0.28
 
 void fragment() {
 	int slot = clamp(int(UV.x * 32.0), 0, 31);
+	if (only_slots != 0 && (only_slots & (1 << slot)) == 0) {
+		discard;
+	}
 	if (fade < 1.0) {
 		ivec2 p = ivec2(FRAGCOORD.xy) % 4;
 		int bayer[16] = int[](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);

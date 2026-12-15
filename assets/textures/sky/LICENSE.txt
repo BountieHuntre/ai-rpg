@@ -1,0 +1,3 @@
+moon.jpg: NASA's Scientific Visualization Studio, CGI Moon Kit (lroc_color_poles_1k.jpg),
+from Lunar Reconnaissance Orbiter data. https://svs.gsfc.nasa.gov/4720
+Public domain (NASA imagery is not copyrighted).

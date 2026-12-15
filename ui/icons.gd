@@ -12,6 +12,16 @@ const DIR := "res://assets/icons/"
 const QUALITY := ["poor", "common", "uncommon", "rare", "epic", "epic", "epic"]
 
 static var _textures: Dictionary = {}
+## Which items have an icon drawn from their model (id -> bool).
+static var _drawn: Dictionary = {}
+
+
+static func _has_drawn(id: int) -> bool:
+	if id <= 0:
+		return false
+	if not _drawn.has(id):
+		_drawn[id] = ResourceLoader.exists("%sitems/%d.png" % [DIR, id])
+	return _drawn[id]
 
 
 ## The icon for a key, or the fallback when it hasn't been baked.
@@ -53,12 +63,17 @@ const MATERIALS := { 1: "cloth", 2: "leather", 3: "mail", 4: "plate" }
 const BAG_COLORS := ["red", "blue", "green", "white", "black", "brown"]
 
 
-static func item_key(item: Dictionary) -> String:
+## Equipment drawn from its own model (tools/icons/bake_item_icons.gd,
+## assets/icons/items/<id>.png) shows that; `drawn` false gives the painted
+## key, for IconPainter's bake.
+static func item_key(item: Dictionary, drawn := true) -> String:
 	if item.is_empty():
 		return "unknown"
 	# Mods may name an item's icon (theirs or the game's).
 	if item.has("icon"):
 		return str(item.icon)
+	if drawn and _has_drawn(int(item.get("entry", 0))):
+		return "items/%d" % int(item.entry)
 	var item_class := int(item.get("class", 0))
 	var subclass := int(item.get("subclass", 0))
 	var quality: String = QUALITY[clampi(int(item.get("Quality", 1)), 0, QUALITY.size() - 1)]
@@ -189,7 +204,7 @@ static func all_keys() -> Array[String]:
 	var keys := { "unknown": true, "attack": true, "passive": true, "coin": true }
 	var items: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/classic/items.json"))
 	for id: String in items:
-		keys[item_key(items[id])] = true
+		keys[item_key(items[id], false)] = true
 	var maps := IconMaps.current()
 	for spell_name: String in maps.spell_icons:
 		keys[maps.spell_icons[spell_name]] = true
