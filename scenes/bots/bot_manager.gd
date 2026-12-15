@@ -111,6 +111,13 @@ func _on_setting_changed(key: String) -> void:
 		)
 
 
+## Test mode's bots (RemoteControl): how many random bots there are in
+## place of the option's count (-1 the option's), and whether the saved party
+## comes in. Test games start with none, so nothing joins a test unasked.
+static var test_bot_count := -1
+static var test_party := true
+
+
 ## Brings the world's bots in line with the options and the saved party.
 func sync() -> void:
 	if not Settings.get_value("bots_enabled"):
@@ -120,7 +127,7 @@ func sync() -> void:
 		bots_changed.emit()
 		return
 	# The party first, beside the player.
-	for bot_name in GameState.party:
+	for bot_name in (GameState.party if test_party else []):
 		var entry := _entry(bot_name)
 		if entry.is_empty():
 			continue
@@ -129,7 +136,7 @@ func sync() -> void:
 			bot = _spawn(entry, _near_player())
 		Party.restore(bot)
 	# Then random bots that fit the options, making new ones as needed.
-	var wanted: int = Settings.get_value("bot_count")
+	var wanted: int = Settings.get_value("bot_count") if test_bot_count < 0 else test_bot_count
 	var random := _bots.keys().filter(func(bot_name: String) -> bool: return not Party.is_member(_bots[bot_name]))
 	for bot_name: String in random.duplicate():
 		if not _fits(_entry(bot_name)) or random.size() > wanted:

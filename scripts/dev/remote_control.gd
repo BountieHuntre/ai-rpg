@@ -6,13 +6,18 @@ extends Node
 ## writes what they did to `<folder>/out.txt` and pictures beside them. Any
 ## line it doesn't know goes to the dev console (`DevConsole.run`).
 ##
+## Test games start with no bots (`BotManager.test_bot_count`, `test_party`);
+## `testbots <count> [party]` brings some in.
+##
 ## Commands: `wait <frames>`; `hold <key> <frames>` (W, A, S, D, Q, E,
 ## Space... held down, as the player's own keys); `key <key>` (pressed once);
-## `face <degrees>`; `at <x> <y> <z>`; `to <x> <z>` (on the ground there);
+## `face <degrees>`; `target` (the nearest living enemy); `immortal` (the target is healed before it can die);
+## `status`; `at <x> <y> <z>`; `to <x> <z>` (on the ground there);
 ## `pos`; `cam <yaw> <pitch> [back] [up]` (a fixed camera behind the player),
 ## `cam free` (the game's own again); `shot <name> [ui]` (`<name>.png`, the
 ## game view, or the whole window with `ui`); `hear <frames>` (the sounds
-## played meanwhile); `size <width> <height>`; `quit`.
+## played meanwhile); `size <width> <height>`; `expr <expression>`; `reloadscripts` (scripts changed
+## on disk reloaded in place, `_reload_scripts`); `quit`.
 
 ## How often the command file is looked at, in seconds.
 static var CHECK_EVERY := 0.2
@@ -22,6 +27,9 @@ var _folder := ""
 var _read := 0
 var _busy := false
 var _check_left := 0.0
+var _reload_self := false
+## What landed on the `immortal` target: hits, their damage, and misses.
+var _fight := {"hits": 0, "damage": 0, "missed": 0}
 
 
 ## The folder from `--control=`, or "" when there's none (and always in
@@ -39,6 +47,9 @@ func _init(main: Node, folder: String) -> void:
 	_main = main
 	_folder = folder
 	name = "RemoteControl"
+	# No bots, the party's either, until a test asks for them (`testbots`).
+	BotManager.test_bot_count = 0
+	BotManager.test_party = false
 
 
 func _ready() -> void:
@@ -76,6 +87,13 @@ func _run_all(lines: PackedStringArray) -> void:
 		if line != "":
 			await _run(line)
 	_busy = false
+	if _reload_self:
+		_reload_self = false
+		# By the engine on the next frame, so none of this script's code is
+		# running then.
+		var script := get_script() as GDScript
+		script.source_code = FileAccess.get_file_as_string(script.resource_path)
+		get_tree().process_frame.connect(Callable(script, "reload").bind(true), CONNECT_ONE_SHOT)
 
 
 func _run(line: String) -> void:
@@ -138,12 +156,148 @@ func _run(line: String) -> void:
 			get_window().size = Vector2i(int(words[1]), int(words[2]))
 			await _frames(5)
 			_say("> %s" % line)
+		"reloadscripts":
+			var result := _reload_scripts()
+			_say("> reloadscripts: %s" % result)
+			Chat.system("Scripts reloaded: %s." % result if result != "nothing changed" else "Scripts reloaded: nothing changed.")
+		"testbots":
+			# `testbots <count> [party]`: random bots, and the saved party.
+			BotManager.test_bot_count = int(words[1]) if words.size() > 1 else 0
+			BotManager.test_party = words.size() > 2 and words[2] == "party"
+			(_main.get("_bots") as BotManager).sync()
+			await _frames(5)
+			_say("> %s: %d bots" % [line, get_tree().get_nodes_in_group("bots").size()])
+		"target":
+			var nearest: Node3D = null
+			for enemy: Node3D in get_tree().get_nodes_in_group("enemies"):
+				var alive: bool = enemy.get("combatant") != null and enemy.combatant.is_alive()
+				if alive and (nearest == null or enemy.global_position.distance_to(player.global_position) < nearest.global_position.distance_to(player.global_position)):
+					nearest = enemy
+			if nearest:
+				player.targeting.set_target(nearest)
+			_say("> target: %s" % (nearest.name if nearest else "none"))
+		"immortal":
+			# It takes damage as ever, and is healed to full before it can die,
+			# so a fight goes on as long as a test needs; `status` counts it.
+			var foe: Combatant = player.enemy_target()
+			if foe:
+				foe.took_damage.connect(func(amount: int, _source: Combatant, _crit: bool) -> void:
+					_fight["hits"] += 1
+					_fight["damage"] += amount
+					if foe.health < foe.max_health * 0.3:
+						foe.health = foe.max_health)
+				foe.avoided.connect(func(_text: String, _source: Combatant) -> void: _fight["missed"] += 1)
+			_say("> immortal: %s" % (foe.get_parent().name if foe else "no target"))
+		"status":
+			var you: Combatant = player.combatant
+			var foe: Combatant = player.enemy_target()
+			var foe_text := "no target"
+			if foe:
+				foe_text = "target %s (%s) %d/%d" % [foe.display_name, foe.get_parent().name, foe.health, foe.max_health]
+			_say("> status: you %d/%d at %s, %s; on it %d hits for %d, %d missed" % [you.health, you.max_health, _where(player), foe_text, _fight["hits"], _fight["damage"], _fight["missed"]])
+		"expr":
+			_say("> %s: %s" % [line, _evaluate(line.substr(5))])
 		"quit":
 			_say("> quit")
 			get_tree().quit()
 		_:
 			var console: DevConsole = _main.get("_console")
 			_say("> %s: %s" % [line, console.run(line).strip_edges()])
+
+
+## When each script was last changed, as of the last look (`_reload_scripts`).
+var _script_times: Dictionary[String, int] = {}
+
+
+## Reloads every script changed on disk since the last look (or since the
+## game began), keeping the state of what runs them: functions change at once;
+## new member variables start at their defaults; `_ready` doesn't run again,
+## and scenes and data files aren't read again. Returns what was reloaded.
+func _reload_scripts() -> String:
+	var began := Time.get_ticks_usec()
+	var done: PackedStringArray = []
+	var failed: PackedStringArray = []
+	for path in _scripts_in("res://"):
+		var changed := FileAccess.get_modified_time(path)
+		var known: int = _script_times.get(path, -1)
+		_script_times[path] = changed
+		if known == changed or (known == -1 and changed <= _started):
+			continue
+		if not ResourceLoader.has_cached(path):
+			continue
+		var source := FileAccess.get_file_as_string(path)
+		# This script is running the command, and reloading it under itself
+		# crashes the game: it's reloaded once its commands are done
+		# (`_reload_self`).
+		if path == (get_script() as Script).resource_path:
+			_reload_self = true
+			done.append(path.get_file())
+			continue
+		var script := load(path) as GDScript
+		var before := script.source_code
+		script.source_code = source
+		if script.reload(true) == OK:
+			done.append(path.get_file())
+			continue
+		# A script that doesn't compile is left empty in the running game, so
+		# the code it had is put back.
+		script.source_code = before
+		script.reload(true)
+		failed.append(path.get_file() + " (doesn't compile)")
+	var text := ", ".join(done) if not done.is_empty() else "nothing changed"
+	if done.size() > 8:
+		text = "%d scripts" % done.size()
+	text += " (%.0f ms)" % ((Time.get_ticks_usec() - began) / 1000.0)
+	if not failed.is_empty():
+		text += "; not reloaded: " + ", ".join(failed)
+	return text
+
+
+## When the game began, by the clock files are dated with.
+var _started := int(Time.get_unix_time_from_system())
+
+
+func _scripts_in(folder: String) -> PackedStringArray:
+	var found: PackedStringArray = []
+	for sub in DirAccess.get_directories_at(folder):
+		if sub.begins_with(".") or sub in ["addons", "build", "art", "tools", "mods_examples", "launcher"]:
+			continue
+		found.append_array(_scripts_in(folder.path_join(sub)))
+	for file in DirAccess.get_files_at(folder):
+		if file.ends_with(".gd"):
+			found.append(folder.path_join(file))
+	return found
+
+
+## An expression worked out in the game (Godot's `Expression`), with `main`,
+## `player` and `world` to start from, and `cls(name)` for a class or autoload.
+func _evaluate(text: String) -> String:
+	var expression := Expression.new()
+	if expression.parse(text, ["main", "player", "world"]) != OK:
+		return "error: " + expression.get_error_text()
+	var value: Variant = expression.execute([_main, _main.get("_player"), _main.get("_world")], self)
+	if expression.has_execute_failed():
+		return "error: " + expression.get_error_text()
+	# Objects by name only: writing one out in full walks everything it holds.
+	if value is Node:
+		return "%s (%s)" % [value.name, (value as Node).get_path()] if (value as Node).is_inside_tree() else str(value)
+	if value is Object:
+		return str(value)
+	if value is Array or value is Dictionary:
+		return str(value).left(2000)
+	return var_to_str(value)
+
+
+## A class by name for `expr` (`cls("Sfx").VOLUME_DB`): an autoload's node,
+## else the named class's script, whose static variables it reads.
+func cls(class_name_wanted: String) -> Object:
+	var node := get_tree().root.get_node_or_null(class_name_wanted)
+	if node:
+		return node
+	for entry in ProjectSettings.get_global_class_list():
+		if entry["class"] == class_name_wanted:
+			return load(entry["path"])
+	return null
 
 
 func _camera(words: PackedStringArray) -> void:

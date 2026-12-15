@@ -38,7 +38,7 @@ const COMMANDS := {
 	"editzone": ["", "Open the zone you're in in Blender to edit (ZoneEdits); Reload Game after saving there."],
 	"repair": ["", "Repair all your gear for free."],
 	"respawn": ["", "Bring back every dead creature."],
-	"spawn": ["[level] [normal | elite | boss]", "Spawn a random creature ahead of you, just outside its aggro range (your level and normal if left out)."],
+	"spawn": ["[level] [normal | elite | boss] [name]", "Spawn a random creature ahead of you, just outside its aggro range (your level and normal if left out; one whose name holds the words given, if any)."],
 	"save": ["", "Save the game now."],
 	"clear": ["", "Clear the console."],
 	"reload": ["", "Save, restart the game and come back in, picking up any changes."],
@@ -818,12 +818,13 @@ func _standing_spot(around: Vector2, radius: float) -> Vector3:
 	return Vector3(around.x, _world.height_at(around.x, around.y) + 0.5, around.y)
 
 
-## A random creature of the zone's kinds at a level and rank, straight ahead
+## A random creature (one whose name holds any other words given) at a level and rank, straight ahead
 ## and 8 yards beyond the range it would attack from. It stands still, and its
 ## corpse is gone for good after 5 minutes (it isn't saved).
 func _cmd_spawn(args: PackedStringArray) -> String:
 	var level := GameState.level
 	var rank := Enemy.RANK_NORMAL
+	var named: PackedStringArray = []
 	for arg in args:
 		var word := arg.to_lower()
 		if word.is_valid_int():
@@ -831,8 +832,15 @@ func _cmd_spawn(args: PackedStringArray) -> String:
 		elif SPAWN_RANKS.has(word):
 			rank = SPAWN_RANKS[word]
 		else:
-			return "!Usage: spawn [level] [normal | elite | boss]"
+			named.append(word)
 	var entries := Enemy.creature_entries()
+	# Only creatures whose names hold every other word given ("spawn zombie").
+	if not named.is_empty():
+		entries = entries.filter(func(entry: int) -> bool:
+			var name_text := str(Enemy.creature_data(entry).get("Name", "")).to_lower()
+			return Array(named).all(func(word: String) -> bool: return name_text.contains(word)))
+		if entries.is_empty():
+			return "!No creature is called \"%s\"." % " ".join(named)
 	if entries.is_empty() or _world == null:
 		return "!No creatures to spawn here."
 	var enemy: Enemy = AshfordVale.ENEMY_SCENE.instantiate()
