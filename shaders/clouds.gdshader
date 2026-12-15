@@ -30,6 +30,9 @@ const int DECKS = 3;
 uniform vec2 drifts[DECKS];
 // How far a deck's clouds may stand from its height, of the decks' whole spread.
 const float DECK_HALF = 0.17;
+// How much small puffs eat into each cloud's edges (Clouds.RAGGED_EDGES): 1 as
+// made, more leaves tatters and holes.
+uniform float ragged = 1.0;
 
 // How far up the layer the highest clouds begin: less under an overcast.
 float spread() {
@@ -52,7 +55,7 @@ vec2 deck(vec2 xz, int k) {
 	float at = deck_height(k);
 	float away = max(abs(n - at) - DECK_HALF, 0.0);
 	if (k == 0) away *= 1.0 - smoothstep(0.5, 0.8, cloudiness);
-	return vec2(clamp((more - away * 1.3) / 0.26, 0.0, 1.0), clamp(n, at - DECK_HALF, at + DECK_HALF) * spread());
+	return vec2(clamp((more - away * 1.3) / edge_softness, 0.0, 1.0), clamp(n, at - DECK_HALF, at + DECK_HALF) * spread());
 }
 
 // How thick one deck's cloud is at a point, `h` of the way up the layer.
@@ -69,7 +72,7 @@ float deck_density(vec3 p, float h, bool fine, int k) {
 	vec3 q = p - vec3(drifts[k].x, 0.0, drifts[k].y);
 	float b = texture(puffs, q / 480.0).r;
 	if (fine) b = b * 0.74 + texture(puffs, q / 150.0).r * 0.26;
-	d -= (1.0 - b) * mix(0.46, 0.6, up);
+	d -= (1.0 - b) * mix(0.46, 0.6, up) * ragged;
 	return clamp(d * 7.0, 0.0, 1.0);
 }
 

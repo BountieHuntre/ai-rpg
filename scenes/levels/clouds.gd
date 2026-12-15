@@ -30,8 +30,16 @@ static var SHADE_SPEED := 0.2
 ## The clouds' layer: how high its floor is, and how deep it is, in yards.
 static var LAYER_HEIGHT := 330.0
 static var LAYER_DEPTH := 560.0
+## The clouds' shape. Their size: 1 as made, less gives more, smaller clouds.
+static var CLOUD_SIZE := 4.0
+## How much the smaller pattern splits banks into clumps, 0 to 1.
+static var BREAK_UP := 0.609
+## How much small puffs eat into each cloud's edges: more leaves tatters and holes.
+static var RAGGED_EDGES := 1.88
+## How far a cloud's rim fades out: less is a sharper edge.
+static var EDGE_SOFTNESS := 0.181
 ## Flat tones a cloud is shaded in: fewer looks more painted.
-static var TONES := 5.0
+static var TONES := 20.0
 ## How many of the game's pixels (Settings.view_pixel) a pixel of cloud is across,
 ## at High and at Low: 1 draws them as finely as the world, more is coarser and
 ## cheaper.
@@ -312,9 +320,11 @@ func is_shaded(from: Vector3) -> bool:
 	var sun := _sun.global_basis.z.normalized()
 	var flat := Vector2(from.x, from.z) - _drift
 	var p := flat + Vector2(sun.x, sun.z) / maxf(sun.y, 0.1) * (LAYER_HEIGHT + LAYER_DEPTH * 0.3 - from.y)
-	var gathered := _sample(_map_picture(), p / 6500.0, 0) * 0.45 + _sample(load(PUFFS), p / 2500.0, _layer(0.37)) * 0.55
+	var scale := maxf(CLOUD_SIZE, 0.05)
+	var share := clampf(BREAK_UP, 0.0, 1.0)
+	var gathered := _sample(_map_picture(), p / (6500.0 * scale), 0) * (1.0 - share) + _sample(load(PUFFS), p / (2500.0 * scale), _layer(0.37)) * share
 	var edge := 0.74 - 0.5 * minf(cloudiness, 0.65) - 0.9 * maxf(cloudiness - 0.65, 0.0)
-	var cover := clampf((gathered - edge) / 0.26, 0.0, 1.0)
+	var cover := clampf((gathered - edge) / maxf(EDGE_SOFTNESS, 0.01), 0.0, 1.0)
 	var size := maxf(PATCH_SIZE, 50.0)
 	var broken := _sample(load(PUFFS), p / size, _layer(0.5)) * 0.75 + _sample(load(PUFFS), Vector2(p.y, p.x) / (size * 0.3), _layer(0.2)) * 0.25
 	return cover - (1.0 - broken) * PATCH_BREAK - smoothstep(0.6, 0.85, cloudiness) > 0.0
@@ -418,6 +428,10 @@ func _update_look() -> void:
 		material.set_shader_parameter("thick", maxf(LAYER_DEPTH, 50.0))
 		material.set_shader_parameter("patch_size", maxf(PATCH_SIZE, 50.0))
 		material.set_shader_parameter("patch_break", PATCH_BREAK)
+		material.set_shader_parameter("cloud_size", maxf(CLOUD_SIZE, 0.05))
+		material.set_shader_parameter("break_up", clampf(BREAK_UP, 0.0, 1.0))
+		material.set_shader_parameter("edge_softness", maxf(EDGE_SOFTNESS, 0.01))
+		material.set_shader_parameter("ragged", maxf(RAGGED_EDGES, 0.0))
 	var reach := _sun.directional_shadow_max_distance if _sun.shadow_enabled else 0.0
 	var shade := _shade.material_override as ShaderMaterial
 	shade.set_shader_parameter("fade_from", reach * SHADOW_FADE)

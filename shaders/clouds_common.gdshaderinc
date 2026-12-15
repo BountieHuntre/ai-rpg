@@ -13,16 +13,23 @@ uniform vec3 sun = vec3(0.0, 1.0, 0.0);
 uniform float base = 330.0;
 uniform float thick = 560.0;
 
+// The clouds' shape (Clouds.CLOUD_SIZE, BREAK_UP, EDGE_SOFTNESS): how big
+// they are (1 as made, less is smaller and more of them), how much the smaller
+// pattern splits them into clumps (0 to 1), and how far a cloud's rim fades.
+uniform float cloud_size = 1.0;
+uniform float break_up = 0.55;
+uniform float edge_softness = 0.26;
+
 // How much cloud is gathered at a place (its own yards, the wind taken out),
 // over what it takes for there to be any.
 float gathered(vec2 p) {
-	float m = texture(map, p / 6500.0).r * 0.45 + texture(puffs, vec3(p / 2500.0, 0.37)).r * 0.55;
+	float m = texture(map, p / (6500.0 * cloud_size)).r * (1.0 - break_up) + texture(puffs, vec3(p / (2500.0 * cloud_size), 0.37)).r * break_up;
 	return m - (0.74 - 0.5 * min(cloudiness, 0.65) - 0.9 * max(cloudiness - 0.65, 0.0));
 }
 
 // How much cloud throws shade from over a place (0 none, 1 the middle of a big one).
 float cover(vec2 xz) {
-	return clamp(gathered(xz - drift) / 0.26, 0.0, 1.0);
+	return clamp(gathered(xz - drift) / edge_softness, 0.0, 1.0);
 }
 
 // Whether the sun is behind cloud, seen from a place: the clouds' own cover
