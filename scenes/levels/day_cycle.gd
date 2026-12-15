@@ -92,6 +92,10 @@ var look: Dictionary = {}
 var light := 1.0
 ## Which way the light comes from.
 var toward := Vector3.UP
+## Where the light comes from, moving smoothly rather than in LIGHT_STEP steps:
+## the clouds' shadows follow it, as they're thrown from so high that each step
+## would jolt them yards across the ground.
+var smooth_toward := Vector3.UP
 ## Where the moon is, as a direction.
 var moon_at := Vector3.DOWN
 ## The clouds' picture, which hides the stars (Clouds), or null without any.
@@ -193,6 +197,7 @@ func update() -> void:
 		return
 	var lowest := sin(deg_to_rad(LOWEST_LIGHT))
 	var from := Vector3(at.x, 0.0, at.z).normalized() * sqrt(1.0 - lowest * lowest) + Vector3.UP * lowest if at.y < lowest else at
+	smooth_toward = from
 	if toward.angle_to(from) >= deg_to_rad(LIGHT_STEP):
 		toward = from
 		_sun.global_basis = Basis.looking_at(-toward, Vector3.UP)

@@ -311,13 +311,13 @@ func _process(delta: float) -> void:
 		else:
 			material.set_shader_parameter("drift", _drift)
 		material.set_shader_parameter("cloudiness", cloudiness)
-		material.set_shader_parameter("sun", day.toward)
+		material.set_shader_parameter("sun", day.smooth_toward)
 
 
 ## Whether a cloud hides the sun from a place: `shaded` in clouds_common.gdshaderinc,
 ## worked out here from the same noise.
 func is_shaded(from: Vector3) -> bool:
-	var sun := _sun.global_basis.z.normalized()
+	var sun := day.smooth_toward if day else _sun.global_basis.z.normalized()
 	var flat := Vector2(from.x, from.z) - _drift
 	var p := flat + Vector2(sun.x, sun.z) / maxf(sun.y, 0.1) * (LAYER_HEIGHT + LAYER_DEPTH * 0.3 - from.y)
 	var scale := maxf(CLOUD_SIZE, 0.05)
@@ -381,10 +381,14 @@ func _follow_camera() -> void:
 	RenderingServer.camera_set_transform(_eye.get_camera_rid(), at)
 	_eye.fov = _camera.fov
 	_eye.keep_aspect = _camera.keep_aspect
-	var sun := _sun.global_basis.z.normalized()
-	# Square to the sun: the shadow map presses what's beyond its reach flat,
+	# The sheet hangs toward the light as it is (turned in steps, as its
+	# shadow map is), but the clouds' shadows follow the sun's smooth path:
+	# the caster takes the step back out (cloud_caster.gdshader).
+	var light := _sun.global_basis.z.normalized()
+	var sun := day.smooth_toward if day else light
+	# Square to the light: the shadow map presses what's beyond its reach flat,
 	# which would bend a level sheet into the ground.
-	_caster.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, sun)), at.origin + sun * CASTER_DISTANCE)
+	_caster.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, light)), at.origin + light * CASTER_DISTANCE)
 	RenderingServer.instance_set_transform(_caster.get_instance(), _caster.global_transform)
 	# Moved a whole pixel at a time, so the shade's edges don't shimmer.
 	var pixel := MASK_ACROSS / MASK_PIXELS
@@ -392,7 +396,10 @@ func _follow_camera() -> void:
 			* (LAYER_HEIGHT + LAYER_DEPTH * 0.3 - at.origin.y)
 	middle = (middle / pixel).round() * pixel
 	_mask.set_shader_parameter("middle", middle)
-	(_caster.material_override as ShaderMaterial).set_shader_parameter("middle", middle)
+	var caster := _caster.material_override as ShaderMaterial
+	caster.set_shader_parameter("middle", middle)
+	caster.set_shader_parameter("light", light)
+	caster.set_shader_parameter("ground", at.origin.y)
 
 
 ## The colours and the numbers that change slowly or on the Tuning tab.
