@@ -1,5 +1,13 @@
 [
 	{
+		"version": "0.34.1",
+		"date": "12-15-2026",
+		"notes": [
+			"The sky has a new look: bigger clouds broken into clumps, with ragged, sharper edges and finer shading.",
+			"Cloud shadows now glide smoothly across the ground instead of jumping every few seconds."
+		]
+	},
+	{
 		"version": "0.34.0",
 		"date": "12-15-2026",
 		"notes": [
