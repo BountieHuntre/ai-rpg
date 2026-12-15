@@ -18,6 +18,8 @@ static var TYPE_GOOBER := 10
 ## Treasure chests (the caves' Weathered Strongboxes): open to anyone while
 ## they hold loot, not just for quests.
 const TREASURE := [2843, 106318]
+## Words naming a box in an object's name.
+const BOX_WORDS := ["chest", "box", "crate", "coffer", "trunk", "locker", "dresser"]
 
 static var _data: Dictionary
 
@@ -173,6 +175,18 @@ func is_usable() -> bool:
 
 func is_treasure() -> bool:
 	return entry in TREASURE
+
+
+## A chest, strongbox or crate (for the sound of opening it), not a bundle,
+## a plant or a set of plans.
+func is_box() -> bool:
+	if is_treasure():
+		return true
+	var named := object_name().to_lower()
+	for word: String in BOX_WORDS:
+		if word in named:
+			return true
+	return false
 
 
 func has_loot() -> bool:

@@ -42,6 +42,7 @@ func _init() -> void:
 func _ready() -> void:
 	combatant.display_name = GameState.char_name
 	apply_race_look()
+	add_child(Footsteps.new())
 	combatant.faces_point = is_facing
 	combatant.took_damage.connect(func(_amount: int, _source: Combatant, _crit: bool) -> void:
 		sitting = false

@@ -51,6 +51,10 @@ func _ready() -> void:
 		Chat.system.call_deferred("%d item%s from mods wait%s in Mod Items (the button in your bags)." % [count, "" if count == 1 else "s", "s" if count == 1 else ""])
 	_camera.target = _player
 	_camera.snap_to_target()
+	# Steered from outside for tests (`-- --control=<folder>`, RemoteControl).
+	var control := RemoteControl.folder_asked()
+	if control != "":
+		add_child(RemoteControl.new(self, control))
 	if _camera is OrbitCamera:
 		_camera.clicked.connect(_on_camera_clicked)
 	get_viewport().size_changed.connect(_fit_game_view)

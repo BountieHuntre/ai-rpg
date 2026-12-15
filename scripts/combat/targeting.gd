@@ -422,6 +422,8 @@ func on_camera_clicked(screen_position: Vector2, button: MouseButton) -> void:
 	if collider is GameObject:
 		var thing := collider as GameObject
 		if button == MOUSE_BUTTON_RIGHT and thing.open():
+			if thing.is_box():
+				Sfx.play_at("chest", thing.global_position)
 			loot_requested.emit(thing, Input.is_key_pressed(KEY_SHIFT) != Settings.get_value("auto_loot"))
 		return
 	# Clicking a playerbot only targets it: its menu is on the target and

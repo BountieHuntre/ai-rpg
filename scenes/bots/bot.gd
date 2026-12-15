@@ -307,6 +307,7 @@ func _ready() -> void:
 	professions.bot = self
 	combatant.display_name = profile.char_name
 	apply_race_look()
+	add_child(Footsteps.new())
 	combatant.faces_point = is_facing
 	combatant.took_damage.connect(func(_amount: int, source: Combatant, _crit: bool) -> void:
 		sitting = false

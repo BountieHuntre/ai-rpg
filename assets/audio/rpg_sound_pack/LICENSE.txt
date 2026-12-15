@@ -1,0 +1,4 @@
+RPG Sound Pack by artisticdude
+https://opengameart.org/content/rpg-sound-pack
+License: CC0 1.0 (public domain) https://creativecommons.org/publicdomain/zero/1.0/
+Used: swing, swing2, sword-unsheathe, sword-unsheathe3 (renamed swing_1, swing_2, unsheathe_1, unsheathe_2).

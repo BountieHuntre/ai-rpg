@@ -1,0 +1,5 @@
+Kenney (www.kenney.nl): Impact Sounds (footstep_grass_000, footstep_grass_002,
+footstep_wood_000 to 004),
+Interface Sounds (click_002) and RPG Audio (bookOpen, drawKnife1, dropLeather,
+doorOpen_1, renamed book_open, draw_knife, drop_leather, door_open).
+License: CC0 1.0 (public domain) https://creativecommons.org/publicdomain/zero/1.0/

@@ -98,6 +98,20 @@ static func window_key(window: Control, text: String) -> String:
 static func _drag_handle(window: Control, text: String, ui_scale: float) -> void:
 	var key := window_key(window, text)
 	var handle := Control.new()
+	# Its window's sound on opening and closing.
+	var shown := [false]
+	var look := func() -> void:
+		var now := handle.is_inside_tree() and handle.is_visible_in_tree()
+		if now != shown[0]:
+			shown[0] = now
+			Sfx.window_shown(key, now)
+	handle.visibility_changed.connect(look)
+	handle.tree_entered.connect(look)
+	handle.tree_exiting.connect(func() -> void:
+		if shown[0]:
+			shown[0] = false
+			Sfx.window_shown(key, false)
+	)
 	window.set_meta("drag_handle", handle)
 	handle.name = "DragHandle"
 	handle.size = Vector2(_window_size(window).x, BAND_HEIGHT * ui_scale)

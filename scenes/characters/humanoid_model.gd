@@ -121,6 +121,8 @@ const MAIN_PROPS := {
 	10: "staff", 13: "fist", 15: "dagger", 20: "staff",
 }
 const OFF_PROPS := { 0: "axe", 4: "mace", 7: "sword", 13: "fist", 15: "dagger" }
+## Weapon subclasses with a blade: axes, polearms, swords and daggers.
+const BLADED := [0, 1, 6, 7, 8, 15]
 ## Each prop's shapes (the build script's WEAPON_KINDS): words in an item's
 ## name that pick one, the common shapes one of which is picked for any other
 ## item (_pick), and the fine one rare and better items get.
@@ -291,6 +293,8 @@ var sheath_state := Sheath.MELEE:
 			return
 		_upper(anim)
 		_swap_left = DRAW_SWAP if anim.begins_with("draw") else SHEATHE_SWAP
+		if anim.begins_with("draw") and is_inside_tree():
+			Sfx.play_at("draw_blade" if value == Sheath.MELEE and _bladed() else "draw_other", global_position)
 var _sheath_shown := Sheath.MELEE
 var _sheath_instant := false
 var _swap_left := 0.0
@@ -958,6 +962,14 @@ func _sheath_anim(from: Sheath, to: Sheath) -> String:
 	if melee == "":
 		return ""
 	return ("draw_" if to == Sheath.MELEE else "sheathe_") + melee
+
+
+## Whether the main hand holds a blade (axes, swords, daggers, polearms),
+## for the sound of drawing it; maces, staves, fists and ranged weapons
+## sound otherwise.
+func _bladed() -> bool:
+	var main := _item(Inventory.Slot.MAIN_HAND)
+	return main.size() > 0 and int(main.get("class", 0)) == 2 and int(main.get("subclass", -1)) in BLADED
 
 
 ## The props for what's worn: [main hand, off hand, ranged], "" for none.

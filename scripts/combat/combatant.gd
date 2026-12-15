@@ -916,6 +916,7 @@ func avoid(text: String, source: Combatant) -> void:
 		avoided.emit(text, source)
 		if text in ["Parry", "Block"]:
 			Vfx.deflect(body)
+			Sfx.play_at("parry", body.global_position)
 
 
 ## The healer, when there is one, draws threat from the creatures fighting

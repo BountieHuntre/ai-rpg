@@ -2458,6 +2458,7 @@ func build_ground(step: float, color: Callable, weights := Callable(), textures 
 	hill_size_noise()
 	hill_bump_noise()
 	_rock_key = str(textures.get("rock_tex", "rock"))
+	_ground_textures = textures
 	_ground_weights = weights
 	if _edge_depths.is_empty():
 		make_edges()
@@ -2634,6 +2635,8 @@ func shows_rock(point: Vector2, y: float, weights: Callable) -> bool:
 
 
 var _ground: Terrain
+## The ground's textures by layer (GROUND_TEXTURES, as given to build_ground).
+var _ground_textures: Dictionary = {}
 
 
 ## The height of the ground as built (Terrain.sample), once it is; before
@@ -2646,6 +2649,23 @@ func ground_height(x: float, z: float, near_y := NAN) -> float:
 		if not is_nan(floor_y) and absf(near_y - floor_y) < absf(near_y - ground):
 			return floor_y
 	return ground
+
+
+## What the ground at a point is, for footsteps: the texture of its strongest
+## layer (dirt r, cobbles g, rock b, forest floor a, in this zone's
+## GROUND_TEXTURES) where one shows at least `layer_from`, else its grass's.
+func ground_texture_at(at: Vector3, layer_from: float) -> String:
+	var uniform := "grass_tex"
+	if _ground_weights.is_valid():
+		var step := 1.0
+		var normal := Vector3(height_at(at.x - step, at.z) - height_at(at.x + step, at.z), 2.0 * step,
+			height_at(at.x, at.z - step) - height_at(at.x, at.z + step)).normalized()
+		var layers: Color = _ground_weights.call(at.x, at.z, at.y, normal)
+		var strongest := maxf(maxf(layers.r, layers.g), maxf(layers.b, layers.a))
+		if strongest >= layer_from:
+			uniform = "dirt_tex" if layers.r == strongest else "cobble_tex" if layers.g == strongest \
+				else "rock_tex" if layers.b == strongest else "forest_tex"
+	return str(_ground_textures.get(uniform, TERRAIN_TEXTURES[uniform]))
 
 
 ## Water at a height over the zone's square.

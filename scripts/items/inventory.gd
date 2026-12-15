@@ -267,6 +267,7 @@ static func move(from: Dictionary, to: Dictionary) -> String:
 			if moving.count == 0:
 				_set_stack(from, {})
 			GameState.inventory_changed.emit()
+			Sfx.play("gear")
 			return ""
 
 	# A two-hander pushes the off-hand item into the bags.
@@ -285,6 +286,8 @@ static func move(from: Dictionary, to: Dictionary) -> String:
 		GameState.equipment.erase(Slot.OFF_HAND)
 		_set_stack(_first_free_slot(), off_hand)
 	GameState.inventory_changed.emit()
+	# Putting gear on or an item down in the bags.
+	Sfx.play("gear")
 	return ""
 
 
