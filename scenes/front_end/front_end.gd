@@ -11,6 +11,9 @@ static var MAX_CHARACTERS := 10
 const REALM := "Greywater"
 static var FONT_SIZE := 8
 static var TITLE_SIZE := 28
+## The Credits window's list, in screen units (1/270 of the window's height).
+static var CREDITS_WIDTH := 200.0
+static var CREDITS_HEIGHT := 170.0
 const GOLD := Color("ffd100")
 const PANEL_COLOR := UiStyle.BACK
 const BORDER_COLOR := UiStyle.GOLD
@@ -223,10 +226,14 @@ func _build_select() -> void:
 	quit.pressed.connect(get_tree().quit)
 	_place(quit, Vector2(_width() - 52, 252), Vector2(46, 14), Anchor.BOTTOM)
 	_add_options_button(Vector2(6, 252))
+	var credits := Button.new()
+	credits.text = "Credits"
+	credits.pressed.connect(_show_credits)
+	_place(credits, Vector2(58, 252), Vector2(50, 14), Anchor.BOTTOM)
 	# The game's version (x.y.z) is application/config/version in project.godot;
 	# Windows exports take it too.
 	var version := _label("Version %s" % ProjectSettings.get_setting("application/config/version", ""), Color(0.7, 0.7, 0.75))
-	_place(version, Vector2(60, 256), Vector2(100, 10), Anchor.BOTTOM)
+	_place(version, Vector2(112, 256), Vector2(100, 10), Anchor.BOTTOM)
 	# Mods that didn't load cleanly (Mods.warnings) are named in mods.log.
 	if not Mods.warnings.is_empty():
 		var problems := _label("%d mod problem%s: see mods.log" % [Mods.warnings.size(), "" if Mods.warnings.size() == 1 else "s"], Color(1, 0.55, 0.4), 9)
@@ -672,6 +679,57 @@ func _show_modal(text: String, buttons: Array) -> void:
 		panel.position = (get_viewport_rect().size - panel.size) / 2
 	panel.resized.connect(center)
 	center.call_deferred()
+
+
+## The Credits window: everything made by others that the game uses, from
+## `data/credits.json`, then Godot's own licence, which it must show.
+func _show_credits() -> void:
+	_show_modal("Credits", ["Close"])
+	var box: VBoxContainer = _modal.get_meta("box")
+	var heading: Label = box.get_child(0)
+	heading.add_theme_color_override("font_color", GOLD)
+	heading.add_theme_font_override("font", UiStyle.title_font())
+	heading.add_theme_font_size_override("font_size", roundi(14 * _ui_scale))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(CREDITS_WIDTH, CREDITS_HEIGHT) * _ui_scale
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
+	box.move_child(scroll, 1)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", roundi(2 * _ui_scale))
+	scroll.add_child(list)
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/credits.json"))
+	var sections: Array = data.get("sections", []) if data is Dictionary else []
+	for section: Dictionary in sections:
+		var title := _label(section.get("title", ""), GOLD, 10)
+		title.add_theme_font_override("font", UiStyle.title_font())
+		list.add_child(title)
+		for entry: Dictionary in section.get("entries", []):
+			var lines: Array[String] = [entry.get("what", "")]
+			var by: String = entry.get("who", "")
+			if by != "":
+				lines.append("by " + by)
+			var small := ", ".join(PackedStringArray([entry.get("licence", ""), entry.get("where", "")].filter(func(part: String) -> bool: return part != "")))
+			_credit_line(list, lines[0], Color.WHITE, FONT_SIZE)
+			if lines.size() > 1:
+				_credit_line(list, lines[1], Color(0.8, 0.8, 0.82), FONT_SIZE - 1)
+			if small != "":
+				_credit_line(list, small, Color(0.6, 0.6, 0.65), FONT_SIZE - 1)
+		list.add_child(Control.new())
+	var licence := _label("Godot Engine licence", GOLD, 10)
+	licence.add_theme_font_override("font", UiStyle.title_font())
+	list.add_child(licence)
+	# Its paragraphs, not its fixed line breaks.
+	var text := Engine.get_license_text().strip_edges().replace("\n\n", "\u2029").replace("\n", " ").replace("\u2029", "\n\n")
+	_credit_line(list, text, Color(0.6, 0.6, 0.65), FONT_SIZE - 1)
+
+
+func _credit_line(list: Control, text: String, color: Color, font_size: int) -> void:
+	var line := _label(text, color, font_size)
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	line.custom_minimum_size.x = (CREDITS_WIDTH - 10) * _ui_scale
+	list.add_child(line)
 
 
 # Updates.

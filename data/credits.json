@@ -1,0 +1,39 @@
+{
+	"note": "The Credits window on character select (FrontEnd._show_credits). Add an entry when anything made by others goes into the game: what it is, who made it, its licence and where it's from.",
+	"sections": [
+		{
+			"title": "Made by",
+			"entries": [
+				{ "what": "AI RPG", "who": "BountieHuntre, with Claude by Anthropic" }
+			]
+		},
+		{
+			"title": "Engine",
+			"entries": [
+				{ "what": "Godot Engine", "who": "Juan Linietsky, Ariel Manzur and the Godot Engine contributors", "licence": "MIT", "where": "godotengine.org" },
+				{ "what": "Jolt Physics", "who": "Jorrit Rouwe", "licence": "MIT", "where": "github.com/jrouwe/JoltPhysics" }
+			]
+		},
+		{
+			"title": "Art",
+			"entries": [
+				{ "what": "Pixel art outline shader", "who": "Leo Peltola", "licence": "MIT" },
+				{ "what": "The moon (CGI Moon Kit, from Lunar Reconnaissance Orbiter data)", "who": "NASA's Scientific Visualization Studio", "licence": "Public domain", "where": "svs.gsfc.nasa.gov/4720" },
+				{ "what": "Cinzel font", "who": "The Cinzel Project Authors (Natanael Gama)", "licence": "SIL Open Font License 1.1", "where": "github.com/NDISCOVER/Cinzel" }
+			]
+		},
+		{
+			"title": "Sound",
+			"entries": [
+				{ "what": "Fantasy Sound Effects Library (coins)", "who": "Little Robot Sound Factory", "licence": "CC BY 3.0", "where": "www.littlerobotsoundfactory.com" },
+				{ "what": "80 CC0 RPG SFX", "who": "rubberduck", "licence": "CC0", "where": "opengameart.org/content/80-cc0-rpg-sfx" }
+			]
+		},
+		{
+			"title": "Thanks",
+			"entries": [
+				{ "what": "Game rules and tables", "who": "the CMaNGOS and vmangos projects, whose server code the combat, stats and spells follow" }
+			]
+		}
+	]
+}
