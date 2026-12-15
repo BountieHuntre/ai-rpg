@@ -1,5 +1,20 @@
 [
 	{
+		"version": "0.34.0",
+		"date": "12-15-2026",
+		"notes": [
+			"Footsteps: you and the people around you now make footsteps, with different sounds on grass, stone and wooden floors.",
+			"Sounds now come from where they happen, to your left or right, in front or behind, so you can tell where a fight or a passer-by is.",
+			"New sounds for weapon swings, parries and blocks, drawing your weapon, opening and closing windows, clicking buttons, moving gear and opening chests. Coins have a new sound too.",
+			"Every piece of equipment has its own icon, drawn from how it looks in the game.",
+			"The moon shows its real seas and craters, in pixel art.",
+			"A Credits button on character select lists everyone whose work is in the game.",
+			"Party bots no longer run off after creatures far away.",
+			"Creatures notice you from a shorter distance.",
+			"Shadows by moonlight are softer and fainter."
+		]
+	},
+	{
 		"version": "0.33.0",
 		"date": "12-14-2026",
 		"notes": [
