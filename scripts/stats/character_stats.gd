@@ -206,7 +206,9 @@ func current_mana_per_tick() -> float:
 	# (SPELL_AURA_MOD_POWER_REGEN_PERCENT on mana).
 	var boosted := mana_per_tick * (1.0 + _combatant.aura_total_exact(SpellDB.AURA_MOD_POWER_REGEN_PERCENT, 0) / 100.0)
 	if _combatant.seconds_since_mana_spent() < MANA_REGEN_DELAY:
-		return boosted * minf(_combatant.aura_total(AURA_MOD_MANA_REGEN_INTERRUPT), 100.0) / 100.0
+		# The Lanternbearer's Kindling held keeps a share going too.
+		var kept := _combatant.aura_total(AURA_MOD_MANA_REGEN_INTERRUPT) + _combatant.kindling * LanternbearerAbilities.KINDLING_REGEN
+		return boosted * minf(kept, 100.0) / 100.0
 	return boosted
 
 

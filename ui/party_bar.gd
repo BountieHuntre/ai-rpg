@@ -383,6 +383,8 @@ static func _auto_pick(bot: Bot, category: String, known: Array[String]) -> Stri
 			return edge if edge in known else known[0]
 		"Thrall":
 			return "Bonewarden" if "Bonewarden" in known else known[0]
+		"Shroud", "Beacon":
+			return "On the Tank"
 	return known[0]
 
 

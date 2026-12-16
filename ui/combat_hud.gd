@@ -358,8 +358,8 @@ func _process(delta: float) -> void:
 	(_player_mana as ColorRect).color = power_color(me)
 	_set_bar(_player_mana, me.mana, me.max_mana)
 	_player_mana_text.text = "%d/%d" % [int(me.mana), me.max_mana]
-	if _resonance and _resonance_shown != me.resonance + me.grave_dust * 10:
-		_resonance_shown = me.resonance + me.grave_dust * 10
+	if _resonance and _resonance_shown != me.resonance + me.grave_dust * 10 + me.kindling * 100:
+		_resonance_shown = me.resonance + me.grave_dust * 10 + me.kindling * 100
 		_resonance.queue_redraw()
 	_player_level.text = "Lv %d" % me.level
 	# No XP bar at the level cap, as in classic.
@@ -737,7 +737,7 @@ func _build_player_frame() -> void:
 	_trough(frame, Vector2(x0, 23), Vector2(inner, 9))
 	_player_mana = _bar(frame, Vector2(x0, 23), Vector2(inner, 9), Color(0.2, 0.4, 0.85))
 	_player_mana_text = _bar_text(frame, Vector2(x0, 23), Vector2(inner, 9))
-	if ClassicData.rules_class(_player.profile.char_class) in [ClassicData.CharClass.SPELLSWORD, ClassicData.CharClass.GRAVECALLER]:
+	if ClassicData.rules_class(_player.profile.char_class) in [ClassicData.CharClass.SPELLSWORD, ClassicData.CharClass.GRAVECALLER, ClassicData.CharClass.LANTERNBEARER]:
 		_resonance = Control.new()
 		_resonance.position = Vector2(x0 + 2, 32.0) * _ui_scale
 		_resonance.size = Vector2(5 * (RESONANCE_GEM + 1.6), RESONANCE_GEM + 1) * _ui_scale
@@ -749,14 +749,31 @@ func _build_player_frame() -> void:
 
 ## Lit gems for each point of the class's power, dark ones for the rest: the
 ## Spellsword's Resonance as violet diamonds, the Gravecaller's Grave Dust as
-## pale green skulls.
+## pale green skulls, the Lanternbearer's Kindling as golden flames.
 func _draw_resonance() -> void:
-	var dust := ClassicData.rules_class(_player.profile.char_class) == ClassicData.CharClass.GRAVECALLER
-	var have := _player.combatant.grave_dust if dust else _player.combatant.resonance
+	var char_class := ClassicData.rules_class(_player.profile.char_class)
+	var dust := char_class == ClassicData.CharClass.GRAVECALLER
+	var kindling := char_class == ClassicData.CharClass.LANTERNBEARER
+	var have := _player.combatant.grave_dust if dust else _player.combatant.kindling if kindling else _player.combatant.resonance
 	var r := RESONANCE_GEM * _ui_scale / 2.0
 	var line := maxf(_ui_scale * 0.5, 1.0)
 	for i in 5:
 		var center := Vector2((i * (RESONANCE_GEM + 1.6) + RESONANCE_GEM / 2.0) * _ui_scale, r + 0.5 * _ui_scale)
+		if kindling:
+			# A flame: a teardrop pointed at the top, a bright heart when lit.
+			var lit := i < have
+			var flame := PackedVector2Array()
+			for step in 9:
+				var angle := step * PI / 8.0
+				flame.append(center + Vector2(cos(angle) * r * 0.75, r * 0.35 + sin(angle) * r * 0.65))
+			flame.append(center + Vector2(-r * 0.55, -r * 0.2))
+			flame.append(center + Vector2(0.0, -r * 1.05))
+			flame.append(center + Vector2(r * 0.55, -r * 0.2))
+			_resonance.draw_colored_polygon(flame, Color(1.0, 0.62, 0.18) if lit else Color(0.14, 0.11, 0.08))
+			_resonance.draw_polyline(flame + PackedVector2Array([flame[0]]), UiStyle.GOLD, line)
+			if lit:
+				_resonance.draw_circle(center + Vector2(0.0, r * 0.3), r * 0.32, Color(1.0, 0.93, 0.6))
+			continue
 		if dust:
 			# A skull: a round crown over a narrower jaw, two dark eyes.
 			var lit := i < have

@@ -1,0 +1,8534 @@
+{
+	"class": 13,
+	"trainer": "lanternbearer",
+	"spells": [
+		{
+			"name": "Kindle",
+			"ranks": [
+				{
+					"id": 903001,
+					"name": "Kindle",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 1,
+					"base_level": 1,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2.5,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals a friendly target for 18 to 24.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								18,
+								24
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 1,
+						"price": 6
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903002,
+					"name": "Kindle",
+					"rank": 2,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 6,
+					"base_level": 6,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2.5,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals a friendly target for 34 to 46.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								34,
+								46
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 6,
+						"price": 65
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903003,
+					"name": "Kindle",
+					"rank": 3,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 12,
+					"base_level": 12,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2.5,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals a friendly target for 57 to 76.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								57,
+								76
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 12,
+						"price": 650
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903004,
+					"name": "Kindle",
+					"rank": 4,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 18,
+					"base_level": 18,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2.5,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals a friendly target for 84 to 112.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								84,
+								112
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 18,
+						"price": 2275
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903005,
+					"name": "Kindle",
+					"rank": 5,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 24,
+					"base_level": 24,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2.5,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals a friendly target for 113 to 151.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								113,
+								151
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 24,
+						"price": 3250
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903006,
+					"name": "Kindle",
+					"rank": 6,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2.5,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals a friendly target for 145 to 194.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								145,
+								194
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 30,
+						"price": 7150
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903007,
+					"name": "Kindle",
+					"rank": 7,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 36,
+					"base_level": 36,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2.5,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals a friendly target for 180 to 240.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								180,
+								240
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 36,
+						"price": 9100
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903008,
+					"name": "Kindle",
+					"rank": 8,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 42,
+					"base_level": 42,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2.5,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals a friendly target for 216 to 288.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								216,
+								288
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 42,
+						"price": 13650
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903009,
+					"name": "Kindle",
+					"rank": 9,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 48,
+					"base_level": 48,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2.5,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals a friendly target for 255 to 340.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								255,
+								340
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 48,
+						"price": 16900
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903010,
+					"name": "Kindle",
+					"rank": 10,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 54,
+					"base_level": 54,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2.5,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals a friendly target for 296 to 394.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								296,
+								394
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 54,
+						"price": 26000
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903011,
+					"name": "Kindle",
+					"rank": 11,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 60,
+					"base_level": 60,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 1,
+					"prevention": 1,
+					"cast": 2.5,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals a friendly target for 338 to 451.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								338,
+								451
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 60,
+						"price": 29900
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Ember Bolt",
+			"ranks": [
+				{
+					"id": 903012,
+					"name": "Ember Bolt",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 1,
+					"base_level": 1,
+					"speed": 24,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 9,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hurls a bolt of hallowed flame for 12 to 16 holy damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								12,
+								16
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 1,
+						"price": 6
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903013,
+					"name": "Ember Bolt",
+					"rank": 2,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 8,
+					"base_level": 8,
+					"speed": 24,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 9,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hurls a bolt of hallowed flame for 28 to 37 holy damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								28,
+								37
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 8,
+						"price": 65
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903014,
+					"name": "Ember Bolt",
+					"rank": 3,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 14,
+					"base_level": 14,
+					"speed": 24,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 9,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hurls a bolt of hallowed flame for 44 to 58 holy damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								44,
+								58
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 14,
+						"price": 1300
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903015,
+					"name": "Ember Bolt",
+					"rank": 4,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"speed": 24,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 9,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hurls a bolt of hallowed flame for 62 to 83 holy damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								62,
+								83
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 20,
+						"price": 2600
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903016,
+					"name": "Ember Bolt",
+					"rank": 5,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 26,
+					"base_level": 26,
+					"speed": 24,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 9,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hurls a bolt of hallowed flame for 82 to 110 holy damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								82,
+								110
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 26,
+						"price": 3900
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903017,
+					"name": "Ember Bolt",
+					"rank": 6,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 32,
+					"base_level": 32,
+					"speed": 24,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 9,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hurls a bolt of hallowed flame for 104 to 139 holy damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								104,
+								139
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 32,
+						"price": 7800
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903018,
+					"name": "Ember Bolt",
+					"rank": 7,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 38,
+					"base_level": 38,
+					"speed": 24,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 9,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hurls a bolt of hallowed flame for 128 to 170 holy damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								128,
+								170
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 38,
+						"price": 10400
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903019,
+					"name": "Ember Bolt",
+					"rank": 8,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 44,
+					"base_level": 44,
+					"speed": 24,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 9,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hurls a bolt of hallowed flame for 153 to 204 holy damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								153,
+								204
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 44,
+						"price": 14300
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903020,
+					"name": "Ember Bolt",
+					"rank": 9,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 50,
+					"base_level": 50,
+					"speed": 24,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 9,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hurls a bolt of hallowed flame for 179 to 238 holy damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								179,
+								238
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 50,
+						"price": 18200
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903021,
+					"name": "Ember Bolt",
+					"rank": 10,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 56,
+					"base_level": 56,
+					"speed": 24,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2,
+					"prevention": 1,
+					"cast": 2,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 9,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hurls a bolt of hallowed flame for 206 to 275 holy damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": [
+								206,
+								275
+							],
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 56,
+						"price": 27300
+					},
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Hearthlight",
+			"ranks": [
+				{
+					"id": 903022,
+					"name": "Hearthlight",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 4,
+					"base_level": 4,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 4,
+					"prevention": 1,
+					"duration": 12,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals the target for 45 over 12 sec.",
+					"icon": "renew",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_heal",
+							"value": 11,
+							"target": "friend",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 4,
+						"price": 32
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903023,
+					"name": "Hearthlight",
+					"rank": 2,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 4,
+					"prevention": 1,
+					"duration": 12,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals the target for 81 over 12 sec.",
+					"icon": "renew",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_heal",
+							"value": 20,
+							"target": "friend",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 10,
+						"price": 195
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903024,
+					"name": "Hearthlight",
+					"rank": 3,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 16,
+					"base_level": 16,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 4,
+					"prevention": 1,
+					"duration": 12,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals the target for 123 over 12 sec.",
+					"icon": "renew",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_heal",
+							"value": 31,
+							"target": "friend",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 16,
+						"price": 1950
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903025,
+					"name": "Hearthlight",
+					"rank": 4,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 22,
+					"base_level": 22,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 4,
+					"prevention": 1,
+					"duration": 12,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals the target for 170 over 12 sec.",
+					"icon": "renew",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_heal",
+							"value": 42,
+							"target": "friend",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 22,
+						"price": 2600
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903026,
+					"name": "Hearthlight",
+					"rank": 5,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 28,
+					"base_level": 28,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 4,
+					"prevention": 1,
+					"duration": 12,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals the target for 221 over 12 sec.",
+					"icon": "renew",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_heal",
+							"value": 55,
+							"target": "friend",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 28,
+						"price": 5850
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903027,
+					"name": "Hearthlight",
+					"rank": 6,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 34,
+					"base_level": 34,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 4,
+					"prevention": 1,
+					"duration": 12,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals the target for 277 over 12 sec.",
+					"icon": "renew",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_heal",
+							"value": 69,
+							"target": "friend",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 34,
+						"price": 8450
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903028,
+					"name": "Hearthlight",
+					"rank": 7,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 4,
+					"prevention": 1,
+					"duration": 12,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals the target for 336 over 12 sec.",
+					"icon": "renew",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_heal",
+							"value": 84,
+							"target": "friend",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 40,
+						"price": 13000
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903029,
+					"name": "Hearthlight",
+					"rank": 8,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 46,
+					"base_level": 46,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 4,
+					"prevention": 1,
+					"duration": 12,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals the target for 398 over 12 sec.",
+					"icon": "renew",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_heal",
+							"value": 100,
+							"target": "friend",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 46,
+						"price": 15600
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903030,
+					"name": "Hearthlight",
+					"rank": 9,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 52,
+					"base_level": 52,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 4,
+					"prevention": 1,
+					"duration": 12,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals the target for 464 over 12 sec.",
+					"icon": "renew",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_heal",
+							"value": 116,
+							"target": "friend",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 52,
+						"price": 29900
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903031,
+					"name": "Hearthlight",
+					"rank": 10,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 58,
+					"base_level": 58,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 4,
+					"prevention": 1,
+					"duration": 12,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals the target for 533 over 12 sec.",
+					"icon": "renew",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_heal",
+							"value": 133,
+							"target": "friend",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 58,
+						"price": 28600
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Lantern Ward",
+			"ranks": [
+				{
+					"id": 903032,
+					"name": "Lantern Ward",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 2,
+					"base_level": 2,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 30,
+					"range": 40,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wards the target, absorbing 30 damage for 30 sec. Spends all Kindling: 15% more absorb per Kindling, and at 3 or more the target is healed for whatever is left of the ward when it ends.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "school_absorb",
+							"value": 30,
+							"schools": [
+								"physical",
+								"holy",
+								"fire",
+								"nature",
+								"frost",
+								"shadow",
+								"arcane"
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 2,
+						"price": 1
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 903033,
+					"name": "Lantern Ward",
+					"rank": 2,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 8,
+					"base_level": 8,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 30,
+					"range": 40,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wards the target, absorbing 59 damage for 30 sec. Spends all Kindling: 15% more absorb per Kindling, and at 3 or more the target is healed for whatever is left of the ward when it ends.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "school_absorb",
+							"value": 59,
+							"schools": [
+								"physical",
+								"holy",
+								"fire",
+								"nature",
+								"frost",
+								"shadow",
+								"arcane"
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 8,
+						"price": 65
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 903034,
+					"name": "Lantern Ward",
+					"rank": 3,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 14,
+					"base_level": 14,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 30,
+					"range": 40,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wards the target, absorbing 94 damage for 30 sec. Spends all Kindling: 15% more absorb per Kindling, and at 3 or more the target is healed for whatever is left of the ward when it ends.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "school_absorb",
+							"value": 94,
+							"schools": [
+								"physical",
+								"holy",
+								"fire",
+								"nature",
+								"frost",
+								"shadow",
+								"arcane"
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 14,
+						"price": 1300
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 903035,
+					"name": "Lantern Ward",
+					"rank": 4,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 30,
+					"range": 40,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wards the target, absorbing 134 damage for 30 sec. Spends all Kindling: 15% more absorb per Kindling, and at 3 or more the target is healed for whatever is left of the ward when it ends.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "school_absorb",
+							"value": 134,
+							"schools": [
+								"physical",
+								"holy",
+								"fire",
+								"nature",
+								"frost",
+								"shadow",
+								"arcane"
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 20,
+						"price": 2600
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 903036,
+					"name": "Lantern Ward",
+					"rank": 5,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 26,
+					"base_level": 26,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 30,
+					"range": 40,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wards the target, absorbing 177 damage for 30 sec. Spends all Kindling: 15% more absorb per Kindling, and at 3 or more the target is healed for whatever is left of the ward when it ends.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "school_absorb",
+							"value": 177,
+							"schools": [
+								"physical",
+								"holy",
+								"fire",
+								"nature",
+								"frost",
+								"shadow",
+								"arcane"
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 26,
+						"price": 3900
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 903037,
+					"name": "Lantern Ward",
+					"rank": 6,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 32,
+					"base_level": 32,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 30,
+					"range": 40,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wards the target, absorbing 224 damage for 30 sec. Spends all Kindling: 15% more absorb per Kindling, and at 3 or more the target is healed for whatever is left of the ward when it ends.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "school_absorb",
+							"value": 224,
+							"schools": [
+								"physical",
+								"holy",
+								"fire",
+								"nature",
+								"frost",
+								"shadow",
+								"arcane"
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 32,
+						"price": 7800
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 903038,
+					"name": "Lantern Ward",
+					"rank": 7,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 38,
+					"base_level": 38,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 30,
+					"range": 40,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wards the target, absorbing 274 damage for 30 sec. Spends all Kindling: 15% more absorb per Kindling, and at 3 or more the target is healed for whatever is left of the ward when it ends.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "school_absorb",
+							"value": 274,
+							"schools": [
+								"physical",
+								"holy",
+								"fire",
+								"nature",
+								"frost",
+								"shadow",
+								"arcane"
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 38,
+						"price": 10400
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 903039,
+					"name": "Lantern Ward",
+					"rank": 8,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 44,
+					"base_level": 44,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 30,
+					"range": 40,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wards the target, absorbing 328 damage for 30 sec. Spends all Kindling: 15% more absorb per Kindling, and at 3 or more the target is healed for whatever is left of the ward when it ends.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "school_absorb",
+							"value": 328,
+							"schools": [
+								"physical",
+								"holy",
+								"fire",
+								"nature",
+								"frost",
+								"shadow",
+								"arcane"
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 44,
+						"price": 14300
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 903040,
+					"name": "Lantern Ward",
+					"rank": 9,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 50,
+					"base_level": 50,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 30,
+					"range": 40,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wards the target, absorbing 384 damage for 30 sec. Spends all Kindling: 15% more absorb per Kindling, and at 3 or more the target is healed for whatever is left of the ward when it ends.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "school_absorb",
+							"value": 384,
+							"schools": [
+								"physical",
+								"holy",
+								"fire",
+								"nature",
+								"frost",
+								"shadow",
+								"arcane"
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 50,
+						"price": 18200
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 903041,
+					"name": "Lantern Ward",
+					"rank": 10,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 56,
+					"base_level": 56,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 8,
+					"prevention": 1,
+					"duration": 30,
+					"range": 40,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 14,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wards the target, absorbing 443 damage for 30 sec. Spends all Kindling: 15% more absorb per Kindling, and at 3 or more the target is healed for whatever is left of the ward when it ends.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "school_absorb",
+							"value": 443,
+							"schools": [
+								"physical",
+								"holy",
+								"fire",
+								"nature",
+								"frost",
+								"shadow",
+								"arcane"
+							],
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 56,
+						"price": 27300
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Candlemark",
+			"ranks": [
+				{
+					"id": 903042,
+					"name": "Candlemark",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 6,
+					"base_level": 6,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 15,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Marks the target with a burning brand: 36 holy damage over 15 sec.",
+					"icon": "burn",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 7,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 6,
+						"price": 65
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903043,
+					"name": "Candlemark",
+					"rank": 2,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 16,
+					"base_level": 16,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 15,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Marks the target with a burning brand: 79 holy damage over 15 sec.",
+					"icon": "burn",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 16,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 16,
+						"price": 1950
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903044,
+					"name": "Candlemark",
+					"rank": 3,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 26,
+					"base_level": 26,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 15,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Marks the target with a burning brand: 130 holy damage over 15 sec.",
+					"icon": "burn",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 26,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 26,
+						"price": 3900
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903045,
+					"name": "Candlemark",
+					"rank": 4,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 36,
+					"base_level": 36,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 15,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Marks the target with a burning brand: 189 holy damage over 15 sec.",
+					"icon": "burn",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 38,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 36,
+						"price": 9100
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903046,
+					"name": "Candlemark",
+					"rank": 5,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 46,
+					"base_level": 46,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 15,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Marks the target with a burning brand: 255 holy damage over 15 sec.",
+					"icon": "burn",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 51,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 46,
+						"price": 15600
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903047,
+					"name": "Candlemark",
+					"rank": 6,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 56,
+					"base_level": 56,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 16,
+					"prevention": 1,
+					"duration": 15,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Marks the target with a burning brand: 326 holy damage over 15 sec.",
+					"icon": "burn",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 65,
+							"target": "enemy",
+							"period": 3
+						}
+					],
+					"trainer": {
+						"level": 56,
+						"price": 27300
+					},
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Mending Glow",
+			"ranks": [
+				{
+					"id": 903048,
+					"name": "Mending Glow",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 32,
+					"prevention": 1,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 22,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A slow, deep heal: 120 to 140. Spends up to 2 Kindling: each makes the cast 0.5 sec faster and heals 10% more.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								120,
+								140
+							],
+							"target": "friend"
+						}
+					],
+					"raw": {
+						"CastTime": 3
+					},
+					"trainer": {
+						"level": 10,
+						"price": 195
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903049,
+					"name": "Mending Glow",
+					"rank": 2,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 18,
+					"base_level": 18,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 32,
+					"prevention": 1,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 22,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A slow, deep heal: 205 to 239. Spends up to 2 Kindling: each makes the cast 0.5 sec faster and heals 10% more.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								205,
+								239
+							],
+							"target": "friend"
+						}
+					],
+					"raw": {
+						"CastTime": 3
+					},
+					"trainer": {
+						"level": 18,
+						"price": 2275
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903050,
+					"name": "Mending Glow",
+					"rank": 3,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 26,
+					"base_level": 26,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 32,
+					"prevention": 1,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 22,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A slow, deep heal: 302 to 352. Spends up to 2 Kindling: each makes the cast 0.5 sec faster and heals 10% more.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								302,
+								352
+							],
+							"target": "friend"
+						}
+					],
+					"raw": {
+						"CastTime": 3
+					},
+					"trainer": {
+						"level": 26,
+						"price": 3900
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903051,
+					"name": "Mending Glow",
+					"rank": 4,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 34,
+					"base_level": 34,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 32,
+					"prevention": 1,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 22,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A slow, deep heal: 410 to 478. Spends up to 2 Kindling: each makes the cast 0.5 sec faster and heals 10% more.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								410,
+								478
+							],
+							"target": "friend"
+						}
+					],
+					"raw": {
+						"CastTime": 3
+					},
+					"trainer": {
+						"level": 34,
+						"price": 8450
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903052,
+					"name": "Mending Glow",
+					"rank": 5,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 42,
+					"base_level": 42,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 32,
+					"prevention": 1,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 22,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A slow, deep heal: 528 to 616. Spends up to 2 Kindling: each makes the cast 0.5 sec faster and heals 10% more.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								528,
+								616
+							],
+							"target": "friend"
+						}
+					],
+					"raw": {
+						"CastTime": 3
+					},
+					"trainer": {
+						"level": 42,
+						"price": 13650
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903053,
+					"name": "Mending Glow",
+					"rank": 6,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 50,
+					"base_level": 50,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 32,
+					"prevention": 1,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 22,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A slow, deep heal: 655 to 764. Spends up to 2 Kindling: each makes the cast 0.5 sec faster and heals 10% more.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								655,
+								764
+							],
+							"target": "friend"
+						}
+					],
+					"raw": {
+						"CastTime": 3
+					},
+					"trainer": {
+						"level": 50,
+						"price": 18200
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903054,
+					"name": "Mending Glow",
+					"rank": 7,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 58,
+					"base_level": 58,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 32,
+					"prevention": 1,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 22,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A slow, deep heal: 790 to 921. Spends up to 2 Kindling: each makes the cast 0.5 sec faster and heals 10% more.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "heal",
+							"value": [
+								790,
+								921
+							],
+							"target": "friend"
+						}
+					],
+					"raw": {
+						"CastTime": 3
+					},
+					"trainer": {
+						"level": 58,
+						"price": 28600
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Snuff",
+			"ranks": [
+				{
+					"id": 903055,
+					"name": "Snuff",
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 12,
+					"base_level": 12,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 64,
+					"prevention": 1,
+					"duration": 4,
+					"range": 30,
+					"cooldown": 12,
+					"cost_percent": 6,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Smothers the target's spell: interrupts it and locks that school for 4 sec. With 2 Kindling, spends them to silence the target for 3 sec too.",
+					"icon": "boon_quietude",
+					"effects": [
+						{
+							"type": "interrupt_cast",
+							"value": 0,
+							"target": "enemy"
+						}
+					],
+					"trainer": {
+						"level": 12,
+						"price": 650
+					},
+					"book_tab": -1
+				}
+			]
+		},
+		{
+			"name": "Purge",
+			"ranks": [
+				{
+					"id": 903056,
+					"name": "Purge",
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 14,
+					"base_level": 14,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 128,
+					"prevention": 1,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 10,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Burns away one magic effect and one disease from a friendly target. With 1 Kindling, spends it to remove one more effect.",
+					"icon": "cleanse",
+					"effects": [
+						{
+							"type": "dispel",
+							"value": 1,
+							"dispel": "magic",
+							"target": "friend"
+						},
+						{
+							"type": "dispel",
+							"value": 1,
+							"dispel": "disease",
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 14,
+						"price": 1300
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Rekindle",
+			"ranks": [
+				{
+					"id": 903057,
+					"name": "Rekindle",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 16,
+					"base_level": 16,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 256,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 60,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Brings a dead party member back with 180 health and 160 mana. Spends all Kindling: 10% more health and mana per Kindling.",
+					"icon": "revive",
+					"effects": [
+						{
+							"type": "resurrect_new",
+							"value": 180,
+							"target": "friend"
+						},
+						{
+							"type": "dummy",
+							"value": 160,
+							"target": "friend"
+						}
+					],
+					"raw": {
+						"CastTime": 10
+					},
+					"trainer": {
+						"level": 16,
+						"price": 1950
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903058,
+					"name": "Rekindle",
+					"rank": 2,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 256,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 60,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Brings a dead party member back with 350 health and 312 mana. Spends all Kindling: 10% more health and mana per Kindling.",
+					"icon": "revive",
+					"effects": [
+						{
+							"type": "resurrect_new",
+							"value": 350,
+							"target": "friend"
+						},
+						{
+							"type": "dummy",
+							"value": 312,
+							"target": "friend"
+						}
+					],
+					"raw": {
+						"CastTime": 10
+					},
+					"trainer": {
+						"level": 30,
+						"price": 7150
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903059,
+					"name": "Rekindle",
+					"rank": 3,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 44,
+					"base_level": 44,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 256,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 60,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Brings a dead party member back with 552 health and 491 mana. Spends all Kindling: 10% more health and mana per Kindling.",
+					"icon": "revive",
+					"effects": [
+						{
+							"type": "resurrect_new",
+							"value": 552,
+							"target": "friend"
+						},
+						{
+							"type": "dummy",
+							"value": 491,
+							"target": "friend"
+						}
+					],
+					"raw": {
+						"CastTime": 10
+					},
+					"trainer": {
+						"level": 44,
+						"price": 14300
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903060,
+					"name": "Rekindle",
+					"rank": 4,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 58,
+					"base_level": 58,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 256,
+					"prevention": 1,
+					"range": 30,
+					"gcd": 1.5,
+					"cost_percent": 60,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Brings a dead party member back with 780 health and 694 mana. Spends all Kindling: 10% more health and mana per Kindling.",
+					"icon": "revive",
+					"effects": [
+						{
+							"type": "resurrect_new",
+							"value": 780,
+							"target": "friend"
+						},
+						{
+							"type": "dummy",
+							"value": 694,
+							"target": "friend"
+						}
+					],
+					"raw": {
+						"CastTime": 10
+					},
+					"trainer": {
+						"level": 58,
+						"price": 28600
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Flare",
+			"ranks": [
+				{
+					"id": 903061,
+					"name": "Flare",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 18,
+					"base_level": 18,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 512,
+					"prevention": 1,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 20,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "The lantern flares: 55 holy damage to every enemy within 10 yards. Spends all Kindling: 15% more damage per Kindling, and at 3 or more enemies are knocked back out of the flare.",
+					"icon": "nova_fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": 55,
+							"target": "caster_location",
+							"radius": 10
+						}
+					],
+					"trainer": {
+						"level": 18,
+						"price": 2275
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903062,
+					"name": "Flare",
+					"rank": 2,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 28,
+					"base_level": 28,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 512,
+					"prevention": 1,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 20,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "The lantern flares: 88 holy damage to every enemy within 10 yards. Spends all Kindling: 15% more damage per Kindling, and at 3 or more enemies are knocked back out of the flare.",
+					"icon": "nova_fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": 88,
+							"target": "caster_location",
+							"radius": 10
+						}
+					],
+					"trainer": {
+						"level": 28,
+						"price": 5850
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903063,
+					"name": "Flare",
+					"rank": 3,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 38,
+					"base_level": 38,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 512,
+					"prevention": 1,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 20,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "The lantern flares: 126 holy damage to every enemy within 10 yards. Spends all Kindling: 15% more damage per Kindling, and at 3 or more enemies are knocked back out of the flare.",
+					"icon": "nova_fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": 126,
+							"target": "caster_location",
+							"radius": 10
+						}
+					],
+					"trainer": {
+						"level": 38,
+						"price": 10400
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903064,
+					"name": "Flare",
+					"rank": 4,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 48,
+					"base_level": 48,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 512,
+					"prevention": 1,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 20,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "The lantern flares: 167 holy damage to every enemy within 10 yards. Spends all Kindling: 15% more damage per Kindling, and at 3 or more enemies are knocked back out of the flare.",
+					"icon": "nova_fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": 167,
+							"target": "caster_location",
+							"radius": 10
+						}
+					],
+					"trainer": {
+						"level": 48,
+						"price": 16900
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903065,
+					"name": "Flare",
+					"rank": 5,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 58,
+					"base_level": 58,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 512,
+					"prevention": 1,
+					"cooldown": 10,
+					"gcd": 1.5,
+					"cost_percent": 20,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "The lantern flares: 212 holy damage to every enemy within 10 yards. Spends all Kindling: 15% more damage per Kindling, and at 3 or more enemies are knocked back out of the flare.",
+					"icon": "nova_fire",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": 212,
+							"target": "caster_location",
+							"radius": 10
+						}
+					],
+					"trainer": {
+						"level": 58,
+						"price": 28600
+					},
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Pilgrim's Pace",
+			"ranks": [
+				{
+					"id": 903066,
+					"name": "Pilgrim's Pace",
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 1024,
+					"prevention": 1,
+					"duration": 8,
+					"cooldown": 60,
+					"gcd": 1.5,
+					"cost_percent": 5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Party members within 30 yards move 30% faster for 8 sec. Spends up to 3 Kindling: 2 sec longer each.",
+					"icon": "boon_unfettering",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "speed",
+							"value": 30,
+							"target": "party_around_target"
+						}
+					],
+					"raw": {
+						"EffectRadius1": 30
+					},
+					"trainer": {
+						"level": 20,
+						"price": 2600
+					},
+					"book_tab": -1
+				}
+			]
+		},
+		{
+			"name": "Light of Dawn",
+			"ranks": [
+				{
+					"id": 903067,
+					"name": "Light of Dawn",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 22,
+					"base_level": 22,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2048,
+					"prevention": 1,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 26,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals up to 5 party members within 30 yards for 110 each, 20% more per Kindling spent.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "heal",
+							"value": 110,
+							"target": "party_around_target"
+						}
+					],
+					"raw": {
+						"EffectRadius1": 30
+					},
+					"trainer": {
+						"level": 22,
+						"price": 2600
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903068,
+					"name": "Light of Dawn",
+					"rank": 2,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 32,
+					"base_level": 32,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2048,
+					"prevention": 1,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 26,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals up to 5 party members within 30 yards for 167 each, 20% more per Kindling spent.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "heal",
+							"value": 167,
+							"target": "party_around_target"
+						}
+					],
+					"raw": {
+						"EffectRadius1": 30
+					},
+					"trainer": {
+						"level": 32,
+						"price": 7800
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903069,
+					"name": "Light of Dawn",
+					"rank": 3,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 42,
+					"base_level": 42,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2048,
+					"prevention": 1,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 26,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals up to 5 party members within 30 yards for 231 each, 20% more per Kindling spent.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "heal",
+							"value": 231,
+							"target": "party_around_target"
+						}
+					],
+					"raw": {
+						"EffectRadius1": 30
+					},
+					"trainer": {
+						"level": 42,
+						"price": 13650
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903070,
+					"name": "Light of Dawn",
+					"rank": 4,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 52,
+					"base_level": 52,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2048,
+					"prevention": 1,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 26,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals up to 5 party members within 30 yards for 301 each, 20% more per Kindling spent.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "heal",
+							"value": 301,
+							"target": "party_around_target"
+						}
+					],
+					"raw": {
+						"EffectRadius1": 30
+					},
+					"trainer": {
+						"level": 52,
+						"price": 29900
+					},
+					"book_tab": 0
+				},
+				{
+					"id": 903071,
+					"name": "Light of Dawn",
+					"rank": 5,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 60,
+					"base_level": 60,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2048,
+					"prevention": 1,
+					"cooldown": 6,
+					"gcd": 1.5,
+					"cost_percent": 26,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Heals up to 5 party members within 30 yards for 360 each, 20% more per Kindling spent.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "heal",
+							"value": 360,
+							"target": "party_around_target"
+						}
+					],
+					"raw": {
+						"EffectRadius1": 30
+					},
+					"trainer": {
+						"level": 60,
+						"price": 29900
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Torchlit Road",
+			"ranks": [
+				{
+					"id": 903072,
+					"name": "Torchlit Road",
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 24,
+					"base_level": 24,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 4096,
+					"prevention": 1,
+					"gcd": 1.5,
+					"cost_percent": 4,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your lantern shows creatures and hidden things within 40 yards on the minimap for 10 min.",
+					"icon": "candle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "track_creatures",
+							"value": 0,
+							"misc": -1,
+							"target": "self"
+						}
+					],
+					"raw": {
+						"Duration": 600
+					},
+					"trainer": {
+						"level": 24,
+						"price": 3250
+					},
+					"book_tab": -1
+				}
+			]
+		},
+		{
+			"name": "Shroud of Embers",
+			"ranks": [
+				{
+					"id": 903073,
+					"name": "Shroud of Embers",
+					"rank": 1,
+					"school": "fire",
+					"damage_class": "magic",
+					"level": 28,
+					"base_level": 28,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 8192,
+					"prevention": 1,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wraps a party member in embers for 10 min: attackers that strike them take 14 fire damage.",
+					"icon": "presence_emberward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_shield",
+							"value": 14,
+							"target": "friend"
+						}
+					],
+					"raw": {
+						"Duration": 600
+					},
+					"trainer": {
+						"level": 28,
+						"price": 5850
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 903074,
+					"name": "Shroud of Embers",
+					"rank": 2,
+					"school": "fire",
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 8192,
+					"prevention": 1,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wraps a party member in embers for 10 min: attackers that strike them take 21 fire damage.",
+					"icon": "presence_emberward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_shield",
+							"value": 21,
+							"target": "friend"
+						}
+					],
+					"raw": {
+						"Duration": 600
+					},
+					"trainer": {
+						"level": 40,
+						"price": 13000
+					},
+					"book_tab": 1
+				},
+				{
+					"id": 903075,
+					"name": "Shroud of Embers",
+					"rank": 3,
+					"school": "fire",
+					"damage_class": "magic",
+					"level": 52,
+					"base_level": 52,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 8192,
+					"prevention": 1,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 12,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Wraps a party member in embers for 10 min: attackers that strike them take 29 fire damage.",
+					"icon": "presence_emberward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_shield",
+							"value": 29,
+							"target": "friend"
+						}
+					],
+					"raw": {
+						"Duration": 600
+					},
+					"trainer": {
+						"level": 52,
+						"price": 29900
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Dawnfire",
+			"ranks": [
+				{
+					"id": 903076,
+					"name": "Dawnfire",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 16384,
+					"prevention": 1,
+					"cast": 1.5,
+					"range": 30,
+					"cooldown": 8,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A column of dawn light on the target and everything within 8 yards of it: 140 holy damage, 20% more per Kindling spent.",
+					"icon": "pillar",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": 140,
+							"target": "enemy",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 30,
+						"price": 7150
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903077,
+					"name": "Dawnfire",
+					"rank": 2,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 38,
+					"base_level": 38,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 16384,
+					"prevention": 1,
+					"cast": 1.5,
+					"range": 30,
+					"cooldown": 8,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A column of dawn light on the target and everything within 8 yards of it: 185 holy damage, 20% more per Kindling spent.",
+					"icon": "pillar",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": 185,
+							"target": "enemy",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 38,
+						"price": 10400
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903078,
+					"name": "Dawnfire",
+					"rank": 3,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 46,
+					"base_level": 46,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 16384,
+					"prevention": 1,
+					"cast": 1.5,
+					"range": 30,
+					"cooldown": 8,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A column of dawn light on the target and everything within 8 yards of it: 233 holy damage, 20% more per Kindling spent.",
+					"icon": "pillar",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": 233,
+							"target": "enemy",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 46,
+						"price": 15600
+					},
+					"book_tab": 2
+				},
+				{
+					"id": 903079,
+					"name": "Dawnfire",
+					"rank": 4,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 54,
+					"base_level": 54,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 16384,
+					"prevention": 1,
+					"cast": 1.5,
+					"range": 30,
+					"cooldown": 8,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A column of dawn light on the target and everything within 8 yards of it: 285 holy damage, 20% more per Kindling spent.",
+					"icon": "pillar",
+					"effects": [
+						{
+							"type": "school_damage",
+							"value": 285,
+							"target": "enemy",
+							"radius": 8
+						}
+					],
+					"trainer": {
+						"level": 54,
+						"price": 26000
+					},
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Beacon",
+			"ranks": [
+				{
+					"id": 903080,
+					"name": "Beacon",
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 36,
+					"base_level": 36,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 32768,
+					"prevention": 1,
+					"duration": 60,
+					"range": 40,
+					"gcd": 1.5,
+					"cost_percent": 18,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Sets a beacon on a party member for 1 min: your heals on others also heal them for 40% as much.",
+					"icon": "boon_radiance",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 40,
+							"target": "friend"
+						}
+					],
+					"trainer": {
+						"level": 36,
+						"price": 9100
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Kindle Hope",
+			"ranks": [
+				{
+					"id": 903081,
+					"name": "Kindle Hope",
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 65536,
+					"prevention": 1,
+					"cooldown": 180,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Spends all Kindling to regain 6% of your mana per Kindling.",
+					"icon": "boon_clarity",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"trainer": {
+						"level": 40,
+						"price": 13000
+					},
+					"book_tab": -1
+				}
+			]
+		},
+		{
+			"name": "Lantern's Rest",
+			"ranks": [
+				{
+					"id": 903082,
+					"name": "Lantern's Rest",
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 44,
+					"base_level": 44,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 131072,
+					"prevention": 1,
+					"duration": 20,
+					"gcd": 1.5,
+					"cost_percent": 5,
+					"attributes_ex": [
+						"0x4"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Sets the lantern down while out of combat: party members within 20 yards regain health and mana as if eating and drinking.",
+					"icon": "presence_hallowed",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 0,
+							"target": "self",
+							"radius": 20
+						}
+					],
+					"trainer": {
+						"level": 44,
+						"price": 14300
+					},
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Mail",
+			"ranks": [
+				{
+					"id": 903093,
+					"name": "Mail",
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "armor",
+					"item_types": [
+						"mail"
+					],
+					"text": "Lets you wear mail armor.",
+					"icon": "chest_mail_common",
+					"effects": [
+						{
+							"type": "proficiency",
+							"value": 0,
+							"dice": 0
+						}
+					],
+					"trainer": {
+						"level": 40,
+						"price": 2000
+					}
+				}
+			],
+			"chain": false
+		},
+		{
+			"name": "Warm Hands",
+			"ranks": [
+				{
+					"id": 903094,
+					"name": "Warm Hands",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your healing spells heal for 2% more.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "healing_done_percent",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903095,
+					"name": "Warm Hands",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your healing spells heal for 4% more.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "healing_done_percent",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903096,
+					"name": "Warm Hands",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your healing spells heal for 6% more.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "healing_done_percent",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903097,
+					"name": "Warm Hands",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your healing spells heal for 8% more.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "healing_done_percent",
+							"value": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903098,
+					"name": "Warm Hands",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your healing spells heal for 10% more.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "healing_done_percent",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Steady Wick",
+			"ranks": [
+				{
+					"id": 903099,
+					"name": "Steady Wick",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your healing spells cost 2% less mana.",
+					"icon": "candle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -2,
+							"modifies": "cost",
+							"affects": 2341,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903100,
+					"name": "Steady Wick",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your healing spells cost 4% less mana.",
+					"icon": "candle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -4,
+							"modifies": "cost",
+							"affects": 2341,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903101,
+					"name": "Steady Wick",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your healing spells cost 6% less mana.",
+					"icon": "candle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -6,
+							"modifies": "cost",
+							"affects": 2341,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903102,
+					"name": "Steady Wick",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your healing spells cost 8% less mana.",
+					"icon": "candle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -8,
+							"modifies": "cost",
+							"affects": 2341,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903103,
+					"name": "Steady Wick",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your healing spells cost 10% less mana.",
+					"icon": "candle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -10,
+							"modifies": "cost",
+							"affects": 2341,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Quick Kindling",
+			"ranks": [
+				{
+					"id": 903104,
+					"name": "Quick Kindling",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Kindle's cast time is 0.1 sec shorter.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -100,
+							"modifies": "cast_time",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903105,
+					"name": "Quick Kindling",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Kindle's cast time is 0.2 sec shorter.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -200,
+							"modifies": "cast_time",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903106,
+					"name": "Quick Kindling",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Kindle's cast time is 0.3 sec shorter.",
+					"icon": "heal_white",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -300,
+							"modifies": "cast_time",
+							"affects": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Long Burn",
+			"ranks": [
+				{
+					"id": 903107,
+					"name": "Long Burn",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hearthlight lasts 3 sec longer.",
+					"icon": "renew",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 3000,
+							"modifies": "duration",
+							"affects": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903108,
+					"name": "Long Burn",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hearthlight lasts 6 sec longer.",
+					"icon": "renew",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 6000,
+							"modifies": "duration",
+							"affects": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Gentle Glow",
+			"ranks": [
+				{
+					"id": 903109,
+					"name": "Gentle Glow",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your heals cause 6% less threat.",
+					"icon": "boon_quietude",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903110,
+					"name": "Gentle Glow",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your heals cause 12% less threat.",
+					"icon": "boon_quietude",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 12,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903111,
+					"name": "Gentle Glow",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your heals cause 18% less threat.",
+					"icon": "boon_quietude",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 18,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903112,
+					"name": "Gentle Glow",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your heals cause 24% less threat.",
+					"icon": "boon_quietude",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 24,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903113,
+					"name": "Gentle Glow",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your heals cause 30% less threat.",
+					"icon": "boon_quietude",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 30,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Banked Coals",
+			"ranks": [
+				{
+					"id": 903114,
+					"name": "Banked Coals",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Each heal you cast has a 6% chance to give 1 Kindling.",
+					"icon": "flame_orange",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903115,
+					"name": "Banked Coals",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Each heal you cast has a 12% chance to give 1 Kindling.",
+					"icon": "flame_orange",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 12,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903116,
+					"name": "Banked Coals",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Each heal you cast has a 18% chance to give 1 Kindling.",
+					"icon": "flame_orange",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 18,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903117,
+					"name": "Banked Coals",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Each heal you cast has a 24% chance to give 1 Kindling.",
+					"icon": "flame_orange",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 24,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903118,
+					"name": "Banked Coals",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Each heal you cast has a 30% chance to give 1 Kindling.",
+					"icon": "flame_orange",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 30,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Hearthstone Lantern",
+			"ranks": [
+				{
+					"id": 903119,
+					"name": "Hearthstone Lantern",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 262144,
+					"prevention": 1,
+					"duration": 20,
+					"cooldown": 60,
+					"gcd": 1.5,
+					"cost_percent": 5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Sets your lantern down for 20 sec (40 mana, 1 min): party members within 10 yards of it heal 1% of their health every 2 sec.",
+					"icon": "candle",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 1,
+							"target": "self",
+							"radius": 10
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Keeper's Calm",
+			"ranks": [
+				{
+					"id": 903120,
+					"name": "Keeper's Calm",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You keep 5% of your mana regeneration while casting.",
+					"icon": "mind_calm",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "mana_regen_interrupt",
+							"value": 5,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903121,
+					"name": "Keeper's Calm",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You keep 10% of your mana regeneration while casting.",
+					"icon": "mind_calm",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "mana_regen_interrupt",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903122,
+					"name": "Keeper's Calm",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You keep 15% of your mana regeneration while casting.",
+					"icon": "mind_calm",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "mana_regen_interrupt",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Gathered Warmth",
+			"ranks": [
+				{
+					"id": 903123,
+					"name": "Gathered Warmth",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Mending Glow heals 3% more and its cast is 0.1 sec shorter per point.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 3,
+							"modifies": "all_effects",
+							"affects": 32,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -100,
+							"modifies": "cast_time",
+							"affects": 32,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903124,
+					"name": "Gathered Warmth",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Mending Glow heals 6% more and its cast is 0.1 sec shorter per point.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 6,
+							"modifies": "all_effects",
+							"affects": 32,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -200,
+							"modifies": "cast_time",
+							"affects": 32,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903125,
+					"name": "Gathered Warmth",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Mending Glow heals 9% more and its cast is 0.1 sec shorter per point.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 9,
+							"modifies": "all_effects",
+							"affects": 32,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -300,
+							"modifies": "cast_time",
+							"affects": 32,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903126,
+					"name": "Gathered Warmth",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Mending Glow heals 12% more and its cast is 0.1 sec shorter per point.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 12,
+							"modifies": "all_effects",
+							"affects": 32,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -400,
+							"modifies": "cast_time",
+							"affects": 32,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903127,
+					"name": "Gathered Warmth",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Mending Glow heals 15% more and its cast is 0.1 sec shorter per point.",
+					"icon": "heal_green",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 15,
+							"modifies": "all_effects",
+							"affects": 32,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -500,
+							"modifies": "cast_time",
+							"affects": 32,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Lit Window",
+			"ranks": [
+				{
+					"id": 903128,
+					"name": "Lit Window",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Party members under your Hearthlight take 1% less damage.",
+					"icon": "boon_refuge",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903129,
+					"name": "Lit Window",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Party members under your Hearthlight take 2% less damage.",
+					"icon": "boon_refuge",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903130,
+					"name": "Lit Window",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Party members under your Hearthlight take 3% less damage.",
+					"icon": "boon_refuge",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Ember Path",
+			"ranks": [
+				{
+					"id": 903131,
+					"name": "Ember Path",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rekindle and Mending Glow can't be interrupted by damage and lose 35% less time to pushback.",
+					"icon": "boon_unfettering",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 35,
+							"modifies": "pushback",
+							"affects": 288,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903132,
+					"name": "Ember Path",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Rekindle and Mending Glow can't be interrupted by damage and lose 70% less time to pushback.",
+					"icon": "boon_unfettering",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 70,
+							"modifies": "pushback",
+							"affects": 288,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Unfailing Flame",
+			"ranks": [
+				{
+					"id": 903133,
+					"name": "Unfailing Flame",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Healing a target below 35% health heals for 20% more.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Hearthkeeper",
+			"ranks": [
+				{
+					"id": 903134,
+					"name": "Hearthkeeper",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your heals over time tick 3% faster.",
+					"icon": "boon_shelter",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903135,
+					"name": "Hearthkeeper",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your heals over time tick 6% faster.",
+					"icon": "boon_shelter",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903136,
+					"name": "Hearthkeeper",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your heals over time tick 9% faster.",
+					"icon": "boon_shelter",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 9,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Night Watch",
+			"ranks": [
+				{
+					"id": 903137,
+					"name": "Night Watch",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Spirit gives 5% more mana regeneration.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "power_regen_percent",
+							"value": 5,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903138,
+					"name": "Night Watch",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Spirit gives 10% more mana regeneration.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "power_regen_percent",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903139,
+					"name": "Night Watch",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Spirit gives 15% more mana regeneration.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "power_regen_percent",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Lightbringer's Grace",
+			"ranks": [
+				{
+					"id": 903140,
+					"name": "Lightbringer's Grace",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Light of Dawn heals 1 more targets and costs 4% less mana per point.",
+					"icon": "boon_clarity",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -4,
+							"modifies": "cost",
+							"affects": 2048,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903141,
+					"name": "Lightbringer's Grace",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Light of Dawn heals 2 more targets and costs 4% less mana per point.",
+					"icon": "boon_clarity",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -8,
+							"modifies": "cost",
+							"affects": 2048,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903142,
+					"name": "Lightbringer's Grace",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Light of Dawn heals 3 more targets and costs 4% less mana per point.",
+					"icon": "boon_clarity",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -12,
+							"modifies": "cost",
+							"affects": 2048,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903143,
+					"name": "Lightbringer's Grace",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Light of Dawn heals 4 more targets and costs 4% less mana per point.",
+					"icon": "boon_clarity",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -16,
+							"modifies": "cost",
+							"affects": 2048,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				},
+				{
+					"id": 903144,
+					"name": "Lightbringer's Grace",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Light of Dawn heals 5 more targets and costs 4% less mana per point.",
+					"icon": "boon_clarity",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 5,
+							"target": "self"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -20,
+							"modifies": "cost",
+							"affects": 2048,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Eternal Hearth",
+			"ranks": [
+				{
+					"id": 903145,
+					"name": "Eternal Hearth",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Hearthlight on a target also heals all party members within 8 yards of it for half as much.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 0
+				}
+			]
+		},
+		{
+			"name": "Thick Glass",
+			"ranks": [
+				{
+					"id": 903146,
+					"name": "Thick Glass",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lantern Ward absorbs 5% more damage.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 5,
+							"modifies": "all_effects",
+							"affects": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903147,
+					"name": "Thick Glass",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lantern Ward absorbs 10% more damage.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 10,
+							"modifies": "all_effects",
+							"affects": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903148,
+					"name": "Thick Glass",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lantern Ward absorbs 15% more damage.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 15,
+							"modifies": "all_effects",
+							"affects": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903149,
+					"name": "Thick Glass",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lantern Ward absorbs 20% more damage.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 20,
+							"modifies": "all_effects",
+							"affects": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903150,
+					"name": "Thick Glass",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lantern Ward absorbs 25% more damage.",
+					"icon": "ward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 25,
+							"modifies": "all_effects",
+							"affects": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Watchful",
+			"ranks": [
+				{
+					"id": 903151,
+					"name": "Watchful",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Spirit is increased by 2%.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 2,
+							"stat": "spirit",
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903152,
+					"name": "Watchful",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Spirit is increased by 4%.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 4,
+							"stat": "spirit",
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903153,
+					"name": "Watchful",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Spirit is increased by 6%.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 6,
+							"stat": "spirit",
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903154,
+					"name": "Watchful",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Spirit is increased by 8%.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 8,
+							"stat": "spirit",
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903155,
+					"name": "Watchful",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Spirit is increased by 10%.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 10,
+							"stat": "spirit",
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Clean Flame",
+			"ranks": [
+				{
+					"id": 903156,
+					"name": "Clean Flame",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Purge removes 1 more effects.",
+					"icon": "cleanse",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903157,
+					"name": "Clean Flame",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Purge removes 1 more effects.",
+					"icon": "cleanse",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903158,
+					"name": "Clean Flame",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Purge removes 2 more effects.",
+					"icon": "cleanse",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Unshaken",
+			"ranks": [
+				{
+					"id": 903159,
+					"name": "Unshaken",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spells lose 30% less cast time to pushback.",
+					"icon": "boon_strength",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 30,
+							"modifies": "pushback",
+							"affects": 1067831,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903160,
+					"name": "Unshaken",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spells lose 60% less cast time to pushback.",
+					"icon": "boon_strength",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 60,
+							"modifies": "pushback",
+							"affects": 1067831,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Shadowproof",
+			"ranks": [
+				{
+					"id": 903161,
+					"name": "Shadowproof",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your party take 2% less shadow damage.",
+					"icon": "ward_shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_taken",
+							"value": -2,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903162,
+					"name": "Shadowproof",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your party take 4% less shadow damage.",
+					"icon": "ward_shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_taken",
+							"value": -4,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903163,
+					"name": "Shadowproof",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your party take 6% less shadow damage.",
+					"icon": "ward_shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_taken",
+							"value": -6,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903164,
+					"name": "Shadowproof",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your party take 8% less shadow damage.",
+					"icon": "ward_shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_taken",
+							"value": -8,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903165,
+					"name": "Shadowproof",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You and your party take 10% less shadow damage.",
+					"icon": "ward_shadow",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_taken",
+							"value": -10,
+							"schools": [
+								"shadow"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Wardlight",
+			"ranks": [
+				{
+					"id": 903166,
+					"name": "Wardlight",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "When Lantern Ward breaks it heals the target for 10% of what it absorbed.",
+					"icon": "ward_umbral",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903167,
+					"name": "Wardlight",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "When Lantern Ward breaks it heals the target for 20% of what it absorbed.",
+					"icon": "ward_umbral",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 20,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903168,
+					"name": "Wardlight",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "When Lantern Ward breaks it heals the target for 30% of what it absorbed.",
+					"icon": "ward_umbral",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 30,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903169,
+					"name": "Wardlight",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "When Lantern Ward breaks it heals the target for 40% of what it absorbed.",
+					"icon": "ward_umbral",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 40,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903170,
+					"name": "Wardlight",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "When Lantern Ward breaks it heals the target for 50% of what it absorbed.",
+					"icon": "ward_umbral",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 50,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Gloamward",
+			"ranks": [
+				{
+					"id": 903171,
+					"name": "Gloamward",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 524288,
+					"prevention": 1,
+					"gcd": 1.5,
+					"cost_percent": 15,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "A party ward (15% of base mana, 10 min): party members gain 20 resistance to shadow and their fear lasts 30% shorter.",
+					"icon": "presence_gloomward",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "resistance",
+							"value": 20,
+							"schools": [
+								"shadow"
+							],
+							"target": "party_around_target"
+						},
+						{
+							"type": "apply_aura",
+							"aura": "control_duration_percent",
+							"value": 30,
+							"target": "self"
+						}
+					],
+					"raw": {
+						"Duration": 600,
+						"EffectRadius1": 30
+					},
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Lingering Ward",
+			"ranks": [
+				{
+					"id": 903172,
+					"name": "Lingering Ward",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lantern Ward's cooldown is 1 sec shorter.",
+					"icon": "ward_dread",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -1000,
+							"modifies": "cooldown",
+							"affects": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903173,
+					"name": "Lingering Ward",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lantern Ward's cooldown is 2 sec shorter.",
+					"icon": "ward_dread",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -2000,
+							"modifies": "cooldown",
+							"affects": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903174,
+					"name": "Lingering Ward",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lantern Ward's cooldown is 3 sec shorter.",
+					"icon": "ward_dread",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -3000,
+							"modifies": "cooldown",
+							"affects": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Bulwark of Light",
+			"ranks": [
+				{
+					"id": 903175,
+					"name": "Bulwark of Light",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lantern Ward also raises the target's armor by 6% while it holds.",
+					"icon": "aegis",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903176,
+					"name": "Bulwark of Light",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lantern Ward also raises the target's armor by 12% while it holds.",
+					"icon": "aegis",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 12,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903177,
+					"name": "Bulwark of Light",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lantern Ward also raises the target's armor by 18% while it holds.",
+					"icon": "aegis",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 18,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903178,
+					"name": "Bulwark of Light",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lantern Ward also raises the target's armor by 24% while it holds.",
+					"icon": "aegis",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 24,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903179,
+					"name": "Bulwark of Light",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lantern Ward also raises the target's armor by 30% while it holds.",
+					"icon": "aegis",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 30,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Bright Vigil",
+			"ranks": [
+				{
+					"id": 903180,
+					"name": "Bright Vigil",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Snuff's cooldown is 2 sec shorter.",
+					"icon": "boon_radiance",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -2000,
+							"modifies": "cooldown",
+							"affects": 64,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903181,
+					"name": "Bright Vigil",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Snuff's cooldown is 4 sec shorter.",
+					"icon": "boon_radiance",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -4000,
+							"modifies": "cooldown",
+							"affects": 64,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903182,
+					"name": "Bright Vigil",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Snuff's cooldown is 6 sec shorter.",
+					"icon": "boon_radiance",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -6000,
+							"modifies": "cooldown",
+							"affects": 64,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Undimmed",
+			"ranks": [
+				{
+					"id": 903183,
+					"name": "Undimmed",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "When you are stunned or feared, you gain a ward absorbing 10% of your health (once a minute).",
+					"icon": "boon_martyr",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903184,
+					"name": "Undimmed",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "When you are stunned or feared, you gain a ward absorbing 20% of your health (once a minute).",
+					"icon": "boon_martyr",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 20,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Keeper of the Flame",
+			"ranks": [
+				{
+					"id": 903185,
+					"name": "Keeper of the Flame",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Lantern Ward can be on two targets at once.",
+					"icon": "ward_umbral",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Steadfast Glow",
+			"ranks": [
+				{
+					"id": 903186,
+					"name": "Steadfast Glow",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Stamina is increased by 2%.",
+					"icon": "stance_bastion",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 2,
+							"stat": "stamina",
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903187,
+					"name": "Steadfast Glow",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Stamina is increased by 4%.",
+					"icon": "stance_bastion",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 4,
+							"stat": "stamina",
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903188,
+					"name": "Steadfast Glow",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your Stamina is increased by 6%.",
+					"icon": "stance_bastion",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "total_stat_percent",
+							"value": 6,
+							"stat": "stamina",
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Pilgrim's Road",
+			"ranks": [
+				{
+					"id": 903189,
+					"name": "Pilgrim's Road",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Pilgrim's Pace lasts 2 sec longer and also frees from slows.",
+					"icon": "boon_unfettering",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903190,
+					"name": "Pilgrim's Road",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Pilgrim's Pace lasts 4 sec longer and also frees from slows.",
+					"icon": "boon_unfettering",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903191,
+					"name": "Pilgrim's Road",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Pilgrim's Pace lasts 6 sec longer and also frees from slows.",
+					"icon": "boon_unfettering",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Shelter of Wicks",
+			"ranks": [
+				{
+					"id": 903192,
+					"name": "Shelter of Wicks",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Party members within 30 yards take 2% less damage from area attacks.",
+					"icon": "presence_hallowed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903193,
+					"name": "Shelter of Wicks",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Party members within 30 yards take 4% less damage from area attacks.",
+					"icon": "presence_hallowed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 4,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903194,
+					"name": "Shelter of Wicks",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Party members within 30 yards take 6% less damage from area attacks.",
+					"icon": "presence_hallowed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903195,
+					"name": "Shelter of Wicks",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Party members within 30 yards take 8% less damage from area attacks.",
+					"icon": "presence_hallowed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 8,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				},
+				{
+					"id": 903196,
+					"name": "Shelter of Wicks",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Party members within 30 yards take 10% less damage from area attacks.",
+					"icon": "presence_hallowed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Last Light",
+			"ranks": [
+				{
+					"id": 903197,
+					"name": "Last Light",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 2097152,
+					"prevention": 1,
+					"duration": 8,
+					"range": 40,
+					"cooldown": 300,
+					"gcd": 1.5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Cooldown (5 min): for 8 sec a party member can't fall below 1 health; when it ends they are healed for a third of their health.",
+					"icon": "boon_martyr",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "friend"
+						}
+					],
+					"book_tab": 1
+				}
+			]
+		},
+		{
+			"name": "Hot Wick",
+			"ranks": [
+				{
+					"id": 903198,
+					"name": "Hot Wick",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Ember Bolt deals 3% more damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 3,
+							"modifies": "damage",
+							"affects": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903199,
+					"name": "Hot Wick",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Ember Bolt deals 6% more damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 6,
+							"modifies": "damage",
+							"affects": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903200,
+					"name": "Hot Wick",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Ember Bolt deals 9% more damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 9,
+							"modifies": "damage",
+							"affects": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903201,
+					"name": "Hot Wick",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Ember Bolt deals 12% more damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 12,
+							"modifies": "damage",
+							"affects": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903202,
+					"name": "Hot Wick",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Ember Bolt deals 15% more damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 15,
+							"modifies": "damage",
+							"affects": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Bright Tinder",
+			"ranks": [
+				{
+					"id": 903203,
+					"name": "Bright Tinder",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your holy damage spells have a 1% higher chance to critically strike.",
+					"icon": "flame_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "spell_crit_chance_school",
+							"value": 1,
+							"schools": [
+								"holy"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903204,
+					"name": "Bright Tinder",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your holy damage spells have a 2% higher chance to critically strike.",
+					"icon": "flame_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "spell_crit_chance_school",
+							"value": 2,
+							"schools": [
+								"holy"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903205,
+					"name": "Bright Tinder",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your holy damage spells have a 3% higher chance to critically strike.",
+					"icon": "flame_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "spell_crit_chance_school",
+							"value": 3,
+							"schools": [
+								"holy"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903206,
+					"name": "Bright Tinder",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your holy damage spells have a 4% higher chance to critically strike.",
+					"icon": "flame_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "spell_crit_chance_school",
+							"value": 4,
+							"schools": [
+								"holy"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903207,
+					"name": "Bright Tinder",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your holy damage spells have a 5% higher chance to critically strike.",
+					"icon": "flame_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "spell_crit_chance_school",
+							"value": 5,
+							"schools": [
+								"holy"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Kindled Wrath",
+			"ranks": [
+				{
+					"id": 903208,
+					"name": "Kindled Wrath",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Ember Bolt, Candlemark, Searing Gaze and Flare have a 50% chance to give 1 Kindling when they hit (Flare once a cast).",
+					"icon": "flame_orange",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 50,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903209,
+					"name": "Kindled Wrath",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 10,
+					"base_level": 10,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Ember Bolt, Candlemark, Searing Gaze and Flare have a 100% chance to give 1 Kindling when they hit (Flare once a cast).",
+					"icon": "flame_orange",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 100,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Deep Burn",
+			"ranks": [
+				{
+					"id": 903210,
+					"name": "Deep Burn",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Candlemark lasts 2 sec longer.",
+					"icon": "burn",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 2000,
+							"modifies": "duration",
+							"affects": 16,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903211,
+					"name": "Deep Burn",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Candlemark lasts 4 sec longer.",
+					"icon": "burn",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 4000,
+							"modifies": "duration",
+							"affects": 16,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903212,
+					"name": "Deep Burn",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Candlemark lasts 6 sec longer.",
+					"icon": "burn",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": 6000,
+							"modifies": "duration",
+							"affects": 16,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Sparks Fly",
+			"ranks": [
+				{
+					"id": 903213,
+					"name": "Sparks Fly",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Ember Bolt's cast time is 0.25 sec shorter.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -250,
+							"modifies": "cast_time",
+							"affects": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903214,
+					"name": "Sparks Fly",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Ember Bolt's cast time is 0.5 sec shorter.",
+					"icon": "missiles",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "flat_modifier",
+							"value": -500,
+							"modifies": "cast_time",
+							"affects": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Scourge of Night",
+			"ranks": [
+				{
+					"id": 903215,
+					"name": "Scourge of Night",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You deal 2% more damage to undead and demons.",
+					"icon": "presence_hallowed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_done_versus",
+							"value": 2,
+							"misc": 36,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903216,
+					"name": "Scourge of Night",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You deal 4% more damage to undead and demons.",
+					"icon": "presence_hallowed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_done_versus",
+							"value": 4,
+							"misc": 36,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903217,
+					"name": "Scourge of Night",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You deal 6% more damage to undead and demons.",
+					"icon": "presence_hallowed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_done_versus",
+							"value": 6,
+							"misc": 36,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903218,
+					"name": "Scourge of Night",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You deal 8% more damage to undead and demons.",
+					"icon": "presence_hallowed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_done_versus",
+							"value": 8,
+							"misc": 36,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903219,
+					"name": "Scourge of Night",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 15,
+					"base_level": 15,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "You deal 10% more damage to undead and demons.",
+					"icon": "presence_hallowed",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_done_versus",
+							"value": 10,
+							"misc": 36,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Stoked Flames",
+			"ranks": [
+				{
+					"id": 903220,
+					"name": "Stoked Flames",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Ember Bolt and Candlemark deal 3% more damage for each Kindling you hold, without spending it.",
+					"icon": "flame_orange",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903221,
+					"name": "Stoked Flames",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Ember Bolt and Candlemark deal 6% more damage for each Kindling you hold, without spending it.",
+					"icon": "flame_orange",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903222,
+					"name": "Stoked Flames",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Ember Bolt and Candlemark deal 9% more damage for each Kindling you hold, without spending it.",
+					"icon": "flame_orange",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 9,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Searing Gaze",
+			"ranks": [
+				{
+					"id": 903223,
+					"name": "Searing Gaze",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 1048576,
+					"prevention": 1,
+					"duration": 6,
+					"range": 30,
+					"cooldown": 12,
+					"gcd": 1.5,
+					"cost_percent": 8,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Instant (8% of base mana, 12 sec): burns the target for holy damage equal to a third of your spell power over 6 sec and makes it take 10% more holy damage.",
+					"icon": "eye",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "periodic_damage",
+							"value": 1,
+							"target": "enemy",
+							"period": 2
+						},
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_taken",
+							"value": 10,
+							"schools": [
+								"holy"
+							],
+							"target": "enemy"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Smoke and Glare",
+			"ranks": [
+				{
+					"id": 903224,
+					"name": "Smoke and Glare",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Flare blinds enemies in it for 1 sec.",
+					"icon": "nova_fire",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903225,
+					"name": "Smoke and Glare",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Flare blinds enemies in it for 2 sec.",
+					"icon": "nova_fire",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 2,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903226,
+					"name": "Smoke and Glare",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 20,
+					"base_level": 20,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Flare blinds enemies in it for 3 sec.",
+					"icon": "nova_fire",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Burning Faith",
+			"ranks": [
+				{
+					"id": 903227,
+					"name": "Burning Faith",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your holy damage spells deal 2% more damage.",
+					"icon": "zeal",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 2,
+							"schools": [
+								"holy"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903228,
+					"name": "Burning Faith",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your holy damage spells deal 4% more damage.",
+					"icon": "zeal",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 4,
+							"schools": [
+								"holy"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903229,
+					"name": "Burning Faith",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your holy damage spells deal 6% more damage.",
+					"icon": "zeal",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 6,
+							"schools": [
+								"holy"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903230,
+					"name": "Burning Faith",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your holy damage spells deal 8% more damage.",
+					"icon": "zeal",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 8,
+							"schools": [
+								"holy"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903231,
+					"name": "Burning Faith",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your holy damage spells deal 10% more damage.",
+					"icon": "zeal",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "damage_percent_done",
+							"value": 10,
+							"schools": [
+								"holy"
+							],
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Torchbearer",
+			"ranks": [
+				{
+					"id": 903232,
+					"name": "Torchbearer",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage spells cost 3% less mana.",
+					"icon": "candle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -3,
+							"modifies": "cost",
+							"affects": 1065490,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903233,
+					"name": "Torchbearer",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage spells cost 6% less mana.",
+					"icon": "candle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -6,
+							"modifies": "cost",
+							"affects": 1065490,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903234,
+					"name": "Torchbearer",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 25,
+					"base_level": 25,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage spells cost 9% less mana.",
+					"icon": "candle",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": -9,
+							"modifies": "cost",
+							"affects": 1065490,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Ashes to Ashes",
+			"ranks": [
+				{
+					"id": 903235,
+					"name": "Ashes to Ashes",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Enemies killed by your fire leave embers that heal party members nearby for 3% of their health.",
+					"icon": "burn",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 3,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903236,
+					"name": "Ashes to Ashes",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Enemies killed by your fire leave embers that heal party members nearby for 6% of their health.",
+					"icon": "burn",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 6,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Dawnbreak",
+			"ranks": [
+				{
+					"id": 903237,
+					"name": "Dawnbreak",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Dawnfire deals 30% more damage and costs no mana at 5 Kindling.",
+					"icon": "flame_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "White Heat",
+			"ranks": [
+				{
+					"id": 903238,
+					"name": "White Heat",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your critical strikes with holy spells deal 10% more damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 10,
+							"modifies": "crit_damage",
+							"affects": 1065490,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903239,
+					"name": "White Heat",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your critical strikes with holy spells deal 20% more damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 20,
+							"modifies": "crit_damage",
+							"affects": 1065490,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903240,
+					"name": "White Heat",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 30,
+					"base_level": 30,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your critical strikes with holy spells deal 30% more damage.",
+					"icon": "fire",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "percent_modifier",
+							"value": 30,
+							"modifies": "crit_damage",
+							"affects": 1065490,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Burning Hope",
+			"ranks": [
+				{
+					"id": 903241,
+					"name": "Burning Hope",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage spells heal the nearest wounded party member for 5% of the damage.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 5,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903242,
+					"name": "Burning Hope",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage spells heal the nearest wounded party member for 10% of the damage.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903243,
+					"name": "Burning Hope",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your damage spells heal the nearest wounded party member for 15% of the damage.",
+					"icon": "heal_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Sun in a Jar",
+			"ranks": [
+				{
+					"id": 903244,
+					"name": "Sun in a Jar",
+					"rank": 1,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spell power is increased by 5% of your Spirit.",
+					"icon": "flame_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 5,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903245,
+					"name": "Sun in a Jar",
+					"rank": 2,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spell power is increased by 10% of your Spirit.",
+					"icon": "flame_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 10,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903246,
+					"name": "Sun in a Jar",
+					"rank": 3,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spell power is increased by 15% of your Spirit.",
+					"icon": "flame_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 15,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903247,
+					"name": "Sun in a Jar",
+					"rank": 4,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spell power is increased by 20% of your Spirit.",
+					"icon": "flame_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 20,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				},
+				{
+					"id": 903248,
+					"name": "Sun in a Jar",
+					"rank": 5,
+					"damage_class": "magic",
+					"level": 35,
+					"base_level": 35,
+					"proc_chance": 101,
+					"family": 15,
+					"prevention": 1,
+					"attributes": [
+						"passive"
+					],
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Your spell power is increased by 25% of your Spirit.",
+					"icon": "flame_gold",
+					"effects": [
+						{
+							"type": "apply_aura",
+							"aura": "dummy",
+							"value": 25,
+							"target": "self"
+						}
+					],
+					"book_tab": 2
+				}
+			]
+		},
+		{
+			"name": "Daybreak",
+			"ranks": [
+				{
+					"id": 903249,
+					"name": "Daybreak",
+					"rank": 1,
+					"school": "holy",
+					"damage_class": "magic",
+					"level": 40,
+					"base_level": 40,
+					"proc_chance": 101,
+					"family": 15,
+					"family_flags": 4194304,
+					"prevention": 1,
+					"duration": 6,
+					"cooldown": 180,
+					"gcd": 1.5,
+					"requires_item": "none",
+					"item_types": "all",
+					"text": "Cooldown (3 min): your lantern blazes, burning enemies within 15 yards for holy damage over 6 sec and healing party members within 15 yards for the same.",
+					"icon": "pillar",
+					"effects": [
+						{
+							"type": "dummy",
+							"value": 1,
+							"target": "self"
+						}
+					],
+					"raw": {
+						"EffectRadius1": 15
+					},
+					"book_tab": 2
+				}
+			]
+		}
+	],
+	"talents": [
+		{
+			"name": "Hearth",
+			"id": 9900,
+			"order": 0,
+			"talents": [
+				{
+					"name": "Warm Hands",
+					"id": 9801,
+					"tier": 0,
+					"column": 0,
+					"ranks": [
+						903094,
+						903095,
+						903096,
+						903097,
+						903098
+					]
+				},
+				{
+					"name": "Steady Wick",
+					"id": 9802,
+					"tier": 0,
+					"column": 2,
+					"ranks": [
+						903099,
+						903100,
+						903101,
+						903102,
+						903103
+					]
+				},
+				{
+					"name": "Quick Kindling",
+					"id": 9803,
+					"tier": 1,
+					"column": 0,
+					"ranks": [
+						903104,
+						903105,
+						903106
+					]
+				},
+				{
+					"name": "Long Burn",
+					"id": 9804,
+					"tier": 1,
+					"column": 1,
+					"ranks": [
+						903107,
+						903108
+					]
+				},
+				{
+					"name": "Gentle Glow",
+					"id": 9805,
+					"tier": 1,
+					"column": 3,
+					"ranks": [
+						903109,
+						903110,
+						903111,
+						903112,
+						903113
+					]
+				},
+				{
+					"name": "Banked Coals",
+					"id": 9806,
+					"tier": 2,
+					"column": 0,
+					"ranks": [
+						903114,
+						903115,
+						903116,
+						903117,
+						903118
+					]
+				},
+				{
+					"name": "Hearthstone Lantern",
+					"id": 9807,
+					"tier": 2,
+					"column": 1,
+					"ranks": [
+						903119
+					]
+				},
+				{
+					"name": "Keeper's Calm",
+					"id": 9808,
+					"tier": 2,
+					"column": 2,
+					"ranks": [
+						903120,
+						903121,
+						903122
+					]
+				},
+				{
+					"name": "Gathered Warmth",
+					"id": 9809,
+					"tier": 3,
+					"column": 1,
+					"ranks": [
+						903123,
+						903124,
+						903125,
+						903126,
+						903127
+					],
+					"prereq": [
+						[
+							9807,
+							1
+						]
+					]
+				},
+				{
+					"name": "Lit Window",
+					"id": 9810,
+					"tier": 3,
+					"column": 3,
+					"ranks": [
+						903128,
+						903129,
+						903130
+					]
+				},
+				{
+					"name": "Ember Path",
+					"id": 9811,
+					"tier": 4,
+					"column": 0,
+					"ranks": [
+						903131,
+						903132
+					]
+				},
+				{
+					"name": "Unfailing Flame",
+					"id": 9812,
+					"tier": 4,
+					"column": 1,
+					"ranks": [
+						903133
+					],
+					"prereq": [
+						[
+							9809,
+							5
+						]
+					]
+				},
+				{
+					"name": "Hearthkeeper",
+					"id": 9813,
+					"tier": 4,
+					"column": 2,
+					"ranks": [
+						903134,
+						903135,
+						903136
+					]
+				},
+				{
+					"name": "Night Watch",
+					"id": 9814,
+					"tier": 5,
+					"column": 0,
+					"ranks": [
+						903137,
+						903138,
+						903139
+					]
+				},
+				{
+					"name": "Lightbringer's Grace",
+					"id": 9815,
+					"tier": 5,
+					"column": 2,
+					"ranks": [
+						903140,
+						903141,
+						903142,
+						903143,
+						903144
+					]
+				},
+				{
+					"name": "Eternal Hearth",
+					"id": 9816,
+					"tier": 6,
+					"column": 1,
+					"ranks": [
+						903145
+					],
+					"prereq": [
+						[
+							9812,
+							1
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Vigil",
+			"id": 9901,
+			"order": 1,
+			"talents": [
+				{
+					"name": "Thick Glass",
+					"id": 9817,
+					"tier": 0,
+					"column": 0,
+					"ranks": [
+						903146,
+						903147,
+						903148,
+						903149,
+						903150
+					]
+				},
+				{
+					"name": "Watchful",
+					"id": 9818,
+					"tier": 0,
+					"column": 2,
+					"ranks": [
+						903151,
+						903152,
+						903153,
+						903154,
+						903155
+					]
+				},
+				{
+					"name": "Clean Flame",
+					"id": 9819,
+					"tier": 1,
+					"column": 0,
+					"ranks": [
+						903156,
+						903157,
+						903158
+					]
+				},
+				{
+					"name": "Unshaken",
+					"id": 9820,
+					"tier": 1,
+					"column": 1,
+					"ranks": [
+						903159,
+						903160
+					]
+				},
+				{
+					"name": "Shadowproof",
+					"id": 9821,
+					"tier": 1,
+					"column": 3,
+					"ranks": [
+						903161,
+						903162,
+						903163,
+						903164,
+						903165
+					]
+				},
+				{
+					"name": "Wardlight",
+					"id": 9822,
+					"tier": 2,
+					"column": 0,
+					"ranks": [
+						903166,
+						903167,
+						903168,
+						903169,
+						903170
+					]
+				},
+				{
+					"name": "Gloamward",
+					"id": 9823,
+					"tier": 2,
+					"column": 1,
+					"ranks": [
+						903171
+					]
+				},
+				{
+					"name": "Lingering Ward",
+					"id": 9824,
+					"tier": 2,
+					"column": 2,
+					"ranks": [
+						903172,
+						903173,
+						903174
+					]
+				},
+				{
+					"name": "Bulwark of Light",
+					"id": 9825,
+					"tier": 3,
+					"column": 1,
+					"ranks": [
+						903175,
+						903176,
+						903177,
+						903178,
+						903179
+					],
+					"prereq": [
+						[
+							9823,
+							1
+						]
+					]
+				},
+				{
+					"name": "Bright Vigil",
+					"id": 9826,
+					"tier": 3,
+					"column": 3,
+					"ranks": [
+						903180,
+						903181,
+						903182
+					]
+				},
+				{
+					"name": "Undimmed",
+					"id": 9827,
+					"tier": 4,
+					"column": 0,
+					"ranks": [
+						903183,
+						903184
+					]
+				},
+				{
+					"name": "Keeper of the Flame",
+					"id": 9828,
+					"tier": 4,
+					"column": 1,
+					"ranks": [
+						903185
+					],
+					"prereq": [
+						[
+							9825,
+							5
+						]
+					]
+				},
+				{
+					"name": "Steadfast Glow",
+					"id": 9829,
+					"tier": 4,
+					"column": 2,
+					"ranks": [
+						903186,
+						903187,
+						903188
+					]
+				},
+				{
+					"name": "Pilgrim's Road",
+					"id": 9830,
+					"tier": 5,
+					"column": 0,
+					"ranks": [
+						903189,
+						903190,
+						903191
+					]
+				},
+				{
+					"name": "Shelter of Wicks",
+					"id": 9831,
+					"tier": 5,
+					"column": 2,
+					"ranks": [
+						903192,
+						903193,
+						903194,
+						903195,
+						903196
+					]
+				},
+				{
+					"name": "Last Light",
+					"id": 9832,
+					"tier": 6,
+					"column": 1,
+					"ranks": [
+						903197
+					],
+					"prereq": [
+						[
+							9828,
+							1
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Ember",
+			"id": 9902,
+			"order": 2,
+			"talents": [
+				{
+					"name": "Hot Wick",
+					"id": 9833,
+					"tier": 0,
+					"column": 0,
+					"ranks": [
+						903198,
+						903199,
+						903200,
+						903201,
+						903202
+					]
+				},
+				{
+					"name": "Bright Tinder",
+					"id": 9834,
+					"tier": 0,
+					"column": 2,
+					"ranks": [
+						903203,
+						903204,
+						903205,
+						903206,
+						903207
+					]
+				},
+				{
+					"name": "Kindled Wrath",
+					"id": 9835,
+					"tier": 0,
+					"column": 1,
+					"ranks": [
+						903208,
+						903209
+					]
+				},
+				{
+					"name": "Deep Burn",
+					"id": 9836,
+					"tier": 1,
+					"column": 0,
+					"ranks": [
+						903210,
+						903211,
+						903212
+					]
+				},
+				{
+					"name": "Sparks Fly",
+					"id": 9837,
+					"tier": 1,
+					"column": 1,
+					"ranks": [
+						903213,
+						903214
+					]
+				},
+				{
+					"name": "Scourge of Night",
+					"id": 9838,
+					"tier": 1,
+					"column": 3,
+					"ranks": [
+						903215,
+						903216,
+						903217,
+						903218,
+						903219
+					]
+				},
+				{
+					"name": "Stoked Flames",
+					"id": 9839,
+					"tier": 2,
+					"column": 0,
+					"ranks": [
+						903220,
+						903221,
+						903222
+					]
+				},
+				{
+					"name": "Searing Gaze",
+					"id": 9840,
+					"tier": 2,
+					"column": 1,
+					"ranks": [
+						903223
+					]
+				},
+				{
+					"name": "Smoke and Glare",
+					"id": 9841,
+					"tier": 2,
+					"column": 2,
+					"ranks": [
+						903224,
+						903225,
+						903226
+					]
+				},
+				{
+					"name": "Burning Faith",
+					"id": 9842,
+					"tier": 3,
+					"column": 1,
+					"ranks": [
+						903227,
+						903228,
+						903229,
+						903230,
+						903231
+					],
+					"prereq": [
+						[
+							9840,
+							1
+						]
+					]
+				},
+				{
+					"name": "Torchbearer",
+					"id": 9843,
+					"tier": 3,
+					"column": 3,
+					"ranks": [
+						903232,
+						903233,
+						903234
+					]
+				},
+				{
+					"name": "Ashes to Ashes",
+					"id": 9844,
+					"tier": 4,
+					"column": 0,
+					"ranks": [
+						903235,
+						903236
+					]
+				},
+				{
+					"name": "Dawnbreak",
+					"id": 9845,
+					"tier": 4,
+					"column": 1,
+					"ranks": [
+						903237
+					],
+					"prereq": [
+						[
+							9842,
+							5
+						]
+					]
+				},
+				{
+					"name": "White Heat",
+					"id": 9846,
+					"tier": 4,
+					"column": 2,
+					"ranks": [
+						903238,
+						903239,
+						903240
+					]
+				},
+				{
+					"name": "Burning Hope",
+					"id": 9847,
+					"tier": 5,
+					"column": 0,
+					"ranks": [
+						903241,
+						903242,
+						903243
+					]
+				},
+				{
+					"name": "Sun in a Jar",
+					"id": 9848,
+					"tier": 5,
+					"column": 2,
+					"ranks": [
+						903244,
+						903245,
+						903246,
+						903247,
+						903248
+					]
+				},
+				{
+					"name": "Daybreak",
+					"id": 9849,
+					"tier": 6,
+					"column": 1,
+					"ranks": [
+						903249
+					],
+					"prereq": [
+						[
+							9845,
+							1
+						]
+					]
+				}
+			]
+		}
+	],
+	"start_spells": {
+		"1-13": [
+			903001,
+			903012
+		],
+		"2-13": [
+			903001,
+			903012
+		],
+		"3-13": [
+			903001,
+			903012
+		],
+		"4-13": [
+			903001,
+			903012
+		],
+		"5-13": [
+			903001,
+			903012
+		],
+		"6-13": [
+			903001,
+			903012
+		],
+		"7-13": [
+			903001,
+			903012
+		],
+		"8-13": [
+			903001,
+			903012
+		]
+	}
+}

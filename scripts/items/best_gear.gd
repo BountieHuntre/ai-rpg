@@ -38,12 +38,20 @@ const SPECS := {
 		{ "stats": [0.1, 0.1, 1.5, 2.0, 0.8], "armor": 0.02, "health": 0.1, "mana": 0.1, "dps": 0.5, "ranged_dps": 3.0, "block": 0.0, "hands": "any" },
 		{ "stats": [0.1, 0.1, 1.3, 2.0, 1.0], "armor": 0.02, "health": 0.1, "mana": 0.1, "dps": 0.5, "ranged_dps": 3.0, "block": 0.0, "hands": "any" },
 	],
+	# Lanternbearer: Intellect and Spirit, then Stamina, with a lantern in the
+	# off hand (Hearth and Vigil heal; Ember burns).
+	ClassicData.CharClass.LANTERNBEARER: [
+		{ "stats": [0.1, 0.1, 1.0, 2.0, 1.8], "armor": 0.03, "health": 0.1, "mana": 0.12, "dps": 0.5, "block": 0.0, "hands": "any" },
+		{ "stats": [0.1, 0.1, 1.4, 2.0, 1.5], "armor": 0.04, "health": 0.12, "mana": 0.1, "dps": 0.5, "block": 0.0, "hands": "any" },
+		{ "stats": [0.1, 0.1, 1.2, 2.0, 1.2], "armor": 0.03, "health": 0.1, "mana": 0.1, "dps": 0.5, "block": 0.0, "hands": "any" },
+	],
 }
 ## With no talent points spent (or a tie): an all-round build per class.
 const WEIGHTS := {
 	ClassicData.CharClass.SPELLSWORD: { "stats": [1.6, 0.8, 1.2, 1.4, 0.3], "armor": 0.05, "health": 0.1, "mana": 0.07, "dps": 9.0, "block": 0.3, "hands": "any" },
 	ClassicData.CharClass.FALCONER: { "stats": [0.3, 2.0, 1.2, 0.8, 0.3], "armor": 0.03, "health": 0.1, "mana": 0.06, "dps": 2.0, "ranged_dps": 12.0, "block": 0.0, "hands": "any" },
 	ClassicData.CharClass.GRAVECALLER: { "stats": [0.1, 0.1, 1.5, 2.0, 0.8], "armor": 0.02, "health": 0.1, "mana": 0.1, "dps": 0.5, "ranged_dps": 3.0, "block": 0.0, "hands": "any" },
+	ClassicData.CharClass.LANTERNBEARER: { "stats": [0.1, 0.1, 1.0, 2.0, 1.8], "armor": 0.03, "health": 0.1, "mana": 0.12, "dps": 0.5, "block": 0.0, "hands": "any" },
 }
 const DEFAULT_WEIGHTS := { "stats": [1.0, 1.0, 1.0, 1.0, 1.0], "armor": 0.04, "health": 0.1, "mana": 0.07, "dps": 5.0, "block": 0.2, "hands": "any" }
 ## How much a build favours its own weapon style: a matching set's score is

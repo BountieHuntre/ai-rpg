@@ -28,8 +28,8 @@ const GAME_DIRS := ["data/classes", "data/designs", "data/designs/professions"]
 ## talents and everything else but classes and races).
 static var NUMBERS_FROM := 2000000
 ## Mod classes' numbers: from here to MOST_NUMBER (classic's are 1-11, the
-## Gravecaller's 12).
-static var CLASS_NUMBERS_FROM := 13
+## Gravecaller's 12, the Lanternbearer's 13).
+static var CLASS_NUMBERS_FROM := 14
 ## Mod races' numbers: from here to MOST_NUMBER (classic's are 1-8).
 static var RACE_NUMBERS_FROM := 9
 ## The highest class or race number (their masks are 64-bit).

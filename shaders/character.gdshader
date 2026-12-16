@@ -24,6 +24,10 @@ const int HANDS_SLOT = 6;
 // strongly (HumanoidModel, Enchanting.weapon_look).
 uniform vec4 blade_glow = vec4(0.0);
 const int BLADE_SLOT = 12;
+// A lantern's glass and flame (the build script's "lamp" slot) glow in their
+// colour, `lamp_glow` how strongly (HumanoidModel.LAMP_GLOW).
+const int LAMP_SLOT = 26;
+uniform float lamp_glow = 1.0;
 // What each slot is made of (HumanoidModel.Pattern: weave, leather, mail,
 // plate, wood...): a grey tile from gear_patterns laid under its colour, by
 // the model's second UV map (yards along and around each piece); 0 is none.
@@ -58,6 +62,9 @@ void fragment() {
 	if (slot == BLADE_SLOT) {
 		glow += blade_glow.rgb * blade_glow.a;
 		color = mix(color, blade_glow.rgb, min(blade_glow.a * 1.2, 0.9));
+	}
+	if (slot == LAMP_SLOT) {
+		glow += color * lamp_glow;
 	}
 	ALBEDO = mix(mix(color, hand_glow.rgb, slot == HANDS_SLOT ? hand_glow.a * 0.7 : 0.0), vec3(1.0), flash);
 	EMISSION = vec3(flash * 0.8) + glow * 1.5;

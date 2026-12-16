@@ -299,7 +299,8 @@ func _draw_overlay() -> void:
 	var tracked: int = _player.spells.tracked_type() if _player.spells else 0
 	if tracked != 0:
 		for enemy: Enemy in get_tree().get_nodes_in_group("enemies"):
-			if enemy.temporary or not enemy.combatant.is_alive() or int(Enemy.creature_data(enemy.creature_entry).get("CreatureType", 0)) != tracked:
+			# -1 (the Lanternbearer's Torchlit Road) shows every creature.
+			if enemy.temporary or not enemy.combatant.is_alive() or (tracked != -1 and int(Enemy.creature_data(enemy.creature_entry).get("CreatureType", 0)) != tracked):
 				continue
 			var offset := Vector2(enemy.global_position.x, enemy.global_position.z) - here
 			if offset.length() > view:

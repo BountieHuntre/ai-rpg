@@ -161,3 +161,13 @@ trainer = "gravecaller"
 appearance = {
 "body": 0
 }
+
+[node name="GodwinHearth" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-2.5, 5.0, 426.5)
+rotation = Vector3(0, 3.14159, 0)
+npc_name = "Godwin Hearth"
+subname = "Lanternbearer Trainer"
+trainer = "lanternbearer"
+appearance = {
+"body": 0
+}

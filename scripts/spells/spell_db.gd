@@ -507,6 +507,7 @@ static var TRAINER_CLASSES := _with_mod_trainers({
 	"spellsword": ClassicData.CharClass.SPELLSWORD,
 	"falconer": ClassicData.CharClass.FALCONER,
 	"gravecaller": ClassicData.CharClass.GRAVECALLER,
+	"lanternbearer": ClassicData.CharClass.LANTERNBEARER,
 })
 
 

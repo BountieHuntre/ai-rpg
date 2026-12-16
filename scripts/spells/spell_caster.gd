@@ -84,6 +84,8 @@ var _spellsword := SpellswordAbilities.new()
 var _falconer := FalconerAbilities.new()
 ## The Gravecaller's: the thrall, Grave Dust, its areas and talents.
 var _gravecaller := GravecallerAbilities.new()
+## The Lanternbearer's: heals, wards, Kindling and its talents.
+var _lanternbearer := LanternbearerAbilities.new()
 ## Ranged building blocks: shots, traps, tracking, far sight, pets.
 var _ranged := RangedAbilities.new()
 
@@ -116,6 +118,8 @@ func _ready() -> void:
 	_ranged.trap_set.connect(_falconer.on_trap_set)
 	_gravecaller.name = "GravecallerAbilities"
 	add_child(_gravecaller)
+	_lanternbearer.name = "LanternbearerAbilities"
+	add_child(_lanternbearer)
 	var talent_procs := TalentProcs.new()
 	talent_procs.name = "TalentProcs"
 	add_child(talent_procs)
@@ -205,7 +209,7 @@ func cast(id: int) -> void:
 	if gcd > 0.0:
 		_gcd_left = gcd
 		_gcd_total = gcd
-	var time := SpellDB.cast_time(spell, me)
+	var time := _lanternbearer.cast_time(spell, SpellDB.cast_time(spell, me))
 	if time > 0.0:
 		Sfx.play_at("cast", _unit.global_position)
 		casting = spell
@@ -269,7 +273,7 @@ func mana_cost(spell: Dictionary) -> int:
 	# Spells cast from an item cost nothing (Spell::CalculatePowerCost).
 	if _item_spell != 0 and int(spell.get("Id", 0)) == _item_spell:
 		return 0
-	if _spellsword.costs_nothing(spell):
+	if _spellsword.costs_nothing(spell) or _lanternbearer.costs_nothing(spell):
 		return 0
 	return SpellDB.mana_cost(spell, ClassicData.base_mana(_unit.profile.char_class, _unit.profile.level), _unit.combatant)
 
@@ -504,6 +508,9 @@ func _find_problem(spell: Dictionary, target: Combatant, starting: bool) -> Stri
 	var gravecaller_problem := _gravecaller.problem(spell, target)
 	if not gravecaller_problem.is_empty():
 		return gravecaller_problem
+	var lanternbearer_problem := _lanternbearer.problem(spell, target)
+	if not lanternbearer_problem.is_empty():
+		return lanternbearer_problem
 	var falconer_problem := _falconer.problem(spell, target)
 	if not falconer_problem.is_empty():
 		return falconer_problem
@@ -656,7 +663,7 @@ func flown_shot() -> Combatant:
 
 
 func _land(spell: Dictionary, target: Combatant, extra_crit: float) -> void:
-	if not _gravecaller.cast(spell, target) and not _falconer.cast(spell, target) and not _spellsword.cast(spell, target) and not _ranged.cast(spell, target) and not _melee.cast(spell, target):
+	if not _lanternbearer.cast(spell, target) and not _gravecaller.cast(spell, target) and not _falconer.cast(spell, target) and not _spellsword.cast(spell, target) and not _ranged.cast(spell, target) and not _melee.cast(spell, target):
 		_generic_spell(spell, target, extra_crit)
 
 
@@ -977,6 +984,10 @@ func gravecaller() -> GravecallerAbilities:
 	return _gravecaller
 
 
+func lanternbearer() -> LanternbearerAbilities:
+	return _lanternbearer
+
+
 func ranged() -> RangedAbilities:
 	return _ranged
 
@@ -1176,5 +1187,6 @@ func _spell_power() -> float:
 	if stats == null:
 		return 0.0
 	# Gloom (the Gravecaller's) adds a share of Spirit too.
-	var share := _unit.combatant.aura_total(CharacterStats.AURA_MOD_SPELL_DAMAGE_OF_STAT) + _gravecaller._talent("Gloom")
+	# So does Sun in a Jar (the Lanternbearer's).
+	var share := _unit.combatant.aura_total(CharacterStats.AURA_MOD_SPELL_DAMAGE_OF_STAT) + _gravecaller._talent("Gloom") + _lanternbearer._talent("Sun in a Jar")
 	return stats.stats[ClassicData.Stat.SPIRIT] * share / 100.0

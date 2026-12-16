@@ -22,7 +22,7 @@ const RACE_MODELS := {
 static var SLOT_COUNT := 32
 
 enum { SKIN, HAIR, EYES, CHEST, LEGS, FEET, HANDS, WAIST, SHOULDERS, WRISTS, HEAD, TRIM, BLADE, HANDLE, SHIELD, SHIELD_TRIM,
-	BACK, RANGED, RANGED_TRIM, HELM_TRIM, TUSK, PAINT, GEM, STRAP, EMBLEM, SCLERA }
+	BACK, RANGED, RANGED_TRIM, HELM_TRIM, TUSK, PAINT, GEM, STRAP, EMBLEM, SCLERA, LAMP }
 
 ## Patterns laid under a slot's colour (the shader's slot_pattern): what the
 ## gear is made of, by armour type and item (_armor_pattern). Each is a
@@ -163,6 +163,32 @@ const PROP_SHAPES := {
 		"Shield_heater": ["heater", "standard", "issue", "militia", "veteran"], "Shield_kite": ["kite"],
 		"Shield_tower": ["tower", "large", "rectangular", "thick", "wall"] }, "common": ["Shield_round", "Shield_kite", "Shield_heater"] },
 }
+## Held props that hang and swing (`_show_lantern`).
+const LANTERN_PREFIX := "Off_orb_lantern"
+## The lantern's pendulum: how much of its swing it keeps each 60th of a
+## second, how hard its weight pulls down (yards a second squared; heavier than true gravity, so a running arm sways it rather than flinging it), the
+## furthest it swings from hanging (degrees), and how many steps a second
+## it's worked out in.
+static var LANTERN_DAMPING := 0.88
+static var LANTERN_GRAVITY := 20.0
+static var LANTERN_MOST_ANGLE := 55.0
+static var LANTERN_STEPS_PER_SECOND := 120.0
+var _lantern_pivot: Node3D
+var _lantern_length := 0.2
+var _lantern_bob := Vector3.ZERO
+var _lantern_last := Vector3.ZERO
+var _lantern_from := Vector3.ZERO
+var _lantern_fresh := true
+## A lantern's shape by its quality: poor and common tin, uncommon horn,
+## rare storm, epic and better the shrine lamp.
+const LANTERN_BY_QUALITY := ["orb_lantern_tin", "orb_lantern_tin", "orb_lantern_horn", "orb_lantern_storm",
+	"orb_lantern_shrine", "orb_lantern_shrine"]
+const LANTERN_WORDS := { "orb_lantern_shrine": ["shrine"], "orb_lantern_storm": ["storm"], "orb_lantern_horn": ["horn"],
+	"orb_lantern_tin": ["tin"] }
+## The colour a lantern's glass and flame glow (the shader's lamp slot).
+static var LAMP_COLOR := Color(1.0, 0.72, 0.32)
+## How strongly a lantern's glass glows (the shader's lamp_glow).
+static var LAMP_GLOW := 1.4
 ## Head armour subclass -> its helms (cloth hood or hat, leather caps, mail
 ## coif or nasal helm, plate helms), and words in a name that pick one.
 const HELMS := { 0: ["Helm_hood", "Helm_hat"], 1: ["Helm_hood", "Helm_hat"], 2: ["Helm_cap", "Helm_capflaps"],
@@ -400,9 +426,11 @@ func _init() -> void:
 	add_to_group("character_models")
 	_colors.resize(SLOT_COUNT)
 	_colors.fill(Color.WHITE)
+	_colors[LAMP] = LAMP_COLOR
 	_patterns.resize(SLOT_COUNT)
 	_material.shader = SHADER
 	_material.set_shader_parameter("gear_patterns", _gear_patterns())
+	_material.set_shader_parameter("lamp_glow", LAMP_GLOW)
 
 
 func _ready() -> void:
@@ -604,8 +632,14 @@ func _show(part: String, on: bool) -> void:
 	if on == _shown.has(part) or (on and not _parts.has(part)):
 		return
 	if not on:
-		_shown[part].queue_free()
+		if part.begins_with(LANTERN_PREFIX):
+			_lantern_pivot = null
+		var gone: Node = _shown[part]
+		(gone.get_parent() if part.begins_with(LANTERN_PREFIX) else gone).queue_free()
 		_shown.erase(part)
+		return
+	if part.begins_with(LANTERN_PREFIX):
+		_show_lantern(part)
 		return
 	var mesh := MeshInstance3D.new()
 	mesh.name = part
@@ -617,6 +651,93 @@ func _show(part: String, on: bool) -> void:
 	_skeleton.add_child(mesh)
 	mesh.skeleton = mesh.get_path_to(_skeleton)
 	_shown[part] = mesh
+
+
+## A lantern hangs from the fist on a pivot of its own and swings (`_update_lantern`):
+## its mesh unskinned, its vertices taken into the WeaponL bone's space by the
+## bone's bind pose, so the bone's -Y (where the build script hangs it) points
+## along the pendulum.
+func _show_lantern(part: String) -> void:
+	var pivot := Node3D.new()
+	pivot.name = "LanternPivot"
+	_skeleton.add_child(pivot)
+	var mesh := MeshInstance3D.new()
+	mesh.name = part
+	mesh.mesh = _parts[part][0]
+	mesh.material_override = _material
+	mesh.layers = Targeting.UNIT_RENDER_LAYER
+	_part_graphics(part, mesh)
+	pivot.add_child(mesh)
+	var skin: Skin = _parts[part][1]
+	var bone := _skeleton.find_bone("WeaponL")
+	var bind := Transform3D.IDENTITY
+	for i in skin.get_bind_count():
+		if skin.get_bind_name(i) == "WeaponL" or (skin.get_bind_name(i) == "" and skin.get_bind_bone(i) == bone):
+			bind = skin.get_bind_pose(i)
+	mesh.transform = bind
+	# How far down its weight hangs: the middle of the mesh in the bone's space.
+	var middle := bind * mesh.mesh.get_aabb().get_center()
+	_lantern_length = maxf(middle.length(), 0.05)
+	_lantern_pivot = pivot
+	_lantern_fresh = true
+	_shown[part] = mesh
+	_update_lantern(0.0)
+
+
+## The lantern on its pivot as a pendulum, worked out in the world each drawn
+## frame from where the model is drawn (so the steps of physics movement
+## never reach it): its weight pulled down and held at its length from the
+## fist, so it trails, swings and settles as the character runs, stops, turns
+## and swings its arm, never further than LANTERN_MOST_ANGLE from hanging.
+func _update_lantern(delta: float) -> void:
+	if _lantern_pivot == null or not is_instance_valid(_lantern_pivot):
+		return
+	var bone := _skeleton.find_bone("WeaponL")
+	var hand := _skeleton.get_bone_global_pose(bone)
+	var place := _skeleton.get_global_transform_interpolated()
+	var pivot := place * hand.origin
+	var length := _lantern_length * place.basis.get_scale().y
+	if _lantern_fresh or delta <= 0.0 or _lantern_bob.distance_to(pivot) > length * 4.0:
+		if _lantern_fresh or _lantern_bob.distance_to(pivot) > length * 4.0:
+			_lantern_bob = pivot + Vector3.DOWN * length
+			_lantern_last = _lantern_bob
+			_lantern_from = pivot
+		_lantern_fresh = false
+	else:
+		var span := minf(delta, 0.1)
+		var steps := clampi(ceili(span * LANTERN_STEPS_PER_SECOND), 1, 12)
+		var step := span / steps
+		var keep := pow(LANTERN_DAMPING, step * 60.0)
+		var most := deg_to_rad(LANTERN_MOST_ANGLE)
+		# The fist's own movement a step, so only the swing about it is damped
+		# (damping the world speed would trail it behind a runner like a gale).
+		var carried := (pivot - _lantern_from) / steps
+		for i in steps:
+			var at := _lantern_from.lerp(pivot, float(i + 1) / steps)
+			var swing := _lantern_bob - _lantern_last - carried
+			var next := _lantern_bob + carried + swing * keep + Vector3.DOWN * LANTERN_GRAVITY * step * step
+			var along := (next - at).normalized()
+			var angle := along.angle_to(Vector3.DOWN)
+			if angle > most:
+				# Held at its furthest: along the cone's edge, its swing lost.
+				var side := Vector3.DOWN.cross(along).normalized()
+				along = Vector3.DOWN.rotated(side, most) if not side.is_zero_approx() else Vector3.DOWN
+				next = at + along * length
+				_lantern_last = next
+			else:
+				next = at + along * length
+				_lantern_last = _lantern_bob
+			_lantern_bob = next
+	_lantern_from = pivot
+	# Its -Y along the pendulum (in the skeleton's space), turned about it as the hand is.
+	var y := -(place.affine_inverse() * _lantern_bob - hand.origin).normalized()
+	if y.is_zero_approx():
+		y = hand.basis.y.normalized()
+	var x := hand.basis.x - y * hand.basis.x.dot(y)
+	if x.length() < 0.01:
+		x = hand.basis.z.cross(y)
+	x = x.normalized()
+	_lantern_pivot.transform = Transform3D(Basis(x, y, x.cross(y)).scaled(hand.basis.get_scale()), hand.origin)
 
 
 ## Shows what's worn: Inventory.Slot -> item stack.
@@ -986,7 +1107,7 @@ func _prop_names() -> Array:
 		elif int(off.get("subclass", 0)) == Inventory.ARMOR_SUBCLASS_SHIELD:
 			off_prop = _shape("shield", off)
 		else:
-			off_prop = "Off_" + _shape("orb", off)
+			off_prop = "Off_" + (_lantern_shape(off) if _named(off, ["lantern", "lamp"]) else _shape("orb", off))
 	if not creature_gear.is_empty():
 		main_prop = "Main_" + str(creature_gear.get("main", "")) if creature_gear.get("main", "") != "" else ""
 		off_prop = str(creature_gear.get("off", ""))
@@ -1188,6 +1309,15 @@ static func _shape(family: String, item: Dictionary) -> String:
 		return shapes.fine
 	var common: Array = shapes.common
 	return common[_pick(item, common.size())]
+
+
+## A lantern's shape: by a word in its name (Tin, Horn, Storm, Shrine), else
+## by its quality (LANTERN_BY_QUALITY).
+static func _lantern_shape(item: Dictionary) -> String:
+	for shape: String in LANTERN_WORDS:
+		if _named(item, LANTERN_WORDS[shape]):
+			return shape
+	return LANTERN_BY_QUALITY[clampi(int(item.get("Quality", 1)), 0, LANTERN_BY_QUALITY.size() - 1)]
 
 
 ## Whether an item's name has any of these words.
@@ -1570,6 +1700,7 @@ func _update_unit(delta: float) -> void:
 	_update_glow()
 	_update_weapon_glow(delta)
 	_update_cape(delta)
+	_update_lantern(delta)
 
 
 ## Glowing cubes at the hands while casting, in the spell's school colour.

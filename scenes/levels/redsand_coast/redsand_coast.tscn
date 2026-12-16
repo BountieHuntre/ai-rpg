@@ -254,3 +254,14 @@ appearance = {
 "body": 1
 }
 race = "troll"
+
+[node name="KajiSunlamp" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2061.8, 5.1, -1812.4)
+rotation = Vector3(0, 3.14159, 0)
+npc_name = "Kaji Sunlamp"
+subname = "Lanternbearer Trainer"
+trainer = "lanternbearer"
+appearance = {
+"body": 0
+}
+race = "troll"

@@ -65,6 +65,12 @@ npc_name = "Morrow Quell"
 subname = "Gravecaller Trainer"
 trainer = "gravecaller"
 
+[node name="AldwinLume" parent="." instance=ExtResource("2_npc")]
+position = Vector3(-918.7, 3.0, 530.0)
+npc_name = "Aldwin Lume"
+subname = "Lanternbearer Trainer"
+trainer = "lanternbearer"
+
 [node name="HugoLarch" parent="." instance=ExtResource("2_npc")]
 position = Vector3(-919, 3, 530)
 npc_name = "Hugo Larch"

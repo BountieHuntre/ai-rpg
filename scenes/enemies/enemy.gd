@@ -753,8 +753,11 @@ static func add_heal_threat(healed: Combatant, healer: Combatant, amount: int) -
 		var enemy := node as Enemy
 		if enemy.state == State.CHASE and enemy.threat.has(healed):
 			fighting.append(enemy)
+	# The Lanternbearer's Gentle Glow: its heals draw less.
+	var gentle := healer.find_aura(func(spell: Dictionary) -> bool: return spell.SpellName == "Gentle Glow" and int(spell.get("Attributes", 0)) & SpellDB.ATTR_PASSIVE != 0)
+	var calmer := 1.0 - (float(gentle.amounts[0]) / 100.0 if not gentle.is_empty() else 0.0)
 	for enemy in fighting:
-		enemy.add_threat(healer, amount * HEAL_THREAT * healer.threat_multiplier(SpellDB.School.HOLY) / fighting.size())
+		enemy.add_threat(healer, amount * HEAL_THREAT * healer.threat_multiplier(SpellDB.School.HOLY) * calmer / fighting.size())
 
 
 ## Whether someone outside the player's group tapped it: grey to the player.

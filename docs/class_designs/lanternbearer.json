@@ -86,8 +86,11 @@
 			"icon": "flame_gold",
 			"summary": "The lantern's built-up light, 0 to 5.",
 			"text": [
-				"Each heal that lands on a wounded target gives 1 Kindling, and Ember Bolt gives 1 on a critical strike. It fades 15 seconds after combat.",
-				"Light of Dawn and Dawnfire spend it all: the more Kindling, the more they heal or burn. Holding it for a big heal or spending it often is the class's rhythm."
+				"Each heal that lands on a wounded target gives 1 Kindling, and Ember Bolt gives 1 on a critical strike. With the Ember talent Kindled Wrath, Ember Bolt, Candlemark, Searing Gaze and Flare give it when they hit, so a damage Lanternbearer builds it without healing. It fades 15 seconds after combat.",
+				"While you hold Kindling, 4% of your Spirit's mana regeneration per Kindling goes on while you cast (20% at 5), on top of Keeper's Calm: holding it pays mana over time, spending it pays a burst.",
+				"Some spells spend it all for more: Light of Dawn and Dawnfire (20% more per Kindling), Lantern Ward (15% more absorb; at 3 or more the ward heals what's left of it when it ends), Flare (15% more damage; at 3 or more it knocks enemies out of the flare), Rekindle (10% more health and mana) and Kindle Hope.",
+				"Others take only a little, when you have it, for an extra: Mending Glow up to 2 (each 0.5 sec faster and 10% more healing), Snuff 2 (a 3 sec silence too), Purge 1 (one more effect removed) and Pilgrim's Pace up to 3 (2 sec longer each).",
+				"Kindle, Hearthlight, Ember Bolt and Candlemark never spend it, so a healer can bank it for Light of Dawn: holding it for a big heal or spending it often is the class's rhythm."
 			]
 		},
 		{
@@ -352,11 +355,11 @@
 			"icon": "ward",
 			"category": "Ward",
 			"level": 2,
-			"cost": "14% of base mana",
+			"cost": "14% of base mana, all Kindling",
 			"range": "40 yd",
 			"cast": "Instant",
 			"cooldown": "6 sec",
-			"text": "Wards the target, absorbing {0} damage for 30 sec.",
+			"text": "Wards the target, absorbing {0} damage for 30 sec. Spends all Kindling: 15% more absorb per Kindling, and at 3 or more the target is healed for whatever is left of the ward when it ends.",
 			"ranks": [
 				[
 					2,
@@ -474,11 +477,11 @@
 			"icon": "heal_white",
 			"category": "Heal",
 			"level": 10,
-			"cost": "22% of base mana",
+			"cost": "22% of base mana, up to 2 Kindling",
 			"range": "40 yd",
 			"cast": "3 sec",
 			"cooldown": "None",
-			"text": "A slow, deep heal: {0} to {1}.",
+			"text": "A slow, deep heal: {0} to {1}. Spends up to 2 Kindling: each makes the cast 0.5 sec faster and heals 10% more.",
 			"ranks": [
 				[
 					10,
@@ -536,11 +539,11 @@
 			"icon": "boon_quietude",
 			"category": "Utility",
 			"level": 12,
-			"cost": "6% of base mana",
+			"cost": "6% of base mana, 2 Kindling if you have it",
 			"range": "30 yd",
 			"cast": "Instant",
 			"cooldown": "12 sec",
-			"text": "Smothers the target's spell: interrupts it and locks that school for 4 sec.",
+			"text": "Smothers the target's spell: interrupts it and locks that school for 4 sec. With 2 Kindling, spends them to silence the target for 3 sec too.",
 			"ranks": [
 				[
 					12,
@@ -553,11 +556,11 @@
 			"icon": "cleanse",
 			"category": "Ward",
 			"level": 14,
-			"cost": "10% of base mana",
+			"cost": "10% of base mana, 1 Kindling if you have it",
 			"range": "40 yd",
 			"cast": "Instant",
 			"cooldown": "None",
-			"text": "Burns away one magic effect and one disease from a friendly target.",
+			"text": "Burns away one magic effect and one disease from a friendly target. With 1 Kindling, spends it to remove one more effect.",
 			"ranks": [
 				[
 					14,
@@ -570,11 +573,11 @@
 			"icon": "revive",
 			"category": "Heal",
 			"level": 16,
-			"cost": "60% of base mana",
+			"cost": "60% of base mana, all Kindling",
 			"range": "30 yd",
 			"cast": "10 sec",
 			"cooldown": "None",
-			"text": "Brings a dead party member back with {0} health and {1} mana.",
+			"text": "Brings a dead party member back with {0} health and {1} mana. Spends all Kindling: 10% more health and mana per Kindling.",
 			"ranks": [
 				[
 					16,
@@ -611,11 +614,11 @@
 			"icon": "nova_fire",
 			"category": "Fire",
 			"level": 18,
-			"cost": "20% of base mana",
+			"cost": "20% of base mana, all Kindling",
 			"range": "Self, 10 yd",
 			"cast": "Instant",
 			"cooldown": "10 sec",
-			"text": "The lantern flares: {0} holy damage to every enemy within 10 yards.",
+			"text": "The lantern flares: {0} holy damage to every enemy within 10 yards. Spends all Kindling: 15% more damage per Kindling, and at 3 or more enemies are knocked back out of the flare.",
 			"ranks": [
 				[
 					18,
@@ -654,11 +657,11 @@
 			"icon": "boon_unfettering",
 			"category": "Utility",
 			"level": 20,
-			"cost": "5% of base mana",
+			"cost": "5% of base mana, up to 3 Kindling",
 			"range": "Party, 30 yd",
 			"cast": "Instant",
 			"cooldown": "1 min",
-			"text": "Party members within 30 yards move 30% faster for 8 sec.",
+			"text": "Party members within 30 yards move 30% faster for 8 sec. Spends up to 3 Kindling: 2 sec longer each.",
 			"ranks": [
 				[
 					20,
@@ -807,7 +810,9 @@
 			"ranks": [
 				[
 					36,
-					[]
+					[
+						40
+					]
 				]
 			]
 		},
@@ -851,7 +856,7 @@
 			"name": "Kindling",
 			"icon": "flame_gold",
 			"level": 1,
-			"text": "Heals and critical Ember Bolts build Kindling, spent by Light of Dawn and Dawnfire. See Mechanics."
+			"text": "Heals and critical Ember Bolts build Kindling (damage too with Kindled Wrath); Light of Dawn, Dawnfire, Lantern Ward, Flare, Rekindle and Kindle Hope spend it all, and Mending Glow, Snuff, Purge and Pilgrim's Pace take a little for an extra. Each Kindling held keeps 4% of your Spirit's mana regeneration going while casting. See Mechanics."
 		},
 		{
 			"name": "Lantern Light",
@@ -1355,7 +1360,7 @@
 			"name": "Ember",
 			"tint": "gules",
 			"role": "Holy fire damage",
-			"text": "The lantern's flame turned on the dark: stronger Ember Bolt, Candlemark and Flare, extra damage to undead and demons, and Kindling spent on Dawnfire.",
+			"text": "The lantern's flame turned on the dark: stronger Ember Bolt, Candlemark and Flare, Kindling from damage from the first tier, extra damage to undead and demons, and Kindling spent on Dawnfire and Flare.",
 			"talents": [
 				{
 					"name": "Hot Wick",
@@ -1388,6 +1393,20 @@
 							3,
 							4,
 							5
+						]
+					]
+				},
+				{
+					"name": "Kindled Wrath",
+					"icon": "flame_orange",
+					"row": 1,
+					"col": 1,
+					"ranks": 2,
+					"text": "Ember Bolt, Candlemark, Searing Gaze and Flare have a {0}% chance to give 1 Kindling when they hit (Flare once a cast).",
+					"values": [
+						[
+							50,
+							100
 						]
 					]
 				},
@@ -1438,19 +1457,17 @@
 					]
 				},
 				{
-					"name": "Kindled Wrath",
+					"name": "Stoked Flames",
 					"icon": "flame_orange",
 					"row": 3,
 					"col": 0,
-					"ranks": 5,
-					"text": "Ember Bolt's critical strikes give 1 Kindling; Flare gives Kindling {0}% of the time.",
+					"ranks": 3,
+					"text": "Ember Bolt and Candlemark deal {0}% more damage for each Kindling you hold, without spending it.",
 					"values": [
 						[
-							20,
-							40,
-							60,
-							80,
-							100
+							3,
+							6,
+							9
 						]
 					]
 				},
@@ -1672,17 +1689,18 @@
 				"Deep Burn": 3,
 				"Sparks Fly": 2,
 				"Scourge of Night": 5,
-				"Kindled Wrath": 5,
-				"Smoke and Glare": 3
+				"Kindled Wrath": 2,
+				"Smoke and Glare": 3,
+				"Stoked Flames": 3
 			}
 		}
 	],
 	"bots_intro": "How a Lanternbearer bot would heal or fight, and what it keeps up.",
 	"bots": [
-		"Heals by need: Hearthlight on anyone below 90%, Kindle below 70%, Mending Glow on the tank below 50% when nothing else is hurt, Light of Dawn at 3 Kindling when two or more are below 70%.",
+		"Heals by need: Hearthlight on anyone below 90%, Kindle below 70%, Mending Glow on the tank below 50% when nothing else is hurt, Light of Dawn at 3 or more Kindling when two or more are below 70%; it banks Kindling for that, letting Mending Glow and Lantern Ward spend it only on the tank below 40%.",
 		"Lantern Ward on the tank before the pull and on whoever is taking damage; Purge on magic and disease; Snuff on casting creatures.",
 		"Keeps Gloamward and Shroud of Embers (on the tank) up, and Beacon on the tank from 36.",
-		"Damage role: Candlemark on every target, Searing Gaze, Ember Bolt, Dawnfire at 5 Kindling, Flare when three or more are near.",
+		"Damage role: Candlemark on every target, Searing Gaze, Ember Bolt, Dawnfire at 5 Kindling, Flare when three or more are near (spending at 3 or more Kindling).",
 		"Party bar buff categories: Shroud (Auto, on the tank, on me, none) and Beacon (Auto, on the tank, none)."
 	],
 	"implementation": [

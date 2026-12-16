@@ -285,6 +285,9 @@ static func bot_trees(char_class: int, role: String) -> Array[int]:
 	# Gravecallers: Rot, then Shade (the Plaguebringer).
 	if char_class == ClassicData.CharClass.GRAVECALLER:
 		order.assign([1, 2, 0])
+	# Lanternbearers: Hearth, then Vigil, to heal; Ember, then Hearth, to fight.
+	if char_class == ClassicData.CharClass.LANTERNBEARER:
+		order.assign([2, 0, 1] if role == "Damage" else [0, 1, 2])
 	return order
 
 

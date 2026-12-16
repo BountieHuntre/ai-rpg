@@ -257,9 +257,10 @@ func _draw_prop(model: Node3D, slot: int) -> Image:
 	var shield := part.begins_with("Shield") or (part.begins_with("Off_orb") and part != "Off_orb_rod")
 	var basis: Basis
 	if shield:
-		# Face on, its top up.
+		# Face on, its top up (a lantern's top is its bail, at the grip: it
+		# hangs from the hand).
 		var up := Vector3.ZERO
-		up[long] = along[long]
+		up[long] = -along[long] if part.begins_with("Off_orb_lantern") else along[long]
 		basis = Basis.looking_at(-facing, up).inverse()
 	else:
 		var side := along.cross(facing)

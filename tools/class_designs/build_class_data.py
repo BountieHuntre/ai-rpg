@@ -191,7 +191,9 @@ def build(name):
         row["StackAmount"] = stacks
         row["SpellFamilyFlags"] = 0
         for i, effect in enumerate(effects):
-            set_effect(row, i + 1, effect[0], effect[1], effect[2], effect[3], TARGET_SELF, amplitude=effect[4] if len(effect) > 4 else 0)
+            # [kind, aura, misc, value, amplitude, spell names a modifier changes]
+            mask = mask_of(cls, effect[5]) if len(effect) > 5 and effect[5] else 0
+            set_effect(row, i + 1, effect[0], effect[1], effect[2], effect[3], TARGET_SELF, mask=mask, amplitude=effect[4] if len(effect) > 4 else 0)
         if duration == -1:
             row["Attributes"] |= ATTR_PASSIVE
         row["Description"] = cls.HELPER_TEXT.get(name, "")

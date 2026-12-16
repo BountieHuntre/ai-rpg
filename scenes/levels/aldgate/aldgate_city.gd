@@ -1078,6 +1078,8 @@ func _cathedral() -> void:
 	_add_room(room, 6.0)
 	spots["ArchbishopOswinHale"] = [Vector3(-1033.5, 0.1, 560), Vector3.RIGHT]
 	spots["SisterMaudeLinden"] = [Vector3(-1031.0, 0.1, 553.5), Vector3.RIGHT]
+	# The Lanternbearers' trainer keeps the cathedral's lamps.
+	spots["AldwinLume"] = [Vector3(-1031.0, 0.1, 566.5), Vector3.RIGHT]
 	# The square's banners.
 	for z: float in [540.0, 580.0]:
 		for x: float in [-944.0, -906.0]:

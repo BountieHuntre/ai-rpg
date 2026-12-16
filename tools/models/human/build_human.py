@@ -61,6 +61,7 @@ SLOT_NAMES = [
 	"skin", "hair", "eyes", "chest", "legs", "feet", "hands", "waist",
 	"shoulders", "wrists", "head", "trim", "blade", "handle", "shield", "shield_trim",
 	"back", "ranged", "ranged_trim", "helm_trim", "tusk", "paint", "gem", "strap", "emblem", "sclera",
+	"lamp",
 ]
 SLOT = {name: i for i, name in enumerate(SLOT_NAMES)}
 # U steps: room for this many slots (shaders/character.gdshader's array).
@@ -1616,12 +1617,94 @@ def small_kind(p, kind):
 			p.tube(y - 0.008, y + 0.008, 0.053, 0.053, "trim", sides=8)
 		p.tube(0.14, 0.16, 0.052, 0.04, "trim", sides=8)
 		p.rod((0.02, -0.05), (0.12, -0.05), 0.01, 0.01, "trim")
+	elif kind.startswith("orb_lantern"):
+		lantern(p, kind)
 	elif kind == "orb_rod":
 		# A short rod of carved wood, knobbed, a gem set in its head.
 		p.tube(-0.1, 0.2, 0.017, 0.014, "handle")
 		for y in (-0.06, 0.06, 0.16):
 			p.tube(y - 0.01, y + 0.01, 0.022, 0.022, "trim")
 		p.ball(0.24, 0.03, "blade")
+
+
+def _lantern_ring(p, y, r, slot, sides=10, thick=0.006):
+	"""A flat hoop round the prop's axis at y."""
+	pts = [Vector((math.cos(math.tau * k / sides) * r, 0, math.sin(math.tau * k / sides) * r)) for k in range(sides)]
+	for k in range(sides):
+		a, c = pts[k], pts[(k + 1) % sides]
+		p.b.tube(p.g + a + Vector((0, y, 0)), p.g + c + Vector((0, y, 0)), thick, thick, p.bone, slot, sides=4)
+
+
+def _lantern_bail(p, y0, top, half, slot="trim"):
+	"""An arched handle from (y0, -half) over `top` to (y0, half)."""
+	prev = None
+	for i in range(7):
+		a = math.pi * i / 6
+		pt = p.g + Vector((0, y0 + (top - y0) * math.sin(a), -half * math.cos(a)))
+		if prev is not None:
+			p.b.tube(prev, pt, 0.007, 0.007, p.bone, slot, sides=4)
+		prev = pt
+
+
+def lantern(p, kind):
+	"""The Lanternbearer's lanterns, hanging from the fist (docs/concepts/items/
+	lanterns.md): tin (common), horn (uncommon), storm (rare), shrine (epic).
+	The glass and flame are the glowing "lamp" slot."""
+	if kind == "orb_lantern_tin":
+		# A ring and two links, a cone cap, a glass drum with four tin ribs, a base.
+		_lantern_ring(p, 0.0, 0.02, "trim", sides=8, thick=0.005)
+		p.tube(-0.035, -0.015, 0.008, 0.008, "trim", sides=4)
+		p.tube(-0.06, -0.04, 0.008, 0.008, "trim", sides=4)
+		p.tube(-0.12, -0.065, 0.055, 0.012, "trim", sides=8)
+		p.tube(-0.27, -0.12, 0.048, 0.048, "lamp", sides=8, shade=0.8)
+		for k in range(4):
+			a = math.tau * k / 4 + math.pi / 8
+			d = Vector((math.cos(a), 0, math.sin(a))) * 0.05
+			p.b.tube(p.at(-0.275) + d, p.at(-0.118) + d, 0.007, 0.007, p.bone, "trim", sides=4)
+		p.tube(-0.295, -0.27, 0.06, 0.056, "trim", sides=8)
+		p.ball(-0.2, 0.018, "lamp", long=1.6)
+	elif kind == "orb_lantern_horn":
+		# Six panes of horn between dark iron frames, a pierced dome, a ring.
+		_lantern_ring(p, 0.0, 0.022, "trim", sides=8)
+		p.tube(-0.03, -0.012, 0.01, 0.01, "trim", sides=6)
+		p.b.loft([(p.at(-0.03), 0.012, 0.012, p.bone), (p.at(-0.07), 0.045, 0.045, p.bone), (p.at(-0.1), 0.06, 0.06, p.bone)],
+				 ["trim", "trim"], sides=6)
+		p.tube(-0.25, -0.1, 0.052, 0.052, "lamp", sides=6, shade=0.7)
+		for k in range(6):
+			a = math.tau * k / 6 + math.pi / 6
+			d = Vector((math.cos(a), 0, math.sin(a))) * 0.056
+			p.b.tube(p.at(-0.255) + d, p.at(-0.098) + d, 0.008, 0.008, p.bone, "trim", sides=4)
+		p.tube(-0.18, -0.17, 0.058, 0.058, "trim", sides=6)
+		p.tube(-0.28, -0.25, 0.064, 0.05, "trim", sides=6)
+		p.tube(-0.3, -0.28, 0.03, 0.03, "trim", sides=6)
+	elif kind == "orb_lantern_storm":
+		# A glass globe in a wire guard between a hood and a fuel tank, a bail.
+		_lantern_bail(p, -0.07, 0.03, 0.065, "trim")
+		p.tube(-0.075, -0.05, 0.018, 0.015, "trim", sides=6)
+		p.b.loft([(p.at(-0.075), 0.02, 0.02, p.bone), (p.at(-0.095), 0.07, 0.07, p.bone), (p.at(-0.11), 0.07, 0.07, p.bone)],
+				 ["handle", "handle"], sides=10)
+		p.ball(-0.19, 0.075, "lamp", sides=10, long=1.0)
+		for k in range(4):
+			a = math.tau * k / 4
+			d = Vector((math.cos(a), 0, math.sin(a)))
+			p.b.tube(p.at(-0.11) + d * 0.06, p.at(-0.19) + d * 0.082, 0.005, 0.005, p.bone, "trim", sides=4)
+			p.b.tube(p.at(-0.19) + d * 0.082, p.at(-0.27) + d * 0.06, 0.005, 0.005, p.bone, "trim", sides=4)
+		p.tube(-0.32, -0.27, 0.07, 0.072, "handle", sides=10)
+		p.tube(-0.33, -0.32, 0.065, 0.065, "trim", sides=10)
+	else:
+		# The shrine lamp: a glass box in a gilt cage under a peaked roof (a
+		# tapered beam, square to the lamp's axis), on a stepped base.
+		_lantern_bail(p, -0.07, 0.02, 0.05, "emblem")
+		p.box(-0.085, 0, (0.03, 0.03, 0.03), "emblem")
+		p.b.beam(p.at(-0.13), p.at(-0.098), 0.13, 0.13, p.bone, "emblem", taper=0.3)
+		p.box(-0.21, 0, (0.08, 0.16, 0.08), "lamp")
+		for x in (-1, 1):
+			for z in (-1, 1):
+				p.box(-0.21, z * 0.045, (0.012, 0.18, 0.012), "emblem", x=x * 0.045)
+		for y in (-0.15, -0.27):
+			p.box(y, 0, (0.1, 0.008, 0.1), "emblem")
+		p.box(-0.305, 0, (0.12, 0.03, 0.12), "emblem")
+		p.box(-0.33, 0, (0.08, 0.02, 0.08), "trim")
 
 
 WEAPON_KINDS = {
@@ -1636,7 +1719,8 @@ WEAPON_KINDS = {
 	"polearm": ["polearm", "polearm_halberd", "polearm_glaive"],
 	"wand": ["wand", "wand_twisted"],
 	"fist": ["fist"],
-	"orb": ["orb", "orb_tome", "orb_stein", "orb_rod"],
+	"orb": ["orb", "orb_tome", "orb_stein", "orb_rod", "orb_lantern_tin", "orb_lantern_horn", "orb_lantern_storm",
+			"orb_lantern_shrine"],
 }
 WEAPON_BUILDERS = {
 	"sword": sword_kind, "sword2h": sword_kind, "axe": axe_kind, "axe2h": axe_kind, "mace": mace_kind,

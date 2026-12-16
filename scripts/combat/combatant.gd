@@ -155,6 +155,11 @@ var resonance := 0
 ## The Gravecaller's Grave Dust, gathered from the dead, 0 to 5
 ## (GravecallerAbilities).
 var grave_dust := 0
+## The Lanternbearer's Kindling, built by heals and spent by its greatest
+## spells, 0 to 5 (LanternbearerAbilities).
+var kindling := 0
+## Until this time (msec) the unit can't fall below 1 health (Last Light).
+var unkillable_until := 0
 ## Its auras as they were when it died (cleared at once): who had a curse on it.
 var auras_at_death: Array[Dictionary] = []
 ## Called for each tick of damage over time this unit put on another:
@@ -826,6 +831,10 @@ func take_damage(amount: int, source: Combatant, crit := false, school := 0) -> 
 	amount = maxi(roundi(amount * percent), 0)
 	if damage_filter.is_valid():
 		amount = int(damage_filter.call(amount, school, source))
+	# Shelter of Wicks (a Lanternbearer's talent): its party near it takes
+	# less from creatures' spells.
+	if school != 0 and is_player and source and source.body is Enemy and amount > 0:
+		amount = roundi(amount * (1.0 - LanternbearerAbilities.shelter_for(self)))
 	# Bastion of Glyphs: a guardian close by takes a share.
 	if guardian and is_instance_valid(guardian) and guardian != self and guardian.is_alive() and amount > 0 			and guardian.guardian_share > 0.0 and distance_to(guardian) <= 10.0:
 		var share := roundi(amount * guardian.guardian_share)
@@ -833,6 +842,9 @@ func take_damage(amount: int, source: Combatant, crit := false, school := 0) -> 
 		guardian.take_damage(share, source, false, school)
 	amount = _absorb(amount, school, source)
 	enter_combat()
+	# Last Light: held at 1 health while it lasts.
+	if amount >= health and unkillable_until > Time.get_ticks_msec():
+		amount = health - 1
 	if amount <= 0:
 		return
 	health = maxi(health - amount, 0)

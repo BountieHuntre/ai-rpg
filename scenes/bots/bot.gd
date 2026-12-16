@@ -73,14 +73,21 @@ static var BUFF_REFRESH := 30.0
 const BUFF_CATEGORIES := {
 	ClassicData.CharClass.SPELLSWORD: ["Edge", "Form"],
 	ClassicData.CharClass.GRAVECALLER: ["Thrall"],
+	ClassicData.CharClass.LANTERNBEARER: ["Shroud", "Beacon"],
 }
 const CATEGORY_SPELLS := {
 	"Edge": ["Flame Edge", "Frost Edge", "Storm Edge", "Warding Edge"],
 	"Form": ["Bladesong Form", "Wardweave Form"],
 }
+## Categories whose choices are who gets the spell, not which spell: the
+## Lanternbearer's Shroud of Embers and Beacon, on the tank or on itself.
+const TARGET_CHOICES := {
+	"Shroud": { "spell": "Shroud of Embers", "choices": ["On the Tank", "On Me"] },
+	"Beacon": { "spell": "Beacon", "choices": ["On the Tank"] },
+}
 ## Categories whose choices aren't spells: the Gravecaller's thrall, a
 ## Skeleton or (with the Bonewarden talent) a Bonewarden; their icons.
-const CHOICE_ICONS := { "Skeleton": "tooth", "Bonewarden": "shield_common" }
+const CHOICE_ICONS := { "Skeleton": "tooth", "Bonewarden": "shield_common", "On the Tank": "shield_common", "On Me": "candle" }
 ## A bot that shoots stands this far from its enemy.
 static var SHOOT_RANGE := 25.0
 ## How far a bot with Tame Beast and no pet looks for a beast, and how often.
@@ -145,6 +152,7 @@ const CLASS_PARTS := {
 	"SpellswordAbilities": ClassicData.CharClass.SPELLSWORD,
 	"FalconerAbilities": ClassicData.CharClass.FALCONER,
 	"GravecallerAbilities": ClassicData.CharClass.GRAVECALLER,
+	"LanternbearerAbilities": ClassicData.CharClass.LANTERNBEARER,
 }
 
 
@@ -207,12 +215,13 @@ const CLASS_ROLES := {
 	ClassicData.CharClass.SPELLSWORD: ["Tank", "Damage"],
 	ClassicData.CharClass.FALCONER: ["Damage"],
 	ClassicData.CharClass.GRAVECALLER: ["Damage"],
+	ClassicData.CharClass.LANTERNBEARER: ["Healer", "Damage"],
 }
 ## Below this share of mana, a fighting Spellsword bot calls on Sap Edge.
 static var SPELLSWORD_SAP_BELOW := 0.4
 ## Abilities bots leave alone on purpose (ClassRules' bot rule asks every
 ## other active ability to be used in this file, by name).
-const SKIPPED_ABILITIES: Array[String] = ["Hawk's Eye", "Dismiss Thrall"]
+const SKIPPED_ABILITIES: Array[String] = ["Hawk's Eye", "Dismiss Thrall", "Torchlit Road"]
 ## A Falconer bot mends its falcon out of a fight below this share of the
 ## falcon's health (the falcon hoods itself, its Hood on autocast).
 static var FALCON_MEND_BELOW := 0.7
@@ -223,6 +232,19 @@ static var THRALL_MEND_BELOW := 0.5
 static var GRAVE_TAP_MANA := 0.3
 static var GRAVE_TAP_HEALTH := 0.7
 static var GRAVE_SIPHON_BELOW := 0.6
+## A Lanternbearer bot (LanternbearerAbilities): heals below these shares of
+## health (Hearthlight, Kindle, Mending Glow on the tank, Light of Dawn with
+## two or more below LANTERN_DAWN_BELOW), lets Mending Glow and Lantern Ward
+## spend its Kindling only on the tank below LANTERN_SPEND_BELOW, and swings
+## its mace below LANTERN_MELEE_BELOW of its mana.
+static var LANTERN_HEARTH_BELOW := 0.9
+static var LANTERN_KINDLE_BELOW := 0.7
+static var LANTERN_GLOW_BELOW := 0.5
+static var LANTERN_DAWN_BELOW := 0.7
+static var LANTERN_SPEND_BELOW := 0.4
+static var LANTERN_MELEE_BELOW := 0.08
+## Below this share of mana it spends its Kindling on Kindle Hope.
+static var LANTERN_HOPE_BELOW := 0.25
 ## Below this share of health, a bot that isn't the healer still heals.
 static var EMERGENCY_HEAL := 0.35
 ## Which buff it keeps up in each of its class's categories (BUFF_CATEGORIES):
@@ -596,14 +618,19 @@ func _think() -> void:
 		# (ranged weapons have no dead zone).
 		var wanding := _shoots_wand()
 		var shooting := _shoots_ranged()
-		if wanding or shooting:
+		# A Lanternbearer stands back and casts (in melee only out of mana).
+		var standing_back := _stands_back()
+		if standing_back:
+			combatant.attack_target = null
+			combatant.stop_shooting()
+		elif wanding or shooting:
 			combatant.attack_target = null
 			if combatant.shoot_target != _enemy and combatant.shot_problem(_enemy).is_empty():
 				combatant.start_shooting(_enemy)
 		else:
 			combatant.stop_shooting()
 			combatant.attack_target = _enemy
-		var reach := CASTER_RANGE if wanding else SHOOT_RANGE if shooting else combatant.melee_range * 0.8
+		var reach := CASTER_RANGE if wanding or standing_back else SHOOT_RANGE if shooting else combatant.melee_range * 0.8
 		# (Behind a wall: round to where it can be seen.)
 		if combatant.distance_to(_enemy) > reach or not combatant.sees(_enemy):
 			_go_to(_enemy.body.global_position)
@@ -783,6 +810,9 @@ func current_role() -> String:
 		return str(roles()[0]) if not roles().is_empty() else "Damage"
 	if profile.char_class == ClassicData.CharClass.SPELLSWORD:
 		return "Tank" if in_party and _has_shield_on() else "Damage"
+	# Lanternbearers heal a party, and fight on their own.
+	if profile.char_class == ClassicData.CharClass.LANTERNBEARER:
+		return "Healer" if in_party else "Damage"
 	return "Damage"
 
 
@@ -825,6 +855,10 @@ func buff_options(category: String) -> Array[String]:
 	if category == "Thrall":
 		if spells.gravecaller()._knows("Bonewarden"):
 			known.assign(["Bonewarden", "Skeleton"])
+		return known
+	if TARGET_CHOICES.has(category):
+		if profile.best_rank(TARGET_CHOICES[category].spell) != 0:
+			known.assign(TARGET_CHOICES[category].choices)
 		return known
 	for spell_name: String in CATEGORY_SPELLS.get(category, []):
 		if profile.best_rank(spell_name) != 0:
@@ -1381,6 +1415,13 @@ func _rest(delta: float) -> void:
 		_resting = false
 
 
+## A Lanternbearer keeps its distance and casts, unless its mana has run out
+## (then it swings its mace).
+func _stands_back() -> bool:
+	return profile.char_class == ClassicData.CharClass.LANTERNBEARER and not _shoots_wand() \
+		and combatant.mana >= combatant.max_mana * LANTERN_MELEE_BELOW
+
+
 ## A bot holding a wand fights with it, not in melee.
 func _shoots_wand() -> bool:
 	return int(combatant.ranged_weapon.get("kind", 0)) == Inventory.WEAPON_SUBCLASS_WAND
@@ -1395,6 +1436,8 @@ func _use_spells() -> void:
 		_use_falconer_spells()
 	elif profile.char_class == ClassicData.CharClass.GRAVECALLER:
 		_use_gravecaller_spells()
+	elif profile.char_class == ClassicData.CharClass.LANTERNBEARER:
+		_use_lanternbearer_spells()
 	else:
 		_use_generic_spells()
 
@@ -1744,6 +1787,127 @@ func _use_gravecaller_spells() -> void:
 	if elite and _try("Death Coil", _enemy):
 		return
 	_try("Grave Bolt", _enemy)
+
+
+# Lanternbearer spells: a healer by need (Hearthlight, Kindle, Mending Glow,
+# Light of Dawn when it has the Kindling), wards on the tank, Purge, Snuff,
+# Rekindle; Shroud of Embers, Beacon and Gloamward kept up. In the Damage
+# role (and on its own) Candlemark, Searing Gaze, Ember Bolt, Dawnfire at
+# full Kindling and Flare among three.
+
+func _use_lanternbearer_spells() -> void:
+	var me := combatant
+	var fighting := me.is_in_combat() or _enemy != null
+	var healer := current_role() == "Healer"
+	var group := _group_units()
+	var tank := _party_tank()
+	# The dead first, out of a fight.
+	if not fighting:
+		for unit in group:
+			if not unit.combatant.is_alive() and unit is Bot and _try("Rekindle", unit.combatant):
+				return
+	# Healing, most hurt first.
+	var hurt := _most_hurt(group)
+	var heal_below := LANTERN_KINDLE_BELOW if healer else _heal_below()
+	var below_dawn := 0
+	for unit in group:
+		var c := unit.combatant
+		if c.is_alive() and me.distance_to(c) <= 30.0 and c.health < c.max_health * LANTERN_DAWN_BELOW:
+			below_dawn += 1
+	if below_dawn >= 2 and me.kindling >= 3 and _try("Light of Dawn", me):
+		return
+	if hurt:
+		var share := float(hurt.health) / hurt.max_health
+		var spend := hurt == tank and share < LANTERN_SPEND_BELOW
+		if spend and _lacks(hurt, "Lantern Ward") and _try("Lantern Ward", hurt):
+			return
+		if healer and hurt == tank and share < LANTERN_GLOW_BELOW and (spend or me.kindling == 0) and not me.is_casting and _try("Mending Glow", hurt):
+			return
+		if share < heal_below and _try("Kindle", hurt):
+			return
+		if (healer or share < heal_below) and share < LANTERN_HEARTH_BELOW and _lacks(hurt, "Hearthlight") and _try("Hearthlight", hurt):
+			return
+	# Cleansing.
+	for unit in group:
+		if unit.combatant.is_alive() and _has_harm(unit.combatant) and _try("Purge", unit.combatant):
+			return
+	# A ward on the tank before and through a fight.
+	if healer and tank and tank.is_alive() and tank.health < tank.max_health and _lacks(tank, "Lantern Ward") and me.kindling == 0 and _try("Lantern Ward", tank):
+		return
+	# Buffs, out of a fight.
+	if not fighting:
+		if _lacks(me, "Gloamward", false) and _try("Gloamward", me):
+			return
+		var shroud_on := _choice_target("Shroud", tank)
+		if shroud_on and _lacks(shroud_on, "Shroud of Embers") and _try("Shroud of Embers", shroud_on):
+			return
+		var beacon_on := _choice_target("Beacon", tank)
+		if beacon_on and beacon_on != me and _lacks(beacon_on, "Beacon", false) and _try("Beacon", beacon_on):
+			return
+		if me.mana < me.max_mana * REST_MANA and in_party and _try("Lantern's Rest", me):
+			return
+		if me.mana < me.max_mana * LANTERN_HOPE_BELOW and me.kindling >= 3 and _try("Kindle Hope", me):
+			return
+		return
+	if me.mana < me.max_mana * LANTERN_HOPE_BELOW and me.kindling >= 3 and _try("Kindle Hope", me):
+		return
+	if tank and tank.health < tank.max_health * EMERGENCY_HEAL and _try("Last Light", tank):
+		return
+	if group.size() >= 3 and _crowd_near(15.0) >= 2 and _try("Hearthstone Lantern", me):
+		return
+	if _enemy == null:
+		return
+	if _enemy.is_casting and _try("Snuff", _enemy):
+		return
+	var elite := _enemy.body is Enemy and ((_enemy.body as Enemy).elite or (_enemy.body as Enemy).boss)
+	if in_party and group.size() >= 3 and (elite or _crowd_near(15.0) >= 3) and _try("Pilgrim's Pace", me):
+		pass
+	# A healer saves its mana for heals, and fights only when the party is well.
+	if healer and (hurt != null or me.mana < me.max_mana * 0.5):
+		return
+	if (elite or _crowd_near(15.0) >= 3) and _try("Daybreak", me):
+		return
+	if _crowd_near(10.0) >= 3 and me.kindling >= 3 and _try("Flare", me):
+		return
+	if me.kindling >= 5 and _try("Dawnfire", _enemy):
+		return
+	if _lacks(_enemy, "Candlemark", false) and _try("Candlemark", _enemy):
+		return
+	if _lacks(_enemy, "Searing Gaze", false) and _try("Searing Gaze", _enemy):
+		return
+	_try("Ember Bolt", _enemy)
+
+
+## The party's tank: a bot playing the role, else the player leading it,
+## else this bot itself.
+func _party_tank() -> Combatant:
+	if not in_party:
+		return combatant
+	for unit in Party.units():
+		if unit is Bot and (unit as Bot).current_role() == "Tank" and unit.combatant.is_alive():
+			return unit.combatant
+	var leader := _leader()
+	return leader.combatant if leader else combatant
+
+
+## Who a target category (Bot.TARGET_CHOICES) puts its spell on: the tank,
+## itself, or no one.
+func _choice_target(category: String, tank: Combatant) -> Combatant:
+	match buff_choice(category):
+		"None":
+			return null
+		"On Me":
+			return combatant
+	return tank
+
+
+## Whether a friend carries a magic effect or disease from a creature.
+func _has_harm(target: Combatant) -> bool:
+	for aura in target.auras:
+		var caster: Combatant = aura.caster if is_instance_valid(aura.caster) else null
+		if (caster == null or not caster.is_player) and int(aura.spell.get("Dispel", 0)) in [1, 3]:
+			return true
+	return false
 
 
 ## Another creature on this bot besides its enemy, or null.
