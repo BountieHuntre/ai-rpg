@@ -1037,10 +1037,14 @@ func _cmd_save(_args: PackedStringArray) -> String:
 ## the game, which builds that continent.
 func _change_continent(zone_name: String, place := "") -> String:
 	_save.call()
+	var old_state := GameState.player_state
 	GameState.player_state = {
 		"continent": World.continent_of(zone_name), "graveyard": zone_name,
 		"auras": GameState.player_state.get("auras", []), "item_cooldowns": GameState.player_state.get("item_cooldowns", {}),
 	}
+	for sky in ["weather", "day", "clouds"]:
+		if old_state.has(sky):
+			GameState.player_state[sky] = old_state[sky]
 	if not place.is_empty():
 		GameState.player_state["tele"] = place
 	GameState.save_to_disk()

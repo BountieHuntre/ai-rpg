@@ -1269,6 +1269,13 @@ static func scatter(parent: Node3D, mesh: Mesh, transforms: Array[Transform3D], 
 			multimesh.set_instance_transform(i, list[i])
 		if keep_transforms:
 			multimesh.set_meta("transforms", list.duplicate())
+		# Where the copies stand, across (x, z in the parent's space), so
+		# what looks for copies in a place (Zone._clear_nature_in_caves)
+		# can pass by chunks nowhere near it.
+		var spread := Rect2(Vector2(list[0].origin.x, list[0].origin.z), Vector2.ZERO)
+		for each: Transform3D in list:
+			spread = spread.expand(Vector2(each.origin.x, each.origin.z))
+		multimesh.set_meta("spread", spread)
 		var view := MultiMeshInstance3D.new()
 		view.multimesh = multimesh
 		if material_override:

@@ -51,7 +51,31 @@ static func load_for(zone_name: String) -> ZoneLand:
 		push_error("ZoneLand: %s.bin is the wrong size" % key)
 		return null
 	land._make_fields()
+	land._make_near_mask()
 	return land
+
+
+## Cells of foreign land within this many cells (NEAR_REACH) of each cell:
+## 1 where there are any, so `border_near` answers at once for the rest
+## (most of a zone), with the same answer it works out.
+const NEAR_REACH := 3
+var _near := PackedByteArray()
+
+
+func _make_near_mask() -> void:
+	var across := PackedByteArray()
+	across.resize(cols * rows)
+	for row in rows:
+		for column in cols:
+			if _foreign_land(column, row):
+				for c in range(maxi(column - NEAR_REACH, 0), mini(column + NEAR_REACH, cols - 1) + 1):
+					across[row * cols + c] = 1
+	_near.resize(cols * rows)
+	for row in rows:
+		for column in cols:
+			if across[row * cols + column] == 1:
+				for r in range(maxi(row - NEAR_REACH, 0), mini(row + NEAR_REACH, rows - 1) + 1):
+					_near[r * cols + column] = 1
 
 
 ## The cell's byte at (column, row), or -1 off the grid.
@@ -90,6 +114,9 @@ func _foreign_land(column: int, row: int) -> bool:
 func border_near(point: Vector2, limit: float) -> float:
 	var at := cell_of(point)
 	var reach := ceili(limit / step)
+	# None within reach of this cell: the search below would find none.
+	if reach <= NEAR_REACH and at.x >= 0 and at.y >= 0 and at.x < cols and at.y < rows and _near[at.y * cols + at.x] == 0:
+		return limit
 	var best := limit
 	for row in range(at.y - reach, at.y + reach + 1):
 		for column in range(at.x - reach, at.x + reach + 1):

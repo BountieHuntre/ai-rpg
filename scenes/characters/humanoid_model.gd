@@ -935,6 +935,12 @@ func _update_weapon_glow(delta: float) -> void:
 	var put_away := _sheath_host != null and is_instance_valid(_sheath_host)
 	var drawn := not put_away
 	if _weapon_motes and is_instance_valid(_weapon_motes):
+		# Put away, the hand's mist goes at once, puffs already out too, rather
+		# than lingering where the weapon was; drawn again, it starts afresh.
+		if _weapon_motes.visible != drawn:
+			if drawn:
+				_weapon_motes.restart()
+			_weapon_motes.visible = drawn
 		_weapon_motes.emitting = drawn and alive and near
 		if _weapon_motes.emitting:
 			Vfx.aim_mist(_weapon_motes, str(_weapon_look.motion))

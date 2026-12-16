@@ -155,8 +155,37 @@ func setup(camera: Camera3D, world: World, cycle: DayCycle) -> void:
 	for k in DECKS:
 		_drifts.append(Vector2(randf(), randf()) * 60000.0)
 	cloudiness = _wandering()
+	var was: Variant = GameState.player_state.get("clouds", {})
+	restore(was if was is Dictionary else {})
 	_build()
 	_apply_quality()
+
+
+## The sky as it is, to be saved with the character: where its cloudiness is in
+## its wander, how cloudy it is, and how far the wind has carried each deck, so
+## the same clouds stand in the same places when the world is entered again.
+func saved() -> Dictionary:
+	var decks := []
+	for at in _drifts:
+		decks.append([at.x, at.y])
+	return { "time": _time, "cloudiness": cloudiness, "drift": [_drift.x, _drift.y], "decks": decks }
+
+
+## The saved sky, keeping the fresh one made by `setup` for anything missing.
+func restore(from: Dictionary) -> void:
+	if from.is_empty():
+		return
+	_time = float(from.get("time", _time))
+	cloudiness = clampf(float(from.get("cloudiness", cloudiness)), 0.0, 1.0)
+	var drift: Variant = from.get("drift")
+	if drift is Array and drift.size() == 2:
+		_drift = Vector2(float(drift[0]), float(drift[1]))
+	var decks: Variant = from.get("decks")
+	if decks is Array:
+		for k in mini(decks.size(), _drifts.size()):
+			if decks[k] is Array and decks[k].size() == 2:
+				_drifts[k] = Vector2(float(decks[k][0]), float(decks[k][1]))
+	_look_left = 0.0
 
 
 ## Sets how cloudy it is, 0 to 1, reached bit by bit (at once if `now`); under 0

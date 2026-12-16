@@ -1131,12 +1131,16 @@ func _draw_rim(parent: Node3D, faces: PackedVector3Array, shares: PackedFloat32A
 			# exactly; elsewhere the face's own (the ground's slope before a
 			# mouth is the hill rising behind it, which would paint the flat
 			# doorstep as rock).
-			var normal := Vector3(height_at(p.x - step, p.z) - height_at(p.x + step, p.z), 2.0 * step, height_at(p.x, p.z - step) - height_at(p.x, p.z + step)).normalized()
+			# (The ground's slope is worked out only where it's used: the
+			# height function is slow, and most points aren't on the seam.)
+			var normal: Vector3
 			if not seam.is_empty() and not seam.has(MeshClean.key_of(p)):
 				var t := k - k % 3
 				normal = (faces[t + 1] - faces[t]).cross(faces[t + 2] - faces[t]).normalized()
 				if normal.y < 0.0:
 					normal = -normal
+			else:
+				normal = Vector3(height_at(p.x - step, p.z) - height_at(p.x + step, p.z), 2.0 * step, height_at(p.x, p.z - step) - height_at(p.x, p.z + step)).normalized()
 			var share := smoothstep(0.0, 0.7, shares[k])
 			var layers: Color = _weights.call(p.x, p.z, p.y, normal)
 			layers.b = lerpf(layers.b, 1.0, share)
@@ -1426,6 +1430,19 @@ func _clear_nature_in_caves(skip: Node) -> void:
 		if multimesh == null or multimesh.transform_format != MultiMesh.TRANSFORM_3D:
 			continue
 		var origin := view.global_transform
+		# A chunk that lies wholly outside every cave's box has nothing to
+		# clear, and reading its copies back from the renderer is slow.
+		if multimesh.has_meta("spread"):
+			var spread: Rect2 = multimesh.get_meta("spread")
+			var low := Vector2(INF, INF)
+			var high := -low
+			for corner: Vector2 in [spread.position, spread.end, Vector2(spread.position.x, spread.end.y), Vector2(spread.end.x, spread.position.y)]:
+				var at := origin * Vector3(corner.x, 0.0, corner.y)
+				low = low.min(Vector2(at.x, at.z))
+				high = high.max(Vector2(at.x, at.z))
+			var area := Rect2(low, high - low).grow(0.01)
+			if not caves.any(func(cave: Dictionary) -> bool: return (cave.rect as Rect2).intersects(area, true)):
+				continue
 		var kept: Array = multimesh.get_meta("transforms", [])
 		for i in multimesh.instance_count:
 			var t: Transform3D = kept[i] if i < kept.size() else multimesh.get_instance_transform(i)
@@ -2106,6 +2123,28 @@ func passes() -> Array:
 	return PASSES.get(continent, [])
 
 
+## Each pass's line's box grown by how far its cut reaches (PASS_FLOOR and
+## PASS_SIDES), in `passes()` order, for carve_passes to skip the passes a
+## point is beyond. Made before the ground's worker threads read it
+## (build_ground), and again if the reach changes.
+func _pass_boxes() -> Array[Rect2]:
+	var reach := PASS_FLOOR + PASS_SIDES
+	if _pass_box_reach != reach or _pass_box_list.size() != passes().size():
+		var boxes: Array[Rect2] = []
+		for each: Dictionary in passes():
+			var line: Array = each.line
+			var box := Rect2(line[0], Vector2.ZERO)
+			for at: Vector2 in line:
+				box = box.expand(at)
+			boxes.append(box.grow(reach + 0.01))
+		_pass_box_list = boxes
+		_pass_box_reach = reach
+	return _pass_box_list
+
+var _pass_box_list: Array[Rect2] = []
+var _pass_box_reach := -1.0
+
+
 ## Whether a pass is shut: it leads to a zone not built yet ("to" with no
 ## scene), so the edge walls stay closed across it and a gate stands shut at
 ## the border (build_pass_gates). Building that zone opens it.
@@ -2242,7 +2281,13 @@ func carve_passes(x: float, z: float, height: float) -> float:
 	if inward < EDGE_FULL:
 		var border := base_height(x, z) + mountain_height(x, z, 1.0)
 		height = lerpf(border, height, smoothstep(0.0, EDGE_FULL, inward))
-	for each: Dictionary in passes():
+	var boxes := _pass_boxes()
+	var all_passes := passes()
+	for k in all_passes.size():
+		# Further than the cut reaches from every part of its line: nothing to cut.
+		if not boxes[k].has_point(point):
+			continue
+		var each: Dictionary = all_passes[k]
 		var line: Array = each.line
 		var along := Vector2.ZERO
 		var distance := INF
@@ -2454,6 +2499,7 @@ func build_ground(step: float, color: Callable, weights := Callable(), textures 
 	# threads read them.
 	land_noise()
 	ragged_noise()
+	_pass_boxes()
 	hill_noise()
 	hill_size_noise()
 	hill_bump_noise()
@@ -2482,7 +2528,7 @@ func build_ground(step: float, color: Callable, weights := Callable(), textures 
 		weights = func(x: float, z: float, y: float, normal: Vector3) -> Color:
 			return layers.call(x, z, y - hill_estimate(x, z), normal)
 	ground.build(size, step, height_at, color, material, center, weights, _ground_across, cave_hole if not caves.is_empty() or (_edits != null and not _edits.cuts.is_empty()) else Callable(),
-		bounds_rect() if land else Rect2(), land.owns if land else Callable())
+		bounds_rect() if land else Rect2(), land.owns if land else Callable(), contains)
 	_ground = ground
 	_weights = weights
 	_ground_color = color
@@ -2621,10 +2667,13 @@ static func patch_value(uv: Vector2) -> float:
 ## zone's layers function, read as shaders/terrain.gdshader does: rock takes
 ## over where its weight beats the noise), rather than grass or dirt. Trees
 ## don't grow there.
-func shows_rock(point: Vector2, y: float, weights: Callable) -> bool:
+func shows_rock(point: Vector2, y: float, weights: Callable, built := false) -> bool:
 	var step := 1.0
-	var normal := Vector3(height_at(point.x - step, point.y) - height_at(point.x + step, point.y), 2.0 * step,
-		height_at(point.x, point.y - step) - height_at(point.x, point.y + step)).normalized()
+	# `built`: the slope from the ground as built (Terrain.sample), far quicker
+	# than the height function, for what's placed afresh each time (herbs, ore).
+	var height := ground_height if built and _ground else height_at
+	var normal := Vector3(height.call(point.x - step, point.y) - height.call(point.x + step, point.y), 2.0 * step,
+		height.call(point.x, point.y - step) - height.call(point.x, point.y + step)).normalized()
 	var rock: float = (weights.call(point.x, point.y, y, normal) as Color).b
 	if rock <= 0.001:
 		return false

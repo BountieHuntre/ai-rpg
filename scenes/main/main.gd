@@ -137,14 +137,21 @@ func save_game(at_once := true) -> void:
 		GameState.player_state = {
 			"continent": _world.continent, "zone": _world.zone_at(p).zone_name, "position": [p.x, p.y, p.z], "facing": _player.facing, "health": c.health, "mana": c.mana,
 			"auras": c.saved_auras(),
-			"item_cooldowns": _player.spells.saved_item_cooldowns(), "weather": weather.saved(), "day": day.saved(),
+			"item_cooldowns": _player.spells.saved_item_cooldowns(),
 		}
+	# The sky is saved dead or alive, so the world is entered again under it.
+	GameState.player_state.merge(_saved_sky(), true)
 	_store_corpses()
 	if at_once:
 		_bots.save_roster()
 	else:
 		_bots.save_roster_soon()
 	GameState.save_to_disk()
+
+
+## The time of day, each land's weather and the clouds, as saved.
+func _saved_sky() -> Dictionary:
+	return { "weather": weather.saved(), "day": day.saved(), "clouds": clouds.saved() }
 
 
 ## Dead enemies keep their corpse, loot and respawn time across restarts,
@@ -452,8 +459,9 @@ func _on_player_died() -> void:
 	# Only the auras that outlast death come back with you, and cooldowns keep running.
 	GameState.player_state = {
 		"auras": _player.combatant.saved_auras(), "item_cooldowns": _player.spells.saved_item_cooldowns(),
-		"continent": _world.continent, "graveyard": _world.zone_at(_player.global_position).zone_name, "weather": weather.saved(), "day": day.saved(),
+		"continent": _world.continent, "graveyard": _world.zone_at(_player.global_position).zone_name,
 	}
+	GameState.player_state.merge(_saved_sky(), true)
 	_store_corpses()
 	_bots.save_roster()
 	GameState.save_to_disk()

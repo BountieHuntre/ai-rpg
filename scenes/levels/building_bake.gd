@@ -32,13 +32,17 @@ static func key_of(parts: Array) -> Array:
 			low = low.min(p)
 	var hash := HashingContext.new()
 	hash.start(HashingContext.HASH_MD5)
+	var to_local := Transform3D(Basis(), -low)
 	for part: Array in parts:
 		var color: Color = part[0]
 		hash.update(color.to_html(true).to_utf8_buffer())
+		# Each point less `low` (moved as a whole array: the same sums), its
+		# x, y and z in thousandths.
+		var local: PackedFloat32Array = (to_local * (part[1] as PackedVector3Array)).to_byte_array().to_float32_array()
 		var rounded := PackedInt32Array()
-		for p: Vector3 in (part[1] as PackedVector3Array):
-			var local := p - low
-			rounded.append_array([roundi(local.x * 1000.0), roundi(local.y * 1000.0), roundi(local.z * 1000.0)])
+		rounded.resize(local.size())
+		for k in local.size():
+			rounded[k] = roundi(local[k] * 1000.0)
 		hash.update(rounded.to_byte_array())
 	return [hash.finish().hex_encode(), low]
 
@@ -90,9 +94,9 @@ static func apply(piece: Dictionary) -> void:
 		if not surfaces.has(color):
 			surfaces[color] = BuildingKit.Surface.new()
 		var surface: BuildingKit.Surface = surfaces[color]
-		for k in points.size():
-			surface.points.append(points[k] + low)
-			surface.normals.append(normals[k])
+		# Moved by `low` as a whole array (the same sums as point by point).
+		surface.points.append_array(Transform3D(Basis(), low) * points)
+		surface.normals.append_array(normals)
 	piece.surfaces = surfaces
 
 

@@ -22,7 +22,10 @@ extends StaticBody3D
 ## Wherever a built cell meets one not built, its side takes the points of
 ## every zone's grid (`_edge_points`), so a neighbour's ground meets it in one
 ## piece.
-func build(size: float, step: float, height: Callable, color: Callable, material: Material, center := Vector2.ZERO, weights := Callable(), across := Callable(), hole := Callable(), area := Rect2(), keep := Callable()) -> void:
+## `own` (f(point) -> bool), if given, says where `across` reads only this
+## ground: edge slopes wholly there are worked out on the worker threads,
+## the rest (which reach into a neighbour's code) on the calling thread.
+func build(size: float, step: float, height: Callable, color: Callable, material: Material, center := Vector2.ZERO, weights := Callable(), across := Callable(), hole := Callable(), area := Rect2(), keep := Callable(), own := Callable()) -> void:
 	if area.size == Vector2.ZERO:
 		area = Rect2(center - Vector2.ONE * size / 2.0, Vector2.ONE * size)
 	var cells_x := roundi(area.size.x / step)
@@ -116,8 +119,6 @@ func build(size: float, step: float, height: Callable, color: Callable, material
 		colors.append_array(row[2])
 		uvs.append_array(row[3])
 		uv2s.append_array(row[4])
-	var is_built := func(column: int, row: int) -> bool:
-		return column >= 0 and row >= 0 and column < cells_x and row < cells_z and built[row * cells_x + column] == 1
 	# Two triangles a quad: a b c and b d c. Cells on the edge of what's built
 	# also take the points where a neighbouring zone's grid meets that side
 	# (`_edge_points`), so both zones' ground shares the same points along
@@ -142,10 +143,13 @@ func build(size: float, step: float, height: Callable, color: Callable, material
 			var c := a + width
 			var x0 := origin.x + column * step
 			var z0 := origin.y + row * step
-			var top_open: bool = not is_built.call(column, row - 1)
-			var right_open: bool = not is_built.call(column + 1, row)
-			var bottom_open: bool = not is_built.call(column, row + 1)
-			var left_open: bool = not is_built.call(column - 1, row)
+			# Whether each side's neighbouring cell isn't built (off the grid
+			# counts as not built).
+			var at_cell := row * cells_x + column
+			var top_open := row == 0 or built[at_cell - cells_x] == 0
+			var right_open := column == cells_x - 1 or built[at_cell + 1] == 0
+			var bottom_open := row == cells_z - 1 or built[at_cell + cells_x] == 0
+			var left_open := column == 0 or built[at_cell - 1] == 0
 			if top_open:
 				edge.append_array([a, a + 1])
 			if right_open:
@@ -211,30 +215,85 @@ func build(size: float, step: float, height: Callable, color: Callable, material
 	indices.resize(i)
 	indices.append_array(extra_indices)
 	var slope_of := across if across.is_valid() else height
-	for at in extra:
-		points.append(Vector3(at.x, height.call(at.x, at.y), at.y))
-		normals.append(Vector3.UP)
-		colors.append(Color())
-		if weights.is_valid():
-			uvs.append(Vector2.ZERO)
-			uv2s.append(Vector2.ZERO)
+	# The extra points' heights, on the worker threads a batch at a time.
+	var extra_heights := []
+	extra_heights.resize(ceili(extra.size() / float(EDGE_BATCH)))
+	parallel(extra_heights.size(), func(batch: int) -> void:
+		var found := PackedFloat32Array()
+		for k in range(batch * EDGE_BATCH, mini((batch + 1) * EDGE_BATCH, extra.size())):
+			found.append(height.call(extra[k].x, extra[k].y))
+		extra_heights[batch] = found
+	)
+	for batch in extra_heights.size():
+		var found: PackedFloat32Array = extra_heights[batch]
+		for k in found.size():
+			var at := extra[batch * EDGE_BATCH + k]
+			points.append(Vector3(at.x, found[k], at.y))
+	normals.resize(points.size())
+	colors.resize(points.size())
+	if weights.is_valid():
+		uvs.resize(points.size())
+		uv2s.resize(points.size())
+	for k in range(width * depth, points.size()):
+		normals[k] = Vector3.UP
 	# Every point on the edges: its normal from the ground on both sides,
-	# and its color and layers again for it.
+	# and its color and layers again for it, on the worker threads a batch
+	# at a time.
 	for k in extra.size():
 		edge.append(width * depth + k)
 	var done := {}
+	var unique := PackedInt32Array()
 	for index in edge:
-		if done.has(index):
-			continue
-		done[index] = true
-		var at := points[index]
-		var normal := _edge_normal(slope_of, at.x, at.z)
-		normals[index] = normal
-		colors[index] = color.call(at.x, at.z, at.y, normal)
-		if weights.is_valid():
-			var layers: Color = weights.call(at.x, at.z, at.y, normal)
-			uvs[index] = Vector2(layers.r, layers.g)
-			uv2s[index] = Vector2(layers.b, layers.a)
+		if not done.has(index):
+			done[index] = true
+			unique.append(index)
+	var edge_points := PackedVector3Array()
+	edge_points.resize(unique.size())
+	for k in unique.size():
+		edge_points[k] = points[unique[k]]
+	# The slopes that reach across into a neighbour's ground (`across`
+	# outside what `own` holds) are taken here, in order, on this thread,
+	# as a neighbour's code isn't made to run on the worker threads; the
+	# rest there with the colours and layers.
+	var edge_normals := PackedVector3Array()
+	edge_normals.resize(unique.size())
+	var to_find := PackedByteArray()
+	to_find.resize(unique.size())
+	var d := EDGE_SLOPE_SPAN
+	for k in unique.size():
+		var at := edge_points[k]
+		if across.is_valid() and (not own.is_valid() or not (own.call(Vector2(at.x - d, at.z)) and own.call(Vector2(at.x + d, at.z))
+				and own.call(Vector2(at.x, at.z - d)) and own.call(Vector2(at.x, at.z + d)))):
+			edge_normals[k] = _edge_normal(slope_of, at.x, at.z)
+		else:
+			to_find[k] = 1
+	var shaded := []
+	shaded.resize(ceili(unique.size() / float(EDGE_BATCH)))
+	parallel(shaded.size(), func(batch: int) -> void:
+		var batch_normals := PackedVector3Array()
+		var batch_colors := PackedColorArray()
+		var batch_layers := PackedColorArray()
+		for k in range(batch * EDGE_BATCH, mini((batch + 1) * EDGE_BATCH, edge_points.size())):
+			var at := edge_points[k]
+			var normal := _edge_normal(slope_of, at.x, at.z) if to_find[k] == 1 else edge_normals[k]
+			batch_normals.append(normal)
+			batch_colors.append(color.call(at.x, at.z, at.y, normal))
+			if weights.is_valid():
+				batch_layers.append(weights.call(at.x, at.z, at.y, normal))
+		shaded[batch] = [batch_normals, batch_colors, batch_layers]
+	)
+	for batch in shaded.size():
+		var batch_normals: PackedVector3Array = shaded[batch][0]
+		var batch_colors: PackedColorArray = shaded[batch][1]
+		var batch_layers: PackedColorArray = shaded[batch][2]
+		for k in batch_normals.size():
+			var index := unique[batch * EDGE_BATCH + k]
+			normals[index] = batch_normals[k]
+			colors[index] = batch_colors[k]
+			if weights.is_valid():
+				var layers := batch_layers[k]
+				uvs[index] = Vector2(layers.r, layers.g)
+				uv2s[index] = Vector2(layers.b, layers.a)
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = points
@@ -264,6 +323,10 @@ static func parallel(count: int, work: Callable) -> void:
 		return
 	var task := WorkerThreadPool.add_group_task(work, count)
 	WorkerThreadPool.wait_for_group_task_completion(task)
+
+
+## How many edge points each worker task takes at once.
+static var EDGE_BATCH := 256
 
 
 ## How far either side of an edge point its slope is measured, the same for

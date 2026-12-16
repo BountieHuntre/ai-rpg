@@ -324,11 +324,17 @@ func _build_trees() -> void:
 	for attempt in 7000:
 		var point := Vector2(rng.randf_range(-EDGE, EDGE), rng.randf_range(-EDGE, EDGE))
 		var chance := 0.03 + 0.55 * _woods_density(point)
+		# The roll first: over the most the height could make the chance, it
+		# fails whatever the height, so the height isn't worked out (the same
+		# trees as rolling after it, the draws in the same order).
+		var roll := rng.randf()
+		if roll > chance + 0.25:
+			continue
 		var y := height_at(point.x, point.y)
 		chance += 0.25 * smoothstep(8.0, 14.0, y) * (1.0 - smoothstep(26.0, 32.0, y))
 		# Not where the ground shows rock (mountain slopes), only on its
 		# grass and dirt.
-		if rng.randf() > chance or not _clear_for_tree(point, y) or shows_rock(point, y, _ground_layers):
+		if roll > chance or not _clear_for_tree(point, y) or shows_rock(point, y, _ground_layers):
 			continue
 		var size := rng.randf_range(0.8, 1.3)
 		var base := Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * size), Vector3(point.x, y, point.y))
@@ -368,9 +374,14 @@ func _build_rocks() -> void:
 	var placed := variant_lists(ROCK_VARIANTS)
 	for attempt in 1500:
 		var point := Vector2(rng.randf_range(-EDGE, EDGE), rng.randf_range(-EDGE, EDGE))
+		# The roll first, as for the trees: over the most the chance can be,
+		# the height isn't needed.
+		var roll := rng.randf()
+		if roll > 0.04 + 0.4:
+			continue
 		var y := height_at(point.x, point.y)
 		var chance := 0.04 + 0.4 * smoothstep(9.0, 20.0, y)
-		if rng.randf() > chance or not _clear_for_tree(point, minf(y, 30.0)):
+		if roll > chance or not _clear_for_tree(point, minf(y, 30.0)):
 			continue
 		var size := Vector3(rng.randf_range(0.6, 2.2), rng.randf_range(0.4, 1.4), rng.randf_range(0.6, 2.2))
 		placed[rng.randi_range(0, ROCK_VARIANTS - 1)].append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(size), Vector3(point.x, y + size.y * 0.15, point.y)))

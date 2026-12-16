@@ -154,11 +154,11 @@ func _ore_foot(p: Vector2, water_level: float, found: Array) -> Vector3:
 	for e: Array in zone.enclosures:
 		if p.x >= float(e[0]) - 4.0 and p.x <= float(e[2]) + 4.0 and p.y >= float(e[1]) - 4.0 and p.y <= float(e[3]) + 4.0:
 			return Vector3.INF
-	var y := zone.height_at(p.x, p.y)
+	var y := zone.ground_height(p.x, p.y)
 	if y < water_level + 0.4:
 		return Vector3.INF
-	var normal := Vector3(zone.height_at(p.x - 1.0, p.y) - zone.height_at(p.x + 1.0, p.y), 2.0,
-		zone.height_at(p.x, p.y - 1.0) - zone.height_at(p.x, p.y + 1.0)).normalized()
+	var normal := Vector3(zone.ground_height(p.x - 1.0, p.y) - zone.ground_height(p.x + 1.0, p.y), 2.0,
+		zone.ground_height(p.x, p.y - 1.0) - zone.ground_height(p.x, p.y + 1.0)).normalized()
 	if normal.y < 0.8:
 		return Vector3.INF
 	for other: Vector3 in found:
@@ -169,8 +169,8 @@ func _ore_foot(p: Vector2, water_level: float, found: Array) -> Vector3:
 	var best_rise := 0.0
 	for k in 12:
 		var way := Vector2(cos(TAU * k / 12.0), sin(TAU * k / 12.0))
-		var near := zone.height_at(p.x + way.x * FOOT_NEAR, p.y + way.y * FOOT_NEAR) - y
-		var far := zone.height_at(p.x + way.x * FOOT_NEAR * 2.0, p.y + way.y * FOOT_NEAR * 2.0) - y
+		var near := zone.ground_height(p.x + way.x * FOOT_NEAR, p.y + way.y * FOOT_NEAR) - y
+		var far := zone.ground_height(p.x + way.x * FOOT_NEAR * 2.0, p.y + way.y * FOOT_NEAR * 2.0) - y
 		if near >= FOOT_RISE and far >= FOOT_HIGH and near > best_rise:
 			best_rise = near
 			best = way
@@ -187,11 +187,11 @@ func _ore_foot(p: Vector2, water_level: float, found: Array) -> Vector3:
 	var foot := p
 	for k in int(FOOT_NEAR * 2.0 / 0.25):
 		var next := foot + best * 0.25
-		if zone.height_at(next.x, next.y) - zone.height_at(foot.x, foot.y) > 0.12:
+		if zone.ground_height(next.x, next.y) - zone.ground_height(foot.x, foot.y) > 0.12:
 			break
 		foot = next
 	var set := foot + best * FOOT_SET
-	var spot := Vector3(set.x, zone.height_at(foot.x, foot.y), set.y)
+	var spot := Vector3(set.x, zone.ground_height(foot.x, foot.y), set.y)
 	facings[spot] = atan2(-best.x, -best.y)
 	return spot
 
@@ -211,8 +211,8 @@ func _try(p: Vector2, kind: String, water_level: float, found: Array, by_ground:
 	if y < water_level + 0.4:
 		return Vector3.INF
 	var step := 1.0
-	var normal := Vector3(zone.height_at(p.x - step, p.y) - zone.height_at(p.x + step, p.y), 2.0 * step,
-		zone.height_at(p.x, p.y - step) - zone.height_at(p.x, p.y + step)).normalized()
+	var normal := Vector3(zone.ground_height(p.x - step, p.y) - zone.ground_height(p.x + step, p.y), 2.0 * step,
+		zone.ground_height(p.x, p.y - step) - zone.ground_height(p.x, p.y + step)).normalized()
 	if normal.y < (HERB_FLAT if kind == "herb" else ORE_FLAT):
 		return Vector3.INF
 	for other: Vector3 in found:
@@ -220,7 +220,7 @@ func _try(p: Vector2, kind: String, water_level: float, found: Array, by_ground:
 			return Vector3.INF
 	var weights := zone.ground_weights()
 	if weights.is_valid():
-		var rock := zone.shows_rock(p, y, weights)
+		var rock := zone.shows_rock(p, y, weights, true)
 		if by_ground and (kind == "ore") != rock:
 			return Vector3.INF
 		if kind == "herb":
