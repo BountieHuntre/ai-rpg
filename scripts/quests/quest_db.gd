@@ -2,9 +2,12 @@ class_name QuestDB
 extends RefCounted
 ## Quests: the classic rules each one is built on (data/classic/quests.json,
 ## from CMaNGOS quest_template) joined with the game's own title, text and
-## quest givers (data/quests.json). Givers and enders are NPC node names.
+## quest givers (data/quests.json). Givers and enders are NPC node names. The
+## game's own quests (ids from 960000) have their rules in data/own_quests.json,
+## in the same fields, merged over the classic ones.
 
 const RULES_PATH := "res://data/classic/quests.json"
+const OWN_RULES_PATH := "res://data/own_quests.json"
 const TEXT_PATH := "res://data/quests.json"
 
 static var _quests: Dictionary
@@ -119,10 +122,14 @@ static func xp_value(quest: Dictionary, player_level: int) -> int:
 static func _get_quests() -> Dictionary:
 	if _quests.is_empty():
 		var rules: Dictionary = Mods.read_json(RULES_PATH)
+		var own: Dictionary = Mods.read_json(OWN_RULES_PATH)
+		for key: String in own:
+			if not key.begins_with("_"):
+				rules[key] = own[key]
 		var texts: Dictionary = Mods.read_json(TEXT_PATH)
 		for key: String in texts:
 			if not rules.has(key):
-				push_error("Quest %s has text but no rules in %s" % [key, RULES_PATH])
+				push_error("Quest %s has text but no rules in %s or %s" % [key, RULES_PATH, OWN_RULES_PATH])
 				continue
 			var quest: Dictionary = rules[key].duplicate(true)
 			quest.merge(texts[key])

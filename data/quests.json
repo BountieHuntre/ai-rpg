@@ -1783,5 +1783,113 @@
 		"objectives": "Plant the Tainted Heart in Denalor's Planter.",
 		"progress": "",
 		"completion": "You bury the heart in the planter's earth. A green shoot pushes up through the soil almost at once."
+	},
+	"960001": {
+		"title": "Word for the Crown",
+		"giver": "MarshalThorne",
+		"ender": "CaptainRolandAshe",
+		"details": "You've done more for Harrowfield than half my watch. Now I need a rider I can trust.\n\nThis letter goes to the crown: brigands on the farms, gnolls in the hills, fish-men in the mere, and not enough swords to answer any of them. Aldgate's walls are west over the pass, down the Kings' Road.\n\nGive it to Captain Roland Ashe at the Gate of Kings, into his hand and no other's.",
+		"objectives": "Take Marshal Thorne's Letter to the Crown to Captain Roland Ashe at the Gate of Kings in Aldgate.",
+		"progress": "Something for the gate?",
+		"completion": "Thorne's seal. I'd know that blot of wax anywhere.\n\nYou rode all the way from Wexford with this? Then you've earned a look at the city. Welcome to Aldgate, traveller."
+	},
+	"960002": {
+		"title": "Through the Gate of Kings",
+		"giver": "CaptainRolandAshe",
+		"ender": "StewardCorwynBask",
+		"details": "A letter for the crown doesn't sit in a guardhouse. It goes up.\n\nFollow the Kings' Walk west, past the statues of the old kings, and take the stair on your right up to the Keep. Steward Corwyn Bask keeps the King's door. He'll want to see the seal unbroken, so keep it that way.",
+		"objectives": "Take Marshal Thorne's Letter to the Crown to Steward Corwyn Bask in the King's Keep.",
+		"progress": "You have business with the King?",
+		"completion": "From Harrowfield, by way of the gate captain? Unbroken, too. Good.\n\nHis Majesty sees petitioners in the great hall. He will want to hear this from the one who carried it."
+	},
+	"960003": {
+		"title": "An Audience with the King",
+		"giver": "StewardCorwynBask",
+		"ender": "KingEdmundAldane",
+		"details": "His Majesty will see you now. Approach the throne, bow, and do not speak until you are spoken to.\n\nGive him the Marshal's letter yourself. He has always said a letter is only half a report, and the rider is the other half.",
+		"objectives": "Present Marshal Thorne's Letter to the Crown to King Edmund Aldane in the great hall of the King's Keep.",
+		"progress": "Yes? Speak.",
+		"completion": "Thorne's hand. He never writes unless the fire is already at the door.\n\nYou'll have your soldiers, Marshal. And you, traveller, have my thanks. Take this for the road.\n\nStay a while. A kingdom is only words on a map until you've walked its streets."
+	},
+	"960004": {
+		"title": "The Dawn's Welcome",
+		"giver": "KingEdmundAldane",
+		"ender": "ArchbishopOswinHale",
+		"details": "Before you go about my city, go to the Cathedral of the Dawn at the head of the Kings' Walk. Archbishop Oswin Hale blesses every new sword that comes through my gates.\n\nIt's an old custom. I am fond of old customs. Most of them are why the walls still stand.",
+		"objectives": "Speak with Archbishop Oswin Hale in the Cathedral of the Dawn.",
+		"progress": "",
+		"completion": "The King sent you? He sends me everyone worth blessing.\n\nKneel a moment. May the Dawn walk before you, and the Light find you when the road goes dark. There. Now, the city is large and easy to lose yourself in. Let me point you the right way."
+	},
+	"960005": {
+		"title": "A Room at the Gull",
+		"giver": "ArchbishopOswinHale",
+		"ender": "MartaGull",
+		"details": "Every traveller needs a bed, and the best in Aldgate are at the Gilded Gull, on the street down to the Harbour Gate in the Old Town.\n\nMarta Gull keeps it. Tell her the Archbishop sent you and she may even give you the room that doesn't leak.",
+		"objectives": "Speak with Marta Gull at the Gilded Gull in the Old Town.",
+		"progress": "",
+		"completion": "The Archbishop's sending me his strays again, is he? Well, you look less trouble than the last one.\n\nThere's a bed upstairs and stew on the fire. Sit, sit."
+	},
+	"960006": {
+		"title": "Down to the Harbour",
+		"giver": "MartaGull",
+		"ender": "HarbourmasterWennaPike",
+		"details": "Since you're up and about: Wenna Pike, the Harbourmaster, was in here last night grumbling that she's short of hands on the quay. Ships in, cargo out, and half her dockers down with the cough.\n\nIt's straight down the street and out through the Harbour Gate. Tell her Marta sent you. She owes me for three suppers.",
+		"objectives": "Speak with Harbourmaster Wenna Pike on the Harbour's quay.",
+		"progress": "",
+		"completion": "Marta sent you? Then she wants me to pay my tab. Ha.\n\nI'll take any hands I can get. But you've the look of someone already running errands for the crown, so go and tell the King his harbour's still afloat. Then come back if you want work."
+	},
+	"960007": {
+		"title": "The King's Own",
+		"giver": "HarbourmasterWennaPike",
+		"ender": "KingEdmundAldane",
+		"details": "His Majesty likes to know his new friends have found their feet. Go back up to the Keep and tell him you've seen the gate, the cathedral, the Gull and the quay.\n\nAnd tell him the harbour needs dockers. He won't listen, but tell him anyway.",
+		"objectives": "Return to King Edmund Aldane in the King's Keep.",
+		"progress": "Well? What do you make of my city?",
+		"completion": "Back already, and you've walked the whole of it. Good.\n\nThe Harbourmaster asks for dockers every week. She'll have them, one day. Until then, Aldgate has you. Choose something from my armoury; a friend of the crown shouldn't go about in rags."
+	},
+	"960011": {
+		"title": "Halls of the Old Town",
+		"giver": "ArchbishopOswinHale",
+		"ender": "SerAlysHardwin",
+		"details": "You carry yourself like one of the Spellswords. They keep the Hall of Edges in the Old Town, and Ser Alys Hardwin teaches there.\n\nGo and make yourself known. You'll train there while you're in Aldgate, and it does no harm to have a friend in the hall.",
+		"objectives": "Speak with Ser Alys Hardwin in the Hall of Edges in the Old Town.",
+		"progress": "",
+		"completion": "The Archbishop sent you? Then you're welcome here. Come to me whenever you're ready to learn more."
+	},
+	"960012": {
+		"title": "Halls of the Old Town",
+		"giver": "ArchbishopOswinHale",
+		"ender": "WystanHawke",
+		"details": "You carry yourself like one of the Falconers. They keep the Mews in the Old Town, and Wystan Hawke teaches there.\n\nGo and make yourself known. You'll train there while you're in Aldgate, and it does no harm to have a friend in the hall.",
+		"objectives": "Speak with Wystan Hawke in the Mews in the Old Town.",
+		"progress": "",
+		"completion": "The Archbishop sent you? Then you're welcome here. Come to me whenever you're ready to learn more."
+	},
+	"960013": {
+		"title": "Halls of the Old Town",
+		"giver": "ArchbishopOswinHale",
+		"ender": "MorrowQuell",
+		"details": "You carry yourself like one of the Gravecallers. They keep the Lamplit Crypt in the Old Town, and Morrow Quell teaches there.\n\nGo and make yourself known. You'll train there while you're in Aldgate, and it does no harm to have a friend in the hall.",
+		"objectives": "Speak with Morrow Quell in the Lamplit Crypt in the Old Town.",
+		"progress": "",
+		"completion": "The Archbishop sent you? Then you're welcome here. Come to me whenever you're ready to learn more."
+	},
+	"960014": {
+		"title": "The Lanternbearers' Lamps",
+		"giver": "ArchbishopOswinHale",
+		"ender": "AldwinLume",
+		"details": "You carry yourself like one of the Lanternbearers. Their trainer is closer than you think: Aldwin Lume keeps the lamps here in the cathedral, along the aisle beside me.\n\nGo and make yourself known. You'll train with him while you're in Aldgate, and it does no harm to have a friend under this roof.",
+		"objectives": "Speak with Aldwin Lume in the Cathedral of the Dawn.",
+		"progress": "",
+		"completion": "The Archbishop sent you? Then you're welcome here. Come to me whenever you're ready to learn more."
+	},
+	"61": {
+		"title": "Shipment to Aldgate",
+		"giver": "FriarOsric",
+		"ender": "SisterMaudeLinden",
+		"details": "The candles you brought back did more than light our vespers. We had wax to spare, and the brothers have been dipping tapers day and night.\n\nThe Cathedral of the Dawn in Aldgate buys our candles, and they've waited long enough for this crate. Sister Maude Linden keeps the cathedral's stores. Take it to her: south over the bridge into Harrowfield, then west over the pass and down the Kings' Road to the city.",
+		"objectives": "Take Friar Osric's Shipment to Sister Maude Linden in the Cathedral of the Dawn in Aldgate.",
+		"progress": "Is that from the priory? We've been burning stubs for a week.",
+		"completion": "Osric's tapers, and a full crate of them! The Archbishop will be pleased. The last lot came half melted.\n\nHere, take something from our stores for your trouble. The road from the vale is long."
 	}
 }

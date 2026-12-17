@@ -10,6 +10,11 @@ classic names in unnoticed.
 """
 
 ITEMS = {
+    "William's Shipment": "Friar Osric's Shipment",
+    # Shipment to Stormwind's rewards.
+    "Elixir of Lion's Strength": "Elixir of the Bull",
+    'Explosive Rocket': 'Sparkcap Rocket',
+    'Oil of Olaf': 'Oil of Odric',
     # The Magus's conjured food, water and mana stones.
     'Conjured Muffin': 'Spellbaked Muffin',
     'Conjured Bread': 'Spellbaked Bread',
@@ -486,6 +491,7 @@ RECIPE_PREFIXES = ("Pattern: ", "Plans: ", "Recipe: ", "Formula: ", "Schematic: 
 
 # Item flavor text, replaced whole.
 DESCRIPTIONS = {
+    'There is a note attached.': 'A note is tied to the crate.',
     # Kareth.
     'This small rune marks the bearer as a lieutenant in the Burning Blade.': 'This small rune marks the bearer as a lieutenant in the Ember Cult.',
     "Princess - First Prize": "Duchess - First Prize",
@@ -813,6 +819,9 @@ VENDORS = {
 # The game code recognises spell kinds by these name patterns: "Oath of" seals,
 # "Verdict" judgements, "Boon of" blessings and "... Presence" auras.
 SPELLS = {
+    # Shipment to Stormwind's rewards' spells.
+    'Lesser Armor': 'Lesser Hardening',
+    'Rocket Blast': 'Sparkcap Blast',
     # The professions' smelting of the renamed ores.
     'Smelt Mithril': 'Smelt Moonsteel',
     'Smelt Thorium': 'Smelt Starmetal',

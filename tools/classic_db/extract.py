@@ -165,7 +165,8 @@ def fill_skinning(creatures):
 # on Murlocs, Protect the Frontier, Red Linen Goods, Princess Must Die!, Lost
 # Necklace, Pie for Billy, Back to Billy, Goldtooth, Young Lovers, Speak with
 # Gramma, Note to William, Collecting Kelp, The Escape and Wanted: "Hogger".
-QUESTS = [783, 5261, 33, 18, 7, 15, 21, 60, 47,
+# Shipment to Stormwind (61) is the vale's Friar Osric's delivery to Aldgate.
+QUESTS = [783, 5261, 33, 18, 7, 15, 21, 60, 47, 61,
           2158, 40, 11, 46, 52, 83, 88, 85, 86, 84, 87, 106, 111, 107, 112, 114, 176,
           62, 76, 239, 35, 37, 45, 71, 39, 59, 5545, 123, 147,
           # Kareth. Emberhollow's, from the Valley of Trials: The New Horde,

@@ -908,7 +908,7 @@ func _do_errand() -> bool:
 	if npc == null or not is_instance_valid(npc):
 		_errand = {}
 		return false
-	if global_position.distance_to(npc.global_position) > NPC_REACH:
+	if not _reaches(npc):
 		_go_to(npc.global_position)
 		return true
 	_has_destination = false
@@ -1090,7 +1090,7 @@ func _solo_idle() -> void:
 	if _quest_business():
 		var npc := _business
 		if npc:
-			if global_position.distance_to(npc.global_position) <= NPC_REACH:
+			if _reaches(npc):
 				_talk_to(npc)
 			else:
 				_go_to(npc.global_position)
@@ -1281,6 +1281,15 @@ func _has_business(npc_id: String) -> bool:
 			return true
 	return false
 
+
+## Within NPC_REACH of an NPC. A far bot walks the ground's height and never
+## climbs onto floors (the King's Keep's hall stands on a terrace well above
+## the ground under it), so for it only the distance across the ground counts.
+func _reaches(npc: Npc) -> bool:
+	var gap := npc.global_position - global_position
+	if _far:
+		gap.y = 0.0
+	return gap.length() <= NPC_REACH
 
 ## Hands in its finished quests for their XP, then takes what's on offer.
 func _talk_to(npc: Npc) -> void:

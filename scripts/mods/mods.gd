@@ -20,7 +20,7 @@ const MOD_FILE := "mod.json"
 const DEFINING_KEYS := ["id", "Id", "entry", "Entry"]
 ## The game's own files whose numbers mods' names never take.
 const GAME_FILES := ["data/classic/items.json", "data/items.json", "data/classic/creatures.json",
-	"data/classic/quests.json", "data/classic/gameobjects.json", "data/classic/spells.json",
+	"data/classic/quests.json", "data/own_quests.json", "data/classic/gameobjects.json", "data/classic/spells.json",
 	"data/classic/loot_tables.json", "data/classic/vendors.json", "data/classic/professions.json"]
 const GAME_DIRS := ["data/classes", "data/designs", "data/designs/professions"]
 
