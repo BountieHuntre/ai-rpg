@@ -1,5 +1,20 @@
 [
 	{
+		"version": "0.35.0",
+		"date": "12-17-2026",
+		"notes": [
+			"A new class, the Lanternbearer: a healer who carries a lantern of hallowed flame, open to every race. Heal, shield and cleanse your party, or take the Ember tree and burn your enemies with holy fire.",
+			"Lanternbearers build Kindling by healing the wounded (or, with Kindled Wrath, by striking enemies) and spend it to make Light of Dawn, Dawnfire, Lantern Ward, Flare and more stronger. Kindling also keeps some of your mana coming back while you cast.",
+			"Lanterns are a new kind of off-hand item, from the Tin Lantern you start with to the Dawnkeeper's Shrine Lamp, and they swing from your hand as you move.",
+			"Lanternbearer trainers stand in every starting town and second town, and in Aldgate's cathedral.",
+			"Party bots can be healers: a Lanternbearer in your party heals by default, keeps the tank shielded and stands back from the fight.",
+			"Report a Bug: report problems from the Esc menu or character select, with a screenshot and the game's details attached. Reports go to the developer's GitHub and to the bug report forum on the game's Discord server. Your character's name is hidden, and if you're offline the report is sent the next time you play.",
+			"The weather, clouds and time of day are saved, so you come back to the same sky you left.",
+			"A weapon's enchant glow now disappears as soon as you put the weapon away.",
+			"Entering the world is faster: about a third quicker in the bigger zones."
+		]
+	},
+	{
 		"version": "0.34.1",
 		"date": "12-15-2026",
 		"notes": [
