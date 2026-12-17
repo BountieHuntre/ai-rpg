@@ -1,0 +1,209 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/sunburnt_steppe/sunburnt_steppe.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/npc.tscn" id="2_npc"]
+
+[node name="SunburntSteppe" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="OlgraDustmantle" parent="." instance=ExtResource("2_npc")]
+npc_name = "Olgra Dustmantle"
+subname = "Innkeeper"
+vendor = 3934
+appearance = {
+"body": 1
+}
+race = "orc"
+
+[node name="WardenGorm" parent="." instance=ExtResource("2_npc")]
+npc_name = "Warden Gorm Ironvow"
+subname = ""
+appearance = {
+"body": 0
+}
+race = "orc"
+
+[node name="GorrakAshgrief" parent="." instance=ExtResource("2_npc")]
+npc_name = "Gorrak Ashgrief"
+subname = ""
+appearance = {
+"body": 0
+}
+race = "orc"
+
+[node name="HuntressVesha" parent="." instance=ExtResource("2_npc")]
+npc_name = "Huntress Vesha Thornclaw"
+subname = ""
+appearance = {
+"body": 1
+}
+race = "orc"
+
+[node name="Gruzok" parent="." instance=ExtResource("2_npc")]
+npc_name = "Gruzok"
+subname = ""
+appearance = {
+"body": 0
+}
+race = "orc"
+
+[node name="TovaEarthsong" parent="." instance=ExtResource("2_npc")]
+npc_name = "Tova Earthsong"
+subname = ""
+appearance = {
+"body": 1
+}
+race = "hornkin"
+
+[node name="DarzaQuickblade" parent="." instance=ExtResource("2_npc")]
+npc_name = "Darza Quickblade"
+subname = ""
+appearance = {
+"body": 1
+}
+race = "orc"
+
+[node name="Brug" parent="." instance=ExtResource("2_npc")]
+npc_name = "Brug"
+subname = "Provisioner"
+vendor = 3481
+appearance = {
+"body": 0
+}
+race = "orc"
+
+[node name="Ruthok" parent="." instance=ExtResource("2_npc")]
+npc_name = "Ruthok"
+subname = "Bowyer"
+vendor = 3488
+appearance = {
+"body": 0
+}
+race = "troll"
+
+[node name="KeshHawkfeather" parent="." instance=ExtResource("2_npc")]
+npc_name = "Kesh Hawkfeather"
+subname = "Armorer"
+vendor = 3483
+appearance = {
+"body": 0
+}
+race = "hornkin"
+
+[node name="CaptainGrimgate" parent="." instance=ExtResource("2_npc")]
+npc_name = "Captain Rorgath Grimgate"
+subname = ""
+appearance = {
+"body": 0
+}
+race = "orc"
+
+[node name="BaronRizzlecog" parent="." instance=ExtResource("2_npc")]
+npc_name = "Baron Rizzlecog"
+subname = ""
+appearance = {
+"body": 0
+}
+race = "gnome"
+
+[node name="MebbleFizzwhistle" parent="." instance=ExtResource("2_npc")]
+npc_name = "Mebble Fizzwhistle"
+subname = ""
+appearance = {
+"body": 1
+}
+race = "gnome"
+
+[node name="WharfmasterNobblewick" parent="." instance=ExtResource("2_npc")]
+npc_name = "Wharfmaster Nobblewick"
+subname = ""
+appearance = {
+"body": 0
+}
+race = "gnome"
+
+[node name="Nixxle" parent="." instance=ExtResource("2_npc")]
+npc_name = "Nixxle"
+subname = "Provisioner"
+vendor = 3498
+appearance = {
+"body": 1
+}
+race = "gnome"
+
+[node name="Grizzik" parent="." instance=ExtResource("2_npc")]
+npc_name = "Grizzik"
+subname = "Armorer"
+vendor = 3493
+appearance = {
+"body": 0
+}
+race = "gnome"
+
+[node name="ZorkleIroncog" parent="." instance=ExtResource("2_npc")]
+npc_name = "Zorkle Ironcog"
+subname = "Weaponsmith"
+vendor = 3491
+appearance = {
+"body": 0
+}
+race = "gnome"
+
+[node name="Pinspindle" parent="." instance=ExtResource("2_npc")]
+npc_name = "Pinspindle"
+subname = "Clothier & Tanner"
+vendor = 3492
+appearance = {
+"body": 1
+}
+race = "gnome"
+
+[node name="HovaSunmane" parent="." instance=ExtResource("2_npc")]
+npc_name = "Hova Sunmane"
+subname = "Innkeeper"
+vendor = 7714
+appearance = {
+"body": 1
+}
+race = "hornkin"
+
+[node name="TaroLongstride" parent="." instance=ExtResource("2_npc")]
+npc_name = "Taro Longstride"
+subname = "Butcher"
+vendor = 3705
+appearance = {
+"body": 0
+}
+race = "hornkin"
+
+[node name="KirroStonehoof" parent="." instance=ExtResource("2_npc")]
+npc_name = "Kirro Stonehoof"
+subname = ""
+appearance = {
+"body": 0
+}
+race = "hornkin"
+
+[node name="GanuStonehorn" parent="." instance=ExtResource("2_npc")]
+npc_name = "Ganu Stonehorn"
+subname = ""
+appearance = {
+"body": 0
+}
+race = "hornkin"
+
+[node name="TattokSteelhand" parent="." instance=ExtResource("2_npc")]
+npc_name = "Tattok Steelhand"
+subname = ""
+appearance = {
+"body": 0
+}
+race = "hornkin"
+
+[node name="Grimtooth" parent="." instance=ExtResource("2_npc")]
+npc_name = "Grimtooth"
+subname = ""
+appearance = {
+"body": 0
+}
+race = "tuskfolk"

@@ -1,7 +1,9 @@
 """Builds a release in packs (see CLAUDE.md, Release builds):
 
-    python tools/release/build_release.py [--version 0.28.0] [--publish]
+    python tools/release/build_release.py [--version 0.28.0] [--publish] [--no-checks]
 
+0. plays the game's checks (tools/tests/run_checks.py, about 8 minutes) and
+   stops if any fails; --no-checks skips them (for trying the build itself);
 1. exports the game as a zip of every file (--export-pack) and the engine exe
    (--export-release, of which only the exe is kept);
 2. splits the zip into packs (tools/release/split_packs.gd, by packs.json);
@@ -97,6 +99,7 @@ def main():
     parser.add_argument("--version", default=project_version())
     parser.add_argument("--out", default=os.path.join(ROOT, "build", "release"))
     parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--no-checks", action="store_true")
     args = parser.parse_args()
     version = args.version
     out = args.out
@@ -104,6 +107,12 @@ def main():
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(os.path.join(work, "exe"))
     print("Release %s" % version)
+
+    # 0. The checks: a release never goes out with one failing.
+    if not args.no_checks:
+        checks = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "tests", "run_checks.py")])
+        if checks.returncode != 0:
+            sys.exit("A check failed (above); fix it, or pass --no-checks to build anyway.")
 
     # 1. The export.
     all_zip = os.path.join(work, "all.zip")

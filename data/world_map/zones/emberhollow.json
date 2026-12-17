@@ -3,12 +3,12 @@
 	"key": "emberhollow",
 	"style": "parchment",
 	"origin": [
-		2061.86,
-		-2138.14
+		2083.7,
+		-2116.3
 	],
 	"yards": 1.5,
-	"cols": 884,
-	"rows": 831,
+	"cols": 803,
+	"rows": 802,
 	"layers": [
 		"ridges",
 		"mountains",
@@ -80,7 +80,7 @@
 			"the peons' camp",
 			2462.0,
 			-1716.0,
-			26.0,
+			26.8,
 			"emberhollow/1.png",
 			""
 		],
@@ -104,13 +104,18 @@
 	"neighbours": [
 		[
 			"Redsand Coast",
-			2150.0,
-			-1806.7
+			2162.1,
+			-1796.4
+		],
+		[
+			"Ironmaw Hold",
+			2757.5,
+			-1993.3
 		],
 		[
 			"Fogmarsh",
-			2345.7,
-			-1201.3
+			2358.8,
+			-1205.0
 		]
 	],
 	"group": "redsand",

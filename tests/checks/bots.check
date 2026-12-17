@@ -1,0 +1,19 @@
+# Playerbots: one joins the party, comes when summoned, and fights the
+# player's target when told to, staying alive against a creature its level.
+character 1 10
+sleep 3
+level 10
+testbots 3 =~ bots
+expr player.targeting.set_target(get_tree().get_nodes_in_group("bots")[0])
+invite =~ Invited
+level 12 =~ 12
+expr player.targeting.set_target(null)
+expr cls("Party").members.size() => 1
+summon
+spawn 8 normal wolf =~ Spawned
+target Spawned_1 => Spawned_1
+immortal =~ Spawned
+expr cls("Party").members[0].order_attack(player.enemy_target())
+sleep 20
+status !~ on it 0 hits
+expr cls("Party").members[0].combatant.is_alive() => true

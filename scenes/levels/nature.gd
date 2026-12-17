@@ -114,7 +114,7 @@ static func seed_of(kind: String) -> int:
 const TREE_SEEDS := { "pine": 8101, "pine_snowy": 8101, "oak": 8201, "dead_tree": 8301, "palm": 8401,
 	"elf_tree": 8501, "great_tree": 8601, "bower_violet": 8701, "bower_teal": 8711, "long_bower": 8721,
 	"log_hut": 8801, "moonwell_ring": 8901, "silver_gate": 9001,
-	"tipi_light": 9101, "tipi_dark": 9111, "longhouse": 9201, "totem": 9301 }
+	"tipi_light": 9101, "tipi_dark": 9111, "longhouse": 9201, "totem": 9301, "thornwood": 9401 }
 
 
 ## The unbaked tree of a kind, built from a seed.
@@ -130,6 +130,8 @@ static func build_tree(kind: String, rng_seed: int) -> ArrayMesh:
 			return _dead_tree(rng_seed)
 		"palm":
 			return _palm(rng_seed)
+		"thornwood":
+			return _thornwood(rng_seed)
 		"elf_tree":
 			return _elf_tree(rng_seed)
 		"great_tree":
@@ -1165,6 +1167,48 @@ static func _dead_tree(rng_seed: int) -> ArrayMesh:
 			rng.randf_range(1.2, 1.8), 0.14, 3)
 	var mesh := ArrayMesh.new()
 	wood.add_to(mesh, material("bark", 1.4))
+	return mesh
+
+
+## A thornwood, the steppe's tree, about 5 yards tall: a short leaning
+## trunk forking into two or three limbs that spread up and out, and a wide,
+## flat crown of thin leaf on top, darker underneath.
+static func _thornwood(rng_seed: int) -> ArrayMesh:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = rng_seed
+	var noise := _noise(rng_seed, 0.9)
+	var bark := Builder.new()
+	var leaves := Builder.new()
+	var lean := Vector3(rng.randf_range(-0.35, 0.35), 0.0, rng.randf_range(-0.35, 0.35))
+	var fork := Vector3(0, rng.randf_range(1.6, 2.1), 0) + lean
+	_post(bark, Vector3(0, -0.3, 0), fork, 0.3, 0.22, 6, Color(0.8, 0.8, 0.8))
+	var crown_y := rng.randf_range(4.3, 5.0)
+	var limbs := rng.randi_range(2, 3)
+	var ends: Array[Vector3] = []
+	for i in limbs:
+		var angle := TAU * i / limbs + rng.randf_range(-0.5, 0.5)
+		var out := Vector3(cos(angle), 0, sin(angle))
+		var end := Vector3(fork.x, crown_y - 0.3, fork.z) + out * rng.randf_range(1.3, 2.0)
+		_post(bark, fork - Vector3(0, 0.3, 0), end, 0.17, 0.08, 5, Color(0.75, 0.75, 0.75))
+		ends.append(end)
+	var middle := Vector3(fork.x, crown_y, fork.z)
+	var width := rng.randf_range(3.2, 3.9)
+	var clumps := rng.randi_range(5, 7)
+	for i in clumps:
+		var angle := rng.randf() * TAU
+		var spread := rng.randf_range(0.4, 1.0) * width * 0.55 if i > 0 else 0.0
+		var at := middle + Vector3(cos(angle) * spread, rng.randf_range(-0.15, 0.25), sin(angle) * spread)
+		if i < ends.size():
+			at = ends[i] + Vector3(0, 0.35, 0)
+		var radius := rng.randf_range(1.3, 1.8)
+		var hue := rng.randf_range(-0.04, 0.04)
+		var form := Transform3D(Basis().scaled(Vector3(radius, radius * 0.32, radius)), at)
+		_blob(leaves, 1, form, noise, 0.25, func(point: Vector3, normal: Vector3) -> Color:
+			var v := clampf(0.55 + normal.y * 0.35 + (point.y - crown_y) * 0.2 + rng.randf_range(-0.06, 0.06), 0.3, 1.0)
+			return Color(v + hue, v, v - hue * 2.0))
+	var mesh := ArrayMesh.new()
+	bark.add_to(mesh, material("bark", 1.4))
+	leaves.add_to(mesh, material("leaves", 2.0, 0.25, 2.5))
 	return mesh
 
 

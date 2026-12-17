@@ -1,0 +1,7 @@
+# A new character of this race enters the world at its start, in its kit,
+# its zone built without script errors.
+character 6 10
+sleep 3
+expr world.zone_at(player.global_position).zone_name => "Sunfold Camp"
+expr player.combatant.is_alive() => true
+expr cls("GameState").equipment.size() > 2 => true

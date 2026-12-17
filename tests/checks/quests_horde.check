@@ -1,0 +1,31 @@
+# The Horde's welcome to Ironmaw Hold: Commander Throgg's report carried
+# from Spikewall to the Iron Gate, the seer and the Warlord, the errands
+# round the Hold, a choice of rewards, and the seer's class-only quests.
+character 2 12
+sleep 3
+level 10
+tele spikewall =~ Teleported
+expr cls("QuestLog").for_npc("CommanderThrogg") =~ "id": 960020
+expr cls("QuestLog").accept(960020) => ""
+expr cls("Inventory").count_item(960020) => 1
+tele iron gate =~ Ironmaw
+expr cls("QuestLog").marker("CaptainDroganAshjaw") =~ ?
+expr cls("QuestLog").complete(960020, -1, player.progression) => ""
+expr cls("QuestLog").accept(960021) => ""
+expr cls("QuestLog").complete(960021, -1, player.progression) => ""
+expr cls("QuestLog").accept(960022) => ""
+expr cls("QuestLog").complete(960022, -1, player.progression) => ""
+expr cls("Inventory").count_item(960020) => 0
+expr cls("Inventory").count_item(900702) => 1
+# The Gravecaller's den, and no other class's.
+expr [cls("QuestLog").can_take(960031), cls("QuestLog").can_take(960032), cls("QuestLog").can_take(960033), cls("QuestLog").can_take(960034)] => [false, false, true, false]
+expr cls("QuestLog").accept(960023) => ""
+expr cls("QuestLog").complete(960023, -1, player.progression) => ""
+expr cls("QuestLog").accept(960024) => ""
+expr cls("QuestLog").complete(960024, -1, player.progression) => ""
+expr cls("QuestLog").accept(960025) => ""
+expr cls("QuestLog").complete(960025, -1, player.progression) => "Choose a reward first."
+expr cls("QuestLog").complete(960025, 0, player.progression) => ""
+expr cls("Inventory").count_item(2969) => 1
+# Every NPC the chain names stands in the world.
+expr world.find_child("CommanderThrogg", true, false) != null and world.find_child("CaptainDroganAshjaw", true, false) != null and world.find_child("SeerKazala", true, false) != null and world.find_child("WarlordGrothIronmaw", true, false) != null and world.find_child("MotherGrukka", true, false) != null and world.find_child("SkymasterRokka", true, false) != null and world.find_child("BlademistressYazra", true, false) != null and world.find_child("KeshaSwiftwing", true, false) != null and world.find_child("MorgrinThePale", true, false) != null and world.find_child("HearthmotherWanaka", true, false) != null => true

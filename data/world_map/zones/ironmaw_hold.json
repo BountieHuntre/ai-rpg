@@ -1,0 +1,68 @@
+{
+	"name": "Ironmaw Hold",
+	"key": "ironmaw_hold",
+	"style": "parchment",
+	"origin": [
+		1980.0,
+		-3360.0
+	],
+	"yards": 2.25,
+	"cols": 712,
+	"rows": 938,
+	"layers": [
+		"ridges",
+		"mountains",
+		"roads",
+		"edge"
+	],
+	"marks": [
+		[
+			"graveyard",
+			2566.0,
+			-1984.0,
+			0.0,
+			""
+		],
+		[
+			"forge",
+			2673.9,
+			-2086.2,
+			0.0,
+			""
+		],
+		[
+			"pass",
+			2300.0,
+			-2150.0,
+			3.14,
+			"Redsand Coast",
+			""
+		]
+	],
+	"markers": [],
+	"neighbours": [
+		[
+			"The Shattered Coast",
+			2102.1,
+			-3002.2
+		],
+		[
+			"Redsand Coast",
+			2111.3,
+			-2008.0
+		],
+		[
+			"Emberhollow",
+			2681.3,
+			-1583.6
+		],
+		[
+			"Fogmarsh",
+			2388.7,
+			-1314.5
+		]
+	],
+	"group": "redsand",
+	"parent": "Redsand Coast",
+	"start": ""
+}

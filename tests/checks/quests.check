@@ -1,0 +1,41 @@
+# Quests: a talk-to quest, kill credit, a delivery across zones (Aldgate's
+# chain) with its letter given and taken, XP and money, a choice of rewards,
+# and a class-only quest offered to its own class only.
+character 1 10
+sleep 3
+expr cls("QuestLog").for_npc("WardenHale") =~ "id": 783
+expr cls("QuestLog").accept(783) => ""
+expr cls("QuestLog").marker("PriorAnselm") =~ ?
+expr cls("QuestLog").complete(783, -1, player.progression) => ""
+expr cls("GameState").xp > 0 => true
+# Kill credit, as the vale's wolves give it.
+expr cls("QuestLog").accept(7) => ""
+expr cls("QuestLog").on_kill(6)
+expr cls("QuestLog").objective_lines(7) =~ 1/10
+level 10
+tele wexford =~ Teleported
+expr cls("QuestLog").for_npc("MarshalThorne") =~ "id": 960001
+expr cls("QuestLog").accept(960001) => ""
+expr cls("Inventory").count_item(960001) => 1
+tele gate of kings =~ Aldgate
+expr cls("QuestLog").marker("CaptainRolandAshe") =~ ?
+expr cls("QuestLog").complete(960001, -1, player.progression) => ""
+expr cls("Inventory").count_item(960001) => 0
+expr cls("QuestLog").accept(960002) => ""
+expr cls("QuestLog").complete(960002, -1, player.progression) => ""
+expr cls("QuestLog").accept(960003) => ""
+expr cls("QuestLog").complete(960003, -1, player.progression) => ""
+expr cls("Inventory").count_item(900702) => 1
+expr cls("QuestLog").accept(960004) => ""
+expr cls("QuestLog").complete(960004, -1, player.progression) => ""
+# The Spellsword's hall, and no other class's.
+expr cls("QuestLog").can_take(960011) => true
+expr [cls("QuestLog").can_take(960012), cls("QuestLog").can_take(960013), cls("QuestLog").can_take(960014)] => [false, false, false]
+expr cls("QuestLog").accept(960005) => ""
+expr cls("QuestLog").complete(960005, -1, player.progression) => ""
+expr cls("QuestLog").accept(960006) => ""
+expr cls("QuestLog").complete(960006, -1, player.progression) => ""
+expr cls("QuestLog").accept(960007) => ""
+expr cls("QuestLog").complete(960007, -1, player.progression) => "Choose a reward first."
+expr cls("QuestLog").complete(960007, 1, player.progression) => ""
+expr cls("Inventory").count_item(2973) => 1

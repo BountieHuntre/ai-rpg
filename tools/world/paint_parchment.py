@@ -281,6 +281,13 @@ def link_road(pass_at, into, toward, canvas, wobble_seed, stop_at=None):
 	return pts
 
 
+# How the ground's cobbles layer is painted, by the texture the zone draws in
+# it (its export's "cobble_tex"): paving and sand pale, the steppe's scrub
+# patches not at all (they're only darker grass).
+COBBLES_PAINT = {"cobbles": (206, 196, 168), "sand": (206, 196, 168), "mud": (206, 196, 168),
+	"ochre_dirt": (206, 196, 168), "dry_scrub": None}
+
+
 def paint(key, read, pictures, data_dir):
 	"""Paints zone `key` (an export key) in layers; read(key) gives an export."""
 	head, src = read(key)
@@ -314,6 +321,7 @@ def paint(key, read, pictures, data_dir):
 	x0, z0, x1, z1 = lx0 - margin, lz0 - margin, lx1 + margin, lz1 + margin
 	# Every built zone whose export overlaps the canvas lends its own land.
 	lenders = []
+	heads = {me: head}
 	for zid, ekey in keys.items():
 		if ekey == key or zones.get(zid, {}).get("continent") != continent:
 			continue
@@ -335,6 +343,7 @@ def paint(key, read, pictures, data_dir):
 				cz = [bz0 + (k // bh["cols"]) * bh["yards"] for k in built_on]
 				x0, z0 = min(x0, min(cx) - CAPITAL_ROOM), min(z0, min(cz) - CAPITAL_ROOM)
 				x1, z1 = max(x1, max(cx) + CAPITAL_ROOM), max(z1, max(cz) + CAPITAL_ROOM)
+		heads[zid] = bh
 		lenders.append((zid, bh, bs, (bx0, bz0, bx1, bz1)))
 	yards = max(MIN_YARDS, math.ceil(max(x1 - x0, z1 - z0) / PIXELS * 4) / 4)
 	w, h = int((x1 - x0) / yards), int((z1 - z0) / yards)
@@ -586,8 +595,9 @@ def paint(key, read, pictures, data_dir):
 			col = dm.mix(paper, g, 0.88 * amount)
 			if c and c[3] > 110 and c[5] != 255 and not thin[k]:
 				col = dm.mix(col, (176, 138, 84), 0.5)
-			if c and c[4] > 60:
-				col = dm.mix(col, (206, 196, 168), 0.55)
+			cobbles = COBBLES_PAINT.get(heads.get(whose[k], {}).get("cobble_tex", "cobbles"), COBBLES_PAINT["cobbles"])
+			if c and c[4] > 60 and cobbles:
+				col = dm.mix(col, cobbles, 0.55)
 		elif kd == "n":
 			g = dm.mix(colour_near(k), greens[k], ramp(lowland[k], 0.5, 0.95))
 			# Lit from the north-west: slopes facing it lighter, the far sides darker.

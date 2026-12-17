@@ -152,6 +152,7 @@ func _export(zone: Zone, world: World) -> void:
 		"origin": [area.position.x, area.position.y], "yards": yards, "cols": cols, "rows": rows,
 		"square": [square.position.x, square.position.y, square.size.x, square.size.y],
 		"water_level": water_level if water_level > -INF else null, "sea_level": Zone.SEA_LEVEL,
+		"cobble_tex": _cobble_texture(zone),
 		"trees": trees, "buildings": buildings, "draw_buildings": zone.map_draws_buildings(), "marks": marks, "places": places, "hub": [zone.hub.x, zone.hub.y],
 	}
 	var base := ProjectSettings.globalize_path(OUT_DIR + key)
@@ -461,3 +462,12 @@ static func _kind_of(mesh: Mesh, body_name: String) -> String:
 		if kind in path or (mesh and kind in mesh.resource_name):
 			return kind
 	return "tree"
+
+
+## The texture a zone draws in the ground's cobbles layer (its GROUND_TEXTURES'
+## `cobble_tex`, else the cobbles), so the map paints it as what it is.
+func _cobble_texture(zone: Zone) -> String:
+	var textures: Variant = zone.get("GROUND_TEXTURES")
+	if textures is Dictionary:
+		return str((textures as Dictionary).get("cobble_tex", "cobbles"))
+	return "cobbles"

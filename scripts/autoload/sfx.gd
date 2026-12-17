@@ -133,7 +133,7 @@ func play_at(sound_name: String, at: Vector3, share := 1.0) -> void:
 
 ## The ear follows the character and camera while sounds play.
 func _process(_delta: float) -> void:
-	if _ear == null or not is_instance_valid(_ear):
+	if _ear == null or not is_instance_valid(_ear) or not _ear.is_inside_tree():
 		return
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	var camera := _ear.get_viewport().get_camera_3d()

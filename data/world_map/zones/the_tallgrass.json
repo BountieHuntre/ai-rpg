@@ -101,7 +101,7 @@
 			400.0,
 			0.0,
 			"The Sunburnt Steppe",
-			"shut"
+			""
 		],
 		[
 			"pass",
@@ -117,7 +117,7 @@
 			"Longhorn Village",
 			-760.0,
 			640.0,
-			65.7,
+			80.3,
 			"the_tallgrass/0.png",
 			""
 		],
@@ -206,13 +206,13 @@
 		],
 		[
 			"Cragspire Peaks",
-			-1013.3,
+			-1014.0,
 			-384.7
 		],
 		[
 			"The Sunburnt Steppe",
-			-106.3,
-			204.1
+			-106.8,
+			211.5
 		],
 		[
 			"Wyldwood",
@@ -221,8 +221,8 @@
 		],
 		[
 			"The Hundred Spires",
-			-179.4,
-			1517.3
+			-179.6,
+			1518.1
 		],
 		[
 			"The Hiveland",

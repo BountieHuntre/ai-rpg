@@ -71,8 +71,8 @@
 			2300.0,
 			-2150.0,
 			0.0,
-			"Emberhollow",
-			"shut"
+			"Ironmaw Hold",
+			""
 		],
 		[
 			"pass",
@@ -80,7 +80,7 @@
 			-1500.0,
 			3.14,
 			"The Sunburnt Steppe",
-			"shut"
+			""
 		],
 		[
 			"pass",
@@ -120,7 +120,7 @@
 			"Spikewall",
 			2060.0,
 			-1790.0,
-			79.9,
+			85.9,
 			"redsand_coast/3.png",
 			""
 		],
@@ -176,13 +176,23 @@
 			"Emberhollow",
 			2510.0,
 			-1690.0,
-			66.6,
+			70.9,
 			"emberhollow/3.png",
 			"Emberhollow",
 			[
 				1,
 				6
 			]
+		],
+		[
+			"Ironmaw Hold",
+			2591.25,
+			-2181.25,
+			397.5,
+			"redsand_coast/capital.png",
+			"Ironmaw Hold",
+			"Capital",
+			"drawn"
 		]
 	],
 	"neighbours": [
@@ -193,18 +203,18 @@
 		],
 		[
 			"Dimwood",
-			789.6,
-			-1992.2
+			789.4,
+			-1993.0
 		],
 		[
 			"The Sunburnt Steppe",
-			964.5,
-			-1388.7
+			968.0,
+			-1378.1
 		],
 		[
 			"Fogmarsh",
-			2055.4,
-			-1212.3
+			2055.5,
+			-1212.4
 		]
 	],
 	"group": "redsand",

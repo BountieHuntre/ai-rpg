@@ -1,0 +1,1359 @@
+[gd_resource type="Resource" script_class="ZoneLayout" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/zone_building.gd" id="1_phkhr"]
+[ext_resource type="Script" path="res://scripts/content/zone_chest.gd" id="2_8l48h"]
+[ext_resource type="Script" path="res://scripts/content/zone_enclosure.gd" id="3_y5w2h"]
+[ext_resource type="Script" path="res://scripts/content/zone_area.gd" id="4_t8ckb"]
+[ext_resource type="Script" path="res://scripts/content/zone_placed.gd" id="5_b62g3"]
+[ext_resource type="Script" path="res://scripts/content/zone_place.gd" id="6_5cbp4"]
+[ext_resource type="Script" path="res://scripts/content/zone_quest_object.gd" id="7_ehc38"]
+[ext_resource type="Script" path="res://scripts/content/zone_road.gd" id="8_j08ia"]
+[ext_resource type="Script" path="res://scripts/content/zone_layout.gd" id="9_73dk6"]
+[ext_resource type="Script" path="res://scripts/content/zone_spawn.gd" id="10_u0c4d"]
+[ext_resource type="Script" path="res://scripts/content/zone_focus.gd" id="11_hegrr"]
+
+[sub_resource type="Resource" id="Resource_phkhr"]
+script = ExtResource("2_8l48h")
+entry = 147557
+center = Vector2(780, -60)
+radius = 40.0
+
+[sub_resource type="Resource" id="Resource_8l48h"]
+script = ExtResource("2_8l48h")
+entry = 3767
+center = Vector2(1405, 635)
+radius = 12.0
+
+[sub_resource type="Resource" id="Resource_y5w2h"]
+script = ExtResource("2_8l48h")
+entry = 3768
+center = Vector2(1418, 646)
+radius = 12.0
+
+[sub_resource type="Resource" id="Resource_t8ckb"]
+resource_name = "Hornwatch longhouse"
+script = ExtResource("3_y5w2h")
+name = "Hornwatch longhouse"
+least = Vector2(-8, 424.5)
+most = Vector2(8, 431.5)
+outside = Vector2(0, 434.5)
+inside = Vector2(0, 429)
+
+[sub_resource type="Resource" id="Resource_b62g3"]
+resource_name = "the Waymeet"
+script = ExtResource("4_t8ckb")
+name = "the Waymeet"
+key = "WAYMEET"
+center = Vector2(500, -700)
+radius = 46.0
+height = 8.0
+
+[sub_resource type="Resource" id="Resource_5cbp4"]
+resource_name = "the North Rampart"
+script = ExtResource("4_t8ckb")
+name = "the North Rampart"
+key = "RAMPART"
+center = Vector2(215, -1465)
+radius = 26.0
+height = 7.0
+
+[sub_resource type="Resource" id="Resource_ehc38"]
+resource_name = "Thorn Watch"
+script = ExtResource("4_t8ckb")
+name = "Thorn Watch"
+key = "THORN_WATCH"
+center = Vector2(1150, -1420)
+radius = 22.0
+height = 8.0
+
+[sub_resource type="Resource" id="Resource_j08ia"]
+resource_name = "Rustwater Harbour"
+script = ExtResource("4_t8ckb")
+name = "Rustwater Harbour"
+key = "RUSTWATER"
+center = Vector2(1430, 300)
+radius = 40.0
+height = 3.4
+
+[sub_resource type="Resource" id="Resource_73dk6"]
+resource_name = "Camp Hornwatch"
+script = ExtResource("4_t8ckb")
+name = "Camp Hornwatch"
+key = "HORNWATCH"
+center = Vector2(0, 450)
+radius = 38.0
+height = 7.0
+
+[sub_resource type="Resource" id="Resource_u0c4d"]
+resource_name = "the Gloomcrag"
+script = ExtResource("4_t8ckb")
+name = "the Gloomcrag"
+key = "GLOOMCRAG"
+center = Vector2(-100, -1250)
+radius = 24.0
+height = 21.0
+
+[sub_resource type="Resource" id="Resource_hegrr"]
+resource_name = "the Oilmire"
+script = ExtResource("4_t8ckb")
+name = "the Oilmire"
+key = "OILMIRE"
+center = Vector2(650, -1350)
+radius = 30.0
+height = 4.0
+
+[sub_resource type="Resource" id="Resource_pxvsd"]
+resource_name = "Thornhide Kraal"
+script = ExtResource("4_t8ckb")
+name = "Thornhide Kraal"
+key = "KRAAL"
+center = Vector2(820, -1070)
+radius = 30.0
+height = 6.0
+
+[sub_resource type="Resource" id="Resource_nsgcf"]
+resource_name = "Dunestride Crag"
+script = ExtResource("4_t8ckb")
+name = "Dunestride Crag"
+key = "DUNESTRIDE"
+center = Vector2(1180, -930)
+radius = 26.0
+height = 9.0
+
+[sub_resource type="Resource" id="Resource_eb4jf"]
+resource_name = "the Weeping Caves"
+script = ExtResource("4_t8ckb")
+name = "the Weeping Caves"
+key = "WEEPING"
+center = Vector2(150, -440)
+radius = 14.0
+height = 6.0
+
+[sub_resource type="Resource" id="Resource_sdjxq"]
+resource_name = "Rockpick Mine"
+script = ExtResource("4_t8ckb")
+name = "Rockpick Mine"
+key = "ROCKPICK"
+center = Vector2(1120, -240)
+radius = 14.0
+height = 6.0
+
+[sub_resource type="Resource" id="Resource_d40fr"]
+resource_name = "Brinecutter Beach"
+script = ExtResource("4_t8ckb")
+name = "Brinecutter Beach"
+key = "BRINECUTTER"
+center = Vector2(1410, 640)
+radius = 24.0
+height = 3.2
+
+[sub_resource type="Resource" id="Resource_mj1tx"]
+resource_name = "Baelgrund Dig"
+script = ExtResource("4_t8ckb")
+name = "Baelgrund Dig"
+key = "BAELGRUND"
+center = Vector2(900, 750)
+radius = 34.0
+height = 3.0
+
+[sub_resource type="Resource" id="Resource_evwbn"]
+resource_name = "the Bramblethorn"
+script = ExtResource("4_t8ckb")
+name = "the Bramblethorn"
+key = "BRAMBLETHORN"
+center = Vector2(-150, 850)
+radius = 28.0
+height = 8.0
+
+[sub_resource type="Resource" id="Resource_oayoe"]
+resource_name = "the Bramble Warrens"
+script = ExtResource("4_t8ckb")
+name = "the Bramble Warrens"
+key = "WARRENS"
+center = Vector2(120, 900)
+radius = 14.0
+height = 6.0
+
+[sub_resource type="Resource" id="Resource_jj7vb"]
+resource_name = "the Gloomcrag"
+script = ExtResource("4_t8ckb")
+name = "the Gloomcrag"
+center = Vector2(-100, -1250)
+radius = 110.0
+height = 20.0
+
+[sub_resource type="Resource" id="Resource_mu425"]
+resource_name = "the Wailwing Cliffs"
+script = ExtResource("4_t8ckb")
+name = "the Wailwing Cliffs"
+center = Vector2(-180, -640)
+radius = 70.0
+height = 26.0
+
+[sub_resource type="Resource" id="Resource_54xv8"]
+resource_name = "the Wailwing Cliffs"
+script = ExtResource("4_t8ckb")
+name = "the Wailwing Cliffs"
+center = Vector2(-110, -560)
+radius = 48.0
+height = 20.0
+
+[sub_resource type="Resource" id="Resource_2jmok"]
+resource_name = "the Wailwing Cliffs"
+script = ExtResource("4_t8ckb")
+name = "the Wailwing Cliffs"
+center = Vector2(-215, -540)
+radius = 44.0
+height = 18.0
+
+[sub_resource type="Resource" id="Resource_fgwia"]
+resource_name = "the Weeping hill"
+script = ExtResource("4_t8ckb")
+name = "the Weeping hill"
+center = Vector2(115, -490)
+radius = 62.0
+height = 20.0
+
+[sub_resource type="Resource" id="Resource_kvjab"]
+resource_name = "Rockpick hill"
+script = ExtResource("4_t8ckb")
+name = "Rockpick hill"
+center = Vector2(1195, -270)
+radius = 72.0
+height = 22.0
+
+[sub_resource type="Resource" id="Resource_3d1n7"]
+resource_name = "Dunestride Crag"
+script = ExtResource("4_t8ckb")
+name = "Dunestride Crag"
+center = Vector2(1220, -970)
+radius = 46.0
+height = 16.0
+
+[sub_resource type="Resource" id="Resource_d66hr"]
+resource_name = "Baelgrund ridge"
+script = ExtResource("4_t8ckb")
+name = "Baelgrund ridge"
+center = Vector2(965, 700)
+radius = 46.0
+height = 12.0
+
+[sub_resource type="Resource" id="Resource_mycuc"]
+resource_name = "the Bramblethorn"
+script = ExtResource("4_t8ckb")
+name = "the Bramblethorn"
+center = Vector2(-210, 900)
+radius = 70.0
+height = 14.0
+
+[sub_resource type="Resource" id="Resource_soxj2"]
+resource_name = "the Weeping Caves"
+script = ExtResource("6_5cbp4")
+name = "the Weeping Caves"
+center = Vector2(150, -440)
+radius = 16.0
+
+[sub_resource type="Resource" id="Resource_78xxi"]
+resource_name = "the Bramble Warrens"
+script = ExtResource("6_5cbp4")
+name = "the Bramble Warrens"
+center = Vector2(120, 900)
+radius = 18.0
+
+[sub_resource type="Resource" id="Resource_miinp"]
+resource_name = "Thorn Watch"
+script = ExtResource("6_5cbp4")
+name = "Thorn Watch"
+center = Vector2(1150, -1420)
+radius = 30.0
+
+[sub_resource type="Resource" id="Resource_mbbej"]
+resource_name = "the North Rampart"
+script = ExtResource("6_5cbp4")
+name = "the North Rampart"
+center = Vector2(215, -1465)
+radius = 32.0
+
+[sub_resource type="Resource" id="Resource_ku5mv"]
+resource_name = "the Oilmire"
+script = ExtResource("6_5cbp4")
+name = "the Oilmire"
+center = Vector2(650, -1350)
+radius = 50.0
+
+[sub_resource type="Resource" id="Resource_st8xe"]
+resource_name = "the Gloomcrag"
+script = ExtResource("6_5cbp4")
+name = "the Gloomcrag"
+center = Vector2(-100, -1250)
+radius = 60.0
+
+[sub_resource type="Resource" id="Resource_d7hs8"]
+resource_name = "Rockpick Mine"
+script = ExtResource("6_5cbp4")
+name = "Rockpick Mine"
+center = Vector2(1150, -250)
+radius = 40.0
+
+[sub_resource type="Resource" id="Resource_600hp"]
+resource_name = "Dunestride Crag"
+script = ExtResource("6_5cbp4")
+name = "Dunestride Crag"
+center = Vector2(1180, -930)
+radius = 50.0
+
+[sub_resource type="Resource" id="Resource_uk1f0"]
+resource_name = "Thornhide Kraal"
+script = ExtResource("6_5cbp4")
+name = "Thornhide Kraal"
+center = Vector2(820, -1070)
+radius = 55.0
+
+[sub_resource type="Resource" id="Resource_ywq6j"]
+resource_name = "the Lost Pools"
+script = ExtResource("6_5cbp4")
+name = "the Lost Pools"
+center = Vector2(150, -1000)
+radius = 60.0
+
+[sub_resource type="Resource" id="Resource_v3r1r"]
+resource_name = "Brinecutter Beach"
+script = ExtResource("6_5cbp4")
+name = "Brinecutter Beach"
+center = Vector2(1410, 640)
+radius = 50.0
+
+[sub_resource type="Resource" id="Resource_102gu"]
+resource_name = "Camp Hornwatch"
+script = ExtResource("6_5cbp4")
+name = "Camp Hornwatch"
+center = Vector2(0, 450)
+radius = 45.0
+
+[sub_resource type="Resource" id="Resource_mkcb2"]
+resource_name = "Rustwater Harbour"
+script = ExtResource("6_5cbp4")
+name = "Rustwater Harbour"
+center = Vector2(1430, 300)
+radius = 50.0
+
+[sub_resource type="Resource" id="Resource_yg610"]
+resource_name = "the Waymeet"
+script = ExtResource("6_5cbp4")
+name = "the Waymeet"
+center = Vector2(500, -700)
+radius = 50.0
+
+[sub_resource type="Resource" id="Resource_duxmj"]
+resource_name = "Baelgrund Dig"
+script = ExtResource("6_5cbp4")
+name = "Baelgrund Dig"
+center = Vector2(900, 750)
+radius = 60.0
+
+[sub_resource type="Resource" id="Resource_j48rv"]
+resource_name = "the Wailwing Cliffs"
+script = ExtResource("6_5cbp4")
+name = "the Wailwing Cliffs"
+center = Vector2(-150, -600)
+radius = 75.0
+
+[sub_resource type="Resource" id="Resource_2k2j6"]
+resource_name = "the Greenwater Oasis"
+script = ExtResource("6_5cbp4")
+name = "the Greenwater Oasis"
+center = Vector2(260, -330)
+radius = 85.0
+
+[sub_resource type="Resource" id="Resource_c35dl"]
+resource_name = "the Brackish Oasis"
+script = ExtResource("6_5cbp4")
+name = "the Brackish Oasis"
+center = Vector2(620, 300)
+radius = 95.0
+
+[sub_resource type="Resource" id="Resource_y7j60"]
+resource_name = "the Raptor Grounds"
+script = ExtResource("6_5cbp4")
+name = "the Raptor Grounds"
+center = Vector2(780, -60)
+radius = 80.0
+
+[sub_resource type="Resource" id="Resource_7ni5r"]
+resource_name = "the Bramblethorn"
+script = ExtResource("6_5cbp4")
+name = "the Bramblethorn"
+center = Vector2(-150, 850)
+radius = 90.0
+
+[sub_resource type="Resource" id="Resource_xr62t"]
+resource_name = "the Field of Giants"
+script = ExtResource("6_5cbp4")
+name = "the Field of Giants"
+center = Vector2(350, 650)
+radius = 110.0
+
+[sub_resource type="Resource" id="Resource_lbsy4"]
+resource_name = "the Gold Road"
+script = ExtResource("8_j08ia")
+name = "the Gold Road"
+points = PackedVector2Array(200, -1530, 215, -1465, 240, -1350, 330, -1150, 450, -900, 500, -700, 520, -400, 480, -50, 430, 300, 460, 650, 500, 930)
+
+[sub_resource type="Resource" id="Resource_pl02r"]
+resource_name = "the Redsand road"
+script = ExtResource("8_j08ia")
+name = "the Redsand road"
+points = PackedVector2Array(500, -700, 700, -850, 950, -1100, 1150, -1400, 1230, -1500)
+
+[sub_resource type="Resource" id="Resource_j6mwe"]
+resource_name = "the Fogmarsh road"
+script = ExtResource("8_j08ia")
+name = "the Fogmarsh road"
+points = PackedVector2Array(950, -1100, 1100, -850, 1230, -700)
+
+[sub_resource type="Resource" id="Resource_jwbo2"]
+resource_name = "the Cragspire road"
+script = ExtResource("8_j08ia")
+name = "the Cragspire road"
+points = PackedVector2Array(500, -700, 250, -780, 0, -860, -230, -900)
+
+[sub_resource type="Resource" id="Resource_68o4w"]
+resource_name = "the harbour road"
+script = ExtResource("8_j08ia")
+name = "the harbour road"
+points = PackedVector2Array(520, -400, 800, -250, 1100, -50, 1300, 200, 1430, 300)
+
+[sub_resource type="Resource" id="Resource_b8q0g"]
+resource_name = "the Hornkin road"
+script = ExtResource("8_j08ia")
+name = "the Hornkin road"
+points = PackedVector2Array(430, 300, 200, 380, 0, 450, -230, 400)
+
+[sub_resource type="Resource" id="Resource_sry88"]
+resource_name = "Gloomcrag"
+script = ExtResource("10_u0c4d")
+name = "Gloomcrag"
+entry = 3379
+center = Vector2(-100, -1250)
+radius = 40.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_j5jq0"]
+resource_name = "Gloomcrag"
+script = ExtResource("10_u0c4d")
+name = "Gloomcrag"
+entry = 3380
+center = Vector2(-90, -1240)
+radius = 40.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_prkwu"]
+resource_name = "Gloomcrag"
+script = ExtResource("10_u0c4d")
+name = "Gloomcrag"
+entry = 3470
+center = Vector2(-100, -1260)
+radius = 8.0
+
+[sub_resource type="Resource" id="Resource_230ue"]
+resource_name = "Thornhide Kraal"
+script = ExtResource("10_u0c4d")
+name = "Thornhide Kraal"
+entry = 3267
+center = Vector2(820, -1070)
+radius = 45.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_7nnn7"]
+resource_name = "Thornhide Kraal"
+script = ExtResource("10_u0c4d")
+name = "Thornhide Kraal"
+entry = 3268
+center = Vector2(820, -1070)
+radius = 45.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_3y2qg"]
+resource_name = "Thornhide Kraal"
+script = ExtResource("10_u0c4d")
+name = "Thornhide Kraal"
+entry = 3265
+center = Vector2(820, -1070)
+radius = 45.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_ntyoh"]
+resource_name = "Thornhide Kraal"
+script = ExtResource("10_u0c4d")
+name = "Thornhide Kraal"
+entry = 3266
+center = Vector2(820, -1070)
+radius = 45.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_2gm47"]
+resource_name = "Thornhide Kraal"
+script = ExtResource("10_u0c4d")
+name = "Thornhide Kraal"
+entry = 3269
+center = Vector2(820, -1070)
+radius = 45.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_hgyla"]
+resource_name = "Thornhide Kraal"
+script = ExtResource("10_u0c4d")
+name = "Thornhide Kraal"
+entry = 3271
+center = Vector2(820, -1070)
+radius = 45.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_6relu"]
+resource_name = "Thornhide Kraal"
+script = ExtResource("10_u0c4d")
+name = "Thornhide Kraal"
+entry = 3270
+center = Vector2(825, -1075)
+radius = 6.0
+
+[sub_resource type="Resource" id="Resource_wyaqo"]
+resource_name = "Thornhide Kraal"
+script = ExtResource("10_u0c4d")
+name = "Thornhide Kraal"
+entry = 3438
+center = Vector2(815, -1068)
+radius = 6.0
+
+[sub_resource type="Resource" id="Resource_p1bnl"]
+resource_name = "the Wailwing Cliffs"
+script = ExtResource("10_u0c4d")
+name = "the Wailwing Cliffs"
+entry = 3276
+center = Vector2(-150, -600)
+radius = 65.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_crpi3"]
+resource_name = "the Wailwing Cliffs"
+script = ExtResource("10_u0c4d")
+name = "the Wailwing Cliffs"
+entry = 3277
+center = Vector2(-150, -600)
+radius = 65.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_or3vb"]
+resource_name = "the Wailwing Cliffs"
+script = ExtResource("10_u0c4d")
+name = "the Wailwing Cliffs"
+entry = 3278
+center = Vector2(-150, -600)
+radius = 65.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_320a3"]
+resource_name = "the Wailwing Cliffs"
+script = ExtResource("10_u0c4d")
+name = "the Wailwing Cliffs"
+entry = 3280
+center = Vector2(-150, -600)
+radius = 65.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_7r72r"]
+resource_name = "the Wailwing Cliffs"
+script = ExtResource("10_u0c4d")
+name = "the Wailwing Cliffs"
+entry = 3452
+center = Vector2(-180, -640)
+radius = 8.0
+
+[sub_resource type="Resource" id="Resource_4vsmx"]
+resource_name = "the Wailwing Cliffs"
+script = ExtResource("10_u0c4d")
+name = "the Wailwing Cliffs"
+entry = 5830
+center = Vector2(-120, -560)
+
+[sub_resource type="Resource" id="Resource_144sw"]
+resource_name = "the Oilmire"
+script = ExtResource("10_u0c4d")
+name = "the Oilmire"
+entry = 3285
+center = Vector2(650, -1350)
+radius = 40.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_xjk2b"]
+resource_name = "the Oilmire"
+script = ExtResource("10_u0c4d")
+name = "the Oilmire"
+entry = 3284
+center = Vector2(650, -1350)
+radius = 40.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_5ywb3"]
+resource_name = "the Oilmire"
+script = ExtResource("10_u0c4d")
+name = "the Oilmire"
+entry = 3282
+center = Vector2(650, -1350)
+radius = 40.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_m1cwk"]
+resource_name = "the Oilmire"
+script = ExtResource("10_u0c4d")
+name = "the Oilmire"
+entry = 3445
+center = Vector2(655, -1345)
+radius = 6.0
+
+[sub_resource type="Resource" id="Resource_uxa3j"]
+resource_name = "Rockpick Mine"
+script = ExtResource("10_u0c4d")
+name = "Rockpick Mine"
+entry = 3283
+center = Vector2(1140, -245)
+radius = 18.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_fu5v0"]
+resource_name = "Rockpick Mine"
+script = ExtResource("10_u0c4d")
+name = "Rockpick Mine"
+entry = 3286
+center = Vector2(1140, -245)
+radius = 18.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_ycuuv"]
+resource_name = "Rockpick Mine"
+script = ExtResource("10_u0c4d")
+name = "Rockpick Mine"
+entry = 9336
+center = Vector2(1138, -243)
+radius = 4.0
+
+[sub_resource type="Resource" id="Resource_oyok2"]
+resource_name = "Dunestride Crag"
+script = ExtResource("10_u0c4d")
+name = "Dunestride Crag"
+entry = 3272
+center = Vector2(1180, -930)
+radius = 40.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_qbee4"]
+resource_name = "Dunestride Crag"
+script = ExtResource("10_u0c4d")
+name = "Dunestride Crag"
+entry = 3273
+center = Vector2(1180, -930)
+radius = 40.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_4k3rl"]
+resource_name = "Dunestride Crag"
+script = ExtResource("10_u0c4d")
+name = "Dunestride Crag"
+entry = 4316
+center = Vector2(1180, -930)
+radius = 40.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_mpqmb"]
+resource_name = "the Brackish Oasis"
+script = ExtResource("10_u0c4d")
+name = "the Brackish Oasis"
+entry = 3274
+center = Vector2(640, 360)
+radius = 45.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_wgjsv"]
+resource_name = "the Brackish Oasis"
+script = ExtResource("10_u0c4d")
+name = "the Brackish Oasis"
+entry = 3397
+center = Vector2(640, 360)
+radius = 45.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_4lhok"]
+resource_name = "the Brackish Oasis"
+script = ExtResource("10_u0c4d")
+name = "the Brackish Oasis"
+entry = 3275
+center = Vector2(640, 360)
+radius = 45.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_a35cq"]
+resource_name = "the Brackish Oasis"
+script = ExtResource("10_u0c4d")
+name = "the Brackish Oasis"
+entry = 3394
+center = Vector2(650, 380)
+radius = 6.0
+
+[sub_resource type="Resource" id="Resource_hg463"]
+resource_name = "the Brackish Oasis"
+script = ExtResource("10_u0c4d")
+name = "the Brackish Oasis"
+entry = 3396
+center = Vector2(600, 390)
+radius = 8.0
+
+[sub_resource type="Resource" id="Resource_dbdmv"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 5837
+center = Vector2(1100, -850)
+radius = 30.0
+
+[sub_resource type="Resource" id="Resource_i4ttt"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 5838
+center = Vector2(750, 150)
+radius = 40.0
+
+[sub_resource type="Resource" id="Resource_2kuuc"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 5841
+center = Vector2(850, -450)
+radius = 40.0
+
+[sub_resource type="Resource" id="Resource_q7os2"]
+resource_name = "Brinecutter Beach"
+script = ExtResource("10_u0c4d")
+name = "Brinecutter Beach"
+entry = 3381
+center = Vector2(1410, 640)
+radius = 35.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_5p1wx"]
+resource_name = "Brinecutter Beach"
+script = ExtResource("10_u0c4d")
+name = "Brinecutter Beach"
+entry = 3382
+center = Vector2(1410, 640)
+radius = 35.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_x8tog"]
+resource_name = "Brinecutter Beach"
+script = ExtResource("10_u0c4d")
+name = "Brinecutter Beach"
+entry = 3383
+center = Vector2(1410, 640)
+radius = 35.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_rg7xv"]
+resource_name = "Brinecutter Beach"
+script = ExtResource("10_u0c4d")
+name = "Brinecutter Beach"
+entry = 3384
+center = Vector2(1410, 640)
+radius = 35.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_rp62s"]
+resource_name = "Brinecutter Beach"
+script = ExtResource("10_u0c4d")
+name = "Brinecutter Beach"
+entry = 3467
+center = Vector2(1415, 645)
+radius = 5.0
+
+[sub_resource type="Resource" id="Resource_g0mba"]
+resource_name = "the Bramblethorn"
+script = ExtResource("10_u0c4d")
+name = "the Bramblethorn"
+entry = 3456
+center = Vector2(-150, 850)
+radius = 70.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_xn8nv"]
+resource_name = "the Bramblethorn"
+script = ExtResource("10_u0c4d")
+name = "the Bramblethorn"
+entry = 3457
+center = Vector2(-150, 850)
+radius = 70.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_ban1f"]
+resource_name = "the Bramblethorn"
+script = ExtResource("10_u0c4d")
+name = "the Bramblethorn"
+entry = 3458
+center = Vector2(-150, 850)
+radius = 70.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_17knx"]
+resource_name = "the Bramblethorn"
+script = ExtResource("10_u0c4d")
+name = "the Bramblethorn"
+entry = 3459
+center = Vector2(-150, 850)
+radius = 70.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_oilqb"]
+resource_name = "the Bramblethorn"
+script = ExtResource("10_u0c4d")
+name = "the Bramblethorn"
+entry = 5859
+center = Vector2(-160, 860)
+radius = 8.0
+
+[sub_resource type="Resource" id="Resource_8se38"]
+resource_name = "Baelgrund Dig"
+script = ExtResource("10_u0c4d")
+name = "Baelgrund Dig"
+entry = 3374
+center = Vector2(900, 750)
+radius = 50.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_nqkvd"]
+resource_name = "Baelgrund Dig"
+script = ExtResource("10_u0c4d")
+name = "Baelgrund Dig"
+entry = 3375
+center = Vector2(900, 750)
+radius = 50.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_atrep"]
+resource_name = "Baelgrund Dig"
+script = ExtResource("10_u0c4d")
+name = "Baelgrund Dig"
+entry = 3376
+center = Vector2(900, 750)
+radius = 50.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_8sn8g"]
+resource_name = "Baelgrund Dig"
+script = ExtResource("10_u0c4d")
+name = "Baelgrund Dig"
+entry = 3377
+center = Vector2(900, 750)
+radius = 50.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_1xyfp"]
+resource_name = "Baelgrund Dig"
+script = ExtResource("10_u0c4d")
+name = "Baelgrund Dig"
+entry = 3378
+center = Vector2(900, 750)
+radius = 50.0
+count = 2
+
+[sub_resource type="Resource" id="Resource_tawte"]
+resource_name = "Baelgrund Dig"
+script = ExtResource("10_u0c4d")
+name = "Baelgrund Dig"
+entry = 6668
+center = Vector2(905, 745)
+radius = 6.0
+
+[sub_resource type="Resource" id="Resource_qeqg4"]
+resource_name = "Baelgrund Dig"
+script = ExtResource("10_u0c4d")
+name = "Baelgrund Dig"
+entry = 3392
+center = Vector2(895, 755)
+radius = 6.0
+
+[sub_resource type="Resource" id="Resource_6httj"]
+resource_name = "the Briartusk camps"
+script = ExtResource("10_u0c4d")
+name = "the Briartusk camps"
+entry = 3260
+center = Vector2(180, 560)
+radius = 35.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_ij4kn"]
+resource_name = "the Briartusk camps"
+script = ExtResource("10_u0c4d")
+name = "the Briartusk camps"
+entry = 3258
+center = Vector2(180, 560)
+radius = 35.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_8l2j0"]
+resource_name = "the Briartusk camps"
+script = ExtResource("10_u0c4d")
+name = "the Briartusk camps"
+entry = 3261
+center = Vector2(180, 560)
+radius = 35.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_0q4r6"]
+resource_name = "the Briartusk camps"
+script = ExtResource("10_u0c4d")
+name = "the Briartusk camps"
+entry = 3263
+center = Vector2(180, 560)
+radius = 35.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_768a3"]
+resource_name = "the Briartusk camps"
+script = ExtResource("10_u0c4d")
+name = "the Briartusk camps"
+entry = 3260
+center = Vector2(-120, 300)
+radius = 35.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_jlis1"]
+resource_name = "the Briartusk camps"
+script = ExtResource("10_u0c4d")
+name = "the Briartusk camps"
+entry = 3258
+center = Vector2(-120, 300)
+radius = 35.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_lemau"]
+resource_name = "the Briartusk camps"
+script = ExtResource("10_u0c4d")
+name = "the Briartusk camps"
+entry = 3261
+center = Vector2(-120, 300)
+radius = 35.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_toof5"]
+resource_name = "the Briartusk camps"
+script = ExtResource("10_u0c4d")
+name = "the Briartusk camps"
+entry = 3263
+center = Vector2(-120, 300)
+radius = 35.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_qppbt"]
+resource_name = "the Briartusk camps"
+script = ExtResource("10_u0c4d")
+name = "the Briartusk camps"
+entry = 3260
+center = Vector2(160, 260)
+radius = 35.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_x80ci"]
+resource_name = "the Briartusk camps"
+script = ExtResource("10_u0c4d")
+name = "the Briartusk camps"
+entry = 3258
+center = Vector2(160, 260)
+radius = 35.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_wg23a"]
+resource_name = "the Briartusk camps"
+script = ExtResource("10_u0c4d")
+name = "the Briartusk camps"
+entry = 3261
+center = Vector2(160, 260)
+radius = 35.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_2pey3"]
+resource_name = "the Briartusk camps"
+script = ExtResource("10_u0c4d")
+name = "the Briartusk camps"
+entry = 3263
+center = Vector2(160, 260)
+radius = 35.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_8kpay"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3244
+center = Vector2(350, -1250)
+radius = 80.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_1ebww"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3244
+center = Vector2(100, -1050)
+radius = 70.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_nwkbq"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3415
+center = Vector2(550, -1150)
+radius = 70.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_cmou2"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3243
+center = Vector2(300, -950)
+radius = 70.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_xp7iq"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3254
+center = Vector2(650, -900)
+radius = 70.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_rj7ad"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3242
+center = Vector2(750, -600)
+radius = 80.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_8f14d"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3246
+center = Vector2(300, -700)
+radius = 80.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_q0454"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3246
+center = Vector2(650, -500)
+radius = 70.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_sj5k7"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 5865
+center = Vector2(400, -1050)
+radius = 40.0
+
+[sub_resource type="Resource" id="Resource_mmdmf"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3425
+center = Vector2(150, -150)
+radius = 80.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_vd2aa"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3425
+center = Vector2(320, -520)
+radius = 70.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_dt5ln"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3241
+center = Vector2(200, -50)
+radius = 60.0
+count = 3
+
+[sub_resource type="Resource" id="Resource_u34g6"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 4127
+center = Vector2(850, -300)
+radius = 80.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_abufp"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 4127
+center = Vector2(600, -150)
+radius = 70.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_3pfif"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3255
+center = Vector2(950, -50)
+radius = 60.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_slqob"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3234
+center = Vector2(420, -200)
+radius = 70.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_w62mx"]
+resource_name = "the Greenwater Oasis"
+script = ExtResource("10_u0c4d")
+name = "the Greenwater Oasis"
+entry = 3461
+center = Vector2(260, -330)
+radius = 55.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_qbqgr"]
+resource_name = "the Brackish Oasis"
+script = ExtResource("10_u0c4d")
+name = "the Brackish Oasis"
+entry = 3461
+center = Vector2(610, 290)
+radius = 60.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_1qd5e"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3245
+center = Vector2(750, 0)
+radius = 70.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_a1vnp"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3426
+center = Vector2(950, -500)
+radius = 70.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_rm1ne"]
+resource_name = "the Raptor Grounds"
+script = ExtResource("10_u0c4d")
+name = "the Raptor Grounds"
+entry = 3256
+center = Vector2(780, -60)
+radius = 70.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_3i75u"]
+resource_name = "the Raptor Grounds"
+script = ExtResource("10_u0c4d")
+name = "the Raptor Grounds"
+entry = 3255
+center = Vector2(800, -80)
+radius = 70.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_v0u8l"]
+resource_name = "the Raptor Grounds"
+script = ExtResource("10_u0c4d")
+name = "the Raptor Grounds"
+entry = 5842
+center = Vector2(785, -55)
+
+[sub_resource type="Resource" id="Resource_h4nln"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3416
+center = Vector2(100, 150)
+radius = 70.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_0flqk"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 4129
+center = Vector2(500, 500)
+radius = 70.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_qr6yu"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 4128
+center = Vector2(300, 820)
+radius = 70.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_q815m"]
+resource_name = "the Field of Giants"
+script = ExtResource("10_u0c4d")
+name = "the Field of Giants"
+entry = 3236
+center = Vector2(350, 650)
+radius = 95.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_aka37"]
+resource_name = "the Field of Giants"
+script = ExtResource("10_u0c4d")
+name = "the Field of Giants"
+entry = 3474
+center = Vector2(360, 640)
+radius = 20.0
+
+[sub_resource type="Resource" id="Resource_dwrph"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3240
+center = Vector2(700, 450)
+radius = 70.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_f8qvb"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3239
+center = Vector2(620, 720)
+radius = 70.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_phl6v"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3238
+center = Vector2(470, 860)
+radius = 60.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_gsrhi"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 5832
+center = Vector2(560, 800)
+radius = 30.0
+
+[sub_resource type="Resource" id="Resource_gjkfs"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3247
+center = Vector2(1000, 400)
+radius = 70.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_45m0f"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3424
+center = Vector2(1100, 550)
+radius = 70.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_msgho"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3249
+center = Vector2(1000, 850)
+radius = 60.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_p1k5d"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 5834
+center = Vector2(1150, 850)
+radius = 30.0
+
+[sub_resource type="Resource" id="Resource_fb2br"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 3466
+center = Vector2(800, 520)
+radius = 70.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_408qc"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 5831
+center = Vector2(900, 200)
+radius = 50.0
+
+[sub_resource type="Resource" id="Resource_52ie1"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 5828
+center = Vector2(150, 600)
+radius = 40.0
+
+[sub_resource type="Resource" id="Resource_qqy3s"]
+resource_name = "the Steppe"
+script = ExtResource("10_u0c4d")
+name = "the Steppe"
+entry = 5829
+center = Vector2(700, -300)
+radius = 40.0
+
+[resource]
+script = ExtResource("9_73dk6")
+zone_name = "The Sunburnt Steppe"
+climate = "plains"
+places = Array[ExtResource("6_5cbp4")]([SubResource("Resource_soxj2"), SubResource("Resource_78xxi"), SubResource("Resource_miinp"), SubResource("Resource_mbbej"), SubResource("Resource_ku5mv"), SubResource("Resource_st8xe"), SubResource("Resource_d7hs8"), SubResource("Resource_600hp"), SubResource("Resource_uk1f0"), SubResource("Resource_ywq6j"), SubResource("Resource_v3r1r"), SubResource("Resource_102gu"), SubResource("Resource_mkcb2"), SubResource("Resource_yg610"), SubResource("Resource_duxmj"), SubResource("Resource_j48rv"), SubResource("Resource_2k2j6"), SubResource("Resource_c35dl"), SubResource("Resource_y7j60"), SubResource("Resource_7ni5r"), SubResource("Resource_xr62t")])
+flats = Array[ExtResource("4_t8ckb")]([SubResource("Resource_b62g3"), SubResource("Resource_5cbp4"), SubResource("Resource_ehc38"), SubResource("Resource_j08ia"), SubResource("Resource_73dk6"), SubResource("Resource_u0c4d"), SubResource("Resource_hegrr"), SubResource("Resource_pxvsd"), SubResource("Resource_nsgcf"), SubResource("Resource_eb4jf"), SubResource("Resource_sdjxq"), SubResource("Resource_d40fr"), SubResource("Resource_mj1tx"), SubResource("Resource_evwbn"), SubResource("Resource_oayoe")])
+hills = Array[ExtResource("4_t8ckb")]([SubResource("Resource_jj7vb"), SubResource("Resource_mu425"), SubResource("Resource_54xv8"), SubResource("Resource_2jmok"), SubResource("Resource_fgwia"), SubResource("Resource_kvjab"), SubResource("Resource_3d1n7"), SubResource("Resource_d66hr"), SubResource("Resource_mycuc")])
+stream = PackedVector2Array()
+roads = Array[ExtResource("8_j08ia")]([SubResource("Resource_lbsy4"), SubResource("Resource_pl02r"), SubResource("Resource_j6mwe"), SubResource("Resource_jwbo2"), SubResource("Resource_68o4w"), SubResource("Resource_b8q0g")])
+woods = Array[ExtResource("6_5cbp4")]([])
+spawns = Array[ExtResource("10_u0c4d")]([SubResource("Resource_sry88"), SubResource("Resource_j5jq0"), SubResource("Resource_prkwu"), SubResource("Resource_230ue"), SubResource("Resource_7nnn7"), SubResource("Resource_3y2qg"), SubResource("Resource_ntyoh"), SubResource("Resource_2gm47"), SubResource("Resource_hgyla"), SubResource("Resource_6relu"), SubResource("Resource_wyaqo"), SubResource("Resource_p1bnl"), SubResource("Resource_crpi3"), SubResource("Resource_or3vb"), SubResource("Resource_320a3"), SubResource("Resource_7r72r"), SubResource("Resource_4vsmx"), SubResource("Resource_144sw"), SubResource("Resource_xjk2b"), SubResource("Resource_5ywb3"), SubResource("Resource_m1cwk"), SubResource("Resource_uxa3j"), SubResource("Resource_fu5v0"), SubResource("Resource_ycuuv"), SubResource("Resource_oyok2"), SubResource("Resource_qbee4"), SubResource("Resource_4k3rl"), SubResource("Resource_mpqmb"), SubResource("Resource_wgjsv"), SubResource("Resource_4lhok"), SubResource("Resource_a35cq"), SubResource("Resource_hg463"), SubResource("Resource_dbdmv"), SubResource("Resource_i4ttt"), SubResource("Resource_2kuuc"), SubResource("Resource_q7os2"), SubResource("Resource_5p1wx"), SubResource("Resource_x8tog"), SubResource("Resource_rg7xv"), SubResource("Resource_rp62s"), SubResource("Resource_g0mba"), SubResource("Resource_xn8nv"), SubResource("Resource_ban1f"), SubResource("Resource_17knx"), SubResource("Resource_oilqb"), SubResource("Resource_8se38"), SubResource("Resource_nqkvd"), SubResource("Resource_atrep"), SubResource("Resource_8sn8g"), SubResource("Resource_1xyfp"), SubResource("Resource_tawte"), SubResource("Resource_qeqg4"), SubResource("Resource_6httj"), SubResource("Resource_ij4kn"), SubResource("Resource_8l2j0"), SubResource("Resource_0q4r6"), SubResource("Resource_768a3"), SubResource("Resource_jlis1"), SubResource("Resource_lemau"), SubResource("Resource_toof5"), SubResource("Resource_qppbt"), SubResource("Resource_x80ci"), SubResource("Resource_wg23a"), SubResource("Resource_2pey3"), SubResource("Resource_8kpay"), SubResource("Resource_1ebww"), SubResource("Resource_nwkbq"), SubResource("Resource_cmou2"), SubResource("Resource_xp7iq"), SubResource("Resource_rj7ad"), SubResource("Resource_8f14d"), SubResource("Resource_q0454"), SubResource("Resource_sj5k7"), SubResource("Resource_mmdmf"), SubResource("Resource_vd2aa"), SubResource("Resource_dt5ln"), SubResource("Resource_u34g6"), SubResource("Resource_abufp"), SubResource("Resource_3pfif"), SubResource("Resource_slqob"), SubResource("Resource_w62mx"), SubResource("Resource_qbqgr"), SubResource("Resource_1qd5e"), SubResource("Resource_a1vnp"), SubResource("Resource_rm1ne"), SubResource("Resource_3i75u"), SubResource("Resource_v0u8l"), SubResource("Resource_h4nln"), SubResource("Resource_0flqk"), SubResource("Resource_qr6yu"), SubResource("Resource_q815m"), SubResource("Resource_aka37"), SubResource("Resource_dwrph"), SubResource("Resource_f8qvb"), SubResource("Resource_phl6v"), SubResource("Resource_gsrhi"), SubResource("Resource_gjkfs"), SubResource("Resource_45m0f"), SubResource("Resource_msgho"), SubResource("Resource_p1k5d"), SubResource("Resource_fb2br"), SubResource("Resource_408qc"), SubResource("Resource_52ie1"), SubResource("Resource_qqy3s")])
+chests = Array[ExtResource("2_8l48h")]([SubResource("Resource_phkhr"), SubResource("Resource_8l48h"), SubResource("Resource_y5w2h")])
+quest_objects = Array[ExtResource("7_ehc38")]([])
+enclosures = Array[ExtResource("3_y5w2h")]([SubResource("Resource_t8ckb")])
+spell_focuses = Array[ExtResource("11_hegrr")]([])
+buildings = Array[ExtResource("1_phkhr")]([])
+placed = Array[ExtResource("5_b62g3")]([])
+detached = PackedStringArray()

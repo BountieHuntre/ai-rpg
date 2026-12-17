@@ -182,10 +182,25 @@ func _ready() -> void:
 			return
 		if not load_from_disk():
 			char_name = "Hero"
+			_test_character()
 			Inventory.start_character(self)
 			_start_spells()
 	else:
 		_move_old_save()
+
+
+## `-- --test-character=<race>,<class>` (developer runs, a `--save=` file
+## that doesn't exist yet): the new character's race and class, by number, as
+## tools/tests/run_checks.py starts each check.
+func _test_character() -> void:
+	if not Settings.developer_tools():
+		return
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--test-character="):
+			var parts := arg.trim_prefix("--test-character=").split(",")
+			race = int(parts[0]) as ClassicData.Race
+			if parts.size() > 1:
+				char_class = int(parts[1]) as ClassicData.CharClass
 
 
 ## Whether a character has been picked or created this session.

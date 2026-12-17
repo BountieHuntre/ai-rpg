@@ -36,5 +36,26 @@
 		"length": 0.85,
 		"width": 1.15,
 		"head": 0.9
+	},
+	"plainsrunner": {
+		"note": "The steppe's striped runner (classic's zhevra): long legs, a horse's neck and head, black stripes and a stiff mane.",
+		"legs": 1.3,
+		"length": 1.12,
+		"width": 1.0,
+		"head": 1.1
+	},
+	"dusthorn": {
+		"note": "The steppe's great grey beast of burden (classic's kodo): huge and heavy, a hump, a bony frill and three horns.",
+		"legs": 0.82,
+		"length": 1.2,
+		"width": 1.5,
+		"head": 1.3
+	},
+	"hyena": {
+		"note": "The steppe's hyena: heavy shoulders and a sloping back, a bristling mane, dark spots and big round ears.",
+		"legs": 0.95,
+		"length": 1.0,
+		"width": 1.0,
+		"head": 1.05
 	}
 }

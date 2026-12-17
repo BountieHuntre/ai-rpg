@@ -67,6 +67,12 @@ const PASSES := {
 		{ "line": [Vector2(-1000, 930), Vector2(-1000, 965), Vector2(-1000, 1000), Vector2(-1000, 1035), Vector2(-1000, 1070)], "z": 1000.0, "to": "Windspire Mesa", "kind": "city" },
 		{ "line": [Vector2(-370, 400), Vector2(-335, 400), Vector2(-300, 400), Vector2(-265, 400), Vector2(-230, 400)], "x": -300.0, "to": "The Sunburnt Steppe", "kind": "zone" },
 		{ "line": [Vector2(-900, -130), Vector2(-900, -165), Vector2(-900, -200), Vector2(-900, -235), Vector2(-900, -270)], "z": -200.0, "to": "Cragspire Peaks", "kind": "zone" },
+		# The Sunburnt Steppe north to Dimwood, west to the Cragspire Peaks, east
+		# to Fogmarsh and south to the Hundred Spires.
+		{ "line": [Vector2(200, -1530), Vector2(200, -1565), Vector2(200, -1600), Vector2(200, -1635), Vector2(200, -1670)], "z": -1600.0, "to": "Dimwood", "kind": "zone" },
+		{ "line": [Vector2(-230, -900), Vector2(-265, -900), Vector2(-300, -900), Vector2(-335, -900), Vector2(-370, -900)], "x": -300.0, "to": "Cragspire Peaks", "kind": "zone" },
+		{ "line": [Vector2(1230, -700), Vector2(1265, -700), Vector2(1300, -700), Vector2(1335, -700), Vector2(1370, -700)], "x": 1300.0, "to": "Fogmarsh", "kind": "zone" },
+		{ "line": [Vector2(500, 930), Vector2(500, 965), Vector2(500, 1000), Vector2(500, 1035), Vector2(500, 1070)], "z": 1000.0, "to": "The Hundred Spires", "kind": "zone" },
 	],
 }
 ## Half the width of a pass's flat floor, and how far its sides run up.

@@ -27,6 +27,8 @@ const CONTINENTS := {
 		"The Tallgrass": "res://scenes/levels/tallgrass/tallgrass.tscn",
 		"Mossglen": "res://scenes/levels/mossglen/mossglen.tscn",
 		"Eldergrove Isle": "res://scenes/levels/eldergrove/eldergrove.tscn",
+		"Ironmaw Hold": "res://scenes/levels/ironmaw/ironmaw.tscn",
+		"The Sunburnt Steppe": "res://scenes/levels/sunburnt_steppe/sunburnt_steppe.tscn",
 	},
 }
 const DEFAULT_CONTINENT := "aldmark"
@@ -36,7 +38,8 @@ const DEFAULT_CONTINENT := "aldmark"
 ## dev console's tele reloads the game to reach them).
 const LINKS := [
 	["Ashford Vale", "Harrowfield"], ["Harrowfield", "Aldgate"], ["Gravesend", "Duskmoor Glades"], ["Frosthollow", "Highpeak"],
-	["Emberhollow", "Redsand Coast"], ["Sunfold Camp", "The Tallgrass"], ["Mossglen", "Eldergrove Isle"],
+	["Emberhollow", "Redsand Coast"], ["Redsand Coast", "Ironmaw Hold"], ["Sunfold Camp", "The Tallgrass"], ["Mossglen", "Eldergrove Isle"],
+	["Redsand Coast", "The Sunburnt Steppe"], ["The Tallgrass", "The Sunburnt Steppe"],
 ]
 ## Where each race begins: Humans in Ashford Vale, Dwarves and Gnomes in
 ## Frosthollow, Wood Elves in Mossglen on Kareth; Orcs and Trolls in

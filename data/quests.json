@@ -1891,5 +1891,321 @@
 		"objectives": "Take Friar Osric's Shipment to Sister Maude Linden in the Cathedral of the Dawn in Aldgate.",
 		"progress": "Is that from the priory? We've been burning stubs for a week.",
 		"completion": "Osric's tapers, and a full crate of them! The Archbishop will be pleased. The last lot came half melted.\n\nHere, take something from our stores for your trouble. The road from the vale is long."
+	},
+	"960020": {
+		"title": "Report from Spikewall",
+		"giver": "CommanderThrogg",
+		"ender": "CaptainDroganAshjaw",
+		"details": "You've bloodied the coast's enemies well enough. Now I need someone to carry word to the Warlord.\n\nThe Tidebone trolls stir on their isles, the humans of the Stranded Keep dig in, and the Ember Cult hides in the hills. Spikewall cannot hold all of it alone.\n\nTake this report east over the pass and down the gulch to Ironmaw Hold. Give it to Captain Drogan Ashjaw at the Iron Gate, and no one else.",
+		"objectives": "Take Commander Throgg's Sealed Report to Captain Drogan Ashjaw at the Iron Gate of Ironmaw Hold.",
+		"progress": "You come from the coast?",
+		"completion": "Throgg's mark. The old wolf still writes like he swings an axe.\n\nYou walked the gulch with this on your belt? Then you have earned a look inside. Welcome to Ironmaw Hold."
+	},
+	"960021": {
+		"title": "Inside the Iron Gate",
+		"giver": "CaptainDroganAshjaw",
+		"ender": "SeerKazala",
+		"details": "A report for the Warlord does not wait in a gatehouse.\n\nCross the Anvil Court, past the Undying Flame, and follow the broad way east to the Warlord's Hall, carved into the mountain between the two stone warriors. Seer Ka'zala stands at the Warlord's side. She reads everything before he does. Show her the seal, unbroken.",
+		"objectives": "Take Commander Throgg's Sealed Report to Seer Ka'zala in the Warlord's Hall.",
+		"progress": "The spirits said someone was coming.",
+		"completion": "Throgg's seal, and still whole. The spirits said a runner would come up the gulch today.\n\nThe Warlord will hear this from the one who carried it. Come."
+	},
+	"960022": {
+		"title": "Before the Warlord",
+		"giver": "SeerKazala",
+		"ender": "WarlordGrothIronmaw",
+		"details": "The Warlord sits at the back of the hall. Stand before him, speak plainly and give him the report.\n\nHe does not like long words, and he likes fear less. Give him neither.",
+		"objectives": "Give Commander Throgg's Sealed Report to Warlord Groth Ironmaw.",
+		"progress": "Speak.",
+		"completion": "Throgg wants more blades. Every captain wants more blades.\n\nStill, you carried this through the gulch, and you stand here without shaking. Take this pack and this coin. You will need both in the Hold."
+	},
+	"960023": {
+		"title": "A Seat at the Smoking Tusk",
+		"giver": "WarlordGrothIronmaw",
+		"ender": "MotherGrukka",
+		"details": "Before you go back to the coast, learn the Hold.\n\nMother Grukka keeps the Smoking Tusk off the Anvil Court. Every warrior who comes through the Iron Gate eats at her table, and she knows all of them. Tell her I sent you.",
+		"objectives": "Speak with Mother Grukka at the Smoking Tusk in the Anvil Court.",
+		"progress": "Hungry? Sit.",
+		"completion": "The Warlord sent you? Then you eat first, and you pay later.\n\nCome back whenever the road wears you down. There is always a bed here, and always stew."
+	},
+	"960024": {
+		"title": "Eyes on the Sky",
+		"giver": "MotherGrukka",
+		"ender": "SkymasterRokka",
+		"details": "Now you have eaten, go and see Rokka. She climbed up to the Skyport the day it was built and has hardly come down since.\n\nTake the ramp cut into the gulch's north wall, just outside the Iron Gate, and climb. Mind the edge.",
+		"objectives": "Climb to the Skyport over the gulch and speak with Skymaster Rokka.",
+		"progress": "Up here! Watch your step.",
+		"completion": "Grukka sent you up? She thinks I starve up here.\n\nOne day the airships will come, and this tower will be the first to see them. Until then I watch the sky and the gulch, and I see everyone who comes and goes."
+	},
+	"960025": {
+		"title": "Blood and Iron",
+		"giver": "SkymasterRokka",
+		"ender": "WarlordGrothIronmaw",
+		"details": "You have seen the gate, the court, the Tusk and the sky. That is the Hold.\n\nGo back down to the Warlord and tell him so. Tell him the airships will come, too. He will grunt, but tell him anyway.",
+		"objectives": "Return to Warlord Groth Ironmaw in the Warlord's Hall.",
+		"progress": "Well?",
+		"completion": "You have walked the whole Hold. Good.\n\nRokka says the airships will come. Rokka says that every day. Until then, the Horde has you. Take something from my armoury; a warrior of the Hold should not fight in rags."
+	},
+	"960031": {
+		"title": "The Blade Yard",
+		"giver": "SeerKazala",
+		"ender": "BlademistressYazra",
+		"details": "The spirits know you carry yourself like a Spellsword.\n\nThe Spellswords train in the Blade Yard, in the Forge Hollow. Blademistress Yazra teaches there. Go and make yourself known. You will train there while you are in the Hold.",
+		"objectives": "Speak with Blademistress Yazra in the Blade Yard in the Forge Hollow.",
+		"progress": "",
+		"completion": "Ka'zala sent you? Good. Come to me whenever you are ready to learn more."
+	},
+	"960032": {
+		"title": "The Perches",
+		"giver": "SeerKazala",
+		"ender": "KeshaSwiftwing",
+		"details": "The spirits know you carry yourself like a Falconer.\n\nThe Falconers keep their birds on the Perches by the Spirit Pools. Kesha Swiftwing teaches there. Go and make yourself known. You will train there while you are in the Hold.",
+		"objectives": "Speak with Kesha Swiftwing at the Perches by the Spirit Pools.",
+		"progress": "",
+		"completion": "Ka'zala sent you? Then your bird is welcome on my perches. Come back when you are ready to learn more."
+	},
+	"960033": {
+		"title": "The Bone Den",
+		"giver": "SeerKazala",
+		"ender": "MorgrinThePale",
+		"details": "The spirits know you carry yourself like a Gravecaller.\n\nThe Gravecallers keep the Bone Den in the Dark Rift, past the Narrows. Morgrin the Pale teaches there. Go and make yourself known. You will train there while you are in the Hold.",
+		"objectives": "Speak with Morgrin the Pale in the Bone Den in the Dark Rift.",
+		"progress": "",
+		"completion": "The seer sends me the living now? Well. Come back when you wish to learn more."
+	},
+	"960034": {
+		"title": "The Ancestors' Lamp",
+		"giver": "SeerKazala",
+		"ender": "HearthmotherWanaka",
+		"details": "The spirits know you carry yourself like a Lanternbearer.\n\nThe Lanternbearers keep their shrine on the Ancestors' Ledge, up the steps beyond the Spirit Pools. Hearthmother Wanaka teaches there. Go and make yourself known. You will train there while you are in the Hold.",
+		"objectives": "Speak with Hearthmother Wanaka at the shrine on the Ancestors' Ledge.",
+		"progress": "",
+		"completion": "The seer sent you up the steps? Then sit by the lamp a while. Come back when you are ready to learn more."
+	},
+	"871": {
+		"title": "Disrupt the Attacks",
+		"giver": "WardenGorm",
+		"ender": "WardenGorm",
+		"details": "The Thornhide tuskfolk have been raiding the Gold Road from their kraal north-east of here. Water carts overturned, a caravan's drivers speared in their seats. They're bold because nobody has made them bleed.\n\nGo to Thornhide Kraal and thin them out. Their waterfinders and briarweavers first, and the hunters who lead the raids.",
+		"objectives": "Kill 8 Thornhide Waterfinders, 8 Thornhide Briarweavers and 3 Thornhide Hunters, then return to Warden Gorm Ironvow at the Waymeet.",
+		"progress": "",
+		"completion": "Good. That's fewer spears on the road. They'll think twice before the next raid.\n\nBut I doubt they'll stop."
+	},
+	"872": {
+		"title": "The Disruption Ends",
+		"giver": "WardenGorm",
+		"ender": "WardenGorm",
+		"details": "The raids slowed, but they haven't stopped. There's a chief at the kraal, Kregg Snarltusk, and while he lives the Thornhide will keep coming.\n\nBreak his earthcallers and his defenders, then bring me his tusk. Let the kraal see what happens to the ones who raid the Waymeet.",
+		"objectives": "Kill 8 Thornhide Earthcallers and 8 Thornhide Defenders, bring Kregg Snarltusk's Tusk to Warden Gorm Ironvow at the Waymeet.",
+		"progress": "Is Snarltusk dead?",
+		"completion": "Snarltusk's own tusk. I'll hang it over the north gate where every Thornhide scout can see it.\n\nThe road is yours to walk, friend. You've earned that much."
+	},
+	"844": {
+		"title": "Tallbird Menace",
+		"giver": "HuntressVesha",
+		"ender": "HuntressVesha",
+		"details": "The tallbirds are breeding faster than the lions can eat them, and they've taken to kicking over our grain stores. Their beaks are the trouble: they'll peck through a sack in a breath.\n\nHunt them on the grass round the Waymeet and bring me their beaks.",
+		"objectives": "Bring 7 Tallbird Beaks to Huntress Vesha Thornclaw at the Waymeet.",
+		"progress": "Beaks, hunter. The birds won't count themselves.",
+		"completion": "That will keep them off our stores a while. You hunt well enough. I might have more for you."
+	},
+	"845": {
+		"title": "The Plainsrunners",
+		"giver": "HuntressVesha",
+		"ender": "HuntressVesha",
+		"details": "The plainsrunners are faster than the tallbirds and twice as proud. Run one down and you have done something.\n\nBring me their hooves. The Waymeet's crafters want them, and I want to know you can keep pace with a herd at the gallop.",
+		"objectives": "Bring 4 Plainsrunner Hooves to Huntress Vesha Thornclaw at the Waymeet.",
+		"progress": "Did they outrun you?",
+		"completion": "Fast hands and faster feet. Good. Next comes something that hunts back."
+	},
+	"903": {
+		"title": "Prowlers of the Steppe",
+		"giver": "HuntressVesha",
+		"ender": "HuntressVesha",
+		"details": "The Sunmane prowlers hunt the long grass west and south of the Waymeet. They've taken two of our herders this season, and they've lost their fear of us.\n\nKill them and bring me their claws. Let them learn fear again.",
+		"objectives": "Bring 7 Prowler Claws to Huntress Vesha Thornclaw at the Waymeet.",
+		"progress": "The prowlers still hunt.",
+		"completion": "These claws have tasted our people. Now they'll hang from my belt.\n\nYou're a true hunter. The steppe knows your name now."
+	},
+	"869": {
+		"title": "Lashtail Thieves",
+		"giver": "Gruzok",
+		"ender": "Gruzok",
+		"details": "Raptors! The Sunstripes have been robbing our supply carts on the harbour road, and they've taken half my shipment of silver into their nests.\n\nThey'll answer for it. Kill them, and bring me their heads to prove it. South-east, on the Raptor Grounds.",
+		"objectives": "Bring 12 Raptor Heads to Gruzok at the Waymeet.",
+		"progress": "Where are my heads?",
+		"completion": "Ha! Twelve heads. That'll teach the lizards whose carts they're robbing."
+	},
+	"3281": {
+		"title": "Stolen Silver",
+		"giver": "Gruzok",
+		"ender": "Gruzok",
+		"details": "My silver is still out there. The raptors drag anything shiny into their nests on the Raptor Grounds.\n\nFind the nest where they hoarded it and bring it back to me.",
+		"objectives": "Find the Stolen Silver and bring it to Gruzok at the Waymeet.",
+		"progress": "Found my silver yet?",
+		"completion": "My silver! Every coin of it. You're a friend of the Waymeet, and I won't forget it."
+	},
+	"870": {
+		"title": "The Lost Pools",
+		"giver": "TovaEarthsong",
+		"ender": "TovaEarthsong",
+		"details": "There are pools in the north-west of the steppe, by the Gloomcrag, that were sweet water once. The herds stopped drinking there this spring. They go round them now, even in the heat.\n\nGo and see what's become of the Lost Pools. Look, but take care.",
+		"objectives": "Explore the Lost Pools, then return to Tova Earthsong at the Waymeet.",
+		"progress": "",
+		"completion": "Sour water and a sickness in the earth beneath it. Something old is waking under the steppe.\n\nThank you. The herds were wiser than we were.",
+		"explore": "the Lost Pools"
+	},
+	"867": {
+		"title": "Harpy Raiders",
+		"giver": "DarzaQuickblade",
+		"ender": "DarzaQuickblade",
+		"details": "The Wailwing harpies nest in the cliffs west of here, and they swoop on anyone who walks the Cragspire road. I've buried three messengers this month.\n\nGo to the Wailwing Cliffs and bring me their talons. Every one you take is one less in the sky.",
+		"objectives": "Bring 8 Wailwing Talons to Darza Quickblade at the Waymeet.",
+		"progress": "The harpies still fly.",
+		"completion": "Talons. Good. The road west will breathe easier."
+	},
+	"875": {
+		"title": "Harpy Lieutenants",
+		"giver": "DarzaQuickblade",
+		"ender": "DarzaQuickblade",
+		"details": "The harpies have leaders, slayers who wear rings of rank. Kill the slayers and the flock scatters.\n\nBring me their rings.",
+		"objectives": "Bring 6 Harpy Lieutenant Rings to Darza Quickblade at the Waymeet.",
+		"progress": "Do you have the rings?",
+		"completion": "Six rings. Their nests will be in an uproar. One more task, and we finish this."
+	},
+	"876": {
+		"title": "Sereth Wailfeather",
+		"giver": "DarzaQuickblade",
+		"ender": "DarzaQuickblade",
+		"details": "Their matriarch is Sereth Wailfeather. She nests at the top of the Wailwing Cliffs and gives the orders. Bring me her head and the flock is broken.",
+		"objectives": "Bring Sereth's Head to Darza Quickblade at the Waymeet.",
+		"progress": "Is Wailfeather dead?",
+		"completion": "Wailfeather's head. You've done what three of my messengers died trying to do.\n\nTake this. It's yours by right."
+	},
+	"899": {
+		"title": "Consumed by Hatred",
+		"giver": "GorrakAshgrief",
+		"ender": "GorrakAshgrief",
+		"details": "The Briartusk killed my mate on the southern road. I buried her under a cairn by the Brackish Oasis and I swore I'd make them pay.\n\nTheir tusks. Bring me sixty of their tusks, and I'll know something has been paid back. Sixty. Their camps are round Camp Hornwatch, south of here.",
+		"objectives": "Bring 60 Briartusk Tusks to Gorrak Ashgrief at the Waymeet.",
+		"progress": "More tusks. I need more.",
+		"completion": "Sixty. It doesn't bring her back. But I'll sleep tonight, for the first time since.\n\nThank you."
+	},
+	"855": {
+		"title": "Centaur Bracers",
+		"giver": "CaptainGrimgate",
+		"ender": "CaptainGrimgate",
+		"details": "The Dunestride centaurs raid our patrols from their crag east of here. They wear bracers as trophies of every kill.\n\nBring me fifteen and I'll know you've hurt them where it counts. Their camps are at Dunestride Crag and by the Brackish Oasis.",
+		"objectives": "Bring 15 Centaur Bracers to Captain Rorgath Grimgate at Thorn Watch.",
+		"progress": "Where are the bracers?",
+		"completion": "Fifteen of their trophies. They'll ride a little less proud now."
+	},
+	"850": {
+		"title": "Dunestride Leaders",
+		"giver": "CaptainGrimgate",
+		"ender": "CaptainGrimgate",
+		"details": "The Dunestride warband answers to Barrok Hornbane. He rides with his band south of the Brackish Oasis.\n\nBring me his head. A leaderless warband is no warband at all.",
+		"objectives": "Bring Barrok's Head to Captain Rorgath Grimgate at Thorn Watch.",
+		"progress": "Hornbane lives?",
+		"completion": "Hornbane. Good riddance. The east road is safer for your work."
+	},
+	"887": {
+		"title": "Brinecutter Freebooters",
+		"giver": "BaronRizzlecog",
+		"ender": "BaronRizzlecog",
+		"details": "Pirates! Brinecutter pirates, camped on the beach south of my harbour, and they've been looting my ships before they make port. Bad for business, very bad.\n\nGo down to Brinecutter Beach and show them how Rustwater handles thieves. Their brigands, and especially the cannoneers shooting at my boats.",
+		"objectives": "Kill 12 Brinecutter Brigands and 6 Brinecutter Cannoneers, then return to Baron Rizzlecog in Rustwater Harbour.",
+		"progress": "Are the pirates gone?",
+		"completion": "Ha! They'll think twice before they fire on my ships again. Business can go on."
+	},
+	"890": {
+		"title": "The Missing Shipment",
+		"giver": "BaronRizzlecog",
+		"ender": "WharfmasterNobblewick",
+		"details": "One more thing. My ledger's in order but a shipment is missing, and the wharfmaster down at the dock will know where it went. Take this ledger to Wharfmaster Nobblewick.",
+		"objectives": "Bring Rizzlecog's Ledger to Wharfmaster Nobblewick on the wharf in Rustwater Harbour.",
+		"progress": "Yes?",
+		"completion": "The baron's ledger? Let me see... yes, here. I can tell you exactly where that shipment went."
+	},
+	"892": {
+		"title": "The Missing Shipment",
+		"giver": "WharfmasterNobblewick",
+		"ender": "BaronRizzlecog",
+		"details": "Says here the shipment came in on the last boat and the pirates took it, straight off the dock. Bold as you like.\n\nTake the ledger back to the baron. He'll want to hear it from someone he trusts.",
+		"objectives": "Bring Rizzlecog's Ledger back to Baron Rizzlecog in Rustwater Harbour.",
+		"progress": "Well?",
+		"completion": "The pirates took it? Off my own dock! Well. We'll see about that."
+	},
+	"888": {
+		"title": "Stolen Booty",
+		"giver": "BaronRizzlecog",
+		"ender": "BaronRizzlecog",
+		"details": "My shipment is somewhere in the pirates' camp: a crate of boots from Nixxle's wares and a fragile box of lenses for my telescope.\n\nGet them back. Brinecutter Beach, south along the shore.",
+		"objectives": "Bring the Shipment of Boots and the Telescopic Lens to Baron Rizzlecog in Rustwater Harbour.",
+		"progress": "Got my goods?",
+		"completion": "My boots and my lens! You're a credit to Rustwater, you are. Here's a little something."
+	},
+	"865": {
+		"title": "Raptor Horns",
+		"giver": "MebbleFizzwhistle",
+		"ender": "MebbleFizzwhistle",
+		"details": "I'm working on a tonic that'll make a goblin twice as clever. The secret ingredient: horn of the Sunstripe scytheclaw. Only the scytheclaws, mind, the others' horns are too soft.\n\nThey hunt the Raptor Grounds north of here. Bring me five whole horns.",
+		"objectives": "Bring 5 Intact Raptor Horns to Mebble Fizzwhistle in Rustwater Harbour.",
+		"progress": "Horns?",
+		"completion": "Five! Perfect. Now, if I only had a volunteer to drink it..."
+	},
+	"896": {
+		"title": "Miner's Fortune",
+		"giver": "WharfmasterNobblewick",
+		"ender": "WharfmasterNobblewick",
+		"details": "There's a gem the Goldtooth miners at Rockpick Mine found up in the hills: a cat's eye emerald, green as a lizard's eye. One of their overseers carries it about like he owns it.\n\nI've a buyer. Get it for me and I'll make it worth your time.",
+		"objectives": "Bring a Cats Eye Emerald to Wharfmaster Nobblewick in Rustwater Harbour.",
+		"progress": "Any luck?",
+		"completion": "Lovely. Just lovely. My buyer will be pleased."
+	},
+	"854": {
+		"title": "Journey to the Waymeet",
+		"giver": "KirroStonehoof",
+		"ender": "WardenGorm",
+		"details": "You have grown strong on the Tallgrass, young one. It is time you went out into the wider steppe.\n\nTake the road north to the Waymeet, the crossroads of the Gold Road. Warden Gorm Ironvow keeps it. Tell him the Hornkin of Camp Hornwatch send their greetings.",
+		"objectives": "Speak with Warden Gorm Ironvow at the Waymeet.",
+		"progress": "",
+		"completion": "Greetings from Hornwatch? Good. We need every strong arm here. Welcome to the Waymeet."
+	},
+	"843": {
+		"title": "Ganu's Reclamation",
+		"giver": "GanuStonehorn",
+		"ender": "GanuStonehorn",
+		"details": "Dwarves have come to the south of the steppe and are digging into the earth at Baelgrund Dig. They are tearing up the sacred ground to find what lies buried there.\n\nDrive them off. Kill their excavators and foremen, and bring me the prospector's journal so we know what they are searching for.",
+		"objectives": "Kill 15 Baelgrund Excavators and 5 Baelgrund Foremen, and bring Brundar's Journal to Ganu Stonehorn at Camp Hornwatch.",
+		"progress": "The dwarves still dig.",
+		"completion": "Bones. They are digging for the bones of the giants who walked here before us. They will not have them."
+	},
+	"846": {
+		"title": "Revenge of Ganu",
+		"giver": "GanuStonehorn",
+		"ender": "GanuStonehorn",
+		"details": "The dwarves use powders that blast the earth apart. If we take their powders and their makings, they cannot dig.\n\nTheir soldiers and officers carry what they need: nitroglycerin, wood pulp and sodium nitrate. Take six of each.",
+		"objectives": "Bring 6 Nitroglycerin, 6 Wood Pulp and 6 Sodium Nitrate to Ganu Stonehorn at Camp Hornwatch.",
+		"progress": "Do you have the powders?",
+		"completion": "With these gone, their digging stops. The earth thanks you."
+	},
+	"893": {
+		"title": "Weapons of Choice",
+		"giver": "TattokSteelhand",
+		"ender": "TattokSteelhand",
+		"details": "The Thornhide of the Bramblethorn fight with weapons stolen from our dead: a backstabber, a charred wand and a war shield among them. I want them back to forge again for our own.\n\nThe Bramblethorn is south-west of Hornwatch. Bring me one of each.",
+		"objectives": "Bring a Thornhide Backstabber, a Charred Thornhide Wand and a Thornhide War Shield to Tattok Steelhand at Camp Hornwatch.",
+		"progress": "No weapons yet?",
+		"completion": "Good. These will be melted and made into something worthy."
+	},
+	"878": {
+		"title": "Tribes at War",
+		"giver": "Grimtooth",
+		"ender": "Grimtooth",
+		"details": "Grimtooth not like Briartusk. Briartusk drove Grimtooth's tribe from the brambles. Grimtooth help Hornkin now.\n\nYou kill Briartusk round the camp: waterfinders, briarweavers, earthcallers. Grimtooth give you good thing.",
+		"objectives": "Kill 6 Briartusk Waterfinders, 12 Briartusk Briarweavers and 12 Briartusk Earthcallers, then return to Grimtooth at Camp Hornwatch.",
+		"progress": "Briartusk still strong.",
+		"completion": "Ha! Briartusk weak now. Grimtooth glad. Take this."
 	}
 }

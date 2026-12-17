@@ -252,5 +252,238 @@
 		"races": 77,
 		"classes": 4096,
 		"learns": []
+	},
+	"960020": {
+		"level": 10,
+		"min_level": 10,
+		"prev": 0,
+		"flags": 0,
+		"kills": [],
+		"objects": [],
+		"time_limit": 0,
+		"special": 0,
+		"items": [
+			[
+				960020,
+				1
+			]
+		],
+		"sources": [],
+		"reward_choices": [],
+		"reward_items": [],
+		"money": 0,
+		"money_max_level": 126,
+		"source_item": 960020,
+		"races": 178,
+		"classes": 0,
+		"learns": []
+	},
+	"960021": {
+		"level": 10,
+		"min_level": 10,
+		"prev": 960020,
+		"flags": 0,
+		"kills": [],
+		"objects": [],
+		"time_limit": 0,
+		"special": 0,
+		"items": [
+			[
+				960020,
+				1
+			]
+		],
+		"sources": [],
+		"reward_choices": [],
+		"reward_items": [],
+		"money": 0,
+		"money_max_level": 126,
+		"source_item": 960020,
+		"races": 178,
+		"classes": 0,
+		"learns": []
+	},
+	"960022": {
+		"level": 10,
+		"min_level": 10,
+		"prev": 960021,
+		"flags": 0,
+		"kills": [],
+		"objects": [],
+		"time_limit": 0,
+		"special": 0,
+		"items": [
+			[
+				960020,
+				1
+			]
+		],
+		"sources": [],
+		"reward_choices": [],
+		"reward_items": [
+			[
+				900702,
+				1
+			]
+		],
+		"money": 10000,
+		"money_max_level": 126,
+		"source_item": 960020,
+		"races": 178,
+		"classes": 0,
+		"learns": []
+	},
+	"960023": {
+		"level": 10,
+		"min_level": 10,
+		"prev": 960022,
+		"flags": 0,
+		"kills": [],
+		"objects": [],
+		"time_limit": 0,
+		"special": 0,
+		"items": [],
+		"sources": [],
+		"reward_choices": [],
+		"reward_items": [],
+		"money": 0,
+		"money_max_level": 126,
+		"source_item": 0,
+		"races": 178,
+		"classes": 0,
+		"learns": []
+	},
+	"960024": {
+		"level": 10,
+		"min_level": 10,
+		"prev": 960023,
+		"flags": 0,
+		"kills": [],
+		"objects": [],
+		"time_limit": 0,
+		"special": 0,
+		"items": [],
+		"sources": [],
+		"reward_choices": [],
+		"reward_items": [],
+		"money": 0,
+		"money_max_level": 126,
+		"source_item": 0,
+		"races": 178,
+		"classes": 0,
+		"learns": []
+	},
+	"960025": {
+		"level": 12,
+		"min_level": 10,
+		"prev": 960024,
+		"flags": 0,
+		"kills": [],
+		"objects": [],
+		"time_limit": 0,
+		"special": 0,
+		"items": [],
+		"sources": [],
+		"reward_choices": [
+			[
+				2969,
+				1
+			],
+			[
+				2973,
+				1
+			],
+			[
+				15487,
+				1
+			]
+		],
+		"reward_items": [],
+		"money": 2500,
+		"money_max_level": 1560,
+		"source_item": 0,
+		"races": 178,
+		"classes": 0,
+		"learns": []
+	},
+	"960031": {
+		"level": 10,
+		"min_level": 10,
+		"prev": 960022,
+		"flags": 0,
+		"kills": [],
+		"objects": [],
+		"time_limit": 0,
+		"special": 0,
+		"items": [],
+		"sources": [],
+		"reward_choices": [],
+		"reward_items": [],
+		"money": 0,
+		"money_max_level": 126,
+		"source_item": 0,
+		"races": 178,
+		"classes": 512,
+		"learns": []
+	},
+	"960032": {
+		"level": 10,
+		"min_level": 10,
+		"prev": 960022,
+		"flags": 0,
+		"kills": [],
+		"objects": [],
+		"time_limit": 0,
+		"special": 0,
+		"items": [],
+		"sources": [],
+		"reward_choices": [],
+		"reward_items": [],
+		"money": 0,
+		"money_max_level": 126,
+		"source_item": 0,
+		"races": 178,
+		"classes": 32,
+		"learns": []
+	},
+	"960033": {
+		"level": 10,
+		"min_level": 10,
+		"prev": 960022,
+		"flags": 0,
+		"kills": [],
+		"objects": [],
+		"time_limit": 0,
+		"special": 0,
+		"items": [],
+		"sources": [],
+		"reward_choices": [],
+		"reward_items": [],
+		"money": 0,
+		"money_max_level": 126,
+		"source_item": 0,
+		"races": 178,
+		"classes": 2048,
+		"learns": []
+	},
+	"960034": {
+		"level": 10,
+		"min_level": 10,
+		"prev": 960022,
+		"flags": 0,
+		"kills": [],
+		"objects": [],
+		"time_limit": 0,
+		"special": 0,
+		"items": [],
+		"sources": [],
+		"reward_choices": [],
+		"reward_items": [],
+		"money": 0,
+		"money_max_level": 126,
+		"source_item": 0,
+		"races": 178,
+		"classes": 4096,
+		"learns": []
 	}
 }

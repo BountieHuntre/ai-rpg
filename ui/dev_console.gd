@@ -13,6 +13,8 @@ const ERROR := Color(1, 0.4, 0.35)
 
 const COMMANDS := {
 	"help": ["", "List the commands."],
+	"seams": ["", "How far apart the built zones' ground lies along their shared borders."],
+	"concept": ["<name>", "How closely the built ground follows a zone concept's drawn shapes (docs/concepts/zones/<name>/shapes.json)."],
 	"additem": ["<id or name> [count]", "Put items in your bags."],
 	"money": ["<copper, or 1g2s3c>", "Give money (negative takes it)."],
 	"level": ["<1-60>", "Set your level (or your targeted playerbot's)."],
@@ -698,6 +700,270 @@ func _cmd_tele(args: PackedStringArray) -> String:
 			return _go_to_place(place[0], place[1])
 	_put_player(at)
 	return "Teleported to %.1f, %.1f." % [at.x, at.z]
+
+
+## For each pair of zones here sharing a border, the most their heights
+## differ along it (every 2.5 yards), and where: their ground must meet.
+func _cmd_seams(_args: PackedStringArray) -> String:
+	var worst := {}
+	for zone in _world.zones:
+		var rect := zone.square_rect()
+		var corners := [rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)]
+		for side in 4:
+			var a: Vector2 = corners[side]
+			var b: Vector2 = corners[(side + 1) % 4]
+			var out := (a - b).orthogonal().normalized()
+			var count := int(a.distance_to(b) / 2.5)
+			for i in count + 1:
+				var point := a.lerp(b, float(i) / count)
+				for other in _world.zones:
+					if other == zone or not (other.in_square(point + out) or other.in_square(point - out)):
+						continue
+					var pair := "%s / %s" % [zone.zone_name, other.zone_name]
+					var gap := absf(zone.height_at(point.x, point.y) - other.height_at(point.x, point.y))
+					if gap >= float(worst.get(pair, [-1.0])[0]):
+						worst[pair] = [gap, point]
+	var lines := PackedStringArray()
+	var most := 0.0
+	for pair: String in worst:
+		lines.append("%s: %.3f at %s" % [pair, worst[pair][0], worst[pair][1]])
+		most = maxf(most, worst[pair][0])
+	lines.insert(0, "Most apart: %.2f" % most)
+	return "No zones here share a border." if lines.is_empty() else "\n".join(lines)
+
+
+## How much of a concept's drawn floor the built ground keeps at least this
+## share of, inside and round each shape, for it to match.
+static var CONCEPT_MATCH := 0.9
+## Yards in from a floor's outline its inside is sampled, and out from it its
+## walls are, so the rim's own wander counts for nothing.
+static var CONCEPT_INSET := 3.0
+static var CONCEPT_OUTSET := 7.0
+## How far a built road may run from the concept's drawn line (concept).
+static var CONCEPT_ROAD := 25.0
+
+
+## Compares the built ground with the shapes a zone concept's drawing wrote
+## (`shapes.json`): each floor's inside must be level at its floor's height
+## (the first floor's middle, plus its `rise`), the ground just outside its
+## outline walled (2 yards higher) wherever no other shape or way lies, each
+## way's line level at the floor, and a platform level. A building's outline
+## only covers what lies under it.
+func _cmd_concept(args: PackedStringArray) -> String:
+	if args.is_empty():
+		return "!Name a concept: concept ironmaw"
+	var path := "res://docs/concepts/zones/%s/shapes.json" % args[0]
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not data is Dictionary:
+		return "!No shapes at %s." % path
+	var zone: Zone = null
+	for each in _world.zones:
+		if each.zone_name == data.zone:
+			zone = each
+	if zone == null:
+		return "!%s isn't built here." % data.zone
+	var lines := PackedStringArray()
+	var all_good := true
+	# A zone's places, roads, passes and water (drawn as spots and lines).
+	var shapes: Array = []
+	for shape: Dictionary in data.shapes:
+		if shape.kind in ["place", "road", "pass", "water"]:
+			var result := _concept_spot(zone, shape)
+			all_good = all_good and not result.ends_with(CONCEPT_OFF)
+			lines.append(result)
+		else:
+			shapes.append(shape)
+	var outlines: Array = []
+	for shape: Dictionary in shapes:
+		var points := PackedVector2Array()
+		for p: Array in shape.get("outline", shape.get("line", [])):
+			points.append(Vector2(p[0], p[1]))
+		outlines.append(points)
+	var floor_y := 0.0
+	if not outlines.is_empty():
+		var first: PackedVector2Array = outlines[0]
+		var middle := Vector2.ZERO
+		for p in first:
+			middle += p
+		middle /= first.size()
+		floor_y = zone.height_at(middle.x, middle.y)
+	var inside_any := func(point: Vector2, skip: int, margin: float) -> bool:
+		for i in shapes.size():
+			if i == skip:
+				continue
+			var line: PackedVector2Array = outlines[i]
+			if shapes[i].has("line"):
+				for k in line.size() - 1:
+					if point.distance_to(Geometry2D.get_closest_point_to_segment(point, line[k], line[k + 1])) < float(shapes[i].half) + margin:
+						return true
+			elif Geometry2D.is_point_in_polygon(point, line) or _outline_distance(point, line) < margin:
+				return true
+		return false
+	for i in shapes.size():
+		var shape: Dictionary = shapes[i]
+		var outline: PackedVector2Array = outlines[i]
+		var want := floor_y + float(shape.get("rise", 0.0))
+		var inside := [0, 0]
+		var walled := [0, 0]
+		var missed := Vector2.INF
+		if shape.kind == "building":
+			# Only there to cover what's under it.
+			continue
+		if shape.has("line"):
+			if shape.kind == "way":
+				for k in outline.size() - 1:
+					var steps := int(outline[k].distance_to(outline[k + 1]) / 2.0)
+					for j in steps + 1:
+						var p := outline[k].lerp(outline[k + 1], float(j) / maxi(steps, 1))
+						inside[1] += 1
+						if absf(zone.height_at(p.x, p.y) - want) < 0.6:
+							inside[0] += 1
+		else:
+			var box := Rect2(outline[0], Vector2.ZERO)
+			for p in outline:
+				box = box.expand(p)
+			var heights: Array[float] = []
+			for x in range(int(box.position.x), int(box.end.x) + 1, 2):
+				for z in range(int(box.position.y), int(box.end.y) + 1, 2):
+					var p := Vector2(x, z)
+					if not Geometry2D.is_point_in_polygon(p, outline) or _outline_distance(p, outline) < CONCEPT_INSET:
+						continue
+					# A shape drawn later covers this one.
+					var covered := false
+					for j in range(i + 1, shapes.size()):
+						if not shapes[j].has("line") and Geometry2D.is_point_in_polygon(p, outlines[j] as PackedVector2Array):
+							covered = true
+					if covered:
+						continue
+					var h := zone.height_at(p.x, p.y)
+					heights.append(h)
+					inside[1] += 1
+					if shape.kind == "floor" and absf(h - want) < 0.6:
+						inside[0] += 1
+			if shape.kind == "platform" and not heights.is_empty():
+				heights.sort()
+				var mid: float = heights[heights.size() / 2]
+				for h in heights:
+					if absf(h - mid) < 0.6:
+						inside[0] += 1
+			if shape.kind == "floor":
+				for k in outline.size():
+					var a := outline[k]
+					var b := outline[(k + 1) % outline.size()]
+					var normal := (b - a).orthogonal().normalized()
+					var p := (a + b) / 2.0 + normal * CONCEPT_OUTSET
+					if Geometry2D.is_point_in_polygon(p, outline):
+						p = (a + b) / 2.0 - normal * CONCEPT_OUTSET
+					if inside_any.call(p, i, 2.0):
+						continue
+					walled[1] += 1
+					if zone.height_at(p.x, p.y) > want + 2.0:
+						walled[0] += 1
+					elif missed == Vector2.INF:
+						missed = p
+		var line := shape.name as String
+		var good := true
+		if inside[1] > 0:
+			var share: float = float(inside[0]) / inside[1]
+			good = good and share >= CONCEPT_MATCH
+			line += ": %s %d%%" % ["level" if shape.kind != "way" else "floor along it", roundi(share * 100.0)]
+		if walled[1] > 0:
+			var share: float = float(walled[0]) / walled[1]
+			good = good and share >= CONCEPT_MATCH
+			line += ", walled round it %d%%" % roundi(share * 100.0)
+		if inside[1] == 0 and walled[1] == 0:
+			line += ": not measured"
+		if not good:
+			line += CONCEPT_OFF
+			if missed != Vector2.INF:
+				line += " (open at %.0f, %.0f)" % [missed.x, missed.y]
+		all_good = all_good and good
+		lines.append(line)
+	lines.insert(0, "All shapes match the concept." if all_good else "!Some shapes are off the concept (under %d%%)." % roundi(CONCEPT_MATCH * 100.0))
+	return "\n".join(lines)
+
+
+const CONCEPT_OFF := "  <- off the concept"
+
+
+## A concept's spot or line against the zone: a place in its layout by that
+## name within its drawn circle; a road the zone's roads (or a pass) follow
+## within CONCEPT_ROAD yards all along; a pass whose line crosses near the
+## drawn spot, open or shut as drawn; an oasis or lake whose middle is under
+## its water.
+func _concept_spot(zone: Zone, shape: Dictionary) -> String:
+	var name := str(shape.name)
+	match str(shape.kind):
+		"place":
+			var at := Vector2(shape.at[0], shape.at[1])
+			for place: Array in zone.places:
+				if str(place[0]).to_lower() == name.to_lower():
+					var off := (place[1] as Vector2).distance_to(at)
+					if off <= float(shape.radius):
+						return "%s: placed %.0f yards from where it's drawn" % [name, off]
+					return "%s: %.0f yards from where it's drawn%s" % [name, off, CONCEPT_OFF]
+			return "%s: not in the zone's places%s" % [name, CONCEPT_OFF]
+		"road":
+			var built: Array = []
+			var roads: Variant = zone.get("ROADS")
+			if roads is Array:
+				built = roads
+			for each: Dictionary in zone.passes():
+				built.append(each.line)
+			var drawn: Array = shape.line
+			var near := 0
+			var count := 0
+			var worst := Vector2.ZERO
+			var worst_off := 0.0
+			for k in drawn.size() - 1:
+				var a := Vector2(drawn[k][0], drawn[k][1])
+				var b := Vector2(drawn[k + 1][0], drawn[k + 1][1])
+				var steps := maxi(1, int(a.distance_to(b) / 10.0))
+				for j in steps + 1:
+					var p := a.lerp(b, float(j) / steps)
+					var best := INF
+					for line: Array in built:
+						best = minf(best, Zone.distance_to_line(p, line))
+					count += 1
+					if best <= CONCEPT_ROAD:
+						near += 1
+					elif best > worst_off:
+						worst_off = best
+						worst = p
+			var share := float(near) / maxi(count, 1)
+			var text := "%s: on its line %d%%" % [name, roundi(share * 100.0)]
+			if share < CONCEPT_MATCH:
+				text += " (%.0f yards off at %.0f, %.0f)%s" % [worst_off, worst.x, worst.y, CONCEPT_OFF]
+			return text
+		"pass":
+			var at := Vector2(shape.at[0], shape.at[1])
+			for each: Dictionary in zone.passes():
+				if Zone.distance_to_line(at, each.line) < 30.0:
+					var open := not Zone.shut(each)
+					if open == bool(shape.get("open", true)):
+						return "%s: %s as drawn" % [name, "open" if open else "shut"]
+					return "%s: %s, drawn %s%s" % [name, "open" if open else "shut", "shut" if open else "open", CONCEPT_OFF]
+			return "%s: no pass there%s" % [name, CONCEPT_OFF]
+		"water":
+			var at := Vector2(shape.at[0], shape.at[1])
+			var level: float = zone.get("WATER_LEVEL") if zone.get("WATER_LEVEL") != null else Zone.SEA_LEVEL
+			var wet := 0
+			var spots := [at]
+			for k in 8:
+				spots.append(at + Vector2.from_angle(TAU * k / 8.0) * float(shape.radius) * 0.4)
+			for p: Vector2 in spots:
+				if zone.height_at(p.x, p.y) < level:
+					wet += 1
+			var text := "%s: under water %d of %d" % [name, wet, spots.size()]
+			return text if wet == spots.size() else text + CONCEPT_OFF
+	return "%s: not measured" % name
+
+
+static func _outline_distance(point: Vector2, outline: PackedVector2Array) -> float:
+	var nearest := INF
+	for k in outline.size():
+		nearest = minf(nearest, point.distance_to(Geometry2D.get_closest_point_to_segment(point, outline[k], outline[(k + 1) % outline.size()])))
+	return nearest
 
 
 func _cmd_places(args: PackedStringArray) -> String:

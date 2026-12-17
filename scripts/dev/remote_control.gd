@@ -9,14 +9,17 @@ extends Node
 ## Test games start with no bots (`BotManager.test_bot_count`, `test_party`);
 ## `testbots <count> [party]` brings some in.
 ##
-## Commands: `wait <frames>`; `hold <key> <frames>` (W, A, S, D, Q, E,
+## Commands: `wait <frames>`; `sleep <seconds>` (game time); `hold <key> <frames>` (W, A, S, D, Q, E,
 ## Space... held down, as the player's own keys); `key <key>` (pressed once);
-## `face <degrees>`; `target` (the nearest living enemy); `immortal` (the target is healed before it can die);
+## `face <degrees>`; `target [name]` (the nearest living enemy, or the one of that node
+## name); `close [yards]`
+## (beside the target, facing it); `immortal` (the target is healed before it can die);
 ## `status`; `at <x> <y> <z>`; `to <x> <z>` (on the ground there);
 ## `pos`; `cam <yaw> <pitch> [back] [up]` (a fixed camera behind the player),
 ## `cam free` (the game's own again); `shot <name> [ui]` (`<name>.png`, the
 ## game view, or the whole window with `ui`); `hear <frames>` (the sounds
-## played meanwhile); `size <width> <height>`; `expr <expression>`; `reloadscripts` (scripts changed
+## played meanwhile); `size <width> <height>`; `castall` (every spell known
+## cast in turn, `_cast_all`); `expr <expression>`; `reloadscripts` (scripts changed
 ## on disk reloaded in place, `_reload_scripts`); `quit`.
 
 ## How often the command file is looked at, in seconds.
@@ -103,10 +106,19 @@ func _run(line: String) -> void:
 		"wait":
 			await _frames(int(words[1]))
 			_say("> %s" % line)
+		"sleep":
+			# Seconds of game time, the same with or without a window (headless
+			# games run many more frames a second).
+			await get_tree().create_timer(float(words[1]), false).timeout
+			_say("> %s" % line)
 		"hold":
 			var key := _key(words[1])
 			_press(key, true)
-			await _frames(int(words[2]) if words.size() > 2 else 30)
+			# "<n>s" holds it n seconds of game time (frames fly by headless).
+			if words.size() > 2 and words[2].ends_with("s"):
+				await get_tree().create_timer(float(words[2].trim_suffix("s")), false).timeout
+			else:
+				await _frames(int(words[2]) if words.size() > 2 else 30)
 			_press(key, false)
 			_say("> %s: at %s" % [line, _where(player)])
 		"key":
@@ -171,11 +183,13 @@ func _run(line: String) -> void:
 			var nearest: Node3D = null
 			for enemy: Node3D in get_tree().get_nodes_in_group("enemies"):
 				var alive: bool = enemy.get("combatant") != null and enemy.combatant.is_alive()
+				if words.size() > 1 and enemy.name != words[1]:
+					continue
 				if alive and (nearest == null or enemy.global_position.distance_to(player.global_position) < nearest.global_position.distance_to(player.global_position)):
 					nearest = enemy
 			if nearest:
 				player.targeting.set_target(nearest)
-			_say("> target: %s" % (nearest.name if nearest else "none"))
+			_say("> %s: %s" % [line, nearest.name if nearest else "none"])
 		"immortal":
 			# It takes damage as ever, and is healed to full before it can die,
 			# so a fight goes on as long as a test needs; `status` counts it.
@@ -197,6 +211,29 @@ func _run(line: String) -> void:
 			_say("> status: you %d/%d at %s, %s; on it %d hits for %d, %d missed" % [you.health, you.max_health, _where(player), foe_text, _fight["hits"], _fight["damage"], _fight["missed"]])
 		"expr":
 			_say("> %s: %s" % [line, _evaluate(line.substr(5))])
+		"close":
+			# Beside the target (`close [yards]`, 2 by default), facing it.
+			var foe: Combatant = player.call("enemy_target")
+			if foe == null:
+				player.call("friendly_target")
+			var other: Node3D = foe.body if foe else null
+			if other == null:
+				_say("> %s: no target" % line)
+				return
+			var gap := float(words[1]) if words.size() > 1 else 2.0
+			var away := player.global_position - other.global_position
+			away.y = 0.0
+			away = away.normalized() if away.length() > 0.01 else Vector3.BACK
+			var spot := other.global_position + away * gap
+			spot.y = (_main.get("_world") as World).height_at(spot.x, spot.z) + 0.2
+			player.global_position = spot
+			player.reset_physics_interpolation()
+			var to_it := other.global_position - spot
+			player.set("facing", atan2(-to_it.x, -to_it.z))
+			await _frames(10)
+			_say("> %s: %.1f yards from %s" % [line, player.global_position.distance_to(other.global_position), foe.display_name])
+		"castall":
+			_say("> castall: %s" % await _cast_all(player))
 		"quit":
 			_say("> quit")
 			get_tree().quit()
@@ -270,7 +307,8 @@ func _scripts_in(folder: String) -> PackedStringArray:
 
 
 ## An expression worked out in the game (Godot's `Expression`), with `main`,
-## `player` and `world` to start from, and `cls(name)` for a class or autoload.
+## `player` and `world` to start from, `cls(name)` for a class or autoload and
+## `load_script(path)` for a script.
 func _evaluate(text: String) -> String:
 	var expression := Expression.new()
 	if expression.parse(text, ["main", "player", "world"]) != OK:
@@ -286,6 +324,12 @@ func _evaluate(text: String) -> String:
 	if value is Array or value is Dictionary:
 		return str(value).left(2000)
 	return var_to_str(value)
+
+
+## A script by path for `expr` (`load_script("C:/probe.gd").run(world)`), for
+## probes whose loops an expression can't hold.
+func load_script(path: String) -> Object:
+	return load(path)
 
 
 ## A class by name for `expr` (`cls("Sfx").VOLUME_DB`): an autoload's node,
@@ -331,6 +375,64 @@ func _press(key: Key, down: bool) -> void:
 	event.physical_keycode = key
 	event.pressed = down
 	Input.parse_input_event(event)
+
+
+## Most seconds `castall` waits for one spell's cast or channel to end.
+static var CAST_ALL_WAIT := 15.0
+
+
+## Casts each spell the player knows (its highest rank; not passives, hidden
+## spells, professions, weapon skills or Attack and Shoot), with full health
+## and mana and no cooldowns before each, at the target for harmful ones and
+## where the target stands for ground-targeted ones, facing it, waiting for
+## each to finish. Says how many were cast and which were refused, with why.
+func _cast_all(player: Node3D) -> String:
+	var caster: SpellCaster = player.get_node("SpellCaster")
+	var profile: CharacterProfile = player.get("profile")
+	var me: Combatant = player.get("combatant")
+	var refused: Array[String] = []
+	var reason := [""]
+	var on_failed := func(message: String) -> void: reason[0] = message
+	caster.failed.connect(on_failed)
+	var done := {}
+	var cast := 0
+	for id: int in profile.known_spells.duplicate():
+		var spell := SpellDB.get_spell(id)
+		if spell.is_empty() or SpellDB.is_passive(spell) or SpellDB.is_hidden(spell) or SpellDB.is_weapon_skill(id):
+			continue
+		if id in [SpellDB.ATTACK, SpellDB.SHOOT, RangedAbilities.AUTO_SHOT] or Professions.profession_of_spell(id) != "":
+			continue
+		var spell_name := str(spell.get("SpellName", spell.get("name", id)))
+		var best := profile.best_rank(spell_name)
+		if (best != 0 and best != id) or done.has(spell_name):
+			continue
+		done[spell_name] = true
+		me.health = me.max_health
+		if me.has_mana():
+			me.mana = me.max_mana
+		caster._cooldowns.clear()
+		caster._gcd_left = 0.0
+		reason[0] = ""
+		var foe: Combatant = player.call("enemy_target")
+		if foe:
+			var to_it := foe.body.global_position - player.global_position
+			player.set("facing", atan2(-to_it.x, -to_it.z))
+			await _frames(1)
+		if SpellDB.is_ground_targeted(spell) and foe:
+			caster.cast_at(id, foe.body.global_position)
+		else:
+			caster.cast(id)
+		await _frames(2)
+		var waited := 0.0
+		while (not caster.casting.is_empty() or caster.channeling) and waited < CAST_ALL_WAIT:
+			await get_tree().process_frame
+			waited += get_process_delta_time()
+		if reason[0] != "":
+			refused.append("%s (%s)" % [spell_name, reason[0]])
+		else:
+			cast += 1
+	caster.failed.disconnect(on_failed)
+	return "%d cast, %d refused%s" % [cast, refused.size(), (": " + "; ".join(refused)) if not refused.is_empty() else ""]
 
 
 func _frames(count: int) -> void:

@@ -81,6 +81,15 @@ static func coat_colors(coat: Color, species_name: String) -> Dictionary:
 			HumanoidModel.EYES: Color(0.85, 0.15, 0.1),
 			HumanoidModel.TRIM: Color(0.92, 0.88, 0.76),
 		}
+	if species_name == "plainsrunner":
+		# A pale coat under black stripes, mane and tail tuft.
+		return {
+			HumanoidModel.SKIN: coat,
+			HumanoidModel.HAIR: Color(0.08, 0.07, 0.07),
+			HumanoidModel.CHEST: coat.lightened(0.2),
+			HumanoidModel.EYES: Color(0.06, 0.05, 0.04),
+			HumanoidModel.TRIM: Color(0.15, 0.13, 0.12),
+		}
 	if species_name == "sheep":
 		# White fleece, dark face and legs (Beastshape's sheep).
 		return {

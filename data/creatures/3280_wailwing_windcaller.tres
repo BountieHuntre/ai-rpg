@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CreatureLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/creature_look.gd" id="1_look"]
+
+[resource]
+script = ExtResource("1_look")
+entry = 3280
+creature_name = "Wailwing Windcaller"
+color = Color(0.42, 0.35, 0.6, 1)
+model = "harpy"

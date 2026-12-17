@@ -1,0 +1,143 @@
+[gd_resource type="Resource" script_class="ZoneLayout" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/zone_place.gd" id="1_place"]
+[ext_resource type="Script" path="res://scripts/content/zone_road.gd" id="2_road"]
+[ext_resource type="Script" path="res://scripts/content/zone_layout.gd" id="3_layout"]
+
+[sub_resource type="Resource" id="Place_0"]
+resource_name = "the Iron Gate"
+script = ExtResource("1_place")
+name = "the Iron Gate"
+center = Vector2(2436, -2160)
+radius = 22.0
+
+[sub_resource type="Resource" id="Place_1"]
+resource_name = "the Gulch"
+script = ExtResource("1_place")
+name = "the Gulch"
+center = Vector2(2400, -2158)
+radius = 18.0
+
+[sub_resource type="Resource" id="Place_2"]
+resource_name = "the Anvil Court"
+script = ExtResource("1_place")
+name = "the Anvil Court"
+center = Vector2(2500, -2160)
+radius = 58.0
+
+[sub_resource type="Resource" id="Place_3"]
+resource_name = "the Undying Flame"
+script = ExtResource("1_place")
+name = "the Undying Flame"
+center = Vector2(2500, -2160)
+radius = 9.0
+
+[sub_resource type="Resource" id="Place_4"]
+resource_name = "the Smoking Tusk"
+script = ExtResource("1_place")
+name = "the Smoking Tusk"
+center = Vector2(2462, -2205)
+radius = 12.0
+
+[sub_resource type="Resource" id="Place_5"]
+resource_name = "the Narrows"
+script = ExtResource("1_place")
+name = "the Narrows"
+center = Vector2(2575, -2252)
+radius = 22.0
+
+[sub_resource type="Resource" id="Place_6"]
+resource_name = "the Dark Rift"
+script = ExtResource("1_place")
+name = "the Dark Rift"
+center = Vector2(2690, -2340)
+radius = 30.0
+
+[sub_resource type="Resource" id="Place_7"]
+resource_name = "the Bone Den"
+script = ExtResource("1_place")
+name = "the Bone Den"
+center = Vector2(2665, -2340)
+radius = 10.0
+
+[sub_resource type="Resource" id="Place_8"]
+resource_name = "the Ember Chasm"
+script = ExtResource("1_place")
+name = "the Ember Chasm"
+center = Vector2(2730, -2365)
+radius = 10.0
+
+[sub_resource type="Resource" id="Place_9"]
+resource_name = "the Warlord's Hall"
+script = ExtResource("1_place")
+name = "the Warlord's Hall"
+center = Vector2(2760, -2168)
+radius = 20.0
+
+[sub_resource type="Resource" id="Place_10"]
+resource_name = "the Warlord's Yard"
+script = ExtResource("1_place")
+name = "the Warlord's Yard"
+center = Vector2(2712, -2168)
+radius = 40.0
+
+[sub_resource type="Resource" id="Place_11"]
+resource_name = "the Forge Hollow"
+script = ExtResource("1_place")
+name = "the Forge Hollow"
+center = Vector2(2662, -2058)
+radius = 48.0
+
+[sub_resource type="Resource" id="Place_12"]
+resource_name = "the Blade Yard"
+script = ExtResource("1_place")
+name = "the Blade Yard"
+center = Vector2(2700, -2040)
+radius = 10.0
+
+[sub_resource type="Resource" id="Place_13"]
+resource_name = "the Spirit Pools"
+script = ExtResource("1_place")
+name = "the Spirit Pools"
+center = Vector2(2492, -2030)
+radius = 42.0
+
+[sub_resource type="Resource" id="Place_14"]
+resource_name = "the Perches"
+script = ExtResource("1_place")
+name = "the Perches"
+center = Vector2(2530, -2025)
+radius = 8.0
+
+[sub_resource type="Resource" id="Place_15"]
+resource_name = "the Ancestors' Ledge"
+script = ExtResource("1_place")
+name = "the Ancestors' Ledge"
+center = Vector2(2570, -1988)
+radius = 20.0
+
+[sub_resource type="Resource" id="Place_16"]
+resource_name = "the Skyport"
+script = ExtResource("1_place")
+name = "the Skyport"
+center = Vector2(2425, -2268)
+radius = 14.0
+
+[sub_resource type="Resource" id="Place_17"]
+resource_name = "the Iron Crags"
+script = ExtResource("1_place")
+name = "the Iron Crags"
+center = Vector2(2550, -2330)
+radius = 60.0
+
+[sub_resource type="Resource" id="Road_0"]
+resource_name = "the Gulch"
+script = ExtResource("2_road")
+name = "the Gulch"
+points = PackedVector2Array(2300, -2150, 2370, -2150, 2405, -2158, 2445, -2160, 2500, -2160)
+
+[resource]
+script = ExtResource("3_layout")
+climate = "desert"
+places = Array[ExtResource("1_place")]([SubResource("Place_0"), SubResource("Place_1"), SubResource("Place_2"), SubResource("Place_3"), SubResource("Place_4"), SubResource("Place_5"), SubResource("Place_6"), SubResource("Place_7"), SubResource("Place_8"), SubResource("Place_9"), SubResource("Place_10"), SubResource("Place_11"), SubResource("Place_12"), SubResource("Place_13"), SubResource("Place_14"), SubResource("Place_15"), SubResource("Place_16"), SubResource("Place_17")])
+roads = Array[ExtResource("2_road")]([SubResource("Road_0")])

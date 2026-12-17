@@ -1,0 +1,17 @@
+# A new character enters the world at its race's start, in its kit, and can
+# fight: it swings at a creature until the creature dies.
+character 1 10
+sleep 3
+expr cls("GameState").level => 1
+expr world.zone_at(player.global_position).zone_name => "Ashford Vale"
+expr player.combatant.is_alive() => true
+expr cls("GameState").equipment.size() > 2 => true
+expr player.profile.known_spells.size() > 1 => true
+spawn 1 normal wolf
+target Spawned_1 => Spawned_1
+close
+expr player.enemy_target() != null => true
+expr player.get_node("SpellCaster").cast(6603)
+sleep 25
+expr player.combatant.is_alive() => true
+expr world.find_child("Spawned_1", true, false).combatant.is_alive() => false

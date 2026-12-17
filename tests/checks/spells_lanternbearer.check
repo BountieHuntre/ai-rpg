@@ -1,0 +1,15 @@
+# Every spell a level 60 Lanternbearer trains, cast in turn at an elite that can't
+# die, with no script errors and none refused but those that need what a
+# test can't give.
+character 1 13
+sleep 3
+level 60
+trainall =~ Learned
+spawn 60 elite
+target Spawned_1 => Spawned_1
+immortal =~ Spawned
+close 4
+# The refusals are what a test can't give: a corpse, a buff to dispel,
+# Resonance or Kindling built before the spell comes up, and so on. A new
+# refusal, or a spell going missing, fails it.
+castall => 14 cast, 4 refused: Purge (Nothing to dispel); Kindle Hope (You have no Kindling); Lantern's Rest (You are in combat); Rekindle (Target is not dead)

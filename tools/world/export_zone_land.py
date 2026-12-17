@@ -30,7 +30,8 @@ OUT = os.path.join(dm.ROOT, "data", "world", "zone_land")
 # The zones built in the game (their names as the plan and ZONE_NAME have them).
 BUILT = [
 	"Ashford Vale", "Harrowfield", "Aldgate", "Frosthollow", "Highpeak", "Gravesend", "Duskmoor Glades",
-	"Mossglen", "Eldergrove Isle", "Emberhollow", "Redsand Coast", "Sunfold Camp", "The Tallgrass",
+	"Mossglen", "Eldergrove Isle", "Emberhollow", "Redsand Coast", "Sunfold Camp", "The Tallgrass", "Ironmaw Hold",
+	"The Sunburnt Steppe",
 ]
 STEP = 10           # yards between samples: the game map's pixel
 COARSE = 40         # yards between samples when finding how far the land reaches

@@ -91,7 +91,26 @@ CREATURES = [299, 6, 69, 257, 80, 38, 113, 475, 476, 40, 94,
              # For quests with items to use: the Lazy Peons of Emberhollow,
              # Samuel Fipps in Gravesend, Rageclaw in the Thornbarrow Den,
              # Mist (escorted) and Blackmoss the Fetid (the Moss-twined Heart).
-             10556, 1919, 7318, 3568, 3535]
+             10556, 1919, 7318, 3568, 3535,
+             # The Sunburnt Steppe (the Barrens): plainstriders, zhevras, the
+             # savannah lions, hyenas, the Sunscale raptors, kodos, thunder
+             # lizards and thunderhawks, the Oasis Snapjaws; the Razormane and
+             # Bristleback quilboar, the Kolkar centaurs, the Witchwing
+             # harpies, the Burning Blade at Dreadmist, the Venture Co., the
+             # Southsea pirates, the Bael'dun dwarves; and their named ones and
+             # rares (Kreenig Snarlsnout, Barak Kodobane, Hezrul Bloodmark,
+             # Serena Bloodfeather, Baron Longshore, Boss Copperplug, Lord
+             # Cyrik Blackforge, Prospector Khazgorm; Humar the Pridelord,
+             # Swiftmane, Dishu, Snort the Heckler, Takk the Leaper,
+             # Lakota'mani, Thunderstomp, Azzere the Skyblade, Elder Mystic
+             # Razorsnout, Hagg Taurenbane, Stonearm, Brokespear, Rocklance,
+             # Sister Rathtalon, Rathorian).
+             3244, 3246, 3245, 3242, 3426, 3466, 5831, 3425, 3241, 3415, 3243, 3416, 5828, 4127, 4129, 4128,
+             5865, 5829, 3254, 3255, 3256, 5842, 3234, 3236, 3474, 3240, 3239, 3238, 5832, 3247, 3424, 3249,
+             5834, 3461, 3267, 3268, 3265, 3266, 3269, 3271, 3270, 3438, 3456, 3457, 3458, 3459, 5859,
+             3260, 3258, 3261, 3263, 3272, 3273, 4316, 3274, 3397, 3275, 3394, 3396, 5837, 5838, 5841,
+             3276, 3277, 3278, 3280, 3452, 5830, 3379, 3380, 3470, 3285, 3284, 3282, 3283, 3286, 9336, 3445,
+             3381, 3382, 3383, 3384, 3467, 3374, 3375, 3376, 3377, 3378, 6668, 3392]
 # Respawn time and wander distance for creatures the dump spawns only through
 # spawn groups (no plain creature rows): classic's usual 5 minutes and 5 yards.
 DEFAULT_RESPAWN = 300
@@ -126,7 +145,15 @@ VENDORS = [152, 1213, 295, 74, 54,
            # Dellylah. Eldergrove's Dolanaar: Innkeeper Keldamyr, Aldia,
            # Shalomon, Meri Ironweave, Sinda and Brannol Eaglemoon.
            829, 1104, 945, 836, 1247, 1691, 1240, 1273, 1238, 3587, 3588, 3590, 3591, 3592, 6091,
-           6736, 3608, 3609, 3613, 3612, 3611]
+           6736, 3608, 3609, 3613, 3612, 3611,
+           # The Sunburnt Steppe. The Waymeet (the Crossroads): Innkeeper
+           # Boorand Plainswind, Barg (General Supplies), Uthrok (Bowyer &
+           # Gunsmith) and Jahan Hawkwing (Leather & Mail Armor). Rustwater
+           # Harbour (Ratchet): Jazzik (General Supplies), Grazlix (Armorer &
+           # Shieldcrafter), Ironzar (Weaponsmith) and Vexspindle (Cloth &
+           # Leather Armor). Camp Hornwatch (Camp Taurajo): Innkeeper Byula
+           # and Gahroot (Butcher).
+           3934, 3481, 3488, 3483, 3498, 3493, 3491, 3492, 7714, 3705]
 # Loot added to creatures that classic didn't give it (unlike classic): the
 # Red Defias Mask (7997), which every Defias of level 10 and up drops about 2%
 # of the time in classic (creature_loot_template: 1.4-2.6%, mostly about 2),
@@ -255,7 +282,20 @@ QUESTS = [783, 5261, 33, 18, 7, 15, 21, 60, 47, 61,
           # quest, 934, and the one to Darnassus left out); Druid of the Claw,
           # Mist, The Moss-twined Heart and Planting the Heart (Eldergrove).
           5441, 6394, 786, 6395, 754, 756, 758, 759, 760, 308, 310, 311,
-          920, 921, 928, 929, 933, 7383, 2561, 938, 927, 941]
+          920, 921, 928, 929, 933, 7383, 2561, 938, 927, 941,
+          # The Sunburnt Steppe's, from the Barrens. The Waymeet: Disrupt the
+          # Attacks, The Disruption Ends, Plainstrider Menace, The Zhevra,
+          # Prowlers of the Barrens, Raptor Thieves, Stolen Silver, The
+          # Forgotten Pools, Harpy Raiders, Harpy Lieutenants, Serena
+          # Bloodfeather, Consumed by Hatred. Thorn Watch: Centaur Bracers,
+          # Kolkar Leaders. Rustwater Harbour: Southsea Freebooters, The
+          # Missing Shipment (twice), Stolen Booty, Raptor Horns, Miner's
+          # Fortune. Camp Hornwatch: Journey to the Crossroads, Gann's
+          # Reclamation, Revenge of Gann, Weapons of Choice, Tribes at War.
+          # (Those needing objects to use or the Wailing Caverns, and the
+          # flying machine of Revenge of Gann's last part, are left out.)
+          871, 872, 844, 845, 903, 869, 3281, 870, 867, 875, 876, 899, 855, 850,
+          887, 890, 892, 888, 865, 896, 854, 843, 846, 893, 878]
 # (The Ranger's taming quests, 6061-6064, 6081-6089 and 6101-6103, went with
 # the classic classes.)
 # Game objects exported to gameobjects.json (gameobject_template): quest
@@ -285,7 +325,11 @@ GAMEOBJECTS = [55, 56, 176793,
                # Pick (a chest). Quest givers and enders: the guarded and
                # unguarded Thunder Ale barrels and Denalan's Planter.
                2909, 2911, 2913, 19549, 19550, 19551, 19552, 3189, 3190, 3192, 178090, 178087,
-               269, 270, 7923]
+               269, 270, 7923,
+               # The Sunburnt Steppe's chests: the Stolen Silver (Stolen
+               # Silver), and Drizzlik's Emporium and the Fragile - Do Not
+               # Drop crate (Stolen Booty).
+               147557, 3767, 3768]
 GO_TYPE_QUESTGIVER = 2
 GO_TYPE_CHEST = 3
 GO_TYPE_SPELL_FOCUS = 8

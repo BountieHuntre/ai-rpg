@@ -1,0 +1,26 @@
+{
+	"name": "Ironmaw Hold",
+	"plan_key": "ironmaw",
+	"continent": "kareth",
+	"square": [
+		2300,
+		-2400,
+		2900,
+		-1900
+	],
+	"origin": [
+		2180,
+		-3040
+	],
+	"step": 10,
+	"cols": 121,
+	"rows": 153,
+	"zones": [
+		"Ironmaw Hold",
+		"The Shattered Coast",
+		"Redsand Coast",
+		"Emberhollow"
+	],
+	"land_yards": 911100,
+	"land_outside_square": 0.671
+}

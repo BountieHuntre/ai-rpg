@@ -1,0 +1,302 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/ironmaw/ironmaw.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/npc.tscn" id="2_npc"]
+
+[node name="Ironmaw" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WarlordGrothIronmaw" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2480, 6, -2150)
+npc_name = "Warlord Groth Ironmaw"
+subname = "Warlord of the Horde"
+appearance = {
+"body": 0
+}
+race = "orc"
+
+[node name="SeerKazala" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2484, 6, -2150)
+npc_name = "Seer Ka'zala"
+subname = "Advisor to the Warlord"
+appearance = {
+"body": 1
+}
+race = "troll"
+
+[node name="HeraldUrgash" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2488, 6, -2150)
+npc_name = "Herald Urgash"
+subname = ""
+appearance = {
+"body": 0
+}
+race = "orc"
+
+[node name="EnvoyHollinMarsh" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2492, 6, -2150)
+npc_name = "Envoy Hollin Marsh"
+subname = "Voice of Gravesend"
+appearance = {
+"body": 0
+}
+race = "undead"
+
+[node name="EnvoyTamaSkymane" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2496, 6, -2150)
+npc_name = "Envoy Tama Skymane"
+subname = "Voice of the Tallgrass"
+appearance = {
+"body": 1
+}
+race = "hornkin"
+
+[node name="CaptainDroganAshjaw" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2500, 6, -2150)
+npc_name = "Captain Drogan Ashjaw"
+subname = "Captain of the Iron Gate"
+appearance = {
+"body": 0
+}
+race = "orc"
+
+[node name="GuardRukh" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2480, 6, -2146)
+npc_name = "Grunt Rukh"
+subname = "Ironmaw Guard"
+appearance = {
+"body": 0
+}
+race = "orc"
+
+[node name="GuardZagra" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2484, 6, -2146)
+npc_name = "Grunt Zagra"
+subname = "Ironmaw Guard"
+appearance = {
+"body": 1
+}
+race = "orc"
+
+[node name="GuardBrakka" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2488, 6, -2146)
+npc_name = "Grunt Brakka"
+subname = "Ironmaw Guard"
+appearance = {
+"body": 1
+}
+race = "orc"
+
+[node name="GuardOgrin" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2492, 6, -2146)
+npc_name = "Grunt Ogrin"
+subname = "Ironmaw Guard"
+appearance = {
+"body": 0
+}
+race = "orc"
+
+[node name="GuardMaghra" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2496, 6, -2146)
+npc_name = "Grunt Maghra"
+subname = "Warlord's Guard"
+appearance = {
+"body": 1
+}
+race = "orc"
+
+[node name="GuardTorvash" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2500, 6, -2146)
+npc_name = "Grunt Torvash"
+subname = "Warlord's Guard"
+appearance = {
+"body": 0
+}
+race = "orc"
+
+[node name="GuardSkarn" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2480, 6, -2142)
+npc_name = "Grunt Skarn"
+subname = "Warden of the Ember Chasm"
+appearance = {
+"body": 0
+}
+race = "orc"
+
+[node name="MotherGrukka" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2484, 6, -2142)
+npc_name = "Mother Grukka"
+subname = "Innkeeper"
+appearance = {
+"body": 1
+}
+race = "orc"
+vendor = 6928
+
+[node name="DurzaAshpot" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2488, 6, -2142)
+npc_name = "Durza Ashpot"
+subname = "Provisioner"
+appearance = {
+"body": 1
+}
+race = "orc"
+vendor = 3164
+
+[node name="ThokkIronhide" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2492, 6, -2142)
+npc_name = "Thokk Ironhide"
+subname = "Armorer"
+appearance = {
+"body": 0
+}
+race = "orc"
+vendor = 3167
+
+[node name="SabraHidewright" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2496, 6, -2142)
+npc_name = "Sabra Hidewright"
+subname = "Clothier"
+appearance = {
+"body": 1
+}
+race = "troll"
+vendor = 3166
+
+[node name="MurlaSaltpack" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2500, 6, -2142)
+npc_name = "Murla Saltpack"
+subname = "Trade Supplies"
+appearance = {
+"body": 1
+}
+race = "orc"
+vendor = 1286
+
+[node name="BrakkaSteelbrow" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2480, 6, -2138)
+npc_name = "Brakka Steelbrow"
+subname = "Weaponsmith"
+appearance = {
+"body": 0
+}
+race = "orc"
+vendor = 3163
+
+[node name="BlademistressYazra" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2484, 6, -2138)
+npc_name = "Blademistress Yazra"
+subname = "Spellsword Trainer"
+appearance = {
+"body": 1
+}
+race = "orc"
+trainer = "spellsword"
+
+[node name="GorvakSteelhand" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2488, 6, -2138)
+npc_name = "Gorvak Steelhand"
+subname = "Weapon Master"
+appearance = {
+"body": 0
+}
+race = "orc"
+trainer = "weapons"
+
+[node name="ThurgStonebreaker" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2492, 6, -2138)
+npc_name = "Thurg Stonebreaker"
+subname = "Mining Trainer"
+appearance = {
+"body": 0
+}
+race = "orc"
+trainer = "mining"
+
+[node name="OldNakka" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2496, 6, -2138)
+npc_name = "Old Nakka"
+subname = "Herbalism Trainer"
+appearance = {
+"body": 1
+}
+race = "troll"
+trainer = "herbalism"
+
+[node name="GaroshFlayer" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2500, 6, -2138)
+npc_name = "Garosh Flayer"
+subname = "Skinning Trainer"
+appearance = {
+"body": 0
+}
+race = "orc"
+trainer = "skinning"
+
+[node name="KeshaSwiftwing" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2480, 6, -2134)
+npc_name = "Kesha Swiftwing"
+subname = "Falconer Trainer"
+appearance = {
+"body": 1
+}
+race = "troll"
+trainer = "falconer"
+
+[node name="ElderTajo" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2484, 6, -2134)
+npc_name = "Elder Tajo"
+subname = ""
+appearance = {
+"body": 0
+}
+race = "troll"
+
+[node name="MorgrinThePale" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2488, 6, -2134)
+npc_name = "Morgrin the Pale"
+subname = "Gravecaller Trainer"
+appearance = {
+"body": 0
+}
+race = "undead"
+trainer = "gravecaller"
+
+[node name="ZulVani" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2492, 6, -2134)
+npc_name = "Zul'vani"
+subname = "Enchanting Trainer"
+appearance = {
+"body": 0
+}
+race = "troll"
+trainer = "enchanting"
+
+[node name="Rezka" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2496, 6, -2134)
+npc_name = "Rezka"
+subname = "Enchanting Supplies"
+appearance = {
+"body": 1
+}
+race = "troll"
+vendor = 15419
+
+[node name="HearthmotherWanaka" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2500, 6, -2134)
+npc_name = "Hearthmother Wanaka"
+subname = "Lanternbearer Trainer"
+appearance = {
+"body": 1
+}
+race = "hornkin"
+trainer = "lanternbearer"
+
+[node name="SkymasterRokka" parent="." instance=ExtResource("2_npc")]
+position = Vector3(2480, 6, -2130)
+npc_name = "Skymaster Rokka"
+subname = "Skyport"
+appearance = {
+"body": 1
+}
+race = "orc"

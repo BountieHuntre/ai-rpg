@@ -1,0 +1,25 @@
+# Ironmaw Hold, the Horde's capital: built without script errors, its
+# graveyard on the Ancestors' Ledge, its people where the city puts them,
+# its ground meeting its neighbours'.
+character 2 12
+sleep 3
+tele ironmaw hold
+sleep 6
+expr world.zone_at(player.global_position).zone_name => "Ironmaw Hold"
+expr player.combatant.is_alive() => true
+seams =~ Most apart: 0.00
+# Its canyon cut as the concept draws it (docs/concepts/zones/ironmaw/shapes.json).
+concept ironmaw =~ All shapes match the concept.
+tele anvil court
+sleep 2
+expr world.zone_at(player.global_position).zone_name => "Ironmaw Hold"
+expr world.find_child("MotherGrukka", true, false).global_position.distance_to(Vector3(2500, 6, -2160)) < 70 => true
+expr world.find_child("WarlordGrothIronmaw", true, false).global_position.x > 2760 => true
+expr world.find_child("SkymasterRokka", true, false).global_position.y > 29 => true
+# Walked from the Redsand Coast's side of the pass down the gulch into the
+# city, the way bots and players come.
+to 2235 -2158
+face -90
+hold w 32s
+expr player.global_position.x > 2440 => true
+expr world.zone_at(player.global_position).zone_name => "Ironmaw Hold"

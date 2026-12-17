@@ -449,12 +449,30 @@ def bat_body():
 	return b
 
 
+def _girth(rings, y):
+	"""The body's middle height and half widths across and up at `y`, from
+	its loft rings."""
+	for a, b in zip(rings, rings[1:]):
+		if a[0][1] <= y <= b[0][1]:
+			t = (y - a[0][1]) / (b[0][1] - a[0][1])
+			return (a[0][2] + (b[0][2] - a[0][2]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t)
+	last = rings[0] if y < rings[0][0][1] else rings[-1]
+	return (last[0][2], last[1], last[2])
+
+
 def quad_body(species):
 	b = bh.Builder("Body")
-	w = {"wolf": 1.0, "boar": 1.25, "bear": 1.3, "tiger": 1.1, "thunder_lizard": 1.15, "sheep": 1.55}[species]
+	w = {"wolf": 1.0, "boar": 1.25, "bear": 1.3, "tiger": 1.1, "thunder_lizard": 1.15, "sheep": 1.55,
+		 "plainsrunner": 1.15, "dusthorn": 1.55, "hyena": 1.0}[species]
 	rings = [((0, -0.42, 0.62), 0.07 * w, 0.08 * w, "Pelvis"), ((0, -0.32, 0.62), 0.13 * w, 0.15 * w, "Pelvis"),
 			 ((0, -0.08, 0.63), 0.14 * w, 0.16 * w, "Pelvis"), ((0, 0.12, 0.65), 0.15 * w, 0.18 * w, "Chest"),
 			 ((0, 0.3, 0.67), 0.12 * w, 0.15 * w, "Chest")]
+	if species == "hyena":
+		# Heavy in the shoulders, slight in the hips, so its back slopes down
+		# to its tail.
+		rings = [((0, -0.42, 0.6), 0.06, 0.07, "Pelvis"), ((0, -0.32, 0.6), 0.11, 0.12, "Pelvis"),
+				 ((0, -0.08, 0.64), 0.13, 0.16, "Pelvis"), ((0, 0.12, 0.69), 0.16, 0.2, "Chest"),
+				 ((0, 0.3, 0.71), 0.13, 0.17, "Chest")]
 	b.loft(rings, ["skin"] * 4, sides=8)
 	b.box((0, 0.1, 0.5), (0.18 * w, 0.32, 0.06), "Chest", "chest")
 	if species == "sheep":
@@ -468,6 +486,39 @@ def quad_body(species):
 		b.box((0, -0.05, 0.82), (0.05, 0.6, 0.06), "Chest", "hair", top=(0.5, 0.9))
 	if species == "wolf":
 		b.box((0, 0.2, 0.7), (0.2, 0.18, 0.2), "Chest", "hair", top=(0.8, 0.8))
+	if species == "plainsrunner":
+		# Black stripes all down its back and flanks, closer than a tiger's,
+		# lying on the body (each at the body's girth there), and a stiff mane
+		# up the neck.
+		for k in range(9):
+			y = -0.34 + k * 0.075
+			bone = "Pelvis" if y < 0.0 else "Chest"
+			cz, rx, rz = _girth(rings, y)
+			b.box((0, y, cz + rz * 0.97), (rx * 1.0, 0.038, 0.04), bone, "hair")
+			for x in (-1, 1):
+				b.box((x * rx * 0.97, y, cz + rz * 0.1), (0.04, 0.038, rz * 1.2), bone, "hair", top=(0.6, 1.0))
+		for k in range(6):
+			t = k / 5.0
+			b.box((0, 0.27 + 0.2 * t, 0.79 + 0.3 * t), (0.025, 0.07, 0.09), "Neck", "hair", top=(0.6, 0.6))
+	if species == "dusthorn":
+		# A great hump over the shoulders, and loose folds of hide down the
+		# flanks.
+		b.loft([((0, 0.0, 0.78), 0.12, 0.08, "Chest"), ((0, 0.14, 0.9), 0.16, 0.12, "Chest"),
+				((0, 0.28, 0.86), 0.12, 0.08, "Chest")], ["skin", "skin"], sides=8, cap_slots=("skin", "skin"))
+		for y in (-0.25, -0.05, 0.15):
+			for x in (-1, 1):
+				b.box((x * 0.25, y, 0.56), (0.03, 0.12, 0.1), "Pelvis" if y < 0 else "Chest", "hair", top=(1.0, 0.7))
+	if species == "hyena":
+		# A bristling mane from the head down to the middle of the back, and
+		# dark spots over the flanks.
+		for k in range(7):
+			y = 0.4 - k * 0.08
+			bone = "Neck" if y > 0.3 else "Chest" if y > 0.0 else "Pelvis"
+			z = 0.92 - k * 0.035
+			b.box((0, y, z), (0.03, 0.07, 0.09 - k * 0.008), bone, "hair", top=(0.5, 0.7))
+		for y, z, x in ((-0.3, 0.66, 1), (-0.18, 0.72, 1), (-0.04, 0.62, 1), (0.08, 0.78, 1), (0.2, 0.66, 1),
+						(-0.26, 0.7, -1), (-0.1, 0.64, -1), (0.02, 0.76, -1), (0.14, 0.62, -1), (0.24, 0.74, -1)):
+			b.box((x * (0.13 if y < 0 else 0.155), y, z), (0.01, 0.04, 0.035), "Pelvis" if y < 0 else "Chest", "hair")
 	if species == "tiger":
 		# Stripes across the back and down the flanks.
 		for y in (-0.36, -0.24, -0.12, 0.0, 0.12, 0.24):
@@ -482,7 +533,12 @@ def quad_body(species):
 							  (-0.1, 0.82, 0.13, "Pelvis"), (-0.24, 0.81, 0.11, "Pelvis"), (-0.36, 0.78, 0.09, "Pelvis")):
 			b.beam((0, y, z - 0.06), (0, y - 0.05, z + h), 0.09, 0.03, bone, "hair", taper=0.2, up=(0, 1, 0))
 	# Neck.
-	b.loft([((0, 0.26, 0.68), 0.09 * w, 0.1 * w, "Neck"), ((0, 0.46, 0.8), 0.075 * w, 0.08 * w, "Neck")], ["skin"], sides=6)
+	if species == "plainsrunner":
+		# A long neck held high, a horse's.
+		b.loft([((0, 0.24, 0.68), 0.085, 0.11, "Neck"), ((0, 0.36, 0.86), 0.07, 0.09, "Neck"),
+				((0, 0.46, 1.04), 0.06, 0.075, "Neck")], ["skin", "skin"], sides=6)
+	else:
+		b.loft([((0, 0.26, 0.68), 0.09 * w, 0.1 * w, "Neck"), ((0, 0.46, 0.8), 0.075 * w, 0.08 * w, "Neck")], ["skin"], sides=6)
 	# Head and snout along +Y.
 	if species == "wolf":
 		head = [((0, 0.42, 0.82), 0.085, 0.09, "Head"), ((0, 0.53, 0.84), 0.095, 0.09, "Head"),
@@ -501,6 +557,21 @@ def quad_body(species):
 		head = [((0, 0.4, 0.84), 0.075, 0.08, "Head"), ((0, 0.5, 0.84), 0.07, 0.075, "Head"),
 				((0, 0.6, 0.78), 0.05, 0.055, "Head"), ((0, 0.66, 0.75), 0.04, 0.04, "Head")]
 		ears = None
+	elif species == "plainsrunner":
+		# A long horse's head hanging down from the top of the neck.
+		head = [((0, 0.44, 1.08), 0.06, 0.08, "Head"), ((0, 0.52, 1.05), 0.06, 0.075, "Head"),
+				((0, 0.62, 0.94), 0.045, 0.055, "Head"), ((0, 0.68, 0.87), 0.04, 0.045, "Head")]
+		ears = ((0.04, 0.45, 1.16), (0.025, 0.025, 0.08), (0.5, 0.5))
+	elif species == "dusthorn":
+		# A broad blunt head carried low, under a bony frill.
+		head = [((0, 0.4, 0.74), 0.13, 0.14, "Head"), ((0, 0.52, 0.72), 0.13, 0.13, "Head"),
+				((0, 0.64, 0.64), 0.1, 0.09, "Head"), ((0, 0.7, 0.6), 0.08, 0.07, "Head")]
+		ears = ((0.12, 0.44, 0.8), (0.06, 0.03, 0.04), (0.8, 0.8))
+	elif species == "hyena":
+		# A short blunt muzzle and big round ears.
+		head = [((0, 0.42, 0.86), 0.09, 0.095, "Head"), ((0, 0.52, 0.87), 0.095, 0.09, "Head"),
+				((0, 0.61, 0.82), 0.06, 0.06, "Head"), ((0, 0.69, 0.79), 0.042, 0.04, "Head")]
+		ears = ((0.06, 0.46, 0.98), (0.05, 0.02, 0.07), (1.2, 1.0))
 	elif species == "thunder_lizard":
 		# Long and flat, wide at the jaw, a crest on the brow.
 		head = [((0, 0.42, 0.74), 0.08, 0.075, "Head"), ((0, 0.54, 0.76), 0.1, 0.075, "Head"),
@@ -536,13 +607,23 @@ def quad_body(species):
 			b.beam((0.06 * x, 0.46, 0.8), (0.1 * x, 0.36, 0.86), 0.03, 0.03, "Head", "trim", taper=0.3)
 		elif species == "boar":
 			b.beam((0.055 * x, tip.y - 0.04, tip.z - 0.02), (0.08 * x, tip.y + 0.02, tip.z + 0.07), 0.025, 0.025, "Head", "trim", taper=0.3)
+		elif species == "dusthorn":
+			# Two horns sweeping forward from the frill, a third on the nose.
+			b.beam((0.11 * x, 0.46, 0.86), (0.2 * x, 0.6, 0.98), 0.05, 0.05, "Head", "trim", taper=0.2)
+			if x == 1:
+				b.beam((0, tip.y - 0.04, tip.z + 0.05), (0, tip.y + 0.03, tip.z + 0.14), 0.04, 0.04, "Head", "trim", taper=0.2)
+				b.box((0, 0.42, 0.86), (0.3, 0.05, 0.14), "Head", "skin", top=(1.1, 0.6), shade=0.8)
+		elif species == "hyena":
+			b.box((0.03 * x, tip.y - 0.03, tip.z - 0.035), (0.014, 0.014, 0.035), "Head", "trim")
+			b.box((0.03 * x, 0.6, 0.86), (0.04, 0.08, 0.02), "Head", "hair")
 		else:
 			b.box((0.025 * x, tip.y - 0.03, tip.z - 0.035), (0.012, 0.012, 0.03), "Head", "trim")
 	# Legs and paws.
 	if species == "thunder_lizard":
 		b.box((0, 0.6, 0.82), (0.03, 0.2, 0.06), "Head", "hair", top=(1.0, 0.5))
 		b.box((0, 0.56, 0.69), (0.16, 0.2, 0.025), "Head", "chest", top=(0.7, 0.8))
-	leg = {"wolf": 0.045, "boar": 0.055, "bear": 0.085, "tiger": 0.06, "thunder_lizard": 0.075, "sheep": 0.035}[species]
+	leg = {"wolf": 0.045, "boar": 0.055, "bear": 0.085, "tiger": 0.06, "thunder_lizard": 0.075, "sheep": 0.035,
+		   "plainsrunner": 0.038, "dusthorn": 0.11, "hyena": 0.048}[species]
 	leg_slot = "hair" if species == "sheep" else "skin"
 	for side, x in (("Right", 1), ("Left", -1)):
 		for end in ("Front", "Back"):
@@ -551,7 +632,9 @@ def quad_body(species):
 			paw = [bb for bb in QUAD_BONES if bb[0] == side + end + "Paw"][0]
 			b.tube(Vector(up[1]) + Vector((0, 0, 0.06)), up[2], leg * 1.4, leg, up[0], "skin" if species != "sheep" else "skin")
 			b.tube(low[1], low[2], leg, leg * 0.8, low[0], leg_slot)
-			b.box(Vector(paw[1]) + Vector((0, 0.03, -0.03)), (leg * 2.2, leg * 2.6, 0.05), paw[0], leg_slot, shade=0.8)
+			foot = (leg * 1.5, leg * 1.6, 0.06) if species == "dusthorn" else (leg * 2.2, leg * 2.6, 0.05)
+			b.box(Vector(paw[1]) + Vector((0, 0.03 if species != "dusthorn" else 0.0, -0.03)), foot, paw[0],
+				  "trim" if species == "plainsrunner" else leg_slot, shade=0.8)
 			for c in (-1, 1):
 				b.box(Vector(paw[1]) + Vector((c * leg * 0.6, 0.03 + leg * 1.4, -0.035)), (0.012, 0.025, 0.012), paw[0], "trim")
 	# Tail.
@@ -575,6 +658,16 @@ def quad_body(species):
 			b.beam((0, y, z - 0.04), (0, y - 0.04, z + h), 0.07, 0.025, bone, "hair", taper=0.2, up=(0, 1, 0))
 	elif species == "boar":
 		b.beam((0, -0.42, 0.66), (0, -0.52, 0.6), 0.02, 0.02, "Tail", "skin", taper=0.5)
+	elif species == "plainsrunner":
+		# A thin tail ending in a black tuft.
+		b.beam((0, -0.42, 0.68), (0, -0.56, 0.5), 0.022, 0.02, "Tail", "skin", taper=0.6)
+		b.beam((0, -0.55, 0.52), (0, -0.62, 0.38), 0.04, 0.04, "Tail", "hair", taper=0.3)
+	elif species == "dusthorn":
+		b.beam((0, -0.44, 0.66), (0, -0.56, 0.52), 0.04, 0.04, "Tail", "skin", taper=0.5)
+		b.beam((0, -0.55, 0.53), (0, -0.6, 0.45), 0.05, 0.04, "Tail", "hair", taper=0.4)
+	elif species == "hyena":
+		b.loft([((0, -0.38, 0.62), 0.025, 0.025, "Tail"), ((0, -0.48, 0.54), 0.035, 0.035, "Tail"),
+				((0, -0.56, 0.46), 0.03, 0.03, "Tail")], ["skin", "hair"], sides=6)
 	elif species == "sheep":
 		b.beam((0, -0.44, 0.66), (0, -0.52, 0.56), 0.06, 0.05, "Tail", "skin", taper=0.6)
 	else:

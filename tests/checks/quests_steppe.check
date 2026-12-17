@@ -1,0 +1,35 @@
+# The Sunburnt Steppe's quests: every giver and ender stands in the zone, its
+# quests are offered, kill credit counts, a quest drop falls from a kill, a
+# delivery goes from Camp Hornwatch to the Waymeet, an exploration counts,
+# and its vendors sell.
+character 6 12
+sleep 3
+level 12
+tele the sunburnt steppe =~ Teleported
+sleep 6
+expr [world.find_child("WardenGorm", true, false) != null, world.find_child("HuntressVesha", true, false) != null, world.find_child("Gruzok", true, false) != null, world.find_child("TovaEarthsong", true, false) != null] => [true, true, true, true]
+expr [world.find_child("DarzaQuickblade", true, false) != null, world.find_child("GorrakAshgrief", true, false) != null, world.find_child("CaptainGrimgate", true, false) != null, world.find_child("BaronRizzlecog", true, false) != null] => [true, true, true, true]
+expr [world.find_child("WharfmasterNobblewick", true, false) != null, world.find_child("MebbleFizzwhistle", true, false) != null, world.find_child("KirroStonehoof", true, false) != null, world.find_child("GanuStonehorn", true, false) != null] => [true, true, true, true]
+expr [world.find_child("TattokSteelhand", true, false) != null, world.find_child("Grimtooth", true, false) != null, world.find_child("OlgraDustmantle", true, false) != null, world.find_child("HovaSunmane", true, false) != null] => [true, true, true, true]
+expr cls("QuestLog").for_npc("WardenGorm") =~ "id": 871
+expr cls("QuestLog").for_npc("HuntressVesha") =~ "id": 844
+expr cls("QuestLog").for_npc("KirroStonehoof") =~ "id": 854
+# The Hornkin's road to the Waymeet.
+expr cls("QuestLog").accept(854) => ""
+expr cls("QuestLog").marker("WardenGorm") =~ ?
+expr cls("QuestLog").complete(854, -1, player.progression) => ""
+# Kill credit at Thornhide Kraal.
+expr cls("QuestLog").accept(871) => ""
+expr cls("QuestLog").on_kill(3267)
+expr cls("QuestLog").objective_lines(871) =~ 1/8
+# The Lost Pools explored.
+expr cls("QuestLog").accept(870) => ""
+tele lost pools =~ Teleported
+sleep 3
+expr cls("QuestLog").objective_lines(870) =~ explored
+# A tallbird's beak from a kill.
+expr cls("QuestLog").accept(844) => ""
+expr cls("LootTable").drop_chance(3244, 5087) > 0 => true
+# Spawns: the zone's creatures all made.
+expr get_tree().get_nodes_in_group("enemies").size() > 350 => true
+expr cls("VendorWindow").vendor_data(3934).size() > 0 => true

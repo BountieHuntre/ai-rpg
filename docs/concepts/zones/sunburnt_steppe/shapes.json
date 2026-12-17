@@ -1,0 +1,412 @@
+{
+	"zone": "The Sunburnt Steppe",
+	"shapes": [
+		{
+			"name": "the Lost Pools",
+			"kind": "water",
+			"at": [
+				150,
+				-1000
+			],
+			"radius": 45
+		},
+		{
+			"name": "the Greenwater Oasis",
+			"kind": "water",
+			"at": [
+				260,
+				-330
+			],
+			"radius": 70
+		},
+		{
+			"name": "the Brackish Oasis",
+			"kind": "water",
+			"at": [
+				620,
+				300
+			],
+			"radius": 80
+		},
+		{
+			"name": "the Gold Road",
+			"kind": "road",
+			"line": [
+				[
+					200,
+					-1530
+				],
+				[
+					215,
+					-1465
+				],
+				[
+					240,
+					-1350
+				],
+				[
+					330,
+					-1150
+				],
+				[
+					450,
+					-900
+				],
+				[
+					500,
+					-700
+				],
+				[
+					520,
+					-400
+				],
+				[
+					480,
+					-50
+				],
+				[
+					430,
+					300
+				],
+				[
+					460,
+					650
+				],
+				[
+					500,
+					930
+				]
+			]
+		},
+		{
+			"name": "the Redsand road",
+			"kind": "road",
+			"line": [
+				[
+					500,
+					-700
+				],
+				[
+					700,
+					-850
+				],
+				[
+					950,
+					-1100
+				],
+				[
+					1150,
+					-1400
+				],
+				[
+					1230,
+					-1500
+				]
+			]
+		},
+		{
+			"name": "the Fogmarsh road",
+			"kind": "road",
+			"line": [
+				[
+					950,
+					-1100
+				],
+				[
+					1100,
+					-850
+				],
+				[
+					1230,
+					-700
+				]
+			]
+		},
+		{
+			"name": "the Cragspire road",
+			"kind": "road",
+			"line": [
+				[
+					500,
+					-700
+				],
+				[
+					250,
+					-780
+				],
+				[
+					0,
+					-860
+				],
+				[
+					-230,
+					-900
+				]
+			]
+		},
+		{
+			"name": "the harbour road",
+			"kind": "road",
+			"line": [
+				[
+					520,
+					-400
+				],
+				[
+					800,
+					-250
+				],
+				[
+					1100,
+					-50
+				],
+				[
+					1300,
+					200
+				],
+				[
+					1430,
+					300
+				]
+			]
+		},
+		{
+			"name": "the Hornkin road",
+			"kind": "road",
+			"line": [
+				[
+					430,
+					300
+				],
+				[
+					200,
+					380
+				],
+				[
+					0,
+					450
+				],
+				[
+					-230,
+					400
+				]
+			]
+		},
+		{
+			"name": "to Dimwood",
+			"kind": "pass",
+			"at": [
+				200,
+				-1600
+			],
+			"open": false
+		},
+		{
+			"name": "to the Redsand Coast",
+			"kind": "pass",
+			"at": [
+				1300,
+				-1500
+			],
+			"open": true
+		},
+		{
+			"name": "to Fogmarsh",
+			"kind": "pass",
+			"at": [
+				1300,
+				-700
+			],
+			"open": false
+		},
+		{
+			"name": "to Cragspire Peaks",
+			"kind": "pass",
+			"at": [
+				-300,
+				-900
+			],
+			"open": false
+		},
+		{
+			"name": "to the Tallgrass",
+			"kind": "pass",
+			"at": [
+				-300,
+				400
+			],
+			"open": true
+		},
+		{
+			"name": "to the Hundred Spires",
+			"kind": "pass",
+			"at": [
+				500,
+				1000
+			],
+			"open": false
+		},
+		{
+			"name": "the Waymeet",
+			"kind": "place",
+			"at": [
+				500,
+				-700
+			],
+			"radius": 60
+		},
+		{
+			"name": "Rustwater Harbour",
+			"kind": "place",
+			"at": [
+				1430,
+				300
+			],
+			"radius": 55
+		},
+		{
+			"name": "Camp Hornwatch",
+			"kind": "place",
+			"at": [
+				0,
+				450
+			],
+			"radius": 55
+		},
+		{
+			"name": "Thorn Watch",
+			"kind": "place",
+			"at": [
+				1150,
+				-1420
+			],
+			"radius": 35
+		},
+		{
+			"name": "the North Rampart",
+			"kind": "place",
+			"at": [
+				215,
+				-1465
+			],
+			"radius": 35
+		},
+		{
+			"name": "the Gloomcrag",
+			"kind": "place",
+			"at": [
+				-100,
+				-1250
+			],
+			"radius": 70
+		},
+		{
+			"name": "the Oilmire",
+			"kind": "place",
+			"at": [
+				650,
+				-1350
+			],
+			"radius": 60
+		},
+		{
+			"name": "Thornhide Kraal",
+			"kind": "place",
+			"at": [
+				820,
+				-1070
+			],
+			"radius": 60
+		},
+		{
+			"name": "the Wailwing Cliffs",
+			"kind": "place",
+			"at": [
+				-150,
+				-600
+			],
+			"radius": 70
+		},
+		{
+			"name": "Dunestride Crag",
+			"kind": "place",
+			"at": [
+				1180,
+				-930
+			],
+			"radius": 55
+		},
+		{
+			"name": "the Weeping Caves",
+			"kind": "place",
+			"at": [
+				150,
+				-440
+			],
+			"radius": 22
+		},
+		{
+			"name": "Rockpick Mine",
+			"kind": "place",
+			"at": [
+				1150,
+				-250
+			],
+			"radius": 50
+		},
+		{
+			"name": "the Raptor Grounds",
+			"kind": "place",
+			"at": [
+				780,
+				-60
+			],
+			"radius": 80
+		},
+		{
+			"name": "Brinecutter Beach",
+			"kind": "place",
+			"at": [
+				1410,
+				640
+			],
+			"radius": 55
+		},
+		{
+			"name": "the Field of Giants",
+			"kind": "place",
+			"at": [
+				350,
+				650
+			],
+			"radius": 110
+		},
+		{
+			"name": "Baelgrund Dig",
+			"kind": "place",
+			"at": [
+				900,
+				750
+			],
+			"radius": 70
+		},
+		{
+			"name": "the Bramblethorn",
+			"kind": "place",
+			"at": [
+				-150,
+				850
+			],
+			"radius": 90
+		},
+		{
+			"name": "the Bramble Warrens",
+			"kind": "place",
+			"at": [
+				120,
+				900
+			],
+			"radius": 22
+		}
+	]
+}

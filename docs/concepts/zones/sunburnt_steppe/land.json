@@ -1,0 +1,30 @@
+{
+	"name": "The Sunburnt Steppe",
+	"plan_key": "steppe",
+	"continent": "kareth",
+	"square": [
+		-300,
+		-1600,
+		1300,
+		1000
+	],
+	"origin": [
+		-420,
+		-2000
+	],
+	"step": 10,
+	"cols": 213,
+	"rows": 313,
+	"zones": [
+		"The Sunburnt Steppe",
+		"Dimwood",
+		"Redsand Coast",
+		"Cragspire Peaks",
+		"Fogmarsh",
+		"The Tallgrass",
+		"Sunfold Camp",
+		"The Hundred Spires"
+	],
+	"land_yards": 4467000,
+	"land_outside_square": 0.069
+}

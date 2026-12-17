@@ -1,0 +1,30 @@
+# The Sunburnt Steppe: built without script errors, its ground meeting its
+# neighbours', laid out as its concept draws it, and its passes to the
+# Redsand Coast and the Tallgrass open and walked through both ways.
+character 2 12
+sleep 3
+tele the sunburnt steppe
+sleep 6
+expr world.zone_at(player.global_position).zone_name => "The Sunburnt Steppe"
+expr player.combatant.is_alive() => true
+seams =~ Most apart: 0.00
+# Its places, roads, passes and oases as the concept draws them
+# (docs/concepts/zones/sunburnt_steppe/shapes.json).
+concept sunburnt_steppe =~ All shapes match the concept.
+# Over the pass from the Redsand Coast, by Thorn Watch.
+to 1385 -1500
+face 90
+hold w 24s
+expr player.global_position.x < 1245 => true
+expr world.zone_at(player.global_position).zone_name => "The Sunburnt Steppe"
+# And over the pass from the Tallgrass, by Camp Hornwatch.
+to -385 400
+face -90
+hold w 24s
+expr player.global_position.x > -245 => true
+expr world.zone_at(player.global_position).zone_name => "The Sunburnt Steppe"
+# Bots walk between the Horde's lands by it: Spikewall to Longhorn Village,
+# a leg over each pass (Spikewall to the Waymeet, the Waymeet to Longhorn).
+expr world.reachable(Vector3(1800, 5, -1900), Vector3(-900, 5, 400)) => true
+expr main._bots.route(Vector3(1800, 5, -1900), Vector3(500, 8, -700)).size() > 2 => true
+expr main._bots.route(Vector3(500, 8, -700), Vector3(-900, 5, 400)).size() > 2 => true
