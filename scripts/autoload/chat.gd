@@ -31,6 +31,8 @@ static var MAX_LINES := 200
 var lines: Array[Dictionary] = []
 ## Who last whispered the player, for /r.
 var last_whisper_from := ""
+## Names shown as BugReports.NAME_MASK while a bug report's screenshot is taken.
+var hidden_names: Array[String] = []
 
 
 func channel_name(number: int) -> String:
@@ -148,6 +150,8 @@ func format(line: Dictionary) -> String:
 			body = "%s %s" % [sender, text]
 		_:
 			body = text
+	for one in hidden_names:
+		body = body.replace(one, BugReports.NAME_MASK)
 	return "[color=#%s]%s[/color]" % [color.to_html(false), body]
 
 

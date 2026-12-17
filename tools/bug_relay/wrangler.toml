@@ -1,0 +1,24 @@
+name = "ai-rpg-bug-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_REPO = "BountieHuntre/ai-rpg"
+# The Discord server's id (Server Settings > Widget, or right-click the
+# server with Developer Mode on > Copy Server ID), to link issues to posts.
+DISCORD_GUILD_ID = "1583039692302061661"
+# The #bug-reports forum's tag ids by name (README step 1), JSON. Leave {}
+# for untagged posts.
+DISCORD_TAGS = '{"Gameplay": "1583042686242267178", "Quests": "1583042717078917251", "Classes and Spells": "1583042746153967647", "Graphics": "1583042767603499111", "Performance": "1583042785802461184", "Interface": "1583042817121460296", "Crash or Freeze": "1583042842396201050", "Other": "1583042859819606096", "New": "1583042328728440872"}'
+# The Discord app's public key, for /close, /reopen and /confirm in the
+# forum (README step 6). Leave "" without them.
+DISCORD_PUBLIC_KEY = "445a87852b972e7cd23b4435cc14b38cf49bc5bac7278a827e79185460648910"
+
+# Five reports a minute from one address (the game allows one a minute).
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60

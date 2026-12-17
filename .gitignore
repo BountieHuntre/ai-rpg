@@ -17,3 +17,6 @@ tools/models/**/*.blend1
 
 # Mods for editor runs (--mod=), see docs/MODDING.md
 /mods/
+tools/bug_relay/.dev.vars
+tools/bug_relay/.wrangler/
+tools/bug_relay/node_modules/

@@ -241,6 +241,11 @@ func _shows(tab: Dictionary, line: Dictionary) -> bool:
 	return category(line) in tab.filters
 
 
+## Fills the log again from the chat's lines.
+func redraw() -> void:
+	_rebuild_log()
+
+
 func _rebuild_log() -> void:
 	_log.clear()
 	for line in Chat.lines:

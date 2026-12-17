@@ -226,6 +226,13 @@ func _build_select() -> void:
 	quit.text = "Quit"
 	quit.pressed.connect(get_tree().quit)
 	_place(quit, Vector2(_width() - 52, 252), Vector2(46, 14), Anchor.BOTTOM)
+	var report := Button.new()
+	report.text = "Report a Bug"
+	report.pressed.connect(func() -> void:
+		get_viewport().gui_release_focus()
+		_options_menu.open_bug_report()
+	)
+	_place(report, Vector2(_width() - 120, 252), Vector2(64, 14), Anchor.BOTTOM)
 	_add_options_button(Vector2(6, 252))
 	var credits := Button.new()
 	credits.text = "Credits"

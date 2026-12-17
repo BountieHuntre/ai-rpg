@@ -109,6 +109,8 @@ func _ready() -> void:
 	_console.weather = weather
 	_console.day = day
 	_menu.set_console(_console)
+	_menu.bug_report.context = _report_context
+	_menu.bug_report.character_name = func() -> String: return GameState.char_name
 	_menu.log_out_requested.connect(_log_out)
 	_menu.exit_requested.connect(func() -> void:
 		save_game()
@@ -492,6 +494,22 @@ var _zone_name := ""
 
 
 ## Crossing into another zone shows its name, as in classic.
+## What a bug report says about the character and where it is (never its
+## name): race, class, level, continent, zone, position, party, dead or not.
+func _report_context() -> Dictionary:
+	var at := _player.global_position
+	return {
+		"race": ClassicData.RACE_NAMES.get(GameState.race, str(GameState.race)),
+		"class": ClassicData.CLASS_NAMES.get(GameState.char_class, str(GameState.char_class)),
+		"level": GameState.level,
+		"continent": _world.continent,
+		"zone": _zone_name,
+		"position": "%.1f, %.1f, %.1f" % [at.x, at.y, at.z],
+		"party": Party.members.size(),
+		"dead": not _player.combatant.is_alive(),
+	}
+
+
 func _check_zone() -> void:
 	var zone := _world.zone_at(_player.global_position)
 	if zone and zone.zone_name != _zone_name:

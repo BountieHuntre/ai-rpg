@@ -1,8 +1,8 @@
 class_name GameMenu
 extends Control
-## The Esc menu: Options, log out to character select, exit the game, or go
-## back. With `in_game` off it is just the Options window, for the login
-## screens.
+## The Esc menu: Options, Report a Bug, log out to character select, exit
+## the game, or go back. With `in_game` off it is just the Options window and
+## Report a Bug, for the login screens.
 
 signal log_out_requested
 signal exit_requested
@@ -15,6 +15,9 @@ var in_game := true
 
 var _panel := PanelContainer.new()
 var _options := OptionsWindow.new()
+## Report a Bug (BugReportWindow), its context set by whoever owns the menu.
+var bug_report := BugReportWindow.new()
+var _bug_from_menu := false
 
 
 func _ready() -> void:
@@ -32,6 +35,13 @@ func _ready() -> void:
 		_panel.visible = in_game
 		visible = in_game
 	)
+	add_child(bug_report)
+	bug_report.closed.connect(func() -> void:
+		_panel.visible = in_game and _bug_from_menu
+		visible = _panel.visible
+	)
+	# Reports written offline go now, quietly.
+	BugReports.send_pending.call_deferred()
 	get_viewport().size_changed.connect(_build)
 	Settings.changed.connect(func(key: String) -> void:
 		if key == "ui_scale":
@@ -43,6 +53,9 @@ func _ready() -> void:
 ## Esc: cancels an open Options window, else opens or closes the menu. On the
 ## login screens, opens or cancels the Options window.
 func toggle() -> void:
+	if bug_report.visible:
+		bug_report.close()
+		return
 	if _options.visible:
 		_options.cancel()
 		return
@@ -61,6 +74,37 @@ func open_options() -> void:
 	visible = true
 	_panel.visible = false
 	_options.open()
+
+
+## Opens Report a Bug, with a screenshot of the screen as it was before the
+## menu (or the window) showed.
+func open_bug_report() -> void:
+	if bug_report.visible:
+		return
+	_bug_from_menu = visible and _panel.visible
+	_panel.visible = false
+	_options.visible = false
+	visible = false
+	var show_names := BugReports.hide_names(get_tree().root, _names_on_screen())
+	await RenderingServer.frame_post_draw
+	var picture := get_viewport().get_texture().get_image()
+	show_names.call()
+	visible = true
+	bug_report.open(Settings.hud_scale(get_viewport_rect().size.y), picture)
+
+
+## The player's characters' names, kept out of a bug report's screenshot.
+func _names_on_screen() -> Array:
+	var names: Array = [bug_report.character_name.call()]
+	for character in GameState.list_characters():
+		names.append(character.name)
+	return names
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if Settings.pressed(event, "report_bug") and not bug_report.visible:
+		open_bug_report()
+		get_viewport().set_input_as_handled()
 
 
 func _build() -> void:
@@ -85,7 +129,7 @@ func _build() -> void:
 	title.add_theme_font_size_override("font_size", roundi(FONT_SIZE * ui_scale))
 	box.add_child(title)
 	var entries := [
-		["Options", open_options], ["Log Out", log_out_requested.emit],
+		["Options", open_options], ["Report a Bug", open_bug_report], ["Log Out", log_out_requested.emit],
 		["Exit Game", exit_requested.emit], ["Return to Game", toggle],
 	]
 	for entry: Array in entries:
