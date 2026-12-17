@@ -932,9 +932,11 @@ class LauncherForm : Form
 		}
 		notes();
 		var buttonsY = y + rows * row + 24;
-		var open = SheetButton(box, "Open Mods Folder", 24, buttonsY, 228);
+		var open = SheetButton(box, "Open Mods Folder", 24, buttonsY, 150);
 		open.Click += (s, e) => { OpenFolder(ModsDir); };
-		var reload = SheetButton(box, "Refresh", 268, buttonsY, 228);
+		var guide = SheetButton(box, "Modding Guide", 185, buttonsY, 150);
+		guide.Click += (s, e) => OpenGuide();
+		var reload = SheetButton(box, "Refresh", 346, buttonsY, 150);
 		reload.Click += (s, e) => OpenMods();
 		var done = SheetButton(box, "Done", 24, buttonsY + 48, 228);
 		var cancel = SheetButton(box, "Cancel", 268, buttonsY + 48, 228);
@@ -1052,6 +1054,15 @@ class LauncherForm : Form
 		ReadProfiles();
 		Refresh_();
 		SetStatus("The game is now in " + target + ".");
+	}
+
+	// The modding guide (mods/MODDING.md, from the mod kit) in Notepad, as a
+	// .md file often has nothing to open it; online when it isn't there yet.
+	void OpenGuide()
+	{
+		var guide = Path.Combine(ModsDir, "MODDING.md");
+		if (File.Exists(guide)) Process.Start("notepad.exe", "\"" + guide + "\"");
+		else Process.Start("https://github.com/" + Repo + "/blob/main/docs/MODDING.md");
 	}
 
 	void OpenFolder(string folder)
@@ -1265,9 +1276,48 @@ class LauncherForm : Form
 			}
 		SaveProfiles();
 		if (moved) Prune();
+		await EnsureModKit(latest);
 		Refresh_();
 		ShowNewestNotes();
 		NoteUpdates();
+	}
+
+	// The release's mod kit (mod_kit in its manifest: mods/'s README, the
+	// modding guide and the example content mod), unpacked into mods/ when it
+	// differs from the one last unpacked (mods/.mod_kit holds its sha256). The
+	// README and guide are replaced; an example mod is only added where there's
+	// no folder of its name, so a player's changes to it are kept. Nothing is
+	// said if it can't be fetched: it's tried again next time.
+	async Task EnsureModKit(Dictionary<string, object> manifest)
+	{
+		var kit = manifest != null && manifest.ContainsKey("mod_kit") ? manifest["mod_kit"] as Dictionary<string, object> : null;
+		if (kit == null || Str(kit, "file") == "") return;
+		var sha = Str(kit, "sha256");
+		var mark = Path.Combine(ModsDir, ".mod_kit");
+		try { if (File.Exists(mark) && File.ReadAllText(mark).Trim() == sha) return; } catch { return; }
+		Directory.CreateDirectory(ModsDir);
+		var part = Path.Combine(ModsDir, ".mod_kit.part");
+		try
+		{
+			if (await GetFile(Str(manifest, "version"), Str(kit, "file"), part, null) != "" || Sha256(part) != sha) return;
+			var folders = new HashSet<string>(Directory.GetDirectories(ModsDir).Select(Path.GetFileName), StringComparer.OrdinalIgnoreCase);
+			var full = Path.GetFullPath(ModsDir) + Path.DirectorySeparatorChar;
+			using (var zip = ZipFile.OpenRead(part))
+				foreach (var entry in zip.Entries)
+				{
+					var name = entry.FullName.Replace('\\', '/').TrimStart('/');
+					if (name == "" || name.EndsWith("/")) continue;
+					var slash = name.IndexOf('/');
+					if (slash > 0 && folders.Contains(name.Substring(0, slash))) continue;
+					var dest = Path.GetFullPath(Path.Combine(ModsDir, name.Replace('/', Path.DirectorySeparatorChar)));
+					if (!dest.StartsWith(full, StringComparison.OrdinalIgnoreCase)) continue;
+					Directory.CreateDirectory(Path.GetDirectoryName(dest));
+					entry.ExtractToFile(dest, true);
+				}
+			File.WriteAllText(mark, sha);
+		}
+		catch { }
+		finally { try { if (File.Exists(part)) File.Delete(part); } catch { } }
 	}
 
 	// The status line: ready, or a newer version this profile could move to.

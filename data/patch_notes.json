@@ -1,5 +1,13 @@
 [
 	{
+		"version": "0.35.1",
+		"date": "12-17-2026",
+		"notes": [
+			"The launcher now downloads the modding guide and the example mod, Ember Knights, into the mods folder, so they come with every install. The example mod stays off until you turn it on.",
+			"The launcher's Mods page has a Modding Guide button that opens the guide."
+		]
+	},
+	{
 		"version": "0.35.0",
 		"date": "12-17-2026",
 		"notes": [

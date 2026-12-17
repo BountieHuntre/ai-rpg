@@ -20,7 +20,9 @@
    updater installs, its pack landing beside the launcher, which deletes it;
    the launcher then fetches the packs);
 7. puts every release asset in build/release/assets/, the launcher as
-   AI-RPG-Launcher.exe (for launchers updating themselves).
+   AI-RPG-Launcher.exe (for launchers updating themselves), and mod-kit.zip
+   (mods/'s README, docs/MODDING.md and the example content mod, which the
+   launcher unpacks into mods/; in the manifest as mod_kit).
 
 --publish uploads them as GitHub release v<v> (marked Latest, its notes how
 to install with the launcher and the patch notes), only when a release is
@@ -39,6 +41,11 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REPO = "BountieHuntre/ai-rpg"
+MOD_KIT = "mod-kit.zip"
+MODS_README = ("Put mods here: content mods (a folder or .zip holding a mod.json) and .pck/.zip packs.\n"
+               "Turn them on for a profile in the launcher's Mods. How to make one: MODDING.md\n"
+               "(the Mods page's Modding Guide opens it).\n"
+               "ember_knights is an example content mod (off until you turn it on).\n")
 GODOT = r"D:\Godot_v4.6\Godot_v4.6-stable_win64_console.exe"
 CSC = r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 LAUNCHER_REFS = ["System.Windows.Forms.dll", "System.Drawing.dll", "System.Net.Http.dll", "System.Web.Extensions.dll",
@@ -82,7 +89,7 @@ def zip_folder(folder, zip_path, top, only=None):
                 full = os.path.join(here, name)
                 rel = os.path.relpath(full, folder).replace("\\", "/")
                 if only is None or rel in only:
-                    out.write(full, top + "/" + rel)
+                    out.write(full, top + "/" + rel if top else rel)
 
 
 def main():
@@ -126,11 +133,22 @@ def main():
          "-resource:" + font + ",Cinzel.ttf", "-resource:" + id_file + ",LauncherId.txt"]
         + ["-r:" + ref for ref in LAUNCHER_REFS] + [source])
 
+    # The mod kit: the mods folder's README, the guide and the example content
+    # mod, which the launcher unpacks into mods/ (EnsureModKit).
+    kit = os.path.join(work, "kit")
+    shutil.copytree(os.path.join(ROOT, "mods_examples", "ember_knights"), os.path.join(kit, "ember_knights"))
+    shutil.copy(os.path.join(ROOT, "docs", "MODDING.md"), os.path.join(kit, "MODDING.md"))
+    with open(os.path.join(kit, "README.txt"), "w", encoding="utf-8", newline="\r\n") as handle:
+        handle.write(MODS_README)
+    kit_zip = os.path.join(work, MOD_KIT)
+    zip_folder(kit, kit_zip, "")
+
     # 4. The manifest.
     notes = json.load(open(os.path.join(ROOT, "data", "patch_notes.json"), encoding="utf-8"))[:NOTES_KEPT]
     engine = engine_version()
     manifest = {"version": version, "engine": engine, "launcher_id": launcher_id, "launcher_sha256": sha256(launcher),
-                "notes": notes, "packs": []}
+                "notes": notes, "packs": [],
+                "mod_kit": {"file": MOD_KIT, "size": os.path.getsize(kit_zip), "sha256": sha256(kit_zip)}}
     for name, info in summary.items():
         path = os.path.join(packs_dir, name + ".pck")
         manifest["packs"].append({
@@ -153,13 +171,9 @@ def main():
         shutil.copy(os.path.join(packs_dir, pack["file"]), os.path.join(version_dir, pack["file"]))
     with open(os.path.join(version_dir, "manifest.json"), "w", encoding="utf-8") as handle:
         json.dump(manifest, handle, indent="\t")
-    with open(os.path.join(game, "mods", "README.txt"), "w", encoding="utf-8") as handle:
-        handle.write("Put mods here: content mods (a folder or .zip holding a mod.json) and .pck/.zip packs.\n"
-                     "Turn them on for a profile in the launcher's Mods. How to make one: MODDING.md.\n"
-                     "ember_knights is an example content mod (off until you turn it on).\n")
-    # The example content mod, and the guide.
-    shutil.copytree(os.path.join(ROOT, "mods_examples", "ember_knights"), os.path.join(game, "mods", "ember_knights"))
-    shutil.copy(os.path.join(ROOT, "docs", "MODDING.md"), os.path.join(game, "mods", "MODDING.md"))
+    # The example content mod, the guide and the README.
+    shutil.rmtree(os.path.join(game, "mods"))
+    shutil.copytree(kit, os.path.join(game, "mods"))
 
     # 6. The zips, and 7. the assets.
     assets = os.path.join(out, "assets")
@@ -168,6 +182,7 @@ def main():
                only={EXE, "engine/" + EXE, "engine/" + PACK, "engine/engine.txt"})
     shutil.copy(os.path.join(version_dir, "manifest.json"), os.path.join(assets, "manifest.json"))
     shutil.copy(launcher, os.path.join(assets, "AI-RPG-Launcher.exe"))
+    shutil.copy(kit_zip, os.path.join(assets, MOD_KIT))
     for pack in manifest["packs"]:
         shutil.copy(os.path.join(packs_dir, pack["file"]), os.path.join(assets, pack["file"]))
     shutil.rmtree(work, ignore_errors=True)
