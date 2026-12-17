@@ -2,6 +2,15 @@
 // the install's root), built by tools/release/build_release.py with the C#
 // compiler every Windows has (.NET Framework 4.8, C# 5).
 //
+// It's also how new players install the game: run from anywhere (the release's
+// AI-RPG-Launcher.exe, from Downloads), with no install beside it and none
+// recorded, it asks where to put the game (InstallFolder; %LOCALAPPDATA%\Programs\AI RPG
+// by default), copies itself there as AI RPG.exe, can add desktop and Start
+// menu shortcuts, and downloads the game into it. Where the install is, is kept
+// in %LOCALAPPDATA%\AI RPG\install.txt, so a copy elsewhere finds it; a launcher
+// inside an install uses its own folder. Profile Options' Move... moves the
+// whole install (every profile's files; saves stay in the user folder).
+//
 // The install:
 //   AI RPG.exe          this launcher
 //   engine/             the Godot engine and the boot pack of the version played
@@ -26,8 +35,10 @@
 // Tests: AI_RPG_PACK_SOURCE=<folders> reads releases (manifest.json, packs, the
 // zips, the launcher) from folders, ';' between them, in place of GitHub;
 // `--auto-play` plays once the update check is done; `--open=new|options|mods` opens
-// a sheet; `--shot=<png>` saves the window then; arguments after `--` go on to
-// the game.
+// a sheet; `--shot=<png>` saves the window then; `--install=<folder>` installs
+// there without asking, `--move-to=<folder>` moves the install there;
+// AI_RPG_LAUNCHER_TEST_HOME=<folder> keeps the install record and shortcuts in
+// that folder; arguments after `--` go on to the game.
 
 using System;
 using System.Collections;
@@ -41,6 +52,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
@@ -260,7 +272,8 @@ class LauncherForm : Form
 	const string MainId = "main";
 	const int TitleHeight = 34;
 
-	readonly string root = Path.GetDirectoryName(Application.ExecutablePath);
+	// The install's folder; null until the player picks one on the first run.
+	string root;
 	readonly string[] args;
 	readonly JavaScriptSerializer json = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
 	readonly HttpClient http = new HttpClient();
@@ -302,14 +315,29 @@ class LauncherForm : Form
 		KeyPreview = true;
 		try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 		Build();
+		root = InstallFolder.Find(args);
+		var asked = args.FirstOrDefault(a => a.StartsWith("--install="));
+		if (root == null && asked != null) SetUpInstall(asked.Substring(10), false);
+		if (root != null) Begin();
+		// Unseen until it has drawn itself once, so it never shows half drawn.
+		Opacity = 0;
+		Shown += async (sender, e) =>
+		{
+			Refresh();
+			Opacity = 1;
+			Activate();
+			if (root == null) OpenInstall();
+			else await Start();
+		};
+	}
+
+	void Begin()
+	{
 		Tidy();
 		Scan();
 		ReadProfiles();
 		Refresh_();
 		ShowNewestNotes();
-		// Unseen until it has drawn itself once, so it never shows half drawn.
-		Opacity = 0;
-		Shown += async (sender, e) => { Refresh(); Opacity = 1; Activate(); await Start(); };
 	}
 
 	// A borderless window that still minimizes from the taskbar and casts a shadow.
@@ -333,7 +361,7 @@ class LauncherForm : Form
 
 	protected override void OnKeyDown(KeyEventArgs e)
 	{
-		if (e.KeyCode == Keys.Escape && sheet != null) CloseSheet();
+		if (e.KeyCode == Keys.Escape && sheet != null && root != null) CloseSheet();
 		base.OnKeyDown(e);
 	}
 
@@ -767,7 +795,7 @@ class LauncherForm : Form
 	{
 		if (current == null) return;
 		var profile = current;
-		var box = OpenSheet("PROFILE OPTIONS", 420);
+		var box = OpenSheet("PROFILE OPTIONS", 490);
 		Field(box, "Name", 70);
 		var name = NameBox(box, profile.Name, 92);
 		Field(box, "Version", 136);
@@ -787,9 +815,23 @@ class LauncherForm : Form
 		box.Controls.Add(auto);
 		var openSaves = SheetButton(box, "Open Saves Folder", 24, 304, 228);
 		openSaves.Click += (s, e) => OpenFolder(SavesDir(profile));
-		var done = SheetButton(box, "Done", 24, 360, 150);
-		var cancel = SheetButton(box, "Cancel", 185, 360, 150);
-		var delete = SheetButton(box, "Delete Profile", 346, 360, 150);
+		Field(box, "Game files, for every profile", 354);
+		var where = new Label { Text = root, Font = Theme.Body(13), ForeColor = Theme.Text, AutoEllipsis = true, Bounds = new Rectangle(24, 378, 306, 24), BackColor = Theme.Slot };
+		box.Controls.Add(where);
+		var move = SheetButton(box, "Move...", 346, 370, 150);
+		move.Click += async (s, e) =>
+		{
+			var target = PickFolder(root);
+			if (target == null) return;
+			var problem = InstallFolder.Problem(target, root);
+			if (problem != "") { note.Text = problem; return; }
+			if (busy) { note.Text = "Wait until the download is done."; return; }
+			CloseSheet();
+			await MoveInstall(target);
+		};
+		var done = SheetButton(box, "Done", 24, 430, 150);
+		var cancel = SheetButton(box, "Cancel", 185, 430, 150);
+		var delete = SheetButton(box, "Delete Profile", 346, 430, 150);
 		delete.TextColor = Color.FromArgb(220, 120, 100);
 		delete.Visible = profile.Id != MainId;
 		var deleting = false;
@@ -907,6 +949,111 @@ class LauncherForm : Form
 		};
 	}
 
+	// The install: picking where it goes on the first run, and moving it.
+
+	void OpenInstall()
+	{
+		var box = OpenSheet("INSTALL AI RPG", 320);
+		Field(box, "Where to put the game", 70);
+		var path = new TextBox { Text = InstallFolder.Default, Bounds = new Rectangle(24, 94, 340, 30), Font = Theme.Body(14), BackColor = Theme.Back, ForeColor = Theme.Text, BorderStyle = BorderStyle.FixedSingle };
+		box.Controls.Add(path);
+		var browse = SheetButton(box, "Browse...", 376, 90, 120);
+		browse.Click += (s, e) => { var picked = PickFolder(path.Text); if (picked != null) path.Text = picked; };
+		var shortcuts = new GiltCheck("Add shortcuts to the desktop and Start menu", Theme.Body(15)) { Bounds = new Rectangle(24, 140, 472, 26), Checked = true, BackColor = Theme.Slot };
+		box.Controls.Add(shortcuts);
+		var note = Field(box, "Your characters are kept in your user folder, not here.", 182);
+		var install = SheetButton(box, "Install", 24, 256, 228);
+		var quit = SheetButton(box, "Quit", 268, 256, 228);
+		quit.Click += (s, e) => Close();
+		install.Click += async (s, e) =>
+		{
+			var target = path.Text.Trim();
+			var problem = InstallFolder.Problem(target, null);
+			if (problem != "") { note.Text = problem; note.ForeColor = Theme.Text; return; }
+			try { SetUpInstall(target, shortcuts.Checked); }
+			catch (Exception problemMaking) { note.Text = "Couldn't install there: " + problemMaking.Message; note.ForeColor = Theme.Text; return; }
+			CloseSheet();
+			Begin();
+			await Start();
+		};
+		TakeShot();
+	}
+
+	// A folder for the game from the folder dialog: the one picked if it's
+	// empty or already the game's, else "AI RPG" inside it.
+	string PickFolder(string start)
+	{
+		using (var dialog = new FolderBrowserDialog { Description = "Where to put the game's files", ShowNewFolderButton = true })
+		{
+			var near = start;
+			while (!string.IsNullOrEmpty(near) && !Directory.Exists(near)) near = Path.GetDirectoryName(near);
+			if (!string.IsNullOrEmpty(near)) dialog.SelectedPath = near;
+			if (dialog.ShowDialog(this) != DialogResult.OK) return null;
+			var picked = dialog.SelectedPath;
+			var empty = !Directory.EnumerateFileSystemEntries(picked).Any();
+			if (empty || InstallFolder.IsInstall(picked) || Path.GetFileName(picked).Equals("AI RPG", StringComparison.OrdinalIgnoreCase)) return picked;
+			return Path.Combine(picked, "AI RPG");
+		}
+	}
+
+	// Makes the folder the install: this launcher copied into it as AI RPG.exe,
+	// the folder recorded, shortcuts made if wanted.
+	void SetUpInstall(string folder, bool shortcuts)
+	{
+		folder = Path.GetFullPath(folder);
+		Directory.CreateDirectory(folder);
+		var me = Application.ExecutablePath;
+		var copy = Path.Combine(folder, InstallFolder.ExeName);
+		if (!string.Equals(Path.GetFullPath(me), copy, StringComparison.OrdinalIgnoreCase)) File.Copy(me, copy, true);
+		InstallFolder.Record(folder);
+		if (shortcuts) InstallFolder.MakeShortcuts(copy, true);
+		root = folder;
+	}
+
+	// Moves every file of the install to the folder (an empty or new one), the
+	// running launcher copied; a launcher inside the old install starts the new
+	// copy, which clears what's left of the old folder.
+	async Task MoveInstall(string target)
+	{
+		target = Path.GetFullPath(target);
+		var from = root;
+		var me = Path.GetFullPath(Application.ExecutablePath);
+		var meInside = string.Equals(Path.GetDirectoryName(me), from, StringComparison.OrdinalIgnoreCase);
+		busy = true;
+		Refresh_();
+		SetStatus("Moving the game to " + target + "...");
+		string problem = null;
+		await Task.Run(() =>
+		{
+			try { InstallFolder.MoveAll(from, target, me); }
+			catch (Exception e) { problem = e.Message; }
+		});
+		busy = false;
+		if (problem != null)
+		{
+			Refresh_();
+			SetStatus("Couldn't move the game, so it stayed where it was: " + problem);
+			return;
+		}
+		InstallFolder.Record(target);
+		var copy = Path.Combine(target, InstallFolder.ExeName);
+		if (!File.Exists(copy)) File.Copy(me, copy);
+		InstallFolder.MakeShortcuts(copy, false);
+		if (meInside)
+		{
+			try { File.Move(me, me + ".old"); } catch { }
+			Process.Start(new ProcessStartInfo(copy, "--cleanup=\"" + from + "\"") { WorkingDirectory = target });
+			replaced = true;
+			Close();
+			return;
+		}
+		root = target;
+		Scan();
+		ReadProfiles();
+		Refresh_();
+		SetStatus("The game is now in " + target + ".");
+	}
+
 	void OpenFolder(string folder)
 	{
 		Directory.CreateDirectory(folder);
@@ -998,7 +1145,10 @@ class LauncherForm : Form
 	// Left by an update of the launcher, or by the old single-pack game.
 	void Tidy()
 	{
-		foreach (var old in Directory.GetFiles(root, "*.old")) try { File.Delete(old); } catch { }
+		foreach (var folder in new[] { root, Path.GetDirectoryName(Application.ExecutablePath) })
+			foreach (var old in Directory.GetFiles(folder, "*.old")) try { File.Delete(old); } catch { }
+		var moved = args.FirstOrDefault(a => a.StartsWith("--cleanup="));
+		if (moved != null) InstallFolder.ClearOld(moved.Substring(10));
 		var oldPack = Path.Combine(root, Path.GetFileNameWithoutExtension(Application.ExecutablePath) + ".pck");
 		if (File.Exists(oldPack)) try { File.Delete(oldPack); } catch { }
 	}
@@ -1014,6 +1164,15 @@ class LauncherForm : Form
 			if (arg == "--open=mods") OpenMods();
 
 		}
+		var moveTo = args.FirstOrDefault(a => a.StartsWith("--move-to="));
+		if (moveTo != null && InstallFolder.Problem(moveTo.Substring(10), root) == "") await MoveInstall(moveTo.Substring(10));
+		if (replaced) return;
+		TakeShot();
+		if (args.Contains("--auto-play") && !busy) await Play();
+	}
+
+	void TakeShot()
+	{
 		foreach (var arg in args)
 			if (arg.StartsWith("--shot="))
 			{
@@ -1026,7 +1185,6 @@ class LauncherForm : Form
 					image.Save(arg.Substring(7));
 				}
 			}
-		if (args.Contains("--auto-play") && !busy) await Play();
 	}
 
 	// The releases: from GitHub (each with a manifest.json asset), or for
@@ -1412,5 +1570,192 @@ class LauncherForm : Form
 				game.Append(" \"" + args[i] + "\"");
 		Process.Start(new ProcessStartInfo(engine, game.ToString()) { WorkingDirectory = EngineDir, UseShellExecute = false });
 		Close();
+	}
+}
+
+
+// Where the game is installed, and moving it.
+static class InstallFolder
+{
+	public const string ExeName = "AI RPG.exe";
+
+	public static string Default
+	{
+		get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "AI RPG"); }
+	}
+
+	// Tests put the record and shortcuts in a folder of their own.
+	static string TestHome
+	{
+		get { return Environment.GetEnvironmentVariable("AI_RPG_LAUNCHER_TEST_HOME") ?? ""; }
+	}
+
+	static string RecordPath
+	{
+		get { return Path.Combine(TestHome != "" ? TestHome : Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AI RPG", "install.txt"); }
+	}
+
+	// A folder already holding the game (or a launcher's beginnings of it).
+	public static bool IsInstall(string folder)
+	{
+		return File.Exists(Path.Combine(folder, "profiles.json")) || Directory.Exists(Path.Combine(folder, "engine")) || Directory.Exists(Path.Combine(folder, "versions"));
+	}
+
+	// The launcher's own folder when it's an install, else the recorded one,
+	// else null (the first run).
+	public static string Find(string[] args)
+	{
+		var here = Path.GetDirectoryName(Application.ExecutablePath);
+		if (IsInstall(here) || args.Any(a => a.StartsWith("--cleanup="))) return here;
+		try
+		{
+			if (File.Exists(RecordPath))
+			{
+				var recorded = File.ReadAllText(RecordPath).Trim();
+				if (recorded != "" && Directory.Exists(recorded) && IsInstall(recorded)) return recorded;
+			}
+		}
+		catch { }
+		return null;
+	}
+
+	public static void Record(string folder)
+	{
+		Directory.CreateDirectory(Path.GetDirectoryName(RecordPath));
+		File.WriteAllText(RecordPath, folder);
+	}
+
+	// What's wrong with putting the game in the folder, or "".
+	public static string Problem(string folder, string current)
+	{
+		if (string.IsNullOrWhiteSpace(folder)) return "Pick a folder.";
+		string full;
+		try { full = Path.GetFullPath(folder.Trim()); }
+		catch { return "That isn't a folder's path."; }
+		if (!Path.IsPathRooted(folder.Trim())) return "Give the whole path, such as C:\\Games\\AI RPG.";
+		if (current != null)
+		{
+			var here = Path.GetFullPath(current).TrimEnd('\\');
+			if (string.Equals(full.TrimEnd('\\'), here, StringComparison.OrdinalIgnoreCase)) return "The game is already there.";
+			if (full.StartsWith(here + "\\", StringComparison.OrdinalIgnoreCase)) return "Pick a folder outside the game's own.";
+		}
+		if (Directory.Exists(full) && Directory.EnumerateFileSystemEntries(full).Any() && (current != null || !IsInstall(full)))
+			return "That folder has other files in it: pick an empty or new one.";
+		try
+		{
+			Directory.CreateDirectory(full);
+			var test = Path.Combine(full, ".write_test");
+			File.WriteAllText(test, "");
+			File.Delete(test);
+		}
+		catch { return "The game can't be written there: pick another folder."; }
+		return "";
+	}
+
+	// Moves the install's files to an empty folder, all or none: on one drive
+	// each moved and moved back if one can't be; across drives all copied
+	// first, the originals deleted only once every copy is made. The running
+	// launcher (and old launchers) stay behind.
+	public static void MoveAll(string from, string to, string running)
+	{
+		Directory.CreateDirectory(to);
+		var entries = Directory.EnumerateFileSystemEntries(from)
+			.Where(e => !e.EndsWith(".old", StringComparison.OrdinalIgnoreCase) && !string.Equals(Path.GetFullPath(e), running, StringComparison.OrdinalIgnoreCase))
+			.ToList();
+		var sameDrive = string.Equals(Path.GetPathRoot(Path.GetFullPath(from)), Path.GetPathRoot(Path.GetFullPath(to)), StringComparison.OrdinalIgnoreCase);
+		if (sameDrive)
+		{
+			var done = new List<string>();
+			try
+			{
+				foreach (var entry in entries)
+				{
+					var dest = Path.Combine(to, Path.GetFileName(entry));
+					if (Directory.Exists(entry)) Directory.Move(entry, dest); else File.Move(entry, dest);
+					done.Add(entry);
+				}
+			}
+			catch
+			{
+				foreach (var entry in done)
+				{
+					var dest = Path.Combine(to, Path.GetFileName(entry));
+					try { if (Directory.Exists(dest)) Directory.Move(dest, entry); else File.Move(dest, entry); } catch { }
+				}
+				throw;
+			}
+			return;
+		}
+		try
+		{
+			foreach (var entry in entries) CopyEntry(entry, Path.Combine(to, Path.GetFileName(entry)));
+		}
+		catch
+		{
+			foreach (var entry in entries)
+			{
+				var dest = Path.Combine(to, Path.GetFileName(entry));
+				try { if (Directory.Exists(dest)) Directory.Delete(dest, true); else if (File.Exists(dest)) File.Delete(dest); } catch { }
+			}
+			throw;
+		}
+		foreach (var entry in entries)
+			try { if (Directory.Exists(entry)) Directory.Delete(entry, true); else File.Delete(entry); } catch { }
+	}
+
+	static void CopyEntry(string from, string to)
+	{
+		if (File.Exists(from)) { File.Copy(from, to); return; }
+		Directory.CreateDirectory(to);
+		foreach (var entry in Directory.EnumerateFileSystemEntries(from))
+			CopyEntry(entry, Path.Combine(to, Path.GetFileName(entry)));
+	}
+
+	// After a move: the old folder held only the launcher that moved it (now
+	// *.old); once that has quit, the file goes, and the folder if empty.
+	public static void ClearOld(string folder)
+	{
+		Task.Run(async () =>
+		{
+			for (var tries = 0; tries < 20; tries++)
+			{
+				try
+				{
+					if (!Directory.Exists(folder)) return;
+					foreach (var old in Directory.GetFiles(folder, "*.old")) File.Delete(old);
+					foreach (var log in Directory.GetFiles(folder, "launcher_error.txt")) File.Delete(log);
+					if (!Directory.EnumerateFileSystemEntries(folder).Any()) Directory.Delete(folder);
+					return;
+				}
+				catch { }
+				await Task.Delay(500);
+			}
+		});
+	}
+
+	// Desktop and Start menu shortcuts to the launcher: made when `make`, else
+	// only those already there pointed at it.
+	public static void MakeShortcuts(string target, bool make)
+	{
+		var places = new[] { Environment.SpecialFolder.DesktopDirectory, Environment.SpecialFolder.Programs };
+		foreach (var place in places)
+		{
+			try
+			{
+				var link = Path.Combine(TestHome != "" ? Path.Combine(TestHome, place.ToString()) : Environment.GetFolderPath(place), "AI RPG.lnk");
+				Directory.CreateDirectory(Path.GetDirectoryName(link));
+				if (!make && !File.Exists(link)) continue;
+				var shellType = Type.GetTypeFromProgID("WScript.Shell");
+				var shell = Activator.CreateInstance(shellType);
+				var shortcut = shellType.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, shell, new object[] { link });
+				var type = shortcut.GetType();
+				type.InvokeMember("TargetPath", BindingFlags.SetProperty, null, shortcut, new object[] { target });
+				type.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, shortcut, new object[] { Path.GetDirectoryName(target) });
+				type.InvokeMember("IconLocation", BindingFlags.SetProperty, null, shortcut, new object[] { target + ",0" });
+				type.InvokeMember("Description", BindingFlags.SetProperty, null, shortcut, new object[] { "AI RPG" });
+				type.InvokeMember("Save", BindingFlags.InvokeMethod, null, shortcut, null);
+			}
+			catch { }
+		}
 	}
 }

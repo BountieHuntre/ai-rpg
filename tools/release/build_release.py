@@ -15,15 +15,16 @@
    engine.txt naming it), versions/<v>/ with every pack and the manifest, and
    mods/ (with the example content mod, mods_examples/ember_knights, and
    docs/MODDING.md);
-6. zips it twice: AI-RPG-v<v>-full.zip (everything, for new players) and
-   AI-RPG-v<v>-windows.zip (the launcher and the engine: what the old in-game
+6. zips AI-RPG-v<v>-windows.zip (the launcher and the engine: the launcher
+   unpacks its engine from it, and it's what the old in-game
    updater installs, its pack landing beside the launcher, which deletes it;
    the launcher then fetches the packs);
 7. puts every release asset in build/release/assets/, the launcher as
    AI-RPG-Launcher.exe (for launchers updating themselves).
 
---publish uploads them as GitHub release v<v> (a pre-release, its notes the
-patch notes), only when a release is wanted.
+--publish uploads them as GitHub release v<v> (marked Latest, its notes how
+to install with the launcher and the patch notes), only when a release is
+wanted. New players download only AI-RPG-Launcher.exe, which installs the game.
 """
 
 import argparse
@@ -37,6 +38,7 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+REPO = "BountieHuntre/ai-rpg"
 GODOT = r"D:\Godot_v4.6\Godot_v4.6-stable_win64_console.exe"
 CSC = r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 LAUNCHER_REFS = ["System.Windows.Forms.dll", "System.Drawing.dll", "System.Net.Http.dll", "System.Web.Extensions.dll",
@@ -162,7 +164,6 @@ def main():
     # 6. The zips, and 7. the assets.
     assets = os.path.join(out, "assets")
     os.makedirs(assets)
-    zip_folder(game, os.path.join(assets, "AI-RPG-v%s-full.zip" % version), "AI RPG")
     zip_folder(game, os.path.join(assets, "AI-RPG-v%s-windows.zip" % version), "AI RPG",
                only={EXE, "engine/" + EXE, "engine/" + PACK, "engine/engine.txt"})
     shutil.copy(os.path.join(version_dir, "manifest.json"), os.path.join(assets, "manifest.json"))
@@ -174,9 +175,19 @@ def main():
         print("  %-36s %8.1f MB" % (name, os.path.getsize(os.path.join(assets, name)) / 1e6))
 
     if args.publish:
-        text = "\n".join("- " + line for line in notes[0]["notes"]) if notes else ""
+        text = "\n".join([
+            "**New to the game?** Download **AI-RPG-Launcher.exe** below and run it. It asks where to install "
+            "the game, downloads it and keeps it up to date. Always the newest: "
+            "https://github.com/%s/releases/latest/download/AI-RPG-Launcher.exe" % REPO,
+            "",
+            "**Already playing?** The launcher updates the game by itself.",
+            "",
+            "### What's new",
+        ] + ["- " + line for line in (notes[0]["notes"] if notes else [])])
         files = [os.path.join(assets, name) for name in sorted(os.listdir(assets))]
-        run(["gh", "release", "create", "v" + version, "--prerelease", "--title", "v" + version, "--notes", text] + files)
+        # A full release, so it's marked Latest and the link above always
+        # gives the newest launcher.
+        run(["gh", "release", "create", "v" + version, "--latest", "--title", "v" + version, "--notes", text] + files)
 
 
 if __name__ == "__main__":
