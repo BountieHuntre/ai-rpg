@@ -580,6 +580,27 @@ const WORLD_OPTIONS := ["character_shadows",
 	"ambient_occlusion", "bloom", "brightness", "gamma", "contrast", "saturation", "day_night", "night_brightness"]
 
 
+## The screen a developer run was asked to open on with `-- --monitor=<n>`
+## or `--monitor=other` (the first screen that isn't the primary one), over
+## the Monitor option and never saved, so test windows can open out of the
+## way; -1 when not asked (or in release builds).
+func test_monitor() -> int:
+	if not developer_tools():
+		return -1
+	for arg in OS.get_cmdline_user_args():
+		if not arg.begins_with("--monitor="):
+			continue
+		var value := arg.trim_prefix("--monitor=")
+		var count := DisplayServer.get_screen_count()
+		if value == "other":
+			for screen in count:
+				if screen != DisplayServer.get_primary_screen():
+					return screen
+			return DisplayServer.get_primary_screen()
+		return clampi(int(value), 0, count - 1)
+	return -1
+
+
 ## The windowed size, centred on its monitor, never larger than the screen.
 func _apply_window_size() -> void:
 	if DisplayServer.get_name() == "headless" or DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
@@ -665,6 +686,9 @@ func _apply(key: String) -> void:
 			if DisplayServer.get_name() == "headless":
 				return
 			var screen := clampi(int(get_value(key)), 0, DisplayServer.get_screen_count() - 1)
+			var asked := test_monitor()
+			if asked >= 0:
+				screen = asked
 			if DisplayServer.window_get_current_screen() != screen:
 				DisplayServer.window_set_current_screen(screen)
 				_apply_window_size()

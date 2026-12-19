@@ -741,6 +741,8 @@ static var CONCEPT_INSET := 3.0
 static var CONCEPT_OUTSET := 7.0
 ## How far a built road may run from the concept's drawn line (concept).
 static var CONCEPT_ROAD := 25.0
+## How near its drawn line a river's water must lie (the concept command).
+static var CONCEPT_RIVER := 12.0
 
 
 ## Compares the built ground with the shapes a zone concept's drawing wrote
@@ -767,7 +769,7 @@ func _cmd_concept(args: PackedStringArray) -> String:
 	# A zone's places, roads, passes and water (drawn as spots and lines).
 	var shapes: Array = []
 	for shape: Dictionary in data.shapes:
-		if shape.kind in ["place", "road", "pass", "water"]:
+		if shape.kind in ["place", "road", "pass", "water", "river"]:
 			var result := _concept_spot(zone, shape)
 			all_good = all_good and not result.ends_with(CONCEPT_OFF)
 			lines.append(result)
@@ -956,6 +958,41 @@ func _concept_spot(zone: Zone, shape: Dictionary) -> String:
 					wet += 1
 			var text := "%s: under water %d of %d" % [name, wet, spots.size()]
 			return text if wet == spots.size() else text + CONCEPT_OFF
+		"river":
+			# Water within CONCEPT_RIVER yards of the drawn line all along it,
+			# where its land is the zone's.
+			var level: float = zone.get("WATER_LEVEL") if zone.get("WATER_LEVEL") != null else Zone.SEA_LEVEL
+			var drawn: Array = shape.line
+			var wet := 0
+			var count := 0
+			var worst := Vector2.INF
+			for k in drawn.size() - 1:
+				var a := Vector2(drawn[k][0], drawn[k][1])
+				var b := Vector2(drawn[k + 1][0], drawn[k + 1][1])
+				var steps := maxi(1, int(a.distance_to(b) / 10.0))
+				for j in steps:
+					var p := a.lerp(b, float(j) / steps)
+					if not zone.on_land(p) and not zone.in_square(p):
+						continue
+					count += 1
+					var found := false
+					for r: float in [0.0, CONCEPT_RIVER * 0.5, CONCEPT_RIVER]:
+						for d in (1 if r == 0.0 else 8):
+							var q := p + Vector2.from_angle(TAU * d / 8.0) * r
+							if zone.height_at(q.x, q.y) < level:
+								found = true
+								break
+						if found:
+							break
+					if found:
+						wet += 1
+					elif worst == Vector2.INF:
+						worst = p
+			var share := float(wet) / maxi(count, 1)
+			var text := "%s: water along it %d%%" % [name, roundi(share * 100.0)]
+			if share < CONCEPT_MATCH:
+				text += " (dry at %.0f, %.0f)%s" % [worst.x, worst.y, CONCEPT_OFF]
+			return text
 	return "%s: not measured" % name
 
 

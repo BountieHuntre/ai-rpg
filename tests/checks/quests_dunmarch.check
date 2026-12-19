@@ -1,0 +1,47 @@
+# The Dunmarch's quests: every giver and ender stands in the zone, its quests
+# are offered, Thorne's word sends a character on from Harrowfield, kill
+# credit counts, quest drops fall, the hidden treasure's objects and the
+# turncoat's escort are there, and its vendors sell.
+character 1 10
+sleep 3
+level 12
+tele the dunmarch =~ Teleported
+sleep 6
+expr [world.find_child("WatchCaptain", true, false) != null, world.find_child("WatchInnkeeper", true, false) != null, world.find_child("WatchSmith", true, false) != null, world.find_child("WatchProvisioner", true, false) != null] => [true, true, true, true]
+expr [world.find_child("ScoutFenn", true, false) != null, world.find_child("ScoutReed", true, false) != null, world.find_child("AgentRennick", true, false) != null, world.find_child("BrigandTurncoat", true, false) != null] => [true, true, true, true]
+expr [world.find_child("GullcoveFisher", true, false) != null, world.find_child("SilasCrane", true, false) != null, world.find_child("FarmerTolley", true, false) != null, world.find_child("GoodwifeTolley", true, false) != null] => [true, true, true, true]
+expr [world.find_child("PellmoorFarmer", true, false) != null, world.find_child("PellmoorWife", true, false) != null, world.find_child("CaptainGarrow", true, false) != null, world.find_child("BrackHideout", true, false) != null] => [true, true, true, true]
+expr [world.find_child("MorricksFootlocker", true, false) != null, world.find_child("MorricksJug", true, false) != null, world.find_child("MorricksLockedChest", true, false) != null, world.find_child("MorricksChest", true, false) != null] => [true, true, true, true]
+# Every NPC stands on dry ground in its place, not at the scene's origin.
+expr world.find_child("WatchCaptain", true, false).global_position.distance_to(Vector3(-1100, 20, 1600)) < 60 => true
+expr world.find_child("CaptainGarrow", true, false).global_position.distance_to(Vector3(-2055, 5, 1930)) < 30 => true
+expr cls("QuestLog").for_npc("WatchCaptain") =~ "id": 12
+expr cls("QuestLog").for_npc("GoodwifeTolley") =~ "id": 22
+expr cls("QuestLog").for_npc("PellmoorWife") =~ "id": 36
+expr cls("QuestLog").for_npc("CaptainGarrow") =~ "id": 103
+expr cls("QuestLog").for_npc("GullcoveFisher") =~ "id": 152
+# Thorne's word from Wexford to the Watch.
+expr cls("QuestLog").for_npc("MarshalThorne") =~ "id": 109
+expr cls("QuestLog").accept(109) => ""
+expr cls("QuestLog").marker("WatchCaptain") =~ ?
+expr cls("QuestLog").complete(109, -1, player.progression) => ""
+# The recipe goes from Wenna Pellmoor to Nell Tolley.
+expr cls("QuestLog").accept(36) => ""
+expr cls("Inventory").count_item(2832) => 1
+expr cls("QuestLog").complete(36, -1, player.progression) => ""
+expr cls("QuestLog").for_npc("GoodwifeTolley") =~ "id": 38
+# Kill credit for the Watch.
+expr cls("QuestLog").accept(12) => ""
+expr cls("QuestLog").on_kill(504)
+expr cls("QuestLog").objective_lines(12) =~ 1/15
+# Quest drops: a boar's liver and a gnoll's paw.
+expr cls("LootTable").drop_chance(157, 723) > 0 => true
+expr cls("LootTable").drop_chance(500, 725) > 0 => true
+# The treasure map starts the hidden treasure from the bags.
+expr cls("ItemDB").get_item(1357).get("startquest", 0) == 136 => true
+# The escort goes to the brotherhood's hideout.
+expr world.find_child("BrigandTurncoat", true, false).escort_to => "BrackHideout"
+# Spawns: the zone's creatures all made, and its vendors stocked.
+expr get_tree().get_nodes_in_group("enemies").size() > 288 => true
+expr cls("VendorWindow").vendor_data(8931).size() > 0 => true
+expr cls("VendorWindow").vendor_data(491).size() > 0 => true

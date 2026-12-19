@@ -93,8 +93,8 @@
 			-500.0,
 			1100.0,
 			3.14,
-			"Aldgate",
-			"shut"
+			"The Dunmarch",
+			""
 		],
 		[
 			"pass",
@@ -118,7 +118,7 @@
 			"Wexford",
 			0.0,
 			440.0,
-			63.6,
+			71.2,
 			"harrowfield/0.png",
 			""
 		],
@@ -134,7 +134,7 @@
 			"the Coombe farm",
 			-190.0,
 			470.0,
-			26.0,
+			41.3,
 			"harrowfield/2.png",
 			""
 		],
@@ -267,8 +267,8 @@
 		],
 		[
 			"The Dunmarch",
-			-927.1,
-			1298.0
+			-937.5,
+			1286.9
 		],
 		[
 			"Gloamwood",

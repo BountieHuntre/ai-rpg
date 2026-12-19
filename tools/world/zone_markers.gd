@@ -41,7 +41,7 @@ const INK := Color(0.33, 0.2, 0.055)
 const UP := 4
 
 ## Top-level nodes of a zone never drawn in a place's render.
-const HIDDEN_TOPS := ["Ground", "Water", "Creatures", "GatherNodes", "Caves", "PassGates", "Objects", "Clutter"]
+const HIDDEN_TOPS := ["Ground", "Water", "Sea", "CreekMouth", "Creatures", "GatherNodes", "Caves", "PassGates", "Objects", "Clutter"]
 const HIDDEN_PREFIXES := ["Trees", "Rocks", "Cacti", "Clutter"]
 
 

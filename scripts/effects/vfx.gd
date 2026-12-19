@@ -49,6 +49,14 @@ const RANGE := 45.0
 static var quality := "High"
 static var LOW_RANGE := 25.0
 static var LOW_AMOUNT := 0.5
+## Grains of dust spiralling up a dust devil at once (Vfx.dust_swirl).
+static var DUST_GRAINS := 48
+## Seconds each of a dust devil's grains rises before it's gone.
+static var DUST_GRAIN_LIFE := 1.4
+## How hard a dust devil's grains are swung round it, in yards a second squared.
+static var DUST_GRAIN_WHIRL := 7.0
+## Puffs of dust round a dust devil's foot at once.
+static var DUST_PUFFS := 10
 ## Colours by spell school (physical, holy, fire, nature, frost, shadow, arcane).
 const SCHOOL_COLORS := [
 	Color(1.0, 0.92, 0.65), Color(1.0, 0.92, 0.45), Color(1.0, 0.42, 0.1), Color(0.45, 0.95, 0.3),
@@ -150,6 +158,72 @@ static func burst(anchor: Node3D, at: Vector3, color: Color, amount := 8, speed 
 	p.emitting = true
 	p.finished.connect(p.queue_free)
 	return p
+
+
+## A dust devil bursting at `at` (its foot), `size` its scale: a ring of dust
+## thrown out low along the ground, puffs billowing where the funnel stood
+## and sand raining down from it.
+static func dust_burst(anchor: Node3D, at: Vector3, color: Color, size := 1.0) -> void:
+	var dust := color.lightened(0.08)
+	dust.a = 0.85
+	burst(anchor, at + Vector3.UP * 0.25 * size, dust, 44, 7.5 * size, 0.4 * size, 1.3, -0.3, 88.0, Vector3.UP,
+		0.7 * size, "wisp", 4.0, 0.0, true)
+	burst(anchor, at + Vector3.UP * 1.2 * size, dust, 18, 2.0 * size, 0.5 * size, 1.5, 0.3, 180.0, Vector3.UP,
+		0.9 * size, "wisp", 2.0, 0.0, true)
+	burst(anchor, at + Vector3.UP * 2.0 * size, color.darkened(0.1), 30, 2.0 * size, 0.08 * size, 1.1, -9.0, 180.0,
+		Vector3.UP, 0.8 * size, "mote")
+
+
+## A dust devil's own dust while it lives, put on `anchor` (its model) and
+## left drifting behind as it moves: fine grains spiralling up round the
+## funnel, widening as they rise, and puffs kicked up round its foot. Turn it
+## on and off with `emitting` on its children (BeastModel.spin does).
+static func dust_swirl(anchor: Node3D, color: Color) -> Node3D:
+	var holder := Node3D.new()
+	holder.name = "DustSwirl"
+	anchor.add_child(holder)
+	var grains := _particles("mote", color.darkened(0.15), 0.07, DUST_GRAIN_LIFE, false)
+	grains.amount = DUST_GRAINS
+	grains.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
+	grains.emission_ring_axis = Vector3.UP
+	grains.emission_ring_radius = 0.3
+	grains.emission_ring_inner_radius = 0.15
+	grains.emission_ring_height = 0.1
+	grains.direction = Vector3.UP
+	grains.spread = 10.0
+	grains.initial_velocity_min = 1.4
+	grains.initial_velocity_max = 2.2
+	grains.gravity = Vector3.ZERO
+	grains.tangential_accel_min = DUST_GRAIN_WHIRL * 0.75
+	grains.tangential_accel_max = DUST_GRAIN_WHIRL
+	grains.radial_accel_min = 0.3
+	grains.radial_accel_max = 0.7
+	var puff_color := color.lightened(0.15)
+	puff_color.a = 0.55
+	var puffs := _particles("wisp", puff_color, 0.45, 1.1, true)
+	puffs.amount = DUST_PUFFS
+	puffs.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
+	puffs.emission_ring_axis = Vector3.UP
+	puffs.emission_ring_radius = 0.35
+	puffs.emission_ring_inner_radius = 0.2
+	puffs.emission_ring_height = 0.05
+	puffs.direction = Vector3.UP
+	puffs.spread = 75.0
+	puffs.initial_velocity_min = 0.5
+	puffs.initial_velocity_max = 1.1
+	puffs.gravity = Vector3(0, 0.2, 0)
+	puffs.damping_min = 0.6
+	puffs.damping_max = 1.2
+	puffs.tangential_accel_min = 1.0
+	puffs.tangential_accel_max = 2.0
+	puffs.angle_min = -180.0
+	puffs.angle_max = 180.0
+	for p: CPUParticles3D in [grains, puffs]:
+		p.amount = count(p.amount)
+		holder.add_child(p)
+		p.position = Vector3(0, 0.1, 0)
+		p.emitting = quality != "Off"
+	return holder
 
 
 ## A burst in a spell school's own style (SCHOOL_STYLES).
@@ -734,6 +808,10 @@ static func _particles(sprite: String, color: Color, size: float, life: float, s
 	# Placed (and bolts moved) per drawn frame: not physics-interpolated.
 	p.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	p.mesh = _sprite_quad(sprite, size)
+	if _variants(sprite) > 1:
+		# Each particle a shape of its own from the strip, held all its life.
+		p.anim_offset_min = 0.0
+		p.anim_offset_max = 0.999
 	p.lifetime = life
 	p.color = color
 	p.scale_amount_curve = _grow_curve(Vector2(0.4, 0.0)) if swell else _shrink_curve()
@@ -808,6 +886,11 @@ static func _sprite_material(sprite: String) -> StandardMaterial3D:
 	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	material.render_priority = NO_OUTLINE
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	if _variants(sprite) > 1:
+		# A strip of shapes: each particle shows one (its anim offset).
+		material.particles_anim_h_frames = _variants(sprite)
+		material.particles_anim_v_frames = 1
+		material.particles_anim_loop = false
 	return material
 
 
@@ -835,6 +918,11 @@ static func _grow_curve(span: Vector2, hold := false) -> Curve:
 # ---------------------------------------------------------------- sprites
 
 static var SPRITE_SIZE := 16
+## Sprites whose edges fade (their shade is their opacity) rather than flat.
+const SOFT_SPRITES := ["wisp"]
+## How many shapes of smoke puff there are ("wisp"): painted side by side in
+## one strip, each particle showing one at random (`_variants`).
+const WISP_SHAPES := 6
 
 
 ## A sprite painted in code: a flat white shape on clear, so a particle's
@@ -843,20 +931,55 @@ static func _sprite(sprite: String) -> ImageTexture:
 	if _textures.has(sprite):
 		return _textures[sprite]
 	var n := SPRITE_SIZE
-	var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	var frames := _variants(sprite)
+	var img := Image.create(n * frames, n, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	var c := (n - 1) / 2.0
-	for y in n:
-		for x in n:
-			var dx := (x - c) / c
-			var dy := (y - c) / c
-			# One flat tone: the shape only, its colour all the particle's
-			# (lighter middles and greyer rims looked muddy once tinted).
-			if _shade(sprite, dx, dy) > 0.0:
-				img.set_pixel(x, y, Color.WHITE)
+	for f in frames:
+		for y in n:
+			for x in n:
+				var dx := (x - c) / c
+				var dy := (y - c) / c
+				# One flat tone: the shape only, its colour all the particle's
+				# (lighter middles and greyer rims looked muddy once tinted).
+				var shade := _puff(f, dx, dy) if sprite == "wisp" else _shade(sprite, dx, dy)
+				if shade > 0.0:
+					# Puffs fade toward their edges; the rest are flat.
+					img.set_pixel(f * n + x, y, Color(1, 1, 1, shade if sprite in SOFT_SPRITES else 1.0))
 	var tex := ImageTexture.create_from_image(img)
 	_textures[sprite] = tex
 	return tex
+
+
+## How many frames a sprite's strip has: one, or each shape of smoke puff.
+static func _variants(sprite: String) -> int:
+	return WISP_SHAPES if sprite == "wisp" else 1
+
+
+## Shape `shape` of smoke puff at a point (-1 to 1, y down): a soft puff,
+## solid in the middle and thinning to a ragged edge of scattered pixels,
+## fainter the further out. The first is round; the others are lumpy, two or
+## three rounds of their own sizes run together, each grained differently.
+static func _puff(shape: int, x: float, y: float) -> float:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7919 * (shape + 1)
+	var blobs: Array = [[Vector2.ZERO, 1.0]]
+	if shape > 0:
+		blobs = []
+		for i in 2 + shape % 2:
+			var at := Vector2(rng.randf_range(-0.22, 0.22), rng.randf_range(-0.18, 0.22))
+			blobs.append([at, rng.randf_range(0.75, 0.92)])
+	# How far out the point is: under 0.5 inside, 0.98 the furthest grain.
+	var r := INF
+	for blob: Array in blobs:
+		r = minf(r, (Vector2(x, y) - (blob[0] as Vector2)).length() / (blob[1] as float))
+	if r < 0.5:
+		return 1.0
+	if r > 0.98:
+		return 0.0
+	var out := (r - 0.5) / 0.48
+	var grain := fposmod(sin(x * 127.1 + y * 311.7 + shape * 17.3) * 43758.5453, 1.0)
+	return 1.0 - out * 0.6 if grain > out * 0.9 else 0.0
 
 
 ## How light a sprite is at a point (-1 to 1 across, y down), 0 where it's
@@ -912,14 +1035,7 @@ static func _shade(sprite: String, x: float, y: float) -> float:
 			var w := 0.18 * (1.0 - absf(y))
 			return (1.0 if absf(x) < w * 0.5 else 0.75) if absf(x) < w else 0.0
 		"wisp":
-			# A comma: a round head with a tail curling below.
-			if Vector2(x + 0.15, y + 0.2).length() < 0.5:
-				return 1.0 if Vector2(x + 0.25, y + 0.3).length() < 0.2 else 0.75
-			var a := atan2(y - 0.1, x - 0.1)
-			var rr := Vector2(x - 0.1, y - 0.1).length()
-			if rr > 0.45 and rr < 0.75 and a > 0.0 and a < 2.4:
-				return 0.7
-			return 0.0
+			return _puff(0, x, y)
 	return 0.0
 
 

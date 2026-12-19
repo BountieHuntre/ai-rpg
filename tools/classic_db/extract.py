@@ -110,7 +110,19 @@ CREATURES = [299, 6, 69, 257, 80, 38, 113, 475, 476, 40, 94,
              5834, 3461, 3267, 3268, 3265, 3266, 3269, 3271, 3270, 3438, 3456, 3457, 3458, 3459, 5859,
              3260, 3258, 3261, 3263, 3272, 3273, 4316, 3274, 3397, 3275, 3394, 3396, 5837, 5838, 5841,
              3276, 3277, 3278, 3280, 3452, 5830, 3379, 3380, 3470, 3285, 3284, 3282, 3283, 3286, 9336, 3445,
-             3381, 3382, 3383, 3384, 3467, 3374, 3375, 3376, 3377, 3378, 6668, 3392]
+             3381, 3382, 3383, 3384, 3467, 3374, 3375, 3376, 3377, 3378, 6668, 3392,
+             # The Dunmarch (Westfall): the harvest golems, watchers and
+             # reapers, coyotes, fleshrippers, Goretusks, the Defias, the
+             # Riverpaw gnolls, the Kobold Diggers of Jangolode, the coast's
+             # murlocs and crawlers, the dust devils and ghouls; the Defias
+             # Messenger and the Defias Traitor (The Defias Brotherhood); and
+             # the named ones and rares (Sergeant Brashclaw, Marisa du'Paige,
+             # Brack, Leprithus, Old Murk-Eye, the Foe Reaper 4000, Vultros,
+             # Master Digger, Longsnout).
+             480, 834, 199, 481, 119, 95, 36, 833, 504, 1236, 454, 500, 1065, 1109, 590, 456,
+             123, 846, 114, 1426, 589, 513, 157, 501, 121, 824, 831, 124, 171, 449, 458, 154, 1727,
+             452, 547, 1216, 122, 517, 98, 115, 832, 127, 453, 506, 599, 450, 125, 520, 572, 391,
+             573, 462, 1424, 594, 619, 126, 550, 467]
 # Respawn time and wander distance for creatures the dump spawns only through
 # spawn groups (no plain creature rows): classic's usual 5 minutes and 5 yards.
 DEFAULT_RESPAWN = 300
@@ -153,7 +165,11 @@ VENDORS = [152, 1213, 295, 74, 54,
            # Shieldcrafter), Ironzar (Weaponsmith) and Vexspindle (Cloth &
            # Leather Armor). Camp Hornwatch (Camp Taurajo): Innkeeper Byula
            # and Gahroot (Butcher).
-           3934, 3481, 3488, 3483, 3498, 3493, 3491, 3492, 7714, 3705]
+           3934, 3481, 3488, 3483, 3498, 3493, 3491, 3492, 7714, 3705,
+           # The Dunmarch: Saltmere Watch (Sentinel Hill): Innkeeper Heather,
+           # Quartermaster Lewis and Christopher Hewen (General Trade Goods);
+           # Farmer Saldean (the Tolley stead's produce).
+           8931, 491, 8934, 233]
 # Loot added to creatures that classic didn't give it (unlike classic): the
 # Red Defias Mask (7997), which every Defias of level 10 and up drops about 2%
 # of the time in classic (creature_loot_template: 1.4-2.6%, mostly about 2),
@@ -295,7 +311,18 @@ QUESTS = [783, 5261, 33, 18, 7, 15, 21, 60, 47, 61,
           # (Those needing objects to use or the Wailing Caverns, and the
           # flying machine of Revenge of Gann's last part, are left out.)
           871, 872, 844, 845, 903, 869, 3281, 870, 867, 875, 876, 899, 855, 850,
-          887, 890, 892, 888, 865, 896, 854, 843, 846, 893, 878]
+          887, 890, 892, 888, 865, 896, 854, 843, 846, 893, 878,
+          # The Dunmarch's, from Westfall. Report to Gryan Stoutmantle,
+          # Westfall Stew (both), Goretusk Liver Pie, The Forgotten Heirloom,
+          # Poor Old Blanchy, The People's Militia (three), Patrolling
+          # Westfall, The Killing Fields, Red Leather Bandanas, Red Silk
+          # Bandanas, Keeper of the Flame, Captain Sander's Hidden Treasure
+          # (four), The Defias Brotherhood up to the Deadmines' door (six),
+          # The Coast Isn't Clear and The Coastal Menace. (Furlbrow's Deed,
+          # with no source in the dump, Thunderbrew Lager and the last
+          # Brotherhood quest, in the Deadmines, are left out.)
+          109, 36, 38, 22, 64, 151, 12, 13, 14, 102, 9, 153, 214, 103, 136, 138, 139, 140,
+          65, 132, 135, 141, 142, 155, 152, 104]
 # (The Ranger's taming quests, 6061-6064, 6081-6089 and 6101-6103, went with
 # the classic classes.)
 # Game objects exported to gameobjects.json (gameobject_template): quest
@@ -329,7 +356,12 @@ GAMEOBJECTS = [55, 56, 176793,
                # The Sunburnt Steppe's chests: the Stolen Silver (Stolen
                # Silver), and Drizzlik's Emporium and the Fragile - Do Not
                # Drop crate (Stolen Booty).
-               147557, 3767, 3768]
+               147557, 3767, 3768,
+               # The Dunmarch's: Captain Sanders' Footlocker, Old Jug, Locked
+               # Chest and Chest (the hidden treasure's clues, quest enders),
+               # Furlbrow's Wardrobe (the pocket watch) and the Sacks of Oats
+               # (Poor Old Blanchy).
+               35, 34, 33, 38, 290, 2724]
 GO_TYPE_QUESTGIVER = 2
 GO_TYPE_CHEST = 3
 GO_TYPE_SPELL_FOCUS = 8

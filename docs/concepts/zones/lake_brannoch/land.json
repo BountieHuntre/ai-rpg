@@ -1,0 +1,28 @@
+{
+	"name": "Lake Brannoch",
+	"plan_key": "brannoch",
+	"continent": "aldmark",
+	"square": [
+		500,
+		-1400,
+		1500,
+		-500
+	],
+	"origin": [
+		380,
+		-1520
+	],
+	"step": 10,
+	"cols": 125,
+	"rows": 115,
+	"zones": [
+		"Lake Brannoch",
+		"Greymire Fens",
+		"The Ochre Waste",
+		"Highpeak",
+		"Cinderreach",
+		"Slagdeep Gorge"
+	],
+	"land_yards": 900000,
+	"land_outside_square": 0.0
+}

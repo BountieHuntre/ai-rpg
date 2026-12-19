@@ -1,0 +1,27 @@
+{
+	"name": "Moonshore",
+	"plan_key": "moonshore",
+	"continent": "kareth",
+	"square": [
+		-1200,
+		-4400,
+		-200,
+		-2600
+	],
+	"origin": [
+		-1480,
+		-4800
+	],
+	"step": 10,
+	"cols": 141,
+	"rows": 233,
+	"zones": [
+		"Moonshore",
+		"Eldergrove Isle",
+		"Starfall Glade",
+		"Rotwood",
+		"Dimwood"
+	],
+	"land_yards": 2166100,
+	"land_outside_square": 0.169
+}

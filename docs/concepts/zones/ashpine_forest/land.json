@@ -1,0 +1,28 @@
+{
+	"name": "Ashpine Forest",
+	"plan_key": "ashpine",
+	"continent": "aldmark",
+	"square": [
+		-2300,
+		-3600,
+		-1100,
+		-2400
+	],
+	"origin": [
+		-3140,
+		-3720
+	],
+	"step": 10,
+	"cols": 229,
+	"rows": 177,
+	"zones": [
+		"Ashpine Forest",
+		"Gravesend",
+		"Duskmoor Glades",
+		"Wolfcrag Peaks",
+		"Hallowbrook Foothills",
+		"Anvilhold"
+	],
+	"land_yards": 2368300,
+	"land_outside_square": 0.392
+}

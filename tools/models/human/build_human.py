@@ -452,7 +452,7 @@ def body(name, female):
 	]
 	b.loft(rings, ["legs", "waist", "waist", "chest", "chest", "chest", "chest", "chest", "chest"], sides=10)
 	# Belt buckle (none on the creatures that wear no belt).
-	if RACE.get("species") not in ("harpy", "barkling"):
+	if RACE.get("species") not in ("harpy", "barkling", "scarecrow"):
 		b.box((0, 0.125, 1.0), (0.06, 0.02, 0.05), "Hips", "trim")
 	# Neck and head.
 	b.tube((0, 0, 1.46), (0, 0.01, 1.6), 0.062 if f else 0.08, 0.056 if f else 0.072, "Neck", "skin")
@@ -635,6 +635,7 @@ def _limbs(b, f):
 	harpy = RACE.get("species") == "harpy"
 	barkling = RACE.get("species") == "barkling"
 	centaur = RACE.get("species") == "centaur"
+	scarecrow = RACE.get("species") == "scarecrow"
 	for side, x in (("Right", 1), ("Left", -1)):
 		sh = Vector(_side(x, (0.28, 0, 1.42)))
 		el = Vector(_side(x, (0.32, 0, 1.14)))
@@ -675,6 +676,9 @@ def _limbs(b, f):
 		if barkling:
 			barkling_parts(b, x, side, sh, el, wr)
 			continue
+		if scarecrow:
+			scarecrow_parts(b, x, side, sh, el, wr)
+			continue
 		if centaur:
 			centaur_leg(b, x, side + "Foot", Vector(_side(x, (0.12, -0.02, 0.1))), 1.0)
 			continue
@@ -687,6 +691,8 @@ def _limbs(b, f):
 				   "Hips", "hair", taper=0.45, up=(1, 0, 0), shade=1.0 - 0.06 * abs(k))
 	if centaur:
 		centaur_body(b)
+	if scarecrow:
+		scarecrow_body(b)
 	if barkling:
 		# Ridges of bark down the trunk, front and back, moss over the
 		# shoulders and a broken branch out of the back.
@@ -777,6 +783,72 @@ def leaf_clump(b, at, size, bone):
 		b.loft([(c + Vector((0, 0, -r * 0.8)), r * 0.45, r * 0.45, bone), (c + Vector((0, 0, -r * 0.2)), r, r * 0.9, bone),
 				(c + Vector((0, 0, r * 0.45)), r * 0.85, r * 0.8, bone), (c + Vector((0, 0, r * 0.85)), r * 0.35, r * 0.35, bone)],
 			   ["hair"] * 3, sides=6, cap_slots=("hair", "hair"))
+
+
+def scarecrow_body(b):
+	"""A harvest scarecrow's trunk: a burlap sack bound in three iron hoops,
+	planks nailed across its chest and back, and straw spilling out at the
+	neck and from under the bottom hoop."""
+	for z, rx, ry, bone in ((0.98, 0.205, 0.135, "Hips"), (1.17, 0.205, 0.135, "Spine"), (1.36, 0.265, 0.185, "Chest")):
+		b.loft([((0, 0.01, z - 0.025), rx, ry, bone), ((0, 0.01, z + 0.025), rx, ry, bone)], ["trim"], sides=10,
+			   cap_slots=("trim", "trim"))
+	for y, k in ((1, 0), (-1, 1)):
+		for i, (z, tilt) in enumerate(((1.24, 0.03), (1.3, -0.04))):
+			b.beam((-0.2, 0.155 * y, z - tilt), (0.2, 0.155 * y, z + tilt), 0.05, 0.025, "Chest", "feet",
+				   up=(0, 0, 1), shade=0.85 + 0.1 * ((i + k) % 2))
+	# Straw: tufts round the neck and below the lowest hoop.
+	for a in range(0, 360, 40):
+		r = math.radians(a)
+		c, sn = math.cos(r), math.sin(r)
+		b.beam((0.07 * c, 0.06 * sn, 1.48), (0.13 * c, 0.1 * sn, 1.56 + 0.02 * (a % 80 == 0)), 0.04, 0.012,
+			   "Chest", "hair", taper=0.4, up=(0, 0, 1))
+		b.beam((0.17 * c, 0.11 * sn, 0.95), (0.23 * c, 0.15 * sn, 0.84 - 0.03 * (a % 80 == 0)), 0.045, 0.012,
+			   "Hips", "hair", taper=0.4, up=(0, 0, 1))
+
+
+def scarecrow_parts(b, x, side, sh, el, wr):
+	"""A harvest scarecrow's limb on one side: straw at the wrist and the
+	ankle, a plank-and-hoop boot, and on its right a scythe in place of a
+	hand, its shaft bound along the forearm and its blade curving down."""
+	for k in range(5):
+		r = math.radians(72 * k)
+		d = Vector((math.cos(r) * 0.05, math.sin(r) * 0.05, 0))
+		b.beam(wr + d * 0.6, wr + d * 1.4 + Vector((0, 0, -0.06)), 0.03, 0.01, side + "LowerArm", "hair", taper=0.4)
+	ankle = Vector(_side(x, (0.12, -0.01, 0.12)))
+	for k in range(6):
+		r = math.radians(60 * k)
+		d = Vector((math.cos(r) * 0.075, math.sin(r) * 0.075, 0))
+		b.beam(ankle + Vector((0, 0, 0.06)) + d * 0.7, ankle + d * 1.25 + Vector((0, 0, 0.0)), 0.035, 0.012,
+			   side + "LowerLeg", "hair", taper=0.4)
+	b.box(_side(x, (0.12, 0.03, 0.05)), (0.14, 0.27, 0.1), side + "Foot", "feet", top=(0.95, 0.8), shade=0.9)
+	b.box(_side(x, (0.12, 0.03, 0.06)), (0.15, 0.2, 0.03), side + "Foot", "trim")
+	if x != 1:
+		return
+	# The scythe, held as a reaper's: the shaft through the fist, reaching
+	# forward and a little up, two iron collars on it, and the crescent
+	# blade hanging from its far end, its curve opening back toward its
+	# bearer and its tip curling back.
+	hand = Vector(_side(x, (0.345, 0.035, 0.83)))
+	base = hand + Vector((0, -0.17, -0.05))
+	end = hand + Vector((0, 0.56, 0.17))
+	b.beam(base, end, 0.045, 0.045, side + "Hand", "feet", shade=0.8)
+	along = (end - base).normalized()
+	for t in (0.45, 0.85):
+		p = base.lerp(end, t)
+		b.beam(p - along * 0.02, p + along * 0.02, 0.065, 0.065, side + "Hand", "trim")
+	# The crescent laid out along its length (y) bowing up (z), then stood
+	# on end: its length down from the shaft's end, its bow forward.
+	blade = [Vector((0, 0, 0)), Vector((0, 0.22, 0.05)), Vector((0, 0.44, 0.0)), Vector((0, 0.62, -0.12)),
+			 Vector((0, 0.74, -0.28))]
+
+	def hung(v):
+		return Vector((v.x, v.z, -v.y))
+	for i in range(len(blade) - 1):
+		w = 0.11 * (1.0 - i / len(blade)) + 0.03
+		drop = Vector((0, 0, -w * 0.35))
+		p0, p1 = end + hung(blade[i] + drop), end + hung(blade[i + 1] + drop)
+		b.beam(p0, p1, w, 0.018, side + "Hand", "tusk", taper=0.8 if i < 3 else 0.3, up=tuple(hung(Vector((0, 0, 1)))),
+			   shade=1.15)
 
 
 def barkling_parts(b, x, side, sh, el, wr):
@@ -975,6 +1047,28 @@ def species_parts(species):
 							 (0.11, -0.06, 1.88, 0.09), (-0.1, 0.07, 1.88, 0.09)):
 			head.beam((x * 0.8, y * 0.8, 1.8), (x * 1.4, y * 1.4, z + h * 0.5), 0.03, 0.03, "Head", "skin", taper=0.5)
 			leaf_clump(head, (x * 1.45, y * 1.45, z + h * 0.6), 0.15, "Head")
+	elif species == "scarecrow":
+		# A carved pumpkin: a ribbed squat ball on a short stalk of a neck,
+		# its eyes and jagged grin cut through to the glowing candle inside
+		# (the sclera slot, which glows), a curled stem on top.
+		head.loft([((0, 0.0, 1.55), 0.06, 0.06, "Head"), ((0, 0.01, 1.6), 0.15, 0.14, "Head"),
+				   ((0, 0.01, 1.7), 0.2, 0.18, "Head"), ((0, 0.01, 1.8), 0.19, 0.17, "Head"),
+				   ((0, 0.0, 1.87), 0.12, 0.11, "Head"), ((0, 0.0, 1.9), 0.04, 0.04, "Head")],
+				  ["skin"] * 5, sides=12, cap_slots=("skin", "skin"))
+		for a in range(15, 360, 30):
+			r = math.radians(a)
+			head.beam((0.12 * math.cos(r), 0.11 * math.sin(r), 1.6), (0.2 * math.cos(r), 0.18 * math.sin(r), 1.73),
+					  0.03, 0.03, "Head", "skin", taper=1.0, shade=0.82)
+			head.beam((0.2 * math.cos(r), 0.18 * math.sin(r), 1.73), (0.12 * math.cos(r), 0.11 * math.sin(r), 1.87),
+					  0.03, 0.03, "Head", "skin", taper=1.0, shade=0.82)
+		for x in (-1, 1):
+			head.beam((0.035 * x, 0.17, 1.735), (0.105 * x, 0.15, 1.735), 0.065, 0.05, "Head", "sclera", taper=0.15,
+					  up=(0, 0, 1))
+		for i, z in enumerate((1.66, 1.645, 1.665, 1.645, 1.66)):
+			head.beam((-0.1 + 0.05 * i, 0.17 - 0.012 * abs(i - 2), z), (-0.075 + 0.05 * i, 0.17 - 0.012 * abs(i - 2), z),
+					  0.035, 0.05, "Head", "sclera")
+		head.beam((0, 0.0, 1.88), (0.02, -0.03, 1.97), 0.035, 0.035, "Head", "hands", taper=0.7)
+		head.beam((0.02, -0.03, 1.97), (0.07, -0.05, 1.99), 0.025, 0.025, "Head", "hands", taper=0.5)
 	return [head] + ([tail] if tail.faces else [])
 
 
@@ -2754,6 +2848,11 @@ def key_animations(arm, anims):
 				d = Euler((math.radians(x), math.radians(y), math.radians(z)), "XYZ").to_matrix()
 				b.rotation_quaternion = (r.inverted() @ d @ r).to_quaternion()
 				b.keyframe_insert("rotation_quaternion", frame=frame)
+				# Scale only where a pose gives it (the dust devil's burst),
+				# every bone it names keyed at each of its frames.
+				if b.name in p.get("scale", {}):
+					b.scale = Vector(p["scale"][b.name])
+					b.keyframe_insert("scale", frame=frame)
 				if b.name in ("Root", "Hips"):
 					x, y, z = locs.get(b.name, (0, 0, 0))
 					w = RACE["width"]
@@ -2769,6 +2868,7 @@ def key_animations(arm, anims):
 	for b in pose_bones:
 		b.rotation_quaternion = Quaternion()
 		b.location = Vector()
+		b.scale = Vector((1, 1, 1))
 
 # ---------------------------------------------------------------- hand-made
 
@@ -3116,7 +3216,7 @@ def build(race):
 		if builder.name in hand_gear:
 			continue
 		obj = builder.build(arm, material)
-		if builder.name.startswith(ONE_PIECE) or (race in ("harpy", "barkling", "centaur") and builder.name == "Species_head"):
+		if builder.name.startswith(ONE_PIECE) or (race in ("harpy", "barkling", "centaur", "scarecrow") and builder.name == "Species_head"):
 			_join_solid(obj)
 		elif race in ONE_PIECE_RACES and builder.name.startswith(ONE_PIECE_BODY):
 			_join_by_region(obj)

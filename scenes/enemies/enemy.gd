@@ -522,6 +522,21 @@ func _apply_creature_model(look: CreatureLook) -> void:
 		_visual.add_child(creature)
 		creature.attach_creature(self, combatant)
 		return
+	if kind == "scarecrow":
+		# Sacking in the creature's colour bound in iron hoops, plank boots,
+		# straw at the wrists and neck, and the pumpkin head lit orange.
+		creature.skin_override = Color(0.92, 0.56, 0.16)
+		creature.outfit = { HumanoidModel.CHEST: color, HumanoidModel.LEGS: color.darkened(0.1),
+			HumanoidModel.WAIST: color.darkened(0.2), HumanoidModel.FEET: Color(0.42, 0.3, 0.2),
+			HumanoidModel.HANDS: Color(0.35, 0.3, 0.16), HumanoidModel.TRIM: Color(0.3, 0.3, 0.32),
+			"hair_slot": Color(0.86, 0.73, 0.38) }
+		var weave := HumanoidModel.Pattern.WEAVE
+		creature.outfit.patterns = { HumanoidModel.CHEST: weave, HumanoidModel.LEGS: weave, HumanoidModel.WAIST: weave,
+			HumanoidModel.FEET: HumanoidModel.Pattern.WOOD, HumanoidModel.TRIM: HumanoidModel.Pattern.HAMMERED }
+		model = creature
+		_visual.add_child(creature)
+		creature.attach_creature(self, combatant)
+		return
 	var rag := color.darkened(0.55)
 	creature.outfit = { HumanoidModel.CHEST: color if kind == "mirefin" else rag.lightened(0.15), HumanoidModel.LEGS: rag,
 		HumanoidModel.FEET: color, HumanoidModel.HANDS: color, HumanoidModel.WAIST: rag.darkened(0.2),

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CreatureLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/creature_look.gd" id="1_look"]
+
+[resource]
+script = ExtResource("1_look")
+entry = 467
+creature_name = "The Brigand Turncoat"
+color = Color(0.35, 0.3, 0.25, 1)
+model = "human"
+dressed = true
+band = Color(0.35, 0.3, 0.25, 1)
+cloak = false
+main = "dagger"

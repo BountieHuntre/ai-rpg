@@ -1,0 +1,222 @@
+{
+	"zone": "Ashpine Forest",
+	"shapes": [
+		{
+			"name": "Shrouded Lake",
+			"kind": "water",
+			"at": [
+				-1300,
+				-3130
+			],
+			"radius": 100
+		},
+		{
+			"name": "the North Road",
+			"kind": "road",
+			"line": [
+				[
+					-1700,
+					-3600
+				],
+				[
+					-1720,
+					-3400
+				],
+				[
+					-1800,
+					-3200
+				],
+				[
+					-1850,
+					-3000
+				],
+				[
+					-1800,
+					-2800
+				],
+				[
+					-1700,
+					-2560
+				],
+				[
+					-1850,
+					-2430
+				],
+				[
+					-2150,
+					-2380
+				],
+				[
+					-2260,
+					-2360
+				]
+			]
+		},
+		{
+			"name": "the Hallowbrook road",
+			"kind": "road",
+			"line": [
+				[
+					-1830,
+					-3080
+				],
+				[
+					-1620,
+					-3020
+				],
+				[
+					-1420,
+					-2990
+				],
+				[
+					-1250,
+					-3020
+				],
+				[
+					-1100,
+					-3100
+				]
+			]
+		},
+		{
+			"name": "the Grave Watch path",
+			"kind": "road",
+			"line": [
+				[
+					-1800,
+					-3190
+				],
+				[
+					-1950,
+					-3150
+				]
+			]
+		},
+		{
+			"name": "to the Duskmoor Glades",
+			"kind": "pass",
+			"at": [
+				-1700,
+				-3600
+			],
+			"open": true
+		},
+		{
+			"name": "to Hallowbrook",
+			"kind": "pass",
+			"at": [
+				-1100,
+				-3100
+			],
+			"open": false
+		},
+		{
+			"name": "the Grave Watch",
+			"kind": "place",
+			"at": [
+				-1950,
+				-3150
+			],
+			"radius": 50
+		},
+		{
+			"name": "the Ruined Mill",
+			"kind": "place",
+			"at": [
+				-1760,
+				-3420
+			],
+			"radius": 60
+		},
+		{
+			"name": "the Webbed Dark",
+			"kind": "place",
+			"at": [
+				-2250,
+				-3430
+			],
+			"radius": 40
+		},
+		{
+			"name": "the Saltreach Hollow",
+			"kind": "place",
+			"at": [
+				-2530,
+				-3180
+			],
+			"radius": 55
+		},
+		{
+			"name": "Orrin's Farthing",
+			"kind": "place",
+			"at": [
+				-1960,
+				-2830
+			],
+			"radius": 50
+		},
+		{
+			"name": "the Deepvein Mine",
+			"kind": "place",
+			"at": [
+				-1200,
+				-2900
+			],
+			"radius": 40
+		},
+		{
+			"name": "Thistlemere",
+			"kind": "place",
+			"at": [
+				-1380,
+				-2730
+			],
+			"radius": 70
+		},
+		{
+			"name": "Emberwick",
+			"kind": "place",
+			"at": [
+				-1700,
+				-2500
+			],
+			"radius": 60
+		},
+		{
+			"name": "the Wolf Lord's Keep",
+			"kind": "place",
+			"at": [
+				-2290,
+				-2360
+			],
+			"radius": 55
+		},
+		{
+			"name": "the Peril Pines",
+			"kind": "place",
+			"at": [
+				-1550,
+				-2250
+			],
+			"radius": 55
+		},
+		{
+			"name": "the Shore of Bones",
+			"kind": "place",
+			"at": [
+				-2150,
+				-2150
+			],
+			"radius": 60
+		},
+		{
+			"name": "the West Strand",
+			"kind": "place",
+			"at": [
+				-2560,
+				-2800
+			],
+			"radius": 40
+		}
+	]
+}

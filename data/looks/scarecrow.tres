@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RaceLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/race_look.gd" id="1_dh5nv"]
+
+[resource]
+script = ExtResource("1_dh5nv")
+race = "scarecrow"
+skins = PackedColorArray(0.92, 0.56, 0.16, 1)
+tusk_color = Color(0.72, 0.74, 0.76, 1)
+hair_colors = PackedColorArray(0.85, 0.72, 0.38, 1)
+eye_color = Color(1, 0.72, 0.25, 1)
+glowing_eyes = true
+feature_names = PackedStringArray()
+marks_names = PackedStringArray()

@@ -1,0 +1,27 @@
+{
+	"name": "The Dunmarch",
+	"plan_key": "dunmarch",
+	"continent": "aldmark",
+	"square": [
+		-1700,
+		1000,
+		-500,
+		2200
+	],
+	"origin": [
+		-2220,
+		680
+	],
+	"step": 10,
+	"cols": 185,
+	"rows": 165,
+	"zones": [
+		"The Dunmarch",
+		"Aldgate",
+		"Harrowfield",
+		"Gloamwood",
+		"The Thornwild"
+	],
+	"land_yards": 1758200,
+	"land_outside_square": 0.181
+}

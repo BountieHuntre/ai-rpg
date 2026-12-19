@@ -2207,5 +2207,239 @@
 		"objectives": "Kill 6 Briartusk Waterfinders, 12 Briartusk Briarweavers and 12 Briartusk Earthcallers, then return to Grimtooth at Camp Hornwatch.",
 		"progress": "Briartusk still strong.",
 		"completion": "Ha! Briartusk weak now. Grimtooth glad. Take this."
+	},
+	"109": {
+		"title": "Report to Saltmere Watch",
+		"giver": "MarshalThorne",
+		"ender": "WatchCaptain",
+		"details": "You've the look of someone who's seen a fight or two. If you're headed west, go and find Captain Hale Ashmere. He leads the People's Watch in the Dunmarch, farmers holding the one hill left to the Crown, and the brigands have the run of everything else.\n\nTake the road over the pass west of here, and follow the Coast Road south to Saltmere Watch. You can't miss the tower.",
+		"objectives": "Report to Captain Hale Ashmere at Saltmere Watch in the Dunmarch.",
+		"progress": "",
+		"completion": "Thorne sent you? Good. I need every pair of hands I can get, and yours look like they know which end of a blade to hold.\n\nWelcome to the Watch."
+	},
+	"36": {
+		"title": "Dunmarch Stew",
+		"giver": "PellmoorWife",
+		"ender": "GoodwifeTolley",
+		"details": "We lost everything when they came. The house, the fields, Bram's watch... all of it. But the Tolleys are still holding out on their stead, east of the road, and Nell Tolley always loved my stew.\n\nTake her my recipe, would you? It's the one thing they couldn't steal, and I'd sooner it fed somebody than sat in my apron.",
+		"objectives": "Take Wenna's Dunmarch Stew Recipe to Nell Tolley at the Tolley stead.",
+		"progress": "",
+		"completion": "Wenna's stew! Oh, bless her. I've begged that woman for this recipe for twenty years, and it takes losing her farm for her to part with it.\n\nThank you for bringing it. Now let's see if we can make it."
+	},
+	"38": {
+		"title": "Dunmarch Stew",
+		"giver": "GoodwifeTolley",
+		"ender": "GoodwifeTolley",
+		"details": "Wenna's recipe wants things I haven't seen in my kitchen since the brigands came. Gorebeak meat, stringy as it is. Mirefin eyes, from the coast. Snouts off the Dunhide boars. And okra, which the boars dig up from the old gardens and carry off in their gullets, the beasts.\n\nBring me three of each and I'll cook enough for the whole Watch.",
+		"objectives": "Bring 3 Stringy Vulture Meat, 3 Mirefin Eyes, 3 Dunhide Snouts and 3 Okra to Nell Tolley at the Tolley stead.",
+		"progress": "Have you got it all? Meat, eyes, snouts and okra, three of each.",
+		"completion": "That's everything. It'll be a proper pot of stew tonight, the first since harvest.\n\nTake a bowl, and something for your trouble."
+	},
+	"22": {
+		"title": "Dunhide Liver Pie",
+		"giver": "GoodwifeTolley",
+		"ender": "GoodwifeTolley",
+		"details": "Jory's been working the fields from dawn to dark with nothing in his belly but bread. A good liver pie would set him right, and the Dunhide boars that root about the farms have livers enough.\n\nBring me eight of them and I'll bake one for you too.",
+		"objectives": "Bring 8 Dunhide Livers to Nell Tolley at the Tolley stead.",
+		"progress": "Any luck with those boars?",
+		"completion": "Eight lovely livers. Jory will think it's his birthday.\n\nHere, the first pie's yours, and the way I make it besides."
+	},
+	"64": {
+		"title": "The Forgotten Heirloom",
+		"giver": "PellmoorFarmer",
+		"ender": "PellmoorFarmer",
+		"details": "It was dark when Wenna shook me awake. The fields were full of them, masked men with torches, and we ran with what we could carry.\n\nI left my pocket watch in the wardrobe. Her father gave it to me the day we wed. The house is burnt out now and I can't bear to go back, but the wardrobe might still be standing. It's at our farm, just up the road.",
+		"objectives": "Find Pellmoor's Pocket Watch in the wardrobe of his burnt house at the Pellmoor farm and bring it back to Bram Pellmoor.",
+		"progress": "Did you find it?",
+		"completion": "That's it. It still ticks. Thank you, friend.\n\nWe haven't much left, but take some of what we have."
+	},
+	"151": {
+		"title": "Poor Old Daisy",
+		"giver": "GoodwifeTolley",
+		"ender": "GoodwifeTolley",
+		"details": "Old Daisy's the only horse we've got left, and she's starving. The brigands took the feed along with everything else, but they left sacks of oats lying about the fields when they fled the Watch's patrols.\n\nGather eight handfuls of oats from the sacks in the fields around here, would you? She'd be grateful. So would I.",
+		"objectives": "Gather 8 Handfuls of Oats from the sacks in the fields and bring them to Nell Tolley at the Tolley stead.",
+		"progress": "Daisy's still hungry, the poor thing.",
+		"completion": "Look at her eat! Thank you. Here, take these. She won't be needing them while she's fattening up."
+	},
+	"12": {
+		"title": "The People's Watch",
+		"giver": "WatchCaptain",
+		"ender": "WatchCaptain",
+		"details": "The brigands call themselves a brotherhood, but at the bottom they're thieves and smugglers, and they've made the Marlow farm their own. They trap our roads and smuggle the Crown's goods out to sea.\n\nGo to the Marlow farm, west of the Coast Road, and kill their trappers and smugglers. Fifteen of each.",
+		"objectives": "Kill 15 Brigand Trappers and 15 Brigand Smugglers, then return to Captain Ashmere at Saltmere Watch.",
+		"progress": "The Marlow farm is still theirs?",
+		"completion": "Good work. The farms north of here can breathe a little easier.\n\nBut this was only the start."
+	},
+	"13": {
+		"title": "The People's Watch",
+		"giver": "WatchCaptain",
+		"ender": "WatchCaptain",
+		"details": "There's a band of them in Sandcliff Quarry, west of here, looters and firebrands. The firebrands set the farms alight and the looters strip what's left.\n\nGo to the quarry and kill fifteen of each.",
+		"objectives": "Kill 15 Brigand Firebrands and 15 Brigand Looters, then return to Captain Ashmere at Saltmere Watch.",
+		"progress": "Sandcliff still burning?",
+		"completion": "Fewer fires on the horizon tonight. That's your doing.\n\nThere's one more thing, and it's the hardest."
+	},
+	"14": {
+		"title": "The People's Watch",
+		"giver": "WatchCaptain",
+		"ender": "WatchCaptain",
+		"details": "The roads south of the Watch belong to the brigands' roadreavers, waylayers and bruisers. They rob anything that moves between here and the Mill at Brack, and they kill those who don't hand it over quick enough.\n\nClear the roads. Fifteen roadreavers, and five each of the others.",
+		"objectives": "Kill 15 Brigand Roadreavers, 5 Brigand Waylayers and 5 Brigand Bruisers, then return to Captain Ashmere at Saltmere Watch.",
+		"progress": "The roads still aren't safe.",
+		"completion": "You've done more for the Dunmarch than the Crown has in a year. Take one of these. The Watch's own, and well earned."
+	},
+	"102": {
+		"title": "Patrolling the Dunmarch",
+		"giver": "WatchCaptain",
+		"ender": "WatchCaptain",
+		"details": "The Ditchjaw gnolls have crept over from Harrowfield and settled in at the Hedley stead and the Knife Hills. They raid our fields at night.\n\nI pay the Watch's patrols by the paw. Bring me eight Ditchjaw paws and I'll see you paid the same.",
+		"objectives": "Bring 8 Ditchjaw Paws to Captain Ashmere at Saltmere Watch.",
+		"progress": "Paws?",
+		"completion": "Eight paws. The farmers will sleep a little better. Here's your pay, and something from the Watch's stores."
+	},
+	"9": {
+		"title": "The Killing Fields",
+		"giver": "FarmerTolley",
+		"ender": "FarmerTolley",
+		"details": "The brigands set scarecrows to work our fields. They walk, friend, I've seen them. They reap the wheat at night and carry it off to the brigands.\n\nThe field watchers are the worst of them, out at the Alder farm and the Barren Acre. Break twenty of them and we might have a harvest of our own.",
+		"objectives": "Destroy 20 Field Watchers, then return to Jory Tolley at the Tolley stead.",
+		"progress": "Are they still walking?",
+		"completion": "Twenty! The Alder fields will grow for the Tolleys this year, not for the brigands.\n\nTake these. They're better than the rags the scarecrows wear."
+	},
+	"153": {
+		"title": "Red Leather Bandanas",
+		"giver": "ScoutFenn",
+		"ender": "ScoutFenn",
+		"details": "Every brigand in the Dunmarch wears a red leather bandana. Bring me fifteen of them.\n\nI want to know how many of them there are, and the captain wants proof they're dying. Any brigand from the farms to the Mill at Brack will have one.",
+		"objectives": "Bring 15 Red Leather Bandanas to Scout Lira Fenn at Saltmere Watch.",
+		"progress": "Bandanas?",
+		"completion": "Fifteen. That's a few less of them, and I've a better count now.\n\nTake one of these for your trouble."
+	},
+	"214": {
+		"title": "Red Silk Bandanas",
+		"giver": "ScoutReed",
+		"ender": "ScoutReed",
+		"details": "The brigands' laborers and diggers wear red silk, not leather. They're the ones digging under the Mill at Brack, and I want to know what for.\n\nBring me ten of their bandanas. You'll find them at Sandcliff Quarry.",
+		"objectives": "Bring 10 Red Silk Bandanas to Scout Tobin Reed at Saltmere Watch.",
+		"progress": "Got the silk?",
+		"completion": "Ten. They're digging something big under that mill. Here, take your pick of these."
+	},
+	"103": {
+		"title": "Keeper of the Flame",
+		"giver": "CaptainGarrow",
+		"ender": "CaptainGarrow",
+		"details": "My lighthouse is dark. I kept that flame for forty years, and I died keeping it, and now it's out and the ships run aground on the rocks below.\n\nBring me oil, five flasks of it. The scarecrows carry it, and the Grim Thresher, oil for their joints. Light my lamp again.",
+		"objectives": "Bring 5 Flasks of Oil to Captain Garrow at the Drowned Lighthouse.",
+		"progress": "My lamp is still dark.",
+		"completion": "Oil... yes. The flame burns again. The ships will see the rocks tonight.\n\nTake one of these, with my thanks."
+	},
+	"136": {
+		"title": "Captain Morrick's Hidden Treasure",
+		"giver": "",
+		"ender": "MorricksFootlocker",
+		"details": "If ye be readin' this, Captain Morrick's gone to the deep, and his treasure's yours. Follow the clues.\n\nFirst ye need me footlocker. It'll be half sunk in the sand by now, on the beach south of Gullcove.",
+		"objectives": "Find Captain Morrick's Footlocker on the beach south of Gullcove.",
+		"progress": "",
+		"completion": "The footlocker is crusted with salt. Inside, under a rotten shirt, is a waterlogged scrap of parchment."
+	},
+	"138": {
+		"title": "Captain Morrick's Hidden Treasure",
+		"giver": "MorricksFootlocker",
+		"ender": "MorricksJug",
+		"details": "\"Ye found me footlocker. Now find me old jug. I hid it on the rim of the quarry, where the sand cliffs look down on the sea.\"",
+		"objectives": "Find the Old Jug on the rim of Sandcliff Quarry.",
+		"progress": "",
+		"completion": "Wedged in the jug's neck is a soot-covered note."
+	},
+	"139": {
+		"title": "Captain Morrick's Hidden Treasure",
+		"giver": "MorricksJug",
+		"ender": "MorricksLockedChest",
+		"details": "\"Ye've got me jug. Next ye'll want the locked chest I sank by the mouth of the Brack Water, where it runs into the sea.\"",
+		"objectives": "Find the Locked Chest where the Brack Water meets the sea.",
+		"progress": "",
+		"completion": "The chest's lock has rusted through. Inside is a torn scrap of parchment."
+	},
+	"140": {
+		"title": "Captain Morrick's Hidden Treasure",
+		"giver": "MorricksLockedChest",
+		"ender": "MorricksChest",
+		"details": "\"Last of all, me treasure. It's on the cape below the lighthouse, where Garrow kept his flame. Ye've earned it.\"",
+		"objectives": "Find Captain Morrick's Chest on the cape below the Drowned Lighthouse.",
+		"progress": "",
+		"completion": "The chest opens with a groan. Captain Morrick kept his word."
+	},
+	"65": {
+		"title": "The Brigand Brotherhood",
+		"giver": "WatchCaptain",
+		"ender": "SilasCrane",
+		"details": "The brigands are no mob. Somebody leads them, and leads them well, and I need to know who.\n\nThere's a fence in Gullcove named Silas Crane, on the coast west of here. He buys what the brigands steal and knows more than he lets on. Find him and get him talking.",
+		"objectives": "Speak with Silas Crane in Gullcove.",
+		"progress": "",
+		"completion": "Ashmere sent you? He's got a nerve, that man. Still... a man in my line of work hears things, and some of what I've heard lately I'd like to be shot of."
+	},
+	"132": {
+		"title": "The Brigand Brotherhood",
+		"giver": "SilasCrane",
+		"ender": "WatchCaptain",
+		"details": "Here. I wrote down what I know. Who they buy from, where they meet, and a name I'd rather not say aloud.\n\nTake it to Ashmere, and keep my name out of it.",
+		"objectives": "Take Silas's Note to Captain Ashmere at Saltmere Watch.",
+		"progress": "",
+		"completion": "Crane talked? He's more afraid of them than of me, then.\n\nThis is worth reading."
+	},
+	"135": {
+		"title": "The Brigand Brotherhood",
+		"giver": "WatchCaptain",
+		"ender": "AgentRennick",
+		"details": "Crane's note names the Masons' Guild. The masons who built half of Aldgate, and were never paid for it. That's a grudge with teeth.\n\nThe Crown's sent an agent to the Watch, a man called Rennick. He keeps to the inn. Show him the note.",
+		"objectives": "Take Silas's Note to Rennick in Saltmere Watch's inn.",
+		"progress": "",
+		"completion": "The masons. I wondered. Give me a moment with this."
+	},
+	"141": {
+		"title": "The Brigand Brotherhood",
+		"giver": "AgentRennick",
+		"ender": "WatchCaptain",
+		"details": "It fits. The masons were cheated by the city's lords, and their guildmaster swore he'd have it back. The brigands are his.\n\nI've written up what I know. Take my report to Ashmere, and tell him to watch the roads for a runner. The brotherhood sends its orders by hand.",
+		"objectives": "Take Rennick's Report to Captain Ashmere at Saltmere Watch.",
+		"progress": "",
+		"completion": "The masons... so that's who. And a runner, you say. Then we'll have him."
+	},
+	"142": {
+		"title": "The Brigand Brotherhood",
+		"giver": "WatchCaptain",
+		"ender": "WatchCaptain",
+		"details": "Rennick's right. A brigand runner carries the brotherhood's orders along the Coast Road between here and the Mill at Brack.\n\nFind him and bring me what he carries.",
+		"objectives": "Kill the Brigand Runner and bring A Mysterious Message to Captain Ashmere at Saltmere Watch.",
+		"progress": "Has the runner shown himself?",
+		"completion": "\"The Watch must fall. Bring the gold to the Mill.\" Signed with a mason's mark.\n\nThey mean to come for us. Then we'll go to them first."
+	},
+	"155": {
+		"title": "The Brigand Brotherhood",
+		"giver": "BrigandTurncoat",
+		"ender": "WatchCaptain",
+		"details": "Ashmere sends you to keep me alive? You'll have to do.\n\nHere's the deal. I take you to where the brotherhood hides, you keep their knives out of my back. They know I've talked. Stay close, and don't lose me.",
+		"objectives": "Escort the Brigand Turncoat to the brotherhood's hideout at the Mill at Brack, then return to Captain Ashmere at Saltmere Watch.",
+		"progress": "",
+		"completion": "Under the mill. The Undermines. So that's where they've gone to ground.\n\nWe'll need more than a farmers' watch to dig them out. But now we know."
+	},
+	"152": {
+		"title": "The Coast Isn't Clear",
+		"giver": "GullcoveFisher",
+		"ender": "GullcoveFisher",
+		"details": "The mirefin came up out of the sea and took Gullcove from us. They're all along the coast now, down to the lighthouse.\n\nDrive them back into the water. Seven each of their shorerunners, brawlers, tidehunters and seers.",
+		"objectives": "Kill 7 Mirefin Shorerunners, 7 Mirefin Brawlers, 7 Mirefin Tidehunters and 7 Mirefin Seers, then return to Old Moira Saltwick in Gullcove.",
+		"progress": "Still they come up the beach.",
+		"completion": "The beach is quiet. I'll mend my nets tonight, first time in months."
+	},
+	"104": {
+		"title": "The Coastal Menace",
+		"giver": "CaptainGarrow",
+		"ender": "CaptainGarrow",
+		"details": "There's an old mirefin out by my lighthouse, older than the rest, with one dead white eye. Old Gloom-Eye, the fishers call him. He leads them up out of the sea.\n\nKill him, and bring me a scale from his hide.",
+		"objectives": "Bring the Scale of Old Gloom-Eye to Captain Garrow at the Drowned Lighthouse.",
+		"progress": "Gloom-Eye still swims?",
+		"completion": "The old one's dead. The mirefin will scatter without him.\n\nTake one of these. A keeper's things, kept a long time."
 	}
 }

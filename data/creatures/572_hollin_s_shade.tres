@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CreatureLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/creature_look.gd" id="1_look"]
+
+[resource]
+script = ExtResource("1_look")
+entry = 572
+creature_name = "Hollin's Shade"
+color = Color(0.5, 0.55, 0.6, 1)
+model = "undead"
+dressed = true
+band = Color(0.2, 0.22, 0.3, 1)
+main = "staff"
+helm = "Helm_hood"

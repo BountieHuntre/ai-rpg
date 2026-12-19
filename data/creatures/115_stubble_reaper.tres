@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CreatureLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/creature_look.gd" id="1_look"]
+
+[resource]
+script = ExtResource("1_look")
+entry = 115
+creature_name = "Stubble Reaper"
+size = Vector3(1.1, 1.1, 1.1)
+color = Color(0.45, 0.38, 0.3, 1)
+model = "scarecrow"

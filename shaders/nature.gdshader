@@ -17,6 +17,9 @@ uniform float sway = 0.0;
 uniform float sway_speed = 1.3;
 // Sway starts above this height (the trunk stays still).
 uniform float sway_from = 1.5;
+// Recolours: its brightness kept, painted in rgb, by a (0 leaves it as it
+// is): a zone's dry or turned leaves (Nature.tinted).
+uniform vec4 recolor = vec4(1.0, 1.0, 1.0, 0.0);
 
 varying vec3 local_pos;
 varying vec3 local_normal;
@@ -41,6 +44,7 @@ void fragment() {
 	vec3 color = texture(albedo_tex, vec2(p.z, -p.y)).rgb * w.x
 		+ texture(albedo_tex, p.xz).rgb * w.y
 		+ texture(albedo_tex, vec2(p.x, -p.y)).rgb * w.z;
-	ALBEDO = color * COLOR.rgb * brightness;
+	vec3 lit = color * COLOR.rgb * brightness;
+	ALBEDO = mix(lit, dot(lit, vec3(0.3, 0.59, 0.11)) * recolor.rgb, recolor.a);
 	ROUGHNESS = 1.0;
 }

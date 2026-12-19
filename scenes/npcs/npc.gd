@@ -34,6 +34,9 @@ extends StaticBody3D
 ## the quest's ender is reached (its event) or it's lost (ESCORT_LOST yards
 ## behind, or the player dies), when the quest fails; then it walks home.
 @export var escort := 0
+## Where an escort leads, a node of its zone by name (the Brigand
+## Turncoat's hideout); empty for the quest's ender.
+@export var escort_to := ""
 
 static var WAKE_TIME := 120.0
 const WAKE_LINES := ["Ow! Okay, okay, I'm going!", "Hey! I was just resting my eyes!", "All right, all right, back to work..."]
@@ -124,14 +127,16 @@ func _escort(delta: float) -> void:
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	var target := _home
 	if going and player:
-		var ender := get_parent().get_node_or_null(str(QuestDB.get_quest(escort).get("ender", "")))
+		var goal := escort_to if escort_to != "" else str(QuestDB.get_quest(escort).get("ender", ""))
+		var ender := get_parent().get_node_or_null(goal) as Node3D
 		var behind := global_position.distance_to(player.global_position)
 		var dead: bool = player.get("combatant") != null and not player.combatant.is_alive()
 		if dead or behind > ESCORT_LOST:
 			QuestLog.fail(escort)
 			_walking_home = true
 			return
-		if ender and global_position.distance_to(ender.global_position) <= ESCORT_END:
+		var to_end := Vector2(ender.global_position.x - global_position.x, ender.global_position.z - global_position.z) if ender else Vector2.INF
+		if ender and to_end.length() <= ESCORT_END:
 			QuestLog.complete_event(escort)
 			_walking_home = true
 			return

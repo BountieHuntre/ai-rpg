@@ -1,0 +1,222 @@
+{
+	"zone": "Lake Brannoch",
+	"shapes": [
+		{
+			"name": "Lake Brannoch",
+			"kind": "water",
+			"at": [
+				1060,
+				-980
+			],
+			"radius": 110
+		},
+		{
+			"name": "the spillway",
+			"kind": "river",
+			"line": [
+				[
+					1000,
+					-1300
+				],
+				[
+					1000,
+					-1400
+				]
+			]
+		},
+		{
+			"name": "the King's Road",
+			"kind": "road",
+			"line": [
+				[
+					500,
+					-950
+				],
+				[
+					600,
+					-950
+				],
+				[
+					700,
+					-920
+				],
+				[
+					800,
+					-900
+				],
+				[
+					880,
+					-760
+				],
+				[
+					950,
+					-640
+				],
+				[
+					1100,
+					-620
+				],
+				[
+					1300,
+					-760
+				],
+				[
+					1500,
+					-950
+				]
+			]
+		},
+		{
+			"name": "the dam road",
+			"kind": "road",
+			"line": [
+				[
+					700,
+					-920
+				],
+				[
+					820,
+					-1050
+				],
+				[
+					900,
+					-1200
+				],
+				[
+					960,
+					-1290
+				],
+				[
+					1000,
+					-1400
+				]
+			]
+		},
+		{
+			"name": "the mine track",
+			"kind": "road",
+			"line": [
+				[
+					820,
+					-1050
+				],
+				[
+					720,
+					-1180
+				],
+				[
+					700,
+					-1250
+				]
+			]
+		},
+		{
+			"name": "to Highpeak",
+			"kind": "pass",
+			"at": [
+				500,
+				-950
+			],
+			"open": true
+		},
+		{
+			"name": "to the Greymire Fens",
+			"kind": "pass",
+			"at": [
+				1000,
+				-1400
+			],
+			"open": false
+		},
+		{
+			"name": "to the Ochre Waste",
+			"kind": "pass",
+			"at": [
+				1500,
+				-950
+			],
+			"open": false
+		},
+		{
+			"name": "Brannoch Hold",
+			"kind": "place",
+			"at": [
+				720,
+				-900
+			],
+			"radius": 50
+		},
+		{
+			"name": "the Great Dam",
+			"kind": "place",
+			"at": [
+				1000,
+				-1310
+			],
+			"radius": 45
+		},
+		{
+			"name": "the Silvervein Mine",
+			"kind": "place",
+			"at": [
+				700,
+				-1250
+			],
+			"radius": 45
+		},
+		{
+			"name": "the Gorlash Mound",
+			"kind": "place",
+			"at": [
+				1300,
+				-1200
+			],
+			"radius": 70
+		},
+		{
+			"name": "the Rangers' Lodge",
+			"kind": "place",
+			"at": [
+				1280,
+				-880
+			],
+			"radius": 35
+		},
+		{
+			"name": "Ironvein Dig",
+			"kind": "place",
+			"at": [
+				1300,
+				-620
+			],
+			"radius": 55
+		},
+		{
+			"name": "the Shalebreak Valley",
+			"kind": "place",
+			"at": [
+				850,
+				-580
+			],
+			"radius": 70
+		},
+		{
+			"name": "Bearback Ridge",
+			"kind": "place",
+			"at": [
+				620,
+				-650
+			],
+			"radius": 55
+		},
+		{
+			"name": "the Lakeshore farm",
+			"kind": "place",
+			"at": [
+				860,
+				-720
+			],
+			"radius": 28
+		}
+	]
+}

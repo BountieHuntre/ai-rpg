@@ -15,6 +15,16 @@ const BIRDS := ["tallbird", "swoop", "owl", "falcon"]
 static var WALK_SPEED := 2.5
 static var RUN_SPEED := 7.0
 static var BLEND := 0.15
+## How fast a dust devil whirls, in degrees a second, under every animation.
+static var DUST_DEVIL_SPIN := 360.0
+## How many times its own speed a dying dust devil whirls as it bursts.
+static var DUST_DEVIL_BURST_SPIN := 3.0
+## Seconds into its death that a dust devil bursts (build_beasts.py's
+## DEVIL_BURST frame at 30 a second).
+static var DUST_DEVIL_BURST_AT := 0.6
+## Beasts whose bones are turned about their own length all the time by
+## code rather than by their animations (build_beasts.py's dust devil).
+const SPINNING_BONES := { "dust_devil": ["Spin1", "Spin2", "Spin3", "Spin4"] }
 
 static var _scenes: Dictionary = {}
 
@@ -31,6 +41,14 @@ var _anim_time := 0.0
 var _loop := ""
 ## Seconds left of a one-shot (attack, hit, death) before loops resume.
 var _busy := 0.0
+var _spin_skeleton: Skeleton3D
+## [bone index, rest rotation] of each bone turned by `spin`.
+var _spin_bones: Array = []
+var _spin_angle := 0.0
+var _spin_speed := 0.0
+var _burst := false
+## A dust devil's swirl of dust (Vfx.dust_swirl), on while it whirls.
+var _swirl: Node3D
 
 
 func _init() -> void:
@@ -64,6 +82,15 @@ func _ready() -> void:
 	# Nothing for its skeleton to do on its own each frame (no modifiers).
 	for skeleton: Skeleton3D in find_children("*", "Skeleton3D", true, false):
 		skeleton.modifier_callback_mode_process = Skeleton3D.MODIFIER_CALLBACK_MODE_PROCESS_MANUAL
+		for bone_name: String in SPINNING_BONES.get(species, []):
+			var bone := skeleton.find_bone(bone_name)
+			if bone >= 0:
+				_spin_skeleton = skeleton
+				_spin_bones.append([bone, skeleton.get_bone_rest(bone).basis.get_rotation_quaternion()])
+	if not _spin_bones.is_empty():
+		_swirl = Vfx.dust_swirl(self, colors.get(HumanoidModel.SKIN, Color(0.9, 0.8, 0.6)))
+	_spin_angle = randf() * TAU
+	_spin_speed = deg_to_rad(DUST_DEVIL_SPIN)
 	for slot: int in colors:
 		slots[slot] = (colors[slot] as Color).srgb_to_linear()
 	_material.set_shader_parameter("slot_colors", slots)
@@ -80,6 +107,16 @@ static func coat_colors(coat: Color, species_name: String) -> Dictionary:
 			HumanoidModel.CHEST: coat.lightened(0.35).lerp(Color(0.78, 0.52, 0.5), 0.35),
 			HumanoidModel.EYES: Color(0.85, 0.15, 0.1),
 			HumanoidModel.TRIM: Color(0.92, 0.88, 0.76),
+		}
+	if species_name == "dust_devil":
+		# Sand whirling, darker streaks and pale dust through it, grey-brown
+		# stones and twigs caught up in it.
+		return {
+			HumanoidModel.SKIN: coat,
+			HumanoidModel.HAIR: coat.darkened(0.15),
+			HumanoidModel.CHEST: coat.lightened(0.35),
+			HumanoidModel.EYES: coat,
+			HumanoidModel.TRIM: Color(0.42, 0.37, 0.32),
 		}
 	if species_name == "plainsrunner":
 		# A pale coat under black stripes, mane and tail tuft.
@@ -224,4 +261,34 @@ func _advance(delta: float) -> void:
 			interval = HumanoidModel.OFF_SCREEN_STEP
 	if _anim_time >= interval:
 		_player.advance(_anim_time)
+		spin(_anim_time)
 		_anim_time = 0.0
+
+
+## Turns the spinning bones on by `delta` seconds, after the animation has
+## posed them: a steady whirl; dying, faster and faster till it bursts
+## (throwing out its dust, Vfx.dust_burst), then still.
+func spin(delta: float) -> void:
+	if _spin_bones.is_empty():
+		return
+	var full := deg_to_rad(DUST_DEVIL_SPIN)
+	var anim := _player.current_animation
+	if anim == "death" and _player.current_animation_position < DUST_DEVIL_BURST_AT:
+		_spin_speed = full * lerpf(1.0, DUST_DEVIL_BURST_SPIN, _player.current_animation_position / DUST_DEVIL_BURST_AT)
+	elif anim in ["death", "dead"] or (anim == "" and _burst):
+		# Dead (or its death played out with nothing queued): still.
+		if anim == "death" and not _burst:
+			_burst = true
+			Vfx.dust_burst(self, global_position, colors.get(HumanoidModel.SKIN, Color(0.9, 0.8, 0.6)), global_basis.get_scale().x)
+		_spin_speed = 0.0
+	else:
+		_spin_speed = full
+		_burst = false
+	if _swirl:
+		var on := _spin_speed > 0.0 and Vfx.near(self, global_position)
+		for p: CPUParticles3D in _swirl.get_children():
+			if p.emitting != on:
+				p.emitting = on
+	_spin_angle = fmod(_spin_angle + _spin_speed * delta, TAU)
+	for entry: Array in _spin_bones:
+		_spin_skeleton.set_bone_pose_rotation(entry[0], (entry[1] as Quaternion) * Quaternion(Vector3.UP, _spin_angle))

@@ -10,6 +10,54 @@ classic names in unnoticed.
 """
 
 ITEMS = {
+    # The Dunmarch's (Westfall's).
+    "A Clue to Sander's Treasure": "A Clue to Morrick's Treasure",
+    "Another Clue to Sander's Treasure": "Another Clue to Morrick's Treasure",
+    "Final Clue to Sander's Treasure": "Final Clue to Morrick's Treasure",
+    "Captain Sander's Booty Bag": "Captain Morrick's Booty Bag",
+    "Captain Sander's Sash": "Captain Morrick's Sash",
+    "Captain Sander's Shirt": "Captain Morrick's Shirt",
+    "Captain Sander's Treasure Map": "Captain Morrick's Treasure Map",
+    "Belt of the People's Militia": "Belt of the People's Watch",
+    "Bracers of the People's Militia": "Bracers of the People's Watch",
+    "Cloak of the People's Militia": "Cloak of the People's Watch",
+    "Edge of the People's Militia": "Edge of the People's Watch",
+    "Fist of the People's Militia": "Fist of the People's Watch",
+    "Greaves of the People's Militia": "Greaves of the People's Watch",
+    "Leggings of the People's Militia": "Leggings of the People's Watch",
+    "Spark of the People's Militia": "Spark of the People's Watch",
+    "Brashclaw's Chopper": "Gritfang's Chopper",
+    "Brashclaw's Skewer": "Gritfang's Skewer",
+    "Furlbrow's Pocket Watch": "Pellmoor's Pocket Watch",
+    "Grayson's Torch": "Garrow's Torch",
+    "Harvester's Pants": "Gleaner's Pants",
+    "Harvester's Robe": "Gleaner's Robe",
+    "Noble's Robe": "Lordling's Robe",
+    "Old Blanchy's Blanket": "Old Daisy's Blanket",
+    "Old Blanchy's Feed Pouch": "Old Daisy's Feed Pouch",
+    "Salma's Oven Mitts": "Nell's Oven Mitts",
+    "Shaw's Report": "Rennick's Report",
+    "Verna's Westfall Stew Recipe": "Wenna's Dunmarch Stew Recipe",
+    "Wiley's Note": "Silas's Note",
+    'Brackclaw': "Gristmoor's Claw",
+    'Brutish Riverpaw Axe': 'Brutish Ditchjaw Axe',
+    'Deadmines Cleaver': 'Undermines Cleaver',
+    'Deanship Claymore': "Provost's Claymore",
+    'Foamspittle Staff': 'Brinefroth Staff',
+    'Ghoulfang': 'Corpsefang',
+    'Goretusk Liver Pie': 'Dunhide Liver Pie',
+    'Goretusk Liver': 'Dunhide Liver',
+    'Goretusk Snout': 'Dunhide Snout',
+    'Great Goretusk Snout': 'Great Dunhide Snout',
+    'Moccasins of the White Hare': 'Moccasins of the Grey Hare',
+    'Riverpaw Leather Vest': 'Ditchjaw Leather Vest',
+    'Riverpaw Mystic Staff': 'Ditchjaw Mystic Staff',
+    'Scale of Old Murk-Eye': 'Scale of Old Gloom-Eye',
+    'Silver Defias Belt': 'Silver Brigand Belt',
+    'Sparkleshell Mantle': 'Glimmershell Mantle',
+    'Talon of Vultros': 'Talon of Old Rendtalon',
+    'Thunderbrow Ring': 'Stormbrow Ring',
+    'Westfall Stew': 'Dunmarch Stew',
     # The Sunburnt Steppe (the Barrens): its quest items and drops.
     "Amy's Blanket": "Grandmother's Blanket",
     "Azora's Will": "Azren's Will",
@@ -561,6 +609,13 @@ RECIPE_PREFIXES = ("Pattern: ", "Plans: ", "Recipe: ", "Formula: ", "Schematic: 
 
 # Item flavor text, replaced whole.
 DESCRIPTIONS = {
+    # The Dunmarch's (Westfall's).
+    "Shaw's report on the Stonemason Guild for Gryan Stoutmantle.": "Rennick's report on the Masons' Guild for Captain Ashmere.",
+    'A hastily written note written by Wiley the Black for Gryan Stoutmantle.': 'A hasty note from Silas Crane for Captain Ashmere.',
+    'The waterlogged parchment is about to disintegrate.': 'The waterlogged parchment is about to fall apart.',
+    'This soot-covered note contains some cryptic text.': 'This soot-covered note holds a few cryptic lines.',
+    'This torn piece of parchment contains scribbled writing.': 'This torn scrap of parchment is covered in scribbles.',
+    'Used by rogues to brew poison.': 'Used to brew poison.',
     'There is a note attached.': 'A note is tied to the crate.',
     # Kareth.
     'This small rune marks the bearer as a lieutenant in the Burning Blade.': 'This small rune marks the bearer as a lieutenant in the Ember Cult.',
@@ -569,6 +624,61 @@ DESCRIPTIONS = {
 }
 
 CREATURES = {
+    # The Dunmarch's (Westfall's).
+    "Marisa du'Paige": 'Corva Delaine',
+    'Brack': 'Harl Gristmoor',
+    'Defias Conjurer': 'Brigand Hexer',
+    'Defias Digger': 'Brigand Digger',
+    'Defias Footpad': 'Brigand Prowler',
+    'Defias Henchman': 'Brigand Enforcer',
+    'Defias Highwayman': 'Brigand Roadreaver',
+    'Defias Knuckleduster': 'Brigand Bruiser',
+    'Defias Looter': 'Brigand Looter',
+    'Defias Messenger': 'Brigand Runner',
+    'Defias Pathstalker': 'Brigand Waylayer',
+    'Defias Pillager': 'Brigand Firebrand',
+    'Defias Renegade Mage': 'Brigand Spellthief',
+    'Defias Smuggler': 'Brigand Smuggler',
+    'Defias Trapper': 'Brigand Trapper',
+    'Defias Worker': 'Brigand Laborer',
+    'The Defias Traitor': 'The Brigand Turncoat',
+    'Fleshripper': 'Gorebeak',
+    'Greater Fleshripper': 'Greater Gorebeak',
+    'Young Fleshripper': 'Young Gorebeak',
+    'Vultros': 'Old Rendtalon',
+    'Foe Reaper 4000': 'The Grim Thresher',
+    'Goretusk': 'Dunhide Boar',
+    'Great Goretusk': 'Great Dunhide Boar',
+    'Young Goretusk': 'Young Dunhide Boar',
+    'Longsnout': 'Bristlesnout',
+    'Harvest Golem': 'Harvest Scarecrow',
+    'Harvest Reaper': 'Stubble Reaper',
+    'Harvest Watcher': 'Field Watcher',
+    'Rusty Harvest Golem': 'Rust-Hooped Scarecrow',
+    'Kobold Digger': 'Burrowling Grubber',
+    'Master Digger': 'Foreman Grubtooth',
+    'Leprithus': "Hollin's Shade",
+    'Murloc Coastrunner': 'Mirefin Shorerunner',
+    'Murloc Hunter': 'Mirefin Spearfisher',
+    'Murloc Minor Oracle': 'Mirefin Tideseer',
+    'Murloc Netter': 'Mirefin Netter',
+    'Murloc Oracle': 'Mirefin Seer',
+    'Murloc Tidehunter': 'Mirefin Tidehunter',
+    'Murloc Warrior': 'Mirefin Brawler',
+    'Old Murk-Eye': 'Old Gloom-Eye',
+    'Riverpaw Bandit': 'Ditchjaw Raider',
+    'Riverpaw Brute': 'Ditchjaw Bruiser',
+    'Riverpaw Herbalist': 'Ditchjaw Herbalist',
+    'Riverpaw Miner': 'Ditchjaw Miner',
+    'Riverpaw Mongrel': 'Ditchjaw Mongrel',
+    'Riverpaw Mystic': 'Ditchjaw Mystic',
+    'Riverpaw Overseer': 'Ditchjaw Overseer',
+    'Riverpaw Scout': 'Ditchjaw Scout',
+    'Riverpaw Shaman': 'Ditchjaw Shaman',
+    'Riverpaw Taskmaster': 'Ditchjaw Taskmaster',
+    'Sergeant Brashclaw': 'Sergeant Gritfang',
+    'Sea Crawler': 'Saltshell Crawler',
+    'Shore Crawler': 'Saltshell Pincer',
     # The Sunburnt Steppe (the Barrens).
     "Bael'dun Excavator": 'Baelgrund Excavator',
     "Bael'dun Foreman": 'Baelgrund Foreman',
@@ -887,6 +997,10 @@ CREATURES = {
 # Vendor names and titles, by creature entry.
 # Game objects (gameobject_template names).
 OBJECTS = {
+    # The Dunmarch's (Westfall's): the hidden treasure and Pellmoor's wardrobe.
+    "Captain's Footlocker": "Captain Morrick's Footlocker",
+    "Furlbrow's Wardrobe": "Pellmoor's Wardrobe",
+    'Captain Sanders Chest': "Captain Morrick's Chest",
     # The Sunburnt Steppe: Stolen Booty's crate of wares.
     "Drizzlik's Emporium": "Nixxle's Wares",
     # Treasure chests in the caves.
@@ -924,6 +1038,12 @@ OBJECTS = {
 }
 
 VENDORS = {
+    # The Dunmarch: Saltmere Watch's innkeeper, quartermaster and trader, and
+    # the Tolley stead's farmer.
+    '8931': ('Bess Harlan', 'Innkeeper'),
+    '491': ('Quartermaster Aldo Penn', 'Quartermaster'),
+    '8934': ('Corin Wexley', 'General Trade Goods'),
+    '233': ('Jory Tolley', 'Farmer'),
     # The Sunburnt Steppe: the Waymeet's, Rustwater Harbour's and Camp
     # Hornwatch's.
     '3934': ('Olgra Dustmantle', 'Innkeeper'),
@@ -994,6 +1114,21 @@ VENDORS = {
 # The game code recognises spell kinds by these name patterns: "Oath of" seals,
 # "Verdict" judgements, "Boon of" blessings and "... Presence" auras.
 SPELLS = {
+    # The Dunmarch's creatures' spells (Westfall's).
+    'Chains of Ice': 'Frost Shackles',
+    'Fire Shield Effect': 'Ember Ward Effect',
+    'Fire Shield': 'Ember Ward',
+    'Frenzied Command': 'Rallying Snarl',
+    'Holy Smite': 'Radiant Strike',
+    'Hyper Coward': 'Panicked Flight',
+    'Poisonous Stab': 'Venomed Jab',
+    'Polymorph: Chicken': 'Hexed: Chicken',
+    'Quick Bloodlust': 'Battle Fervor',
+    'Summon Crawler': 'Call Crawler',
+    'Voidwalker': 'Void Servant',
+    'Volatile Infection': 'Festering Taint',
+    'Wide Slash': 'Sweeping Cut',
+    'Wither Touch': 'Withering Grasp',
     # The Sunburnt Steppe's creatures' spells.
     "Overseer's Poison": "Taskmaster's Venom",
     'Agonizing Pain': 'Wracking Pain',
@@ -1625,3 +1760,6 @@ def apply(items, creatures, vendors, spells, classic_names, objects=None):
     if missing:
         raise KeyError("No original name yet, add these to tools/classic_db/renames.py:\n" + "\n".join(sorted(set(missing))))
 
+
+# The Dunmarch's plain names (Westfall's), kept as they are.
+KEEP.update(["Green Tea", "Potion Strength II", 'Coyote', 'Coyote Packleader', 'Dust Devil', 'Ghoul', 'A Mysterious Message', 'Beady Eye Stalk', 'Black Dye', 'Gray Dye', 'Green Dye', 'Purple Dye', 'Yellow Dye', 'Boar Intestines', 'Boar Ribs', 'Bright Baubles', 'Buckler of the Seas', 'Burrowing Shovel', 'Chunk of Flesh', 'Coyote Meat', 'Crawler Claw', 'Crawler Meat', 'Delicate Ribcage', 'Driftwood Club', 'Dust Bowl', 'Dust Devil Debris', 'Dust of Decay', 'Elemental Air', 'Empty Wallet', 'Fine Sand', 'Fine Thread', 'Ghoul Fingers', 'Green Tea Leaf', 'Handful of Oats', 'Heavy Silken Thread', 'Heavy Stock', 'Hops', 'Hot Spices', 'Large Boar Tusk', 'Large Rope Net', 'Large Rucksack', 'Lethargy Root', 'Long Crawler Limb', 'Long Tail Feather', 'Nightcrawlers', 'Okra', 'Piercing Axe', 'Red Leather Bandana', 'Red Linen Bag', 'Red Silk Bandana', 'Red Woolen Bag', 'Rock Chipper', 'Rockscale Cod', 'Rough Vulture Feathers', 'Rune Thread', 'Scarecrow Trousers', 'Scrimshaw Dagger', 'Sharp Kitchen Knife', 'Shiny Fish Scales', 'Silken Thread', 'Slicer Blade', 'Small Hand Blade', 'Solid Shortblade', 'Soothing Spices', 'Special Chicken Feed', 'Spinefin Halibut', 'Spotted Yellowtail', 'Staff of Conjuring', 'Stringy Vulture Meat', 'Striped Yellowtail', 'Sturdy Leather Bracers', 'Succulent Pork Ribs', 'Torchlight Wand', 'Vulture Talon', 'Walking Boots', 'Weighted Sap', 'Wicked Blackjack', 'Wooden Stock', "Overseer's Cloak", "Privateer's Cape", 'Locked Chest', 'Old Jug', 'Sack of Oats'])

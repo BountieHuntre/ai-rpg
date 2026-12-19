@@ -1,0 +1,358 @@
+{
+	"zone": "The Dunmarch",
+	"shapes": [
+		{
+			"name": "the Brack Water",
+			"kind": "river",
+			"line": [
+				[
+					-1080,
+					2085
+				],
+				[
+					-1170,
+					2045
+				],
+				[
+					-1300,
+					1990
+				],
+				[
+					-1430,
+					1975
+				],
+				[
+					-1560,
+					1990
+				],
+				[
+					-1700,
+					2040
+				],
+				[
+					-1820,
+					2090
+				],
+				[
+					-1990,
+					2125
+				]
+			]
+		},
+		{
+			"name": "the millpond",
+			"kind": "water",
+			"at": [
+				-1210,
+				2042
+			],
+			"radius": 24
+		},
+		{
+			"name": "the Coast Road",
+			"kind": "road",
+			"line": [
+				[
+					-500,
+					1100
+				],
+				[
+					-650,
+					1120
+				],
+				[
+					-850,
+					1150
+				],
+				[
+					-1000,
+					1300
+				],
+				[
+					-1080,
+					1480
+				],
+				[
+					-1100,
+					1600
+				],
+				[
+					-1150,
+					1800
+				],
+				[
+					-1200,
+					1980
+				],
+				[
+					-1150,
+					2120
+				],
+				[
+					-1100,
+					2200
+				]
+			]
+		},
+		{
+			"name": "the Gloamwood road",
+			"kind": "road",
+			"line": [
+				[
+					-1100,
+					1600
+				],
+				[
+					-900,
+					1660
+				],
+				[
+					-700,
+					1700
+				],
+				[
+					-500,
+					1700
+				]
+			]
+		},
+		{
+			"name": "the lighthouse track",
+			"kind": "road",
+			"line": [
+				[
+					-1150,
+					1800
+				],
+				[
+					-1450,
+					1850
+				],
+				[
+					-1750,
+					1900
+				],
+				[
+					-2055,
+					1930
+				]
+			]
+		},
+		{
+			"name": "the quarry track",
+			"kind": "road",
+			"line": [
+				[
+					-1000,
+					1300
+				],
+				[
+					-1300,
+					1250
+				],
+				[
+					-1600,
+					1200
+				]
+			]
+		},
+		{
+			"name": "the mine track",
+			"kind": "road",
+			"line": [
+				[
+					-1300,
+					1250
+				],
+				[
+					-1450,
+					1080
+				],
+				[
+					-1600,
+					950
+				]
+			]
+		},
+		{
+			"name": "the Gullcove track",
+			"kind": "road",
+			"line": [
+				[
+					-1450,
+					1850
+				],
+				[
+					-1650,
+					1650
+				],
+				[
+					-1825,
+					1500
+				]
+			]
+		},
+		{
+			"name": "to Harrowfield",
+			"kind": "pass",
+			"at": [
+				-500,
+				1100
+			],
+			"open": true
+		},
+		{
+			"name": "to Gloamwood",
+			"kind": "pass",
+			"at": [
+				-500,
+				1700
+			],
+			"open": false
+		},
+		{
+			"name": "to the Thornwild",
+			"kind": "pass",
+			"at": [
+				-1100,
+				2200
+			],
+			"open": false
+		},
+		{
+			"name": "Saltmere Watch",
+			"kind": "place",
+			"at": [
+				-1100,
+				1600
+			],
+			"radius": 55
+		},
+		{
+			"name": "Gullcove",
+			"kind": "place",
+			"at": [
+				-1825,
+				1500
+			],
+			"radius": 35
+		},
+		{
+			"name": "the Pellmoor farm",
+			"kind": "place",
+			"at": [
+				-800,
+				1100
+			],
+			"radius": 45
+		},
+		{
+			"name": "Rookhole Mine",
+			"kind": "place",
+			"at": [
+				-1600,
+				930
+			],
+			"radius": 40
+		},
+		{
+			"name": "the Tolley stead",
+			"kind": "place",
+			"at": [
+				-900,
+				1290
+			],
+			"radius": 40
+		},
+		{
+			"name": "the Marlow farm",
+			"kind": "place",
+			"at": [
+				-1300,
+				1330
+			],
+			"radius": 50
+		},
+		{
+			"name": "Sandcliff Quarry",
+			"kind": "place",
+			"at": [
+				-1620,
+				1200
+			],
+			"radius": 55
+		},
+		{
+			"name": "the Hedley stead",
+			"kind": "place",
+			"at": [
+				-650,
+				1300
+			],
+			"radius": 40
+		},
+		{
+			"name": "the Alder farm",
+			"kind": "place",
+			"at": [
+				-1430,
+				1680
+			],
+			"radius": 45
+		},
+		{
+			"name": "the Barren Acre",
+			"kind": "place",
+			"at": [
+				-700,
+				1550
+			],
+			"radius": 55
+		},
+		{
+			"name": "the Drowned Lighthouse",
+			"kind": "place",
+			"at": [
+				-2055,
+				1930
+			],
+			"radius": 30
+		},
+		{
+			"name": "the Mill at Brack",
+			"kind": "place",
+			"at": [
+				-1250,
+				2000
+			],
+			"radius": 75
+		},
+		{
+			"name": "the Undermines",
+			"kind": "place",
+			"at": [
+				-1275,
+				2045
+			],
+			"radius": 22
+		},
+		{
+			"name": "the Knife Hills",
+			"kind": "place",
+			"at": [
+				-950,
+				2120
+			],
+			"radius": 70
+		},
+		{
+			"name": "Hollin's Rest",
+			"kind": "place",
+			"at": [
+				-1500,
+				2050
+			],
+			"radius": 35
+		}
+	]
+}

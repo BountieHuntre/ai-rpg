@@ -241,6 +241,7 @@ func _markers(zone: Zone, world: World, key: String) -> Array:
 		var raw: Image = await ZoneMarkers.shoot(self, Vector3(at.x, zone.height_at(at.x, at.y), at.y), radius, env)
 		var cover := ZoneMarkers.cover(raw)
 		if cover < ZoneMarkers.LEAST_COVER or not ZoneMarkers.centred(raw):
+			print("  no marker for %s: covers %.4f, %s" % [spot[0], cover, "centred" if ZoneMarkers.centred(raw) else "off the middle"])
 			continue
 		var marker := ZoneMarkers.gild(raw)
 		if marker == null:

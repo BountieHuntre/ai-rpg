@@ -19,6 +19,7 @@ const CONTINENTS := {
 		"Frosthollow": "res://scenes/levels/frosthollow/frosthollow.tscn",
 		"Highpeak": "res://scenes/levels/highpeak/highpeak.tscn",
 		"Aldgate": "res://scenes/levels/aldgate/aldgate.tscn",
+		"The Dunmarch": "res://scenes/levels/dunmarch/dunmarch.tscn",
 	},
 	"kareth": {
 		"Emberhollow": "res://scenes/levels/emberhollow/emberhollow.tscn",
@@ -37,7 +38,7 @@ const DEFAULT_CONTINENT := "aldmark"
 ## other zones can't be walked to until the zones between are built (the
 ## dev console's tele reloads the game to reach them).
 const LINKS := [
-	["Ashford Vale", "Harrowfield"], ["Harrowfield", "Aldgate"], ["Gravesend", "Duskmoor Glades"], ["Frosthollow", "Highpeak"],
+	["Ashford Vale", "Harrowfield"], ["Harrowfield", "Aldgate"], ["Harrowfield", "The Dunmarch"], ["Gravesend", "Duskmoor Glades"], ["Frosthollow", "Highpeak"],
 	["Emberhollow", "Redsand Coast"], ["Redsand Coast", "Ironmaw Hold"], ["Sunfold Camp", "The Tallgrass"], ["Mossglen", "Eldergrove Isle"],
 	["Redsand Coast", "The Sunburnt Steppe"], ["The Tallgrass", "The Sunburnt Steppe"],
 ]

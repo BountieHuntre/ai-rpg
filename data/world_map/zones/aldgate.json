@@ -3,12 +3,12 @@
 	"key": "aldgate",
 	"style": "parchment",
 	"origin": [
-		-1933.6,
-		-413.6
+		-1880.0,
+		-408.00000000000006
 	],
 	"yards": 1.75,
-	"cols": 998,
-	"rows": 986,
+	"cols": 964,
+	"rows": 980,
 	"layers": [
 		"ridges",
 		"mountains",
@@ -43,28 +43,28 @@
 	"neighbours": [
 		[
 			"Highpeak",
-			-554.2,
-			-237.3
+			-556.3,
+			-234.1
 		],
 		[
 			"Ashford Vale",
-			-238.0,
-			1.1
+			-241.5,
+			2.1
 		],
 		[
 			"Harrowfield",
-			-318.6,
-			627.3
+			-321.5,
+			626.3
 		],
 		[
 			"The Dunmarch",
-			-1206.8,
-			1153.9
+			-1274.2,
+			1128.5
 		],
 		[
 			"Gloamwood",
-			-308.2,
-			1270.9
+			-311.6,
+			1268.8
 		]
 	],
 	"group": "harrowfield",

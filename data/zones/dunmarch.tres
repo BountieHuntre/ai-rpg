@@ -1,0 +1,939 @@
+[gd_resource type="Resource" script_class="ZoneLayout" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/zone_building.gd" id="1_u8oai"]
+[ext_resource type="Script" path="res://scripts/content/zone_chest.gd" id="2_cask0"]
+[ext_resource type="Script" path="res://scripts/content/zone_enclosure.gd" id="3_2dvb3"]
+[ext_resource type="Script" path="res://scripts/content/zone_area.gd" id="4_a42o5"]
+[ext_resource type="Script" path="res://scripts/content/zone_placed.gd" id="5_10k6i"]
+[ext_resource type="Script" path="res://scripts/content/zone_place.gd" id="6_dyxfm"]
+[ext_resource type="Script" path="res://scripts/content/zone_quest_object.gd" id="7_2kabl"]
+[ext_resource type="Script" path="res://scripts/content/zone_road.gd" id="8_7v5v1"]
+[ext_resource type="Script" path="res://scripts/content/zone_layout.gd" id="9_h7u63"]
+[ext_resource type="Script" path="res://scripts/content/zone_spawn.gd" id="10_sa2lv"]
+[ext_resource type="Script" path="res://scripts/content/zone_focus.gd" id="11_xxurp"]
+
+[sub_resource type="Resource" id="Resource_u8oai"]
+script = ExtResource("2_cask0")
+entry = 290
+center = Vector2(-812, 1090)
+radius = 1.0
+
+[sub_resource type="Resource" id="Resource_cask0"]
+script = ExtResource("2_cask0")
+entry = 2724
+center = Vector2(-1000, 1250)
+radius = 140.0
+count = 8
+
+[sub_resource type="Resource" id="Resource_2dvb3"]
+resource_name = "Saltmere Watch"
+script = ExtResource("4_a42o5")
+name = "Saltmere Watch"
+key = "WATCH"
+center = Vector2(-1100, 1600)
+radius = 55.0
+height = 20.0
+
+[sub_resource type="Resource" id="Resource_a42o5"]
+resource_name = "Gullcove"
+script = ExtResource("4_a42o5")
+name = "Gullcove"
+key = "GULLCOVE"
+center = Vector2(-1825, 1500)
+radius = 34.0
+height = 3.2
+
+[sub_resource type="Resource" id="Resource_10k6i"]
+resource_name = "the Pellmoor farm"
+script = ExtResource("4_a42o5")
+name = "the Pellmoor farm"
+key = "PELLMOOR"
+center = Vector2(-800, 1100)
+radius = 45.0
+
+[sub_resource type="Resource" id="Resource_dyxfm"]
+resource_name = "the Tolley stead"
+script = ExtResource("4_a42o5")
+name = "the Tolley stead"
+key = "TOLLEY"
+center = Vector2(-900, 1290)
+radius = 40.0
+
+[sub_resource type="Resource" id="Resource_2kabl"]
+resource_name = "the Marlow farm"
+script = ExtResource("4_a42o5")
+name = "the Marlow farm"
+key = "MARLOW"
+center = Vector2(-1300, 1330)
+radius = 50.0
+
+[sub_resource type="Resource" id="Resource_7v5v1"]
+resource_name = "Sandcliff Quarry"
+script = ExtResource("4_a42o5")
+name = "Sandcliff Quarry"
+key = "QUARRY"
+center = Vector2(-1620, 1200)
+radius = 45.0
+height = 7.0
+
+[sub_resource type="Resource" id="Resource_h7u63"]
+resource_name = "the Hedley stead"
+script = ExtResource("4_a42o5")
+name = "the Hedley stead"
+key = "HEDLEY"
+center = Vector2(-650, 1300)
+radius = 40.0
+height = 5.5
+
+[sub_resource type="Resource" id="Resource_sa2lv"]
+resource_name = "the Alder farm"
+script = ExtResource("4_a42o5")
+name = "the Alder farm"
+key = "ALDER"
+center = Vector2(-1430, 1680)
+radius = 45.0
+
+[sub_resource type="Resource" id="Resource_xxurp"]
+resource_name = "the Barren Acre"
+script = ExtResource("4_a42o5")
+name = "the Barren Acre"
+key = "BARREN"
+center = Vector2(-700, 1550)
+radius = 55.0
+
+[sub_resource type="Resource" id="Resource_8gapa"]
+resource_name = "the Drowned Lighthouse"
+script = ExtResource("4_a42o5")
+name = "the Drowned Lighthouse"
+key = "LIGHTHOUSE"
+center = Vector2(-2055, 1930)
+radius = 30.0
+
+[sub_resource type="Resource" id="Resource_iedfr"]
+resource_name = "the Mill at Brack"
+script = ExtResource("4_a42o5")
+name = "the Mill at Brack"
+key = "MILL"
+center = Vector2(-1250, 2000)
+radius = 75.0
+height = 4.0
+
+[sub_resource type="Resource" id="Resource_dsak0"]
+resource_name = "the Knife Hills camp"
+script = ExtResource("4_a42o5")
+name = "the Knife Hills camp"
+key = "KNIFE"
+center = Vector2(-950, 2110)
+radius = 40.0
+height = 15.0
+
+[sub_resource type="Resource" id="Resource_y3hed"]
+resource_name = "Hollin's Rest"
+script = ExtResource("4_a42o5")
+name = "Hollin's Rest"
+key = "HOLLIN"
+center = Vector2(-1500, 2050)
+radius = 35.0
+
+[sub_resource type="Resource" id="Resource_dqycl"]
+resource_name = "Rookhole Mine"
+script = ExtResource("4_a42o5")
+name = "Rookhole Mine"
+key = "ROOKHOLE"
+center = Vector2(-1600, 950)
+radius = 24.0
+height = 6.0
+
+[sub_resource type="Resource" id="Resource_qsxff"]
+resource_name = "Saltmere Hill"
+script = ExtResource("4_a42o5")
+name = "Saltmere Hill"
+center = Vector2(-1100, 1600)
+radius = 140.0
+height = 15.0
+
+[sub_resource type="Resource" id="Resource_3jxo2"]
+resource_name = "the Knife Hills"
+script = ExtResource("4_a42o5")
+name = "the Knife Hills"
+center = Vector2(-950, 2140)
+radius = 130.0
+height = 20.0
+
+[sub_resource type="Resource" id="Resource_gft0h"]
+resource_name = "the Knife Hills west"
+script = ExtResource("4_a42o5")
+name = "the Knife Hills west"
+center = Vector2(-1070, 2170)
+radius = 85.0
+height = 14.0
+
+[sub_resource type="Resource" id="Resource_scpqi"]
+resource_name = "the Knife Hills east"
+script = ExtResource("4_a42o5")
+name = "the Knife Hills east"
+center = Vector2(-820, 2110)
+radius = 80.0
+height = 13.0
+
+[sub_resource type="Resource" id="Resource_72nci"]
+resource_name = "Sandcliff"
+script = ExtResource("4_a42o5")
+name = "Sandcliff"
+center = Vector2(-1650, 1185)
+radius = 130.0
+height = 22.0
+
+[sub_resource type="Resource" id="Resource_fkmhc"]
+resource_name = "Rookhole Hill"
+script = ExtResource("4_a42o5")
+name = "Rookhole Hill"
+center = Vector2(-1620, 860)
+radius = 80.0
+height = 22.0
+
+[sub_resource type="Resource" id="Resource_1affu"]
+resource_name = "the cape"
+script = ExtResource("4_a42o5")
+name = "the cape"
+center = Vector2(-2030, 1935)
+radius = 75.0
+
+[sub_resource type="Resource" id="Resource_12mb3"]
+resource_name = "Saltmere Watch"
+script = ExtResource("6_dyxfm")
+name = "Saltmere Watch"
+center = Vector2(-1100, 1600)
+radius = 70.0
+
+[sub_resource type="Resource" id="Resource_hbmhd"]
+resource_name = "Gullcove"
+script = ExtResource("6_dyxfm")
+name = "Gullcove"
+center = Vector2(-1825, 1500)
+radius = 55.0
+
+[sub_resource type="Resource" id="Resource_ybswt"]
+resource_name = "the Pellmoor farm"
+script = ExtResource("6_dyxfm")
+name = "the Pellmoor farm"
+center = Vector2(-800, 1100)
+radius = 60.0
+
+[sub_resource type="Resource" id="Resource_oq2xx"]
+resource_name = "the Tolley stead"
+script = ExtResource("6_dyxfm")
+name = "the Tolley stead"
+center = Vector2(-900, 1290)
+radius = 55.0
+
+[sub_resource type="Resource" id="Resource_qwpns"]
+resource_name = "the Marlow farm"
+script = ExtResource("6_dyxfm")
+name = "the Marlow farm"
+center = Vector2(-1300, 1330)
+radius = 70.0
+
+[sub_resource type="Resource" id="Resource_1xxx0"]
+resource_name = "Sandcliff Quarry"
+script = ExtResource("6_dyxfm")
+name = "Sandcliff Quarry"
+center = Vector2(-1620, 1200)
+radius = 75.0
+
+[sub_resource type="Resource" id="Resource_78xhp"]
+resource_name = "the Hedley stead"
+script = ExtResource("6_dyxfm")
+name = "the Hedley stead"
+center = Vector2(-650, 1300)
+radius = 55.0
+
+[sub_resource type="Resource" id="Resource_0g1lu"]
+resource_name = "the Alder farm"
+script = ExtResource("6_dyxfm")
+name = "the Alder farm"
+center = Vector2(-1430, 1680)
+radius = 60.0
+
+[sub_resource type="Resource" id="Resource_pvsi6"]
+resource_name = "the Barren Acre"
+script = ExtResource("6_dyxfm")
+name = "the Barren Acre"
+center = Vector2(-700, 1550)
+radius = 75.0
+
+[sub_resource type="Resource" id="Resource_waqew"]
+resource_name = "the Dun Flats"
+script = ExtResource("6_dyxfm")
+name = "the Dun Flats"
+center = Vector2(-750, 1930)
+radius = 150.0
+
+[sub_resource type="Resource" id="Resource_d3s7w"]
+resource_name = "the Drowned Lighthouse"
+script = ExtResource("6_dyxfm")
+name = "the Drowned Lighthouse"
+center = Vector2(-2055, 1930)
+radius = 50.0
+
+[sub_resource type="Resource" id="Resource_uuaum"]
+resource_name = "the Mill at Brack"
+script = ExtResource("6_dyxfm")
+name = "the Mill at Brack"
+center = Vector2(-1250, 2000)
+radius = 95.0
+
+[sub_resource type="Resource" id="Resource_rnmcf"]
+resource_name = "the Undermines"
+script = ExtResource("6_dyxfm")
+name = "the Undermines"
+center = Vector2(-1275, 2045)
+radius = 12.0
+
+[sub_resource type="Resource" id="Resource_lqfok"]
+resource_name = "the Knife Hills"
+script = ExtResource("6_dyxfm")
+name = "the Knife Hills"
+center = Vector2(-960, 2120)
+radius = 120.0
+
+[sub_resource type="Resource" id="Resource_nwrgq"]
+resource_name = "Hollin's Rest"
+script = ExtResource("6_dyxfm")
+name = "Hollin's Rest"
+center = Vector2(-1500, 2050)
+radius = 50.0
+
+[sub_resource type="Resource" id="Resource_uwo7d"]
+resource_name = "Rookhole Mine"
+script = ExtResource("6_dyxfm")
+name = "Rookhole Mine"
+center = Vector2(-1600, 930)
+radius = 50.0
+
+[sub_resource type="Resource" id="Resource_bs23c"]
+resource_name = "the Brack Water"
+script = ExtResource("6_dyxfm")
+name = "the Brack Water"
+center = Vector2(-1450, 1975)
+radius = 40.0
+
+[sub_resource type="Resource" id="Resource_2w3ap"]
+script = ExtResource("7_2kabl")
+entry = 35
+node_name = "MorricksFootlocker"
+at = Vector2(-1884, 1590)
+facing = 1.2
+
+[sub_resource type="Resource" id="Resource_51xu3"]
+script = ExtResource("7_2kabl")
+entry = 34
+node_name = "MorricksJug"
+at = Vector2(-1665, 1245)
+facing = 0.4
+
+[sub_resource type="Resource" id="Resource_8xj7p"]
+script = ExtResource("7_2kabl")
+entry = 33
+node_name = "MorricksLockedChest"
+at = Vector2(-1916, 2063)
+facing = 2.0
+
+[sub_resource type="Resource" id="Resource_wubyo"]
+script = ExtResource("7_2kabl")
+entry = 38
+node_name = "MorricksChest"
+at = Vector2(-2093, 1951)
+facing = 2.8
+
+[sub_resource type="Resource" id="Resource_7lfbq"]
+resource_name = "the Coast Road"
+script = ExtResource("8_7v5v1")
+name = "the Coast Road"
+points = PackedVector2Array(-500, 1100, -650, 1120, -850, 1150, -1000, 1300, -1080, 1480, -1100, 1600, -1150, 1800, -1200, 1980, -1150, 2120, -1100, 2200)
+
+[sub_resource type="Resource" id="Resource_osqjd"]
+resource_name = "the Gloamwood road"
+script = ExtResource("8_7v5v1")
+name = "the Gloamwood road"
+points = PackedVector2Array(-1100, 1600, -900, 1660, -700, 1700, -500, 1700)
+
+[sub_resource type="Resource" id="Resource_s6k4y"]
+resource_name = "the lighthouse track"
+script = ExtResource("8_7v5v1")
+name = "the lighthouse track"
+points = PackedVector2Array(-1150, 1800, -1450, 1850, -1750, 1900, -2055, 1930)
+
+[sub_resource type="Resource" id="Resource_xo4l8"]
+resource_name = "the quarry track"
+script = ExtResource("8_7v5v1")
+name = "the quarry track"
+points = PackedVector2Array(-1000, 1300, -1300, 1250, -1600, 1200)
+
+[sub_resource type="Resource" id="Resource_jnfc4"]
+resource_name = "the mine track"
+script = ExtResource("8_7v5v1")
+name = "the mine track"
+points = PackedVector2Array(-1300, 1250, -1450, 1080, -1600, 950)
+
+[sub_resource type="Resource" id="Resource_ckjjp"]
+resource_name = "the Gullcove track"
+script = ExtResource("8_7v5v1")
+name = "the Gullcove track"
+points = PackedVector2Array(-1450, 1850, -1650, 1650, -1825, 1500)
+
+[sub_resource type="Resource" id="Resource_l70oh"]
+resource_name = "Pellmoor scarecrows"
+script = ExtResource("10_sa2lv")
+name = "Pellmoor scarecrows"
+entry = 480
+center = Vector2(-800, 1110)
+radius = 40.0
+count = 7
+
+[sub_resource type="Resource" id="Resource_db862"]
+resource_name = "Pellmoor prowlers"
+script = ExtResource("10_sa2lv")
+name = "Pellmoor prowlers"
+entry = 481
+center = Vector2(-770, 1070)
+radius = 30.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_j5a2q"]
+resource_name = "the north coyotes"
+script = ExtResource("10_sa2lv")
+name = "the north coyotes"
+entry = 834
+center = Vector2(-680, 1190)
+radius = 80.0
+count = 7
+
+[sub_resource type="Resource" id="Resource_an4l8"]
+resource_name = "the Coast Road coyotes"
+script = ExtResource("10_sa2lv")
+name = "the Coast Road coyotes"
+entry = 834
+center = Vector2(-1120, 1150)
+radius = 80.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_rc48u"]
+resource_name = "Tolley fields scarecrows"
+script = ExtResource("10_sa2lv")
+name = "Tolley fields scarecrows"
+entry = 36
+center = Vector2(-960, 1230)
+radius = 45.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_6mdwy"]
+resource_name = "Bristlesnout"
+script = ExtResource("10_sa2lv")
+name = "Bristlesnout"
+entry = 119
+center = Vector2(-1060, 1190)
+radius = 60.0
+
+[sub_resource type="Resource" id="Resource_rmahh"]
+resource_name = "the young gorebeaks"
+script = ExtResource("10_sa2lv")
+name = "the young gorebeaks"
+entry = 199
+center = Vector2(-1000, 1420)
+radius = 100.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_jgme8"]
+resource_name = "the young boars"
+script = ExtResource("10_sa2lv")
+name = "the young boars"
+entry = 454
+center = Vector2(-1010, 1350)
+radius = 90.0
+count = 7
+
+[sub_resource type="Resource" id="Resource_iufek"]
+resource_name = "Marlow smugglers"
+script = ExtResource("10_sa2lv")
+name = "Marlow smugglers"
+entry = 95
+center = Vector2(-1290, 1320)
+radius = 40.0
+count = 8
+
+[sub_resource type="Resource" id="Resource_5818j"]
+resource_name = "Marlow trappers"
+script = ExtResource("10_sa2lv")
+name = "Marlow trappers"
+entry = 504
+center = Vector2(-1320, 1345)
+radius = 40.0
+count = 8
+
+[sub_resource type="Resource" id="Resource_dslej"]
+resource_name = "the packleaders"
+script = ExtResource("10_sa2lv")
+name = "the packleaders"
+entry = 833
+center = Vector2(-1220, 1460)
+radius = 80.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_y525u"]
+resource_name = "the Hedley scouts"
+script = ExtResource("10_sa2lv")
+name = "the Hedley scouts"
+entry = 500
+center = Vector2(-660, 1290)
+radius = 35.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_vur3y"]
+resource_name = "the Hedley shamans"
+script = ExtResource("10_sa2lv")
+name = "the Hedley shamans"
+entry = 1065
+center = Vector2(-640, 1310)
+radius = 35.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_dqkdc"]
+resource_name = "the Hedley mongrels"
+script = ExtResource("10_sa2lv")
+name = "the Hedley mongrels"
+entry = 123
+center = Vector2(-620, 1360)
+radius = 45.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_84cbp"]
+resource_name = "Rookhole grubbers"
+script = ExtResource("10_sa2lv")
+name = "Rookhole grubbers"
+entry = 1236
+center = Vector2(-1600, 936)
+radius = 18.0
+count = 10
+
+[sub_resource type="Resource" id="Resource_636lv"]
+resource_name = "Foreman Grubtooth"
+script = ExtResource("10_sa2lv")
+name = "Foreman Grubtooth"
+entry = 1424
+center = Vector2(-1600, 928)
+radius = 8.0
+
+[sub_resource type="Resource" id="Resource_0oxwi"]
+resource_name = "the Rookhole gnolls"
+script = ExtResource("10_sa2lv")
+name = "the Rookhole gnolls"
+entry = 1426
+center = Vector2(-1555, 995)
+radius = 30.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_hubc8"]
+resource_name = "the quarry laborers"
+script = ExtResource("10_sa2lv")
+name = "the quarry laborers"
+entry = 1727
+center = Vector2(-1620, 1178)
+radius = 18.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_25r2h"]
+resource_name = "the quarry looters"
+script = ExtResource("10_sa2lv")
+name = "the quarry looters"
+entry = 590
+center = Vector2(-1600, 1215)
+radius = 35.0
+count = 7
+
+[sub_resource type="Resource" id="Resource_cisgw"]
+resource_name = "the quarry firebrands"
+script = ExtResource("10_sa2lv")
+name = "the quarry firebrands"
+entry = 589
+center = Vector2(-1640, 1220)
+radius = 35.0
+count = 7
+
+[sub_resource type="Resource" id="Resource_2s2xs"]
+resource_name = "the quarry diggers"
+script = ExtResource("10_sa2lv")
+name = "the quarry diggers"
+entry = 824
+center = Vector2(-1620, 1240)
+radius = 35.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_x2mp2"]
+resource_name = "the gorebeaks"
+script = ExtResource("10_sa2lv")
+name = "the gorebeaks"
+entry = 1109
+center = Vector2(-1350, 1500)
+radius = 110.0
+count = 7
+
+[sub_resource type="Resource" id="Resource_yxt6d"]
+resource_name = "the boars"
+script = ExtResource("10_sa2lv")
+name = "the boars"
+entry = 157
+center = Vector2(-1300, 1560)
+radius = 100.0
+count = 8
+
+[sub_resource type="Resource" id="Resource_bxkju"]
+resource_name = "the Grim Thresher"
+script = ExtResource("10_sa2lv")
+name = "the Grim Thresher"
+entry = 573
+center = Vector2(-1250, 1420)
+radius = 60.0
+
+[sub_resource type="Resource" id="Resource_jxxa4"]
+resource_name = "Alder watchers"
+script = ExtResource("10_sa2lv")
+name = "Alder watchers"
+entry = 114
+center = Vector2(-1430, 1690)
+radius = 50.0
+count = 7
+
+[sub_resource type="Resource" id="Resource_c2iiw"]
+resource_name = "Alder reapers"
+script = ExtResource("10_sa2lv")
+name = "Alder reapers"
+entry = 115
+center = Vector2(-1450, 1640)
+radius = 40.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_tedqw"]
+resource_name = "Barren Acre watchers"
+script = ExtResource("10_sa2lv")
+name = "Barren Acre watchers"
+entry = 114
+center = Vector2(-700, 1550)
+radius = 55.0
+count = 7
+
+[sub_resource type="Resource" id="Resource_e13xy"]
+resource_name = "Barren Acre scarecrows"
+script = ExtResource("10_sa2lv")
+name = "Barren Acre scarecrows"
+entry = 36
+center = Vector2(-740, 1590)
+radius = 45.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_xr5op"]
+resource_name = "the Barren herbalists"
+script = ExtResource("10_sa2lv")
+name = "the Barren herbalists"
+entry = 501
+center = Vector2(-600, 1640)
+radius = 45.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_2ajdm"]
+resource_name = "the Barren bruisers"
+script = ExtResource("10_sa2lv")
+name = "the Barren bruisers"
+entry = 124
+center = Vector2(-620, 1700)
+radius = 45.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_ioykc"]
+resource_name = "the road waylayers"
+script = ExtResource("10_sa2lv")
+name = "the road waylayers"
+entry = 121
+center = Vector2(-1170, 1850)
+radius = 50.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_jw8id"]
+resource_name = "the road bruisers"
+script = ExtResource("10_sa2lv")
+name = "the road bruisers"
+entry = 449
+center = Vector2(-1200, 1930)
+radius = 45.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_d6t3b"]
+resource_name = "the Gloamwood roadreavers"
+script = ExtResource("10_sa2lv")
+name = "the Gloamwood roadreavers"
+entry = 122
+center = Vector2(-820, 1690)
+radius = 55.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_4dkn0"]
+resource_name = "the Brack roadreavers"
+script = ExtResource("10_sa2lv")
+name = "the Brack roadreavers"
+entry = 122
+center = Vector2(-1160, 2100)
+radius = 40.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_26e14"]
+resource_name = "the brigand runner"
+script = ExtResource("10_sa2lv")
+name = "the brigand runner"
+entry = 550
+center = Vector2(-1180, 1880)
+radius = 30.0
+
+[sub_resource type="Resource" id="Resource_r8gvs"]
+resource_name = "the great boars"
+script = ExtResource("10_sa2lv")
+name = "the great boars"
+entry = 547
+center = Vector2(-820, 1800)
+radius = 110.0
+count = 7
+
+[sub_resource type="Resource" id="Resource_umc0l"]
+resource_name = "the greater gorebeaks"
+script = ExtResource("10_sa2lv")
+name = "the greater gorebeaks"
+entry = 154
+center = Vector2(-900, 1820)
+radius = 110.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_sjsvl"]
+resource_name = "Old Rendtalon"
+script = ExtResource("10_sa2lv")
+name = "Old Rendtalon"
+entry = 462
+center = Vector2(-800, 1920)
+radius = 80.0
+
+[sub_resource type="Resource" id="Resource_u701e"]
+resource_name = "the dust devils"
+script = ExtResource("10_sa2lv")
+name = "the dust devils"
+entry = 832
+center = Vector2(-750, 1930)
+radius = 120.0
+count = 8
+
+[sub_resource type="Resource" id="Resource_lhnbh"]
+resource_name = "the Brack spellthieves"
+script = ExtResource("10_sa2lv")
+name = "the Brack spellthieves"
+entry = 450
+center = Vector2(-1250, 1990)
+radius = 55.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_sbixq"]
+resource_name = "the Brack enforcers"
+script = ExtResource("10_sa2lv")
+name = "the Brack enforcers"
+entry = 594
+center = Vector2(-1230, 2015)
+radius = 45.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_os4jb"]
+resource_name = "the Brack hexers"
+script = ExtResource("10_sa2lv")
+name = "the Brack hexers"
+entry = 619
+center = Vector2(-1270, 1975)
+radius = 45.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_4c2ci"]
+resource_name = "Corva Delaine"
+script = ExtResource("10_sa2lv")
+name = "Corva Delaine"
+entry = 599
+center = Vector2(-1246, 1988)
+radius = 6.0
+
+[sub_resource type="Resource" id="Resource_wc2aq"]
+resource_name = "Hollin's ghouls"
+script = ExtResource("10_sa2lv")
+name = "Hollin's ghouls"
+entry = 846
+center = Vector2(-1500, 2050)
+radius = 35.0
+count = 6
+
+[sub_resource type="Resource" id="Resource_gufgy"]
+resource_name = "Hollin's Shade"
+script = ExtResource("10_sa2lv")
+name = "Hollin's Shade"
+entry = 572
+center = Vector2(-1495, 2045)
+
+[sub_resource type="Resource" id="Resource_ap2js"]
+resource_name = "the Knife Hills raiders"
+script = ExtResource("10_sa2lv")
+name = "the Knife Hills raiders"
+entry = 452
+center = Vector2(-1010, 2120)
+radius = 45.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_mrbqh"]
+resource_name = "the Knife Hills taskmasters"
+script = ExtResource("10_sa2lv")
+name = "the Knife Hills taskmasters"
+entry = 98
+center = Vector2(-950, 2110)
+radius = 30.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_lr7tu"]
+resource_name = "the Knife Hills mystics"
+script = ExtResource("10_sa2lv")
+name = "the Knife Hills mystics"
+entry = 453
+center = Vector2(-890, 2140)
+radius = 40.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_baimh"]
+resource_name = "the Knife Hills overseers"
+script = ExtResource("10_sa2lv")
+name = "the Knife Hills overseers"
+entry = 125
+center = Vector2(-960, 2165)
+radius = 40.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_jtm6f"]
+resource_name = "Sergeant Gritfang"
+script = ExtResource("10_sa2lv")
+name = "Sergeant Gritfang"
+entry = 506
+center = Vector2(-950, 2105)
+radius = 8.0
+
+[sub_resource type="Resource" id="Resource_ushgu"]
+resource_name = "the Gullcove tideseers"
+script = ExtResource("10_sa2lv")
+name = "the Gullcove tideseers"
+entry = 456
+center = Vector2(-1784, 1372)
+radius = 30.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_fun18"]
+resource_name = "the Gullcove netters"
+script = ExtResource("10_sa2lv")
+name = "the Gullcove netters"
+entry = 513
+center = Vector2(-1880, 1526)
+radius = 30.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_atgsg"]
+resource_name = "the Gullcove shorerunners"
+script = ExtResource("10_sa2lv")
+name = "the Gullcove shorerunners"
+entry = 126
+center = Vector2(-1782, 1400)
+radius = 35.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_67s4u"]
+resource_name = "the coast brawlers"
+script = ExtResource("10_sa2lv")
+name = "the coast brawlers"
+entry = 171
+center = Vector2(-1878, 1700)
+radius = 35.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_0nrre"]
+resource_name = "the coast spearfishers"
+script = ExtResource("10_sa2lv")
+name = "the coast spearfishers"
+entry = 458
+center = Vector2(-1888, 1770)
+radius = 35.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_pvweg"]
+resource_name = "the coast crawlers"
+script = ExtResource("10_sa2lv")
+name = "the coast crawlers"
+entry = 831
+center = Vector2(-1878, 1620)
+radius = 40.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_i7tr6"]
+resource_name = "Harl Gristmoor"
+script = ExtResource("10_sa2lv")
+name = "Harl Gristmoor"
+entry = 520
+center = Vector2(-1890, 1660)
+
+[sub_resource type="Resource" id="Resource_386nm"]
+resource_name = "the lighthouse seers"
+script = ExtResource("10_sa2lv")
+name = "the lighthouse seers"
+entry = 517
+center = Vector2(-1998, 1852)
+radius = 30.0
+count = 4
+
+[sub_resource type="Resource" id="Resource_hyfy0"]
+resource_name = "the lighthouse tidehunters"
+script = ExtResource("10_sa2lv")
+name = "the lighthouse tidehunters"
+entry = 127
+center = Vector2(-2058, 1988)
+radius = 30.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_vo4db"]
+resource_name = "the lighthouse pincers"
+script = ExtResource("10_sa2lv")
+name = "the lighthouse pincers"
+entry = 1216
+center = Vector2(-1960, 1840)
+radius = 35.0
+count = 5
+
+[sub_resource type="Resource" id="Resource_6ag8h"]
+resource_name = "Old Gloom-Eye"
+script = ExtResource("10_sa2lv")
+name = "Old Gloom-Eye"
+entry = 391
+center = Vector2(-2060, 2000)
+radius = 8.0
+
+[resource]
+script = ExtResource("9_h7u63")
+zone_name = "The Dunmarch"
+climate = "farmland"
+places = Array[ExtResource("6_dyxfm")]([SubResource("Resource_12mb3"), SubResource("Resource_hbmhd"), SubResource("Resource_ybswt"), SubResource("Resource_oq2xx"), SubResource("Resource_qwpns"), SubResource("Resource_1xxx0"), SubResource("Resource_78xhp"), SubResource("Resource_0g1lu"), SubResource("Resource_pvsi6"), SubResource("Resource_waqew"), SubResource("Resource_d3s7w"), SubResource("Resource_uuaum"), SubResource("Resource_rnmcf"), SubResource("Resource_lqfok"), SubResource("Resource_nwrgq"), SubResource("Resource_uwo7d"), SubResource("Resource_bs23c")])
+flats = Array[ExtResource("4_a42o5")]([SubResource("Resource_2dvb3"), SubResource("Resource_a42o5"), SubResource("Resource_10k6i"), SubResource("Resource_dyxfm"), SubResource("Resource_2kabl"), SubResource("Resource_7v5v1"), SubResource("Resource_h7u63"), SubResource("Resource_sa2lv"), SubResource("Resource_xxurp"), SubResource("Resource_8gapa"), SubResource("Resource_iedfr"), SubResource("Resource_dsak0"), SubResource("Resource_y3hed"), SubResource("Resource_dqycl")])
+hills = Array[ExtResource("4_a42o5")]([SubResource("Resource_qsxff"), SubResource("Resource_3jxo2"), SubResource("Resource_gft0h"), SubResource("Resource_scpqi"), SubResource("Resource_72nci"), SubResource("Resource_fkmhc"), SubResource("Resource_1affu")])
+stream = PackedVector2Array()
+roads = Array[ExtResource("8_7v5v1")]([SubResource("Resource_7lfbq"), SubResource("Resource_osqjd"), SubResource("Resource_s6k4y"), SubResource("Resource_xo4l8"), SubResource("Resource_jnfc4"), SubResource("Resource_ckjjp")])
+woods = Array[ExtResource("6_dyxfm")]([])
+spawns = Array[ExtResource("10_sa2lv")]([SubResource("Resource_l70oh"), SubResource("Resource_db862"), SubResource("Resource_j5a2q"), SubResource("Resource_an4l8"), SubResource("Resource_rc48u"), SubResource("Resource_6mdwy"), SubResource("Resource_rmahh"), SubResource("Resource_jgme8"), SubResource("Resource_iufek"), SubResource("Resource_5818j"), SubResource("Resource_dslej"), SubResource("Resource_y525u"), SubResource("Resource_vur3y"), SubResource("Resource_dqkdc"), SubResource("Resource_84cbp"), SubResource("Resource_636lv"), SubResource("Resource_0oxwi"), SubResource("Resource_hubc8"), SubResource("Resource_25r2h"), SubResource("Resource_cisgw"), SubResource("Resource_2s2xs"), SubResource("Resource_x2mp2"), SubResource("Resource_yxt6d"), SubResource("Resource_bxkju"), SubResource("Resource_jxxa4"), SubResource("Resource_c2iiw"), SubResource("Resource_tedqw"), SubResource("Resource_e13xy"), SubResource("Resource_xr5op"), SubResource("Resource_2ajdm"), SubResource("Resource_ioykc"), SubResource("Resource_jw8id"), SubResource("Resource_d6t3b"), SubResource("Resource_4dkn0"), SubResource("Resource_26e14"), SubResource("Resource_r8gvs"), SubResource("Resource_umc0l"), SubResource("Resource_sjsvl"), SubResource("Resource_u701e"), SubResource("Resource_lhnbh"), SubResource("Resource_sbixq"), SubResource("Resource_os4jb"), SubResource("Resource_4c2ci"), SubResource("Resource_wc2aq"), SubResource("Resource_gufgy"), SubResource("Resource_ap2js"), SubResource("Resource_mrbqh"), SubResource("Resource_lr7tu"), SubResource("Resource_baimh"), SubResource("Resource_jtm6f"), SubResource("Resource_ushgu"), SubResource("Resource_fun18"), SubResource("Resource_atgsg"), SubResource("Resource_67s4u"), SubResource("Resource_0nrre"), SubResource("Resource_pvweg"), SubResource("Resource_i7tr6"), SubResource("Resource_386nm"), SubResource("Resource_hyfy0"), SubResource("Resource_vo4db"), SubResource("Resource_6ag8h")])
+chests = Array[ExtResource("2_cask0")]([SubResource("Resource_u8oai"), SubResource("Resource_cask0")])
+quest_objects = Array[ExtResource("7_2kabl")]([SubResource("Resource_2w3ap"), SubResource("Resource_51xu3"), SubResource("Resource_8xj7p"), SubResource("Resource_wubyo")])
+enclosures = Array[ExtResource("3_2dvb3")]([])
+spell_focuses = Array[ExtResource("11_xxurp")]([])
+buildings = Array[ExtResource("1_u8oai")]([])
+placed = Array[ExtResource("5_10k6i")]([])
+detached = PackedStringArray()

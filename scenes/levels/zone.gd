@@ -43,6 +43,9 @@ const PASSES := {
 		{ "line": [Vector2(-1400, -4730), Vector2(-1400, -4765), Vector2(-1400, -4800), Vector2(-1400, -4835), Vector2(-1400, -4870)], "z": -4800.0, "to": "The Ossuary", "kind": "city" },
 		{ "line": [Vector2(-1700, -3670), Vector2(-1700, -3635), Vector2(-1700, -3600), Vector2(-1700, -3565), Vector2(-1700, -3530)], "z": -3600.0, "to": "Ashpine Forest", "kind": "zone" },
 		{ "line": [Vector2(-1170, -4650), Vector2(-1135, -4650), Vector2(-1100, -4650), Vector2(-1065, -4650), Vector2(-1030, -4650)], "x": -1100.0, "to": "The Withering", "kind": "zone" },
+		# The Dunmarch east to Gloamwood and south to the Thornwild.
+		{ "line": [Vector2(-430, 1700), Vector2(-465, 1700), Vector2(-500, 1700), Vector2(-535, 1700), Vector2(-570, 1700)], "x": -500.0, "to": "Gloamwood", "kind": "zone" },
+		{ "line": [Vector2(-1100, 2130), Vector2(-1100, 2165), Vector2(-1100, 2200), Vector2(-1100, 2235), Vector2(-1100, 2270)], "z": 2200.0, "to": "The Thornwild", "kind": "zone" },
 	],
 	"kareth": [
 		# The Redsand Coast's road east up to Emberhollow.
@@ -3152,8 +3155,10 @@ func draw_rocks(parent: Node3D, rocks: Array, rng_seed: int, snowy := false, tex
 ## `grass` is f(point, rng) -> [one of CARD_KINDS, Transform3D] or [], tried
 ## every yard; `bush` the same with a variant number, tried every 4 yards.
 ## `snowy` puts snow on the bushes; `dry` makes them dead bushes, bare twigs;
-## `leaves` is the bushes' leaf texture.
-func add_nature_clutter(grass: Callable, bush: Callable, rng_seed: int, snowy := false, dry := false, leaves := "leaves") -> void:
+## `leaves` is the bushes' leaf texture, and `leaf_tint` recolours it
+## (Nature.tinted; white leaves it as it is).
+func add_nature_clutter(grass: Callable, bush: Callable, rng_seed: int, snowy := false, dry := false, leaves := "leaves",
+		leaf_tint := Color.WHITE) -> void:
 	# All the zone's ground, its land past the square too (ClutterField
 	# keeps to the land, off the beach).
 	var square := bounds_rect()
@@ -3196,7 +3201,10 @@ func add_nature_clutter(grass: Callable, bush: Callable, rng_seed: int, snowy :=
 	bushes.thinned = false
 	bushes.place = bush
 	for i in BUSH_VARIANTS:
-		bushes.kinds[str(i)] = [Nature.dead_bush_mesh(rng_seed + 40 + i) if dry else Nature.bush_mesh(rng_seed + 40 + i, snowy, leaves), null]
+		var made: ArrayMesh = Nature.dead_bush_mesh(rng_seed + 40 + i) if dry else Nature.bush_mesh(rng_seed + 40 + i, snowy, leaves)
+		if leaf_tint != Color.WHITE:
+			made = Nature.tinted(made, leaves, leaf_tint)
+		bushes.kinds[str(i)] = [made, null]
 	add_child(bushes)
 
 

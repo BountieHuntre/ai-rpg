@@ -204,5 +204,16 @@
 		"props": 0.9,
 		"limbs": 1.12,
 		"species": "barkling"
+	},
+	"scarecrow": {
+		"note": "A harvest scarecrow: a burlap sack of a body in iron hoops with planks across it and straw spilling out, thin plank limbs in iron-bound boots, a scythe in place of its right hand, and a carved pumpkin of a head lit from inside (scarecrow_body, scarecrow_parts).",
+		"legs": 1.05,
+		"torso": 1.05,
+		"width": 1.15,
+		"head": 1.15,
+		"hands": 1.0,
+		"props": 1.0,
+		"limbs": 0.8,
+		"species": "scarecrow"
 	}
 }

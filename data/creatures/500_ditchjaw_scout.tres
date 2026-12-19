@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CreatureLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/creature_look.gd" id="1_look"]
+
+[resource]
+script = ExtResource("1_look")
+entry = 500
+creature_name = "Ditchjaw Scout"
+color = Color(0.55, 0.42, 0.28, 1)
+model = "ditchjaw"
+main = "polearm"

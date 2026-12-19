@@ -603,7 +603,7 @@ func _apply_appearance() -> void:
 	_colors[EYES] = look.eye_color
 	# The whites of the eyes; races whose eyes glow glow all over.
 	_colors[SCLERA] = look.eye_color if look.glowing_eyes else Color(0.92, 0.9, 0.86)
-	_colors[TRIM] = _gear_colors().trim
+	_colors[TRIM] = outfit.get(TRIM, _gear_colors().trim)
 	# Women are a little smaller.
 	_model.scale = Vector3.ONE * (0.95 if body == 1 else 1.0)
 

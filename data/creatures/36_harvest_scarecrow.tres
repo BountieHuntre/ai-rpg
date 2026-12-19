@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CreatureLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/creature_look.gd" id="1_look"]
+
+[resource]
+script = ExtResource("1_look")
+entry = 36
+creature_name = "Harvest Scarecrow"
+color = Color(0.72, 0.62, 0.42, 1)
+model = "scarecrow"

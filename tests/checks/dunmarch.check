@@ -1,0 +1,28 @@
+# The Dunmarch: built without script errors, its ground meeting its
+# neighbours', laid out as its concept draws it, and its pass to Harrowfield
+# open and walked through both ways.
+character 1 10
+sleep 3
+tele the dunmarch
+sleep 6
+expr world.zone_at(player.global_position).zone_name => "The Dunmarch"
+expr player.combatant.is_alive() => true
+seams =~ Most apart: 0.00
+# Its places, roads, passes, creek and millpond as the concept draws them
+# (docs/concepts/zones/the_dunmarch/shapes.json).
+concept the_dunmarch =~ All shapes match the concept.
+# Over the pass from Harrowfield, west of Wexford.
+to -415 1100
+face 90
+hold w 24s
+expr player.global_position.x < -555 => true
+expr world.zone_at(player.global_position).zone_name => "The Dunmarch"
+# And back the other way.
+to -585 1100
+face -90
+hold w 24s
+expr player.global_position.x > -445 => true
+expr world.zone_at(player.global_position).zone_name => "Harrowfield"
+# Bots walk between Wexford and Saltmere Watch by it.
+expr world.reachable(Vector3(0, 5, 700), Vector3(-1100, 20, 1600)) => true
+expr main._bots.route(Vector3(0, 5, 700), Vector3(-1100, 20, 1600)).size() > 2 => true

@@ -33,6 +33,34 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GODOT = r"D:\Godot_v4.6\Godot_v4.6-stable_win64_console.exe"
+# The screen windowed checks open on (`--monitor=` in Settings.test_monitor):
+# "other" is the first screen that isn't the primary one, out of the way.
+MONITOR = os.environ.get("AI_RPG_TEST_MONITOR", "other")
+
+
+def screen_number(monitor):
+    """Godot's number for the screen `monitor` names ("other": the first
+    that isn't the primary one), in the order Windows lists them, as Godot
+    numbers them, so `--screen` makes the window there from the start."""
+    if monitor != "other":
+        return int(monitor)
+    if sys.platform != "win32":
+        return 0
+    import ctypes
+    from ctypes import wintypes
+    primary = []
+    def found(handle, dc, rect, data):
+        info = (ctypes.c_ulong * 10)()
+        info[0] = ctypes.sizeof(info)
+        ctypes.windll.user32.GetMonitorInfoW(handle, info)
+        primary.append(bool(info[9] & 1))
+        return True
+    callback = ctypes.WINFUNCTYPE(ctypes.c_int, wintypes.HMONITOR, wintypes.HDC, ctypes.POINTER(wintypes.RECT), wintypes.LPARAM)
+    ctypes.windll.user32.EnumDisplayMonitors(None, None, callback(found), 0)
+    for number, is_primary in enumerate(primary):
+        if not is_primary:
+            return number
+    return 0
 CHECKS = os.path.join(ROOT, "tests", "checks")
 OUT = os.path.join(ROOT, "build", "checks")
 # Seconds to wait for the game to start, and for any one command.
@@ -84,9 +112,11 @@ class Game:
                 os.remove(old)
         self.log_path = os.path.join(self.folder, "game.log")
         args = [GODOT, "--path", ROOT]
-        if not window:
+        if window:
+            args += ["--screen", str(screen_number(MONITOR))]
+        else:
             args.append("--headless")
-        args += ["--", "--save=" + save, "--control=" + self.control,
+        args += ["--", "--save=" + save, "--control=" + self.control, "--monitor=" + MONITOR,
                  "--test-character=%s,%s" % character]
         self.log = open(self.log_path, "w", encoding="utf-8")
         self.process = subprocess.Popen(args, stdout=self.log, stderr=subprocess.STDOUT)

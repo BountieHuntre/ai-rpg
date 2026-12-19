@@ -78,6 +78,30 @@ static func material(key: String, texture_size: float, sway := 0.0, sway_from :=
 	return _materials[id]
 
 
+## A copy of a mesh whose surfaces drawn with the `key` texture (leaves,
+## say) are recoloured by `tint` (its brightness painted in tint's colour,
+## by tint's alpha), for a zone whose foliage is drier or turned;
+## its other surfaces (bark) keep their materials. Kept, one per mesh and
+## tint.
+static func tinted(mesh: ArrayMesh, key: String, tint: Color) -> ArrayMesh:
+	var id := "tint/%d/%s/%s" % [mesh.get_instance_id(), key, tint]
+	if _materials.has(id):
+		return _materials[id]
+	var copy := mesh.duplicate() as ArrayMesh
+	for i in copy.get_surface_count():
+		var made := copy.surface_get_material(i) as ShaderMaterial
+		if made == null:
+			continue
+		var texture: Texture2D = made.get_shader_parameter("albedo_tex")
+		if texture == null or texture.resource_path.get_file().get_basename() != key:
+			continue
+		var dry := made.duplicate() as ShaderMaterial
+		dry.set_shader_parameter("recolor", Vector4(tint.r, tint.g, tint.b, tint.a))
+		copy.surface_set_material(i, dry)
+	_materials[id] = copy
+	return copy
+
+
 ## A grass or flower card's material: its texture and the ground's patches.
 static func card_material(key: String, patches: Texture2D, sway := 0.08) -> ShaderMaterial:
 	var id := "card/%s/%s" % [key, sway]

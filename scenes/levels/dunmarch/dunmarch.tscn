@@ -1,0 +1,105 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/dunmarch/dunmarch.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/npc.tscn" id="2_npc"]
+
+[node name="Dunmarch" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WatchCaptain" parent="." instance=ExtResource("2_npc")]
+npc_name = "Captain Hale Ashmere"
+subname = "The People's Watch"
+trainer = ""
+race = "human"
+
+[node name="WatchInnkeeper" parent="." instance=ExtResource("2_npc")]
+npc_name = "Bess Harlan"
+subname = "Innkeeper"
+trainer = ""
+vendor = 8931
+race = "human"
+
+[node name="WatchSmith" parent="." instance=ExtResource("2_npc")]
+npc_name = "Quartermaster Aldo Penn"
+subname = "Quartermaster"
+trainer = ""
+vendor = 491
+race = "human"
+
+[node name="WatchProvisioner" parent="." instance=ExtResource("2_npc")]
+npc_name = "Corin Wexley"
+subname = "General Trade Goods"
+trainer = ""
+vendor = 8934
+race = "human"
+
+[node name="ScoutFenn" parent="." instance=ExtResource("2_npc")]
+npc_name = "Scout Lira Fenn"
+subname = "The People's Watch"
+trainer = ""
+race = "human"
+
+[node name="ScoutReed" parent="." instance=ExtResource("2_npc")]
+npc_name = "Scout Tobin Reed"
+subname = "The People's Watch"
+trainer = ""
+race = "human"
+
+[node name="AgentRennick" parent="." instance=ExtResource("2_npc")]
+npc_name = "Rennick"
+subname = "Agent of the Crown"
+trainer = ""
+race = "human"
+
+[node name="BrigandTurncoat" parent="." instance=ExtResource("2_npc")]
+npc_name = "The Brigand Turncoat"
+subname = ""
+trainer = ""
+escort = 155
+escort_to = "BrackHideout"
+race = "human"
+
+[node name="GullcoveFisher" parent="." instance=ExtResource("2_npc")]
+npc_name = "Old Moira Saltwick"
+subname = "Fisher"
+trainer = ""
+race = "human"
+
+[node name="SilasCrane" parent="." instance=ExtResource("2_npc")]
+npc_name = "Silas Crane"
+subname = ""
+trainer = ""
+race = "human"
+
+[node name="FarmerTolley" parent="." instance=ExtResource("2_npc")]
+npc_name = "Jory Tolley"
+subname = "Farmer"
+trainer = ""
+vendor = 233
+race = "human"
+
+[node name="GoodwifeTolley" parent="." instance=ExtResource("2_npc")]
+npc_name = "Nell Tolley"
+subname = ""
+trainer = ""
+race = "human"
+
+[node name="PellmoorFarmer" parent="." instance=ExtResource("2_npc")]
+npc_name = "Bram Pellmoor"
+subname = ""
+trainer = ""
+race = "human"
+
+[node name="PellmoorWife" parent="." instance=ExtResource("2_npc")]
+npc_name = "Wenna Pellmoor"
+subname = ""
+trainer = ""
+race = "human"
+
+[node name="CaptainGarrow" parent="." instance=ExtResource("2_npc")]
+npc_name = "Captain Garrow"
+subname = ""
+trainer = ""
+race = "undead"
+
+[node name="BrackHideout" type="Node3D" parent="."]

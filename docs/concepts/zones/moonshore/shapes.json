@@ -1,0 +1,249 @@
+{
+	"zone": "Moonshore",
+	"shapes": [
+		{
+			"name": "the Cliffwater Mere",
+			"kind": "water",
+			"at": [
+				-850,
+				-4250
+			],
+			"radius": 120
+		},
+		{
+			"name": "the Cliffwater",
+			"kind": "river",
+			"line": [
+				[
+					-970,
+					-4220
+				],
+				[
+					-1080,
+					-4120
+				],
+				[
+					-1180,
+					-4060
+				],
+				[
+					-1260,
+					-4040
+				]
+			]
+		},
+		{
+			"name": "the ferry",
+			"kind": "ferry",
+			"line": [
+				[
+					-1390,
+					-3820
+				],
+				[
+					-1225,
+					-3820
+				]
+			]
+		},
+		{
+			"name": "the Shore Road",
+			"kind": "road",
+			"line": [
+				[
+					-700,
+					-2600
+				],
+				[
+					-720,
+					-2760
+				],
+				[
+					-800,
+					-3000
+				],
+				[
+					-900,
+					-3300
+				],
+				[
+					-950,
+					-3600
+				],
+				[
+					-1050,
+					-3780
+				],
+				[
+					-1150,
+					-3820
+				]
+			]
+		},
+		{
+			"name": "the north road",
+			"kind": "road",
+			"line": [
+				[
+					-1050,
+					-3780
+				],
+				[
+					-950,
+					-3950
+				],
+				[
+					-720,
+					-4080
+				],
+				[
+					-660,
+					-4300
+				],
+				[
+					-760,
+					-4520
+				]
+			]
+		},
+		{
+			"name": "the Rotwood road",
+			"kind": "road",
+			"line": [
+				[
+					-900,
+					-3300
+				],
+				[
+					-650,
+					-3370
+				],
+				[
+					-400,
+					-3400
+				],
+				[
+					-200,
+					-3400
+				]
+			]
+		},
+		{
+			"name": "to Dimwood",
+			"kind": "pass",
+			"at": [
+				-700,
+				-2600
+			],
+			"open": false
+		},
+		{
+			"name": "to the Rotwood",
+			"kind": "pass",
+			"at": [
+				-200,
+				-3400
+			],
+			"open": false
+		},
+		{
+			"name": "Starhaven",
+			"kind": "place",
+			"at": [
+				-1150,
+				-3820
+			],
+			"radius": 50
+		},
+		{
+			"name": "the Ruins of Elathien",
+			"kind": "place",
+			"at": [
+				-780,
+				-4540
+			],
+			"radius": 70
+		},
+		{
+			"name": "the Tower of Vaelthas",
+			"kind": "place",
+			"at": [
+				-430,
+				-4330
+			],
+			"radius": 40
+		},
+		{
+			"name": "the Sunken Spire",
+			"kind": "place",
+			"at": [
+				-580,
+				-4080
+			],
+			"radius": 50
+		},
+		{
+			"name": "the Ithral Ruins",
+			"kind": "place",
+			"at": [
+				-730,
+				-3650
+			],
+			"radius": 60
+		},
+		{
+			"name": "Mossback Den",
+			"kind": "place",
+			"at": [
+				-420,
+				-3560
+			],
+			"radius": 55
+		},
+		{
+			"name": "the Hazeshore",
+			"kind": "place",
+			"at": [
+				-1180,
+				-3480
+			],
+			"radius": 45
+		},
+		{
+			"name": "the Old Grove",
+			"kind": "place",
+			"at": [
+				-620,
+				-3080
+			],
+			"radius": 55
+		},
+		{
+			"name": "Pellwick's Dig",
+			"kind": "place",
+			"at": [
+				-1150,
+				-3120
+			],
+			"radius": 40
+		},
+		{
+			"name": "the Duskwater Vale",
+			"kind": "place",
+			"at": [
+				-1000,
+				-2850
+			],
+			"radius": 60
+		},
+		{
+			"name": "the Fallen Glaive",
+			"kind": "place",
+			"at": [
+				-620,
+				-2760
+			],
+			"radius": 55
+		}
+	]
+}

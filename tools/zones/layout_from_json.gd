@@ -7,7 +7,8 @@ extends SceneTree
 ## flats: [[name, key, [x, z], radius, height]...], hills: [[name, [x, z],
 ## radius, height]...], roads: [[name, [[x, z]...]]...], woods, spawns:
 ## [[name, entry, [x, z], radius, count]...], chests: [[entry, [x, z],
-## radius, count]...], enclosures: [[name, [least], [most], [outside],
+## radius, count]...], quest_objects: [[entry, node name, [x, z], facing]...]
+## (left as they are when not given), enclosures: [[name, [least], [most], [outside],
 ## [inside]]...] }. A layout already there keeps its buildings, placed and
 ## detached entries (moved in the Zone Editor).
 
@@ -79,6 +80,16 @@ func _init() -> void:
 		chest.count = int(each[3])
 		chests.append(chest)
 	layout.chests = chests
+	if spec.has("quest_objects"):
+		var objects: Array[ZoneQuestObject] = []
+		for each: Array in spec.quest_objects:
+			var object := ZoneQuestObject.new()
+			object.entry = int(each[0])
+			object.node_name = each[1]
+			object.at = _v(each[2])
+			object.facing = each[3]
+			objects.append(object)
+		layout.quest_objects = objects
 	var enclosures: Array[ZoneEnclosure] = []
 	for each: Array in spec.get("enclosures", []):
 		var wall := ZoneEnclosure.new()

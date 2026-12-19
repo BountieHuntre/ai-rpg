@@ -179,6 +179,40 @@ for _side_name, _x in (("Right", 1), ("Left", -1)):
 	]
 
 
+# The dust devil: a whirling funnel of sand on four stacked bones, narrow at
+# the ground and wide at the top, with stones and twigs caught up in it on
+# bones of their own. The rings (Ring1-4) bend it; each carries a Spin bone
+# with its sand on it, which the game turns about its own length all the
+# time (BeastModel.spin), so it whirls under every animation without the
+# spin turning the way it leans. The stones and twigs it carries ride the
+# spin bones, so they follow it every way it moves. Dying, the funnel bursts
+# (Ring1 scaled flat and away, taking them with it) and a Mound of sand,
+# hidden till then, rises, with the stones and twigs lying round it on the
+# Mound's bone, sliding out from under the burst as it grows.
+DEVIL_RINGS = [(0.0, 0.1), (0.5, 0.24), (1.05, 0.4), (1.65, 0.58), (2.3, 0.82)]
+DEVIL_DEBRIS = [(0.75, 0.42, 0), (1.35, 0.58, 130), (1.95, 0.78, 250)]
+DEVIL_BONES = [("Root", (0, 0, 0), (0, 0, 0.2), None),
+			   # The skirt of dust at its foot, on a bone of its own that no
+			   # animation moves, so it stays put on the ground.
+			   ("Base", (0, 0, 0), (0, 0.15, 0), None),
+			   ("Mound", (0, 0, 0), (0, 0, 0.2), None)]
+# Beasts joined into one solid a bone (`bh._join_by_region`, every bone its own region).
+JOIN_BY_BONE = {"dust_devil"}
+for _i in range(4):
+	DEVIL_BONES.append(("Ring%d" % (_i + 1), (0, 0, DEVIL_RINGS[_i][0]), (0, 0, DEVIL_RINGS[_i + 1][0]),
+						"Root" if _i == 0 else "Ring%d" % _i))
+	DEVIL_BONES.append(("Spin%d" % (_i + 1), (0, 0, DEVIL_RINGS[_i][0]), (0, 0, DEVIL_RINGS[_i + 1][0]),
+						"Ring%d" % (_i + 1)))
+# What it leaves lying round its mound, each on a bone of its own under the
+# Mound's, so it slides out as the mound grows.
+DEVIL_LITTER = [(1.05, 0.35), (-0.55, 0.95), (-0.8, -0.75), (0.5, -1.0)]
+for _i, (_x, _y) in enumerate(DEVIL_LITTER):
+	DEVIL_BONES.append(("Litter%d" % (_i + 1), (_x, _y, 0), (_x, _y, 0.1), "Mound"))
+for _i, (_z, _r, _a) in enumerate(DEVIL_DEBRIS):
+	DEVIL_BONES.append(("Debris%d" % (_i + 1), (0, 0, _z), (_r * math.cos(math.radians(_a)), _r * math.sin(math.radians(_a)), _z),
+						"Spin%d" % (_i + 2)))
+
+
 def bird_bones(p):
 	h, l, r, up = p["hip"], p["length"], p["girth"], p["upright"]
 	back = (0, -l * 0.4, h + r * 0.55)
@@ -446,6 +480,71 @@ def bat_body():
 		b.box(f1, (0.02, 0.03, 0.012), side + "Foot", "trim")
 	# The tail membrane between the feet.
 	b.beam((0, -0.12, z - 0.02), (0, -0.22, z - 0.07), 0.12, 0.01, "Tail", "hair", taper=0.5, up=(1, 0, 0))
+	return b
+
+
+def devil_body():
+	"""Sand is "skin", the darker streaks winding round it "hair", the pale
+	puffs and the skirt of dust at its foot "chest", the stones and twigs
+	"trim"."""
+	b = bh.Builder("Body")
+	for i in range(4):
+		bone = "Spin%d" % (i + 1)
+		(z0, r0), (z1, r1) = DEVIL_RINGS[i], DEVIL_RINGS[i + 1]
+		zm, rm = (z0 + z1) / 2, (r0 + r1) / 2
+		wob = Vector((0.03 * math.cos(i * 2.1), 0.03 * math.sin(i * 2.1), 0))
+		b.loft([(Vector((0, 0, z0)), r0, r0, bone), (Vector((0, 0, zm)) + wob, rm * 1.08, rm * 0.96, bone),
+				(Vector((0, 0, z1)), r1, r1, bone)], ["skin", "skin"], sides=10, cap_slots=("skin", "skin"),
+			   turn=math.radians(18 * i))
+		# Streaks winding up and round it.
+		for k in range(5):
+			a0 = math.radians(72 * k + 25 * i)
+			a1 = a0 + math.radians(70)
+			p0 = Vector((math.cos(a0) * r0 * 1.06, math.sin(a0) * r0 * 1.06, z0 + 0.04))
+			p1 = Vector((math.cos(a1) * r1 * 1.06, math.sin(a1) * r1 * 1.06, z1 - 0.04))
+			b.beam(p0, p1, 0.05 + 0.04 * i, 0.03, bone, "hair" if k % 2 else "chest", taper=1.3,
+				   up=(0, 0, 1), shade=0.9 + 0.05 * (k % 3))
+	# Puffs of dust round the open top, and a skirt of it at the foot.
+	z, r = DEVIL_RINGS[-1]
+	for k in range(8):
+		a = math.radians(45 * k + 10)
+		c = Vector((math.cos(a) * r * 0.92, math.sin(a) * r * 0.92, z - 0.05 + 0.06 * (k % 2)))
+		b.box(c, (0.26, 0.26, 0.18), "Spin4", "chest", top=(0.7, 0.7), shade=0.95 + 0.05 * (k % 2))
+	for k in range(7):
+		a = math.radians(360 / 7 * k)
+		c = Vector((math.cos(a) * 0.26, math.sin(a) * 0.26, 0.05))
+		b.box(c, (0.26, 0.22, 0.1), "Base", "chest", top=(0.6, 0.6), shade=0.9)
+	# The mound of sand it leaves (hidden, scaled to nothing, till it dies):
+	# a low lumpy dome.
+	b.loft([((0, 0, 0.0), 0.75, 0.7, "Mound"), ((0.03, -0.02, 0.12), 0.6, 0.55, "Mound"),
+			((0.05, 0.0, 0.22), 0.36, 0.33, "Mound"), ((0.04, 0.02, 0.28), 0.1, 0.1, "Mound")],
+		   ["skin", "chest", "chest"], sides=10, cap_slots=("skin", "chest"))
+	for k in range(5):
+		a = math.radians(72 * k + 20)
+		b.box((math.cos(a) * 0.5, math.sin(a) * 0.45, 0.06), (0.3, 0.24, 0.12), "Mound", "skin", top=(0.6, 0.6), shade=0.95)
+	# What it leaves lying round the mound once it bursts (on the Mound's
+	# bone, so they slide out as it grows): stones and a tangle of twigs.
+	for k, (x, y) in enumerate(DEVIL_LITTER):
+		at = Vector((x, y, 0.035))
+		bone = "Litter%d" % (k + 1)
+		if k == 1:
+			for t in range(4):
+				a = math.radians(45 * t)
+				d = Vector((math.cos(a) * 0.1, math.sin(a) * 0.07, 0.0))
+				b.beam(at - d, at + d, 0.02, 0.02, bone, "trim", taper=0.6, shade=0.8)
+		else:
+			b.box(at, (0.09, 0.08, 0.06), bone, "trim", top=(0.7, 0.8), shade=0.85)
+	# What it has caught up: a stone, a tangle of twigs, a stone.
+	for i, (dz, dr, _a) in enumerate(DEVIL_DEBRIS):
+		bone = "Debris%d" % (i + 1)
+		end = Vector(dict((n, t) for n, _h, t, _p in DEVIL_BONES)[bone])
+		if i == 1:
+			for t in range(4):
+				a = math.radians(45 * t)
+				d = Vector((math.cos(a) * 0.12, math.sin(a) * 0.08, 0.05 * (t % 2) - 0.02))
+				b.beam(end - d, end + d, 0.025, 0.025, bone, "trim", taper=0.6, shade=0.8)
+		else:
+			b.box(end, (0.11, 0.09, 0.08), bone, "trim", top=(0.7, 0.8), shade=0.85)
 	return b
 
 
@@ -982,6 +1081,50 @@ def bat_animations():
 	return a
 
 
+DEVIL_ALIVE = {"Ring1": (1, 1, 1), "Mound": (0.001, 0.001, 0.001)}
+
+
+def devil_stance(frames, lean=0.0):
+	"""The funnel standing still in itself (its whirl is the game's,
+	BeastModel.spin), leaning forward by `lean` as it moves."""
+	p = {"Ring1": (lean, 0, 0), "Ring2": (lean * 0.3, 0, 0), "scale": DEVIL_ALIVE}
+	return [(0, p), (frames, p)]
+
+
+def devil_animations():
+	a = {}
+	a["idle"] = devil_stance(30)
+	a["ready"] = devil_stance(30)
+	a["walk"] = devil_stance(30, lean=-6)
+	a["run"] = devil_stance(30, lean=-12)
+	# The lash: it bends back, then whips its top forward at the target.
+	ready0 = a["ready"][0][1]
+	back = pose(ready0, Ring2=(8, 0, 0), Ring3=(8, 0, 0), Ring4=(7, 0, 0))
+	whip = pose(ready0, Ring1=(-6, 0, 0), Ring2=(-11, 0, 0), Ring3=(-13, 0, 0), Ring4=(-12, 0, 0))
+	a["attack"] = [(0, ready0), (5, back), (9, whip), (12, whip), (20, ready0)]
+	knocked = pose(ready0, Ring2=(10, 0, 0), Ring3=(8, 0, 0))
+	a["hit"] = [(0, ready0), (3, knocked), (10, ready0)]
+	# Death: it strains, whirling ever faster (the game's spin) and swelling,
+	# then bursts at DEVIL_BURST: the funnel thrown flat and wide and gone
+	# with what it carried, and a mound of sand rising where it stood, stones
+	# and twigs sliding out round it (BeastModel's dust burst goes off with it).
+	def death_pose(swell=1.0, flat=None, mound=0.001):
+		ring = flat if flat else (swell, 1.0, swell)
+		return {"Ring1": (0, 0, 0), "scale": {"Ring1": ring, "Mound": (mound, mound, mound)}}
+	a["death"] = [(0, death_pose()), (6, death_pose(1.06)), (10, death_pose(1.02)), (14, death_pose(1.1)),
+				  (DEVIL_BURST - 1, death_pose(1.14)), (DEVIL_BURST + 2, death_pose(flat=(2.2, 0.05, 2.2), mound=0.3)),
+				  (DEVIL_BURST + 4, death_pose(flat=(0.001, 0.001, 0.001), mound=0.9)),
+				  (DEVIL_BURST + 9, death_pose(flat=(0.001, 0.001, 0.001), mound=1.4)),
+				  (DEVIL_BURST + 12, death_pose(flat=(0.001, 0.001, 0.001), mound=1.3))]
+	dead = death_pose(flat=(0.001, 0.001, 0.001), mound=1.3)
+	a["dead"] = [(0, dead), (10, dead)]
+	return a
+
+
+# The frame of its death it bursts on (BeastModel.DUST_DEVIL_BURST_AT is it in seconds).
+DEVIL_BURST = 18
+
+
 def bird_gait(frames, swing, lift, nod, bob, wings=0.0):
 	"""Two legs in turn: the thigh swings about X, the shin folds back to lift
 	the foot while it comes forward; the head nods with each step."""
@@ -1139,14 +1282,23 @@ def build(species, bones, parts_fn, anims):
 			bh._bind(obj, arm, material)
 	else:
 		part = parts_fn()
-		part.build(arm, material)
+		obj = part.build(arm, material)
+		if species in JOIN_BY_BONE:
+			# One solid a bone, as the races' limbs are: each part turns on
+			# its own bone, so they can't be one piece together.
+			region = bh._region
+			bh._region = lambda bone: bone
+			try:
+				bh._join_by_region(obj)
+			finally:
+				bh._region = region
 		print(species, "triangles:", sum(len(f) - 2 for f in part.faces))
 	bh.key_animations(arm, anims)
 	bh.export(species, HERE)
 
 
 # The beasts with no shape numbers of their own (built on the wolf's).
-OTHER_BEASTS = ["spider", "scorpion", "crab", "bat"]
+OTHER_BEASTS = ["spider", "scorpion", "crab", "bat", "dust_devil"]
 
 
 def all_species():
@@ -1173,7 +1325,8 @@ def build_one(species, shape=None):
 		others = {"spider": (SPIDER_BONES, spider_body, spider_animations),
 				  "scorpion": (SCORPION_BONES, scorpion_body, lambda: arthropod_animations("scorpion")),
 				  "crab": (CRAB_BONES, crab_body, lambda: arthropod_animations("crab")),
-				  "bat": (BAT_BONES, bat_body, bat_animations)}
+				  "bat": (BAT_BONES, bat_body, bat_animations),
+				  "dust_devil": (DEVIL_BONES, devil_body, devil_animations)}
 		if species in others:
 			bones, body, anims = others[species]
 			build(species, bones, body, anims())
